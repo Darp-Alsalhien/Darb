@@ -173,10 +173,14 @@ public class EnrollmentService {
         enrollmentRepository.save(enrollment);
     }
 
-    /** D19 + D2: circle must be ACTIVE; ACTIVE enrollments must fit capacity (null = unlimited). */
+    /** D19 + D2: circle must be ACTIVE (or PLANNING, which is promoted); ACTIVE enrollments must fit capacity. */
     private void assertCanActivateInCircle(Circle circle) {
-        if (circle.getStatus() != CircleStatus.ACTIVE) {
+        if (circle.getStatus() == CircleStatus.ENDED || circle.getStatus() == CircleStatus.PAUSED) {
             throw new BadRequestException("Cannot activate enrollment: circle is not ACTIVE");
+        }
+        if (circle.getStatus() == CircleStatus.PLANNING) {
+            circle.setStatus(CircleStatus.ACTIVE);
+            circleRepository.save(circle);
         }
         Integer capacity = circle.getCapacity();
         if (capacity == null) {

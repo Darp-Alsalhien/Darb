@@ -6,7 +6,7 @@ import {
   RefreshCwIcon,
   Trash2Icon,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -75,17 +75,23 @@ function MosqueFilterToolbar({
     [i18n.language],
   );
 
-  useEffect(() => {
+  const [prevQ, setPrevQ] = useState(q);
+  if (q !== prevQ) {
+    setPrevQ(q);
     setDraftQ(q ?? "");
-  }, [q]);
+  }
 
-  useEffect(() => {
+  const [prevCountry, setPrevCountry] = useState(country);
+  if (country !== prevCountry) {
+    setPrevCountry(country);
     setDraftCountry(country ?? "");
-  }, [country]);
+  }
 
-  useEffect(() => {
+  const [prevCity, setPrevCity] = useState(city);
+  if (city !== prevCity) {
+    setPrevCity(city);
     setDraftCity(city ?? "");
-  }, [city]);
+  }
 
   function handleSearch() {
     setFilter({

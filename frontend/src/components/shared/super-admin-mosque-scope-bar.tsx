@@ -1,5 +1,5 @@
 import { XIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Badge } from "@/components/ui/badge.tsx";
@@ -58,13 +58,17 @@ export function SuperAdminMosqueScopeBar({
   const [suggestionDismissed, setSuggestionDismissed] = useState(false);
 
   // Keep draft in sync with applied URL scope (D23).
-  useEffect(() => {
+  const [prevMosqueId, setPrevMosqueId] = useState(mosqueId);
+  if (mosqueId !== prevMosqueId) {
+    setPrevMosqueId(mosqueId);
     setDraftMosqueId(mosqueId);
-  }, [mosqueId]);
+  }
 
-  useEffect(() => {
+  const [prevQ, setPrevQ] = useState(q);
+  if (q !== prevQ) {
+    setPrevQ(q);
     setDraftQ(q ?? "");
-  }, [q]);
+  }
 
   const countryOptions = useMemo(
     () => getCountryOptions(i18n.language),
