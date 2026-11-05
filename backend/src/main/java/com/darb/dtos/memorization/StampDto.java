@@ -36,4 +36,7 @@ public class StampDto {
     @DecimalMin("0.0")
     @DecimalMax("1.0")
     private Double y;
+
+    @Min(0)
+    private Integer wordIndex;
 }

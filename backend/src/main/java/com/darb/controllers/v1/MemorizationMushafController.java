@@ -7,9 +7,12 @@ import com.darb.dtos.memorization.MemorizationAttemptCreateRequest;
 import com.darb.dtos.memorization.MemorizationAttemptResponse;
 import com.darb.dtos.memorization.MemorizationAttemptUpdateRequest;
 import com.darb.dtos.memorization.MemorizationCoverageResponse;
+import com.darb.dtos.memorization.PeerJourneyMarkersResponse;
+import com.darb.dtos.memorization.StudentJourneyProfileDto;
 import com.darb.dtos.mushaf.HalfPageEntry;
 import com.darb.dtos.mushaf.MushafMetadataResponse;
 import com.darb.entities.enums.PageHalf;
+import com.darb.services.JourneyPeerService;
 import com.darb.services.LessonAssignmentService;
 import com.darb.services.MemorizationAttemptService;
 import com.darb.services.MushafMapService;
@@ -43,6 +46,7 @@ public class MemorizationMushafController {
     private final MushafMapService mushafMapService;
     private final MemorizationAttemptService memorizationAttemptService;
     private final LessonAssignmentService lessonAssignmentService;
+    private final JourneyPeerService journeyPeerService;
 
     @GetMapping("/mushaf/madinah-604/metadata")
     @PreAuthorize("isAuthenticated()")
@@ -94,6 +98,35 @@ public class MemorizationMushafController {
                 .success(true)
                 .message("Coverage retrieved successfully")
                 .data(memorizationAttemptService.getCoverage(callerId, studentId, circleId, grain))
+                .build());
+    }
+
+    @GetMapping("/journey-peers")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "List journey markers of every active student in the viewer's mosque")
+    public ResponseEntity<ApiResponse<PeerJourneyMarkersResponse>> listJourneyPeers(
+            Authentication authentication,
+            @RequestParam(required = true) UUID viewerStudentId) {
+        UUID callerId = (UUID) authentication.getPrincipal();
+        return ResponseEntity.ok(ApiResponse.<PeerJourneyMarkersResponse>builder()
+                .success(true)
+                .message("Journey peers retrieved successfully")
+                .data(journeyPeerService.listPeerMarkers(callerId, viewerStudentId))
+                .build());
+    }
+
+    @GetMapping("/students/{studentId}/journey-profile")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Get the mosque-visible journey profile of a student")
+    public ResponseEntity<ApiResponse<StudentJourneyProfileDto>> getJourneyProfile(
+            Authentication authentication,
+            @PathVariable UUID studentId,
+            @RequestParam(required = true) UUID viewerStudentId) {
+        UUID callerId = (UUID) authentication.getPrincipal();
+        return ResponseEntity.ok(ApiResponse.<StudentJourneyProfileDto>builder()
+                .success(true)
+                .message("Journey profile retrieved successfully")
+                .data(journeyPeerService.getProfile(callerId, studentId, viewerStudentId))
                 .build());
     }
 

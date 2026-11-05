@@ -9,8 +9,10 @@ import {
   useEnrollments,
   useStudentEnrollments,
 } from "@/features/enrollments/hooks/use-enrollments.ts";
+import { useStudent } from "@/features/students/hooks/use-students.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
+import { formatShortId } from "@/lib/format/ids.ts";
 import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
 import { canManageMemorization } from "@/lib/navigation/role-permissions.ts";
 
@@ -37,6 +39,12 @@ export function HalfPageViewerPage() {
   const readonly = !canManageMemorization(user?.role);
   // ponytail: STUDENT/PARENT can't list staff enrollments (403)
   const studentPath = role === "STUDENT" || role === "PARENT";
+
+  const { data: student } = useStudent(studentId ?? "", {
+    enabled: Boolean(studentId),
+  });
+  const studentName =
+    student?.fullName?.trim() || formatShortId(studentId ?? "");
 
   const { data: studentEnrollmentsPage } = useStudentEnrollments(
     studentId,
@@ -87,6 +95,7 @@ export function HalfPageViewerPage() {
       page={page}
       half={half as PageHalf}
       readonly={readonly}
+      studentName={studentName}
     />
   );
 }

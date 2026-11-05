@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/shared/page-header.tsx";
+import { Alert, AlertDescription } from "@/components/ui/alert.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
 import {
@@ -16,24 +17,50 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
 import {
+  buildAyahTextMap,
   expandAyahRange,
   getHalfPage,
+  isAyahInHalf,
+  MushafTextPanel,
+  parseHalfPageId,
+  usePageWords,
   type PageHalf,
 } from "@/features/mushaf/index.ts";
+import { useMushafPlateTheme } from "@/features/mushaf/hooks/use-mushaf-plate-theme.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
 import type { RecitationGrade } from "@/lib/types/api.ts";
 import { cn } from "@/lib/utils";
 
 import { AssessmentToolbar, ReadonlyStampSummary } from "./assessment-toolbar.tsx";
 import { AyahStampList } from "./ayah-stamp-list.tsx";
-import { MushafSpotlight } from "./mushaf-spotlight.tsx";
+import {
+  expandLessonAssignedKeys,
+  groupStampsByHalf,
+} from "../lib/assigned-ayah-keys.ts";
+import {
+  getHomeworkChromeScope,
+  halvesForHomeworkLine,
+} from "../lib/homework-chrome.ts";
 import {
   useCreateMemorizationAttempt,
+  useLessonAssignment,
   useMemorizationAttempt,
-  usePageMetadata,
 } from "../hooks/use-mushaf-memorization.ts";
-import { useStampSession } from "../hooks/use-stamp-session.ts";
+import {
+  mergeAttemptStamps,
+  stampKey,
+  useStampSession,
+} from "../hooks/use-stamp-session.ts";
 import type { MemorizationAttemptResponse } from "../types/index.ts";
+
+function getHalfEntryById(id: string) {
+  try {
+    const { page, half } = parseHalfPageId(id);
+    return getHalfPage(page, half);
+  } catch {
+    return undefined;
+  }
+}
 
 const GRADES: RecitationGrade[] = [
   "EXCELLENT",
@@ -54,6 +81,8 @@ interface HalfPageViewerProps {
   page: number;
   half: PageHalf;
   readonly: boolean;
+  /** Display name for recording-for chrome in PageHeader. */
+  studentName?: string;
 }
 
 interface HalfPageSessionProps {
@@ -65,7 +94,6 @@ interface HalfPageSessionProps {
   readonly: boolean;
   existingAttempt: MemorizationAttemptResponse | null | undefined;
   juz: number;
-  onNavigateHalf: (half: PageHalf) => void;
 }
 
 function HalfPageSession({
@@ -77,56 +105,156 @@ function HalfPageSession({
   readonly,
   existingAttempt,
   juz,
-  onNavigateHalf,
 }: HalfPageSessionProps) {
   const { t } = useTranslation("app");
   const [grade, setGrade] = useState<RecitationGrade | undefined>(
     existingAttempt?.grade,
   );
   const [notes, setNotes] = useState(existingAttempt?.notes ?? "");
+  const [plateTheme, setPlateTheme] = useMushafPlateTheme();
   const sessionDate = todayLocalDate();
 
-  const { data: pageMeta } = usePageMetadata(page);
+  const { data: pageWords, isError: pageWordsError } = usePageWords(page);
+  const { data: lesson } = useLessonAssignment(studentId, circleId);
   const createAttempt = useCreateMemorizationAttempt(studentId);
 
-  const halfEntry = useMemo(() => {
-    const fromApi = pageMeta?.halves?.find((entry) => entry.half === half);
-    return fromApi ?? getHalfPage(page, half);
-  }, [pageMeta, page, half]);
+  const pageAyahs = useMemo(() => {
+    const halfA = getHalfPage(page, "A");
+    const halfB = getHalfPage(page, "B");
+    return [...expandAyahRange(halfA), ...expandAyahRange(halfB)];
+  }, [page]);
 
-  const ayahs = useMemo(() => expandAyahRange(halfEntry), [halfEntry]);
+  const assignedKeys = useMemo(() => {
+    if (!lesson) return null;
+    const allKeys = expandLessonAssignedKeys(lesson, getHalfEntryById);
+    const pageKeySet = new Set(pageAyahs.map((ayah) => stampKey(ayah)));
+    const onPage = new Set<string>();
+    for (const key of allKeys) {
+      if (pageKeySet.has(key)) onPage.add(key);
+    }
+    return onPage;
+  }, [lesson, pageAyahs]);
+
+  const ayahTextMap = useMemo(
+    () => (pageWords ? buildAyahTextMap(pageWords, pageAyahs) : undefined),
+    [pageWords, pageAyahs],
+  );
 
   const {
     stamps,
     activeType,
     setActiveType,
+    selectionGrain,
+    setSelectionGrain,
     tajweedCount,
     hifzCount,
-    addImageStamp,
+    nearCap,
     addAyahStamp,
+    addWordStamp,
+    addAyahRange,
     undoLast,
   } = useStampSession({
     initialStamps: existingAttempt?.stamps ?? [],
     readonly,
   });
 
-  function handleImageClick(x: number, y: number) {
-    const firstAyah = ayahs[0];
-    if (!firstAyah) return;
-    addImageStamp(x, y, firstAyah.surah, firstAyah.ayah);
+  const [rangeAnchor, setRangeAnchor] = useState<{
+    surah: number;
+    ayah: number;
+  } | null>(null);
+
+  function handleAyahClick(surah: number, ayah: number) {
+    if (selectionGrain === "word") return;
+    if (selectionGrain === "ayah") {
+      addAyahStamp(surah, ayah);
+      return;
+    }
+    // range: first click anchors, second paints inclusive slice in display order
+    if (!rangeAnchor) {
+      setRangeAnchor({ surah, ayah });
+      return;
+    }
+    const startIdx = pageAyahs.findIndex(
+      (a) => a.surah === rangeAnchor.surah && a.ayah === rangeAnchor.ayah,
+    );
+    const endIdx = pageAyahs.findIndex(
+      (a) => a.surah === surah && a.ayah === ayah,
+    );
+    if (startIdx >= 0 && endIdx >= 0) {
+      const lo = Math.min(startIdx, endIdx);
+      const hi = Math.max(startIdx, endIdx);
+      addAyahRange(
+        pageAyahs.slice(lo, hi + 1).map((a) => ({
+          surah: a.surah,
+          ayah: a.ayah,
+        })),
+      );
+    }
+    setRangeAnchor(null);
   }
+
+  function handleWordClick(surah: number, ayah: number, wordIndex: number) {
+    if (selectionGrain !== "word") return;
+    addWordStamp(surah, ayah, wordIndex);
+  }
+
+  function handleSelectionGrainChange(grain: typeof selectionGrain) {
+    setSelectionGrain(grain);
+    if (grain !== "range") setRangeAnchor(null);
+  }
+
+  const previewLabel =
+    selectionGrain === "range" && rangeAnchor
+      ? `${rangeAnchor.surah}:${rangeAnchor.ayah}…`
+      : undefined;
 
   async function handleSave() {
     try {
-      await createAttempt.mutateAsync({
-        circleId,
-        page,
-        half,
-        sessionDate,
-        grade,
-        notes: notes.trim() || undefined,
-        stamps,
-      });
+      const { A, B } = groupStampsByHalf(page, stamps, isAyahInHalf);
+      const noteValue = notes.trim() || undefined;
+      const upserts: Array<Promise<unknown>> = [];
+
+      if (A.length > 0) {
+        upserts.push(
+          createAttempt.mutateAsync({
+            circleId,
+            page,
+            half: "A",
+            sessionDate,
+            grade,
+            notes: noteValue,
+            stamps: A,
+          }),
+        );
+      }
+      if (B.length > 0) {
+        upserts.push(
+          createAttempt.mutateAsync({
+            circleId,
+            page,
+            half: "B",
+            sessionDate,
+            grade,
+            notes: noteValue,
+            stamps: B,
+          }),
+        );
+      }
+      if (upserts.length === 0) {
+        upserts.push(
+          createAttempt.mutateAsync({
+            circleId,
+            page,
+            half,
+            sessionDate,
+            grade,
+            notes: noteValue,
+            stamps: [],
+          }),
+        );
+      }
+
+      await Promise.all(upserts);
       toast.success(t("memorization.attemptSaved"));
     } catch (error) {
       const { message } = toMutationError(error, t);
@@ -136,41 +264,57 @@ function HalfPageSession({
 
   const mushafPanel = (
     <div className="flex flex-col gap-3">
-      <div className="flex gap-2">
+      {pageWordsError ? (
+        <Alert variant="destructive">
+          <AlertDescription>{t("memorization.pageWordsLoadError")}</AlertDescription>
+        </Alert>
+      ) : null}
+      <div className="flex flex-wrap gap-2">
         <Button
           type="button"
           size="sm"
-          variant={half === "A" ? "default" : "outline"}
-          onClick={() => onNavigateHalf("A")}
+          variant={plateTheme === "day" ? "default" : "outline"}
+          onClick={() => setPlateTheme("day")}
+          aria-pressed={plateTheme === "day"}
         >
-          {t("memorization.halfA")}
+          {t("memorization.plateThemeDay")}
         </Button>
         <Button
           type="button"
           size="sm"
-          variant={half === "B" ? "default" : "outline"}
-          onClick={() => onNavigateHalf("B")}
+          variant={plateTheme === "night" ? "default" : "outline"}
+          onClick={() => setPlateTheme("night")}
+          aria-pressed={plateTheme === "night"}
         >
-          {t("memorization.halfB")}
+          {t("memorization.plateThemeNight")}
         </Button>
       </div>
-      <MushafSpotlight
-        page={page}
-        activeHalf={half}
-        stamps={stamps}
-        readonly={readonly}
-        onImageClick={readonly ? undefined : handleImageClick}
-      />
+      <div data-mushaf-plate={plateTheme}>
+        <MushafTextPanel
+          ayahs={pageAyahs}
+          ayahTextMap={ayahTextMap}
+          pageWords={pageWords}
+          stamps={stamps}
+          assignedKeys={assignedKeys}
+          readonly={readonly}
+          selectionGrain={selectionGrain}
+          rangeAnchor={rangeAnchor}
+          onAyahClick={readonly ? undefined : handleAyahClick}
+          onWordClick={readonly ? undefined : handleWordClick}
+        />
+      </div>
     </div>
   );
 
   const ayahPanel = (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <AyahStampList
-        ayahs={ayahs}
+        ayahs={pageAyahs}
         stamps={stamps}
+        ayahTextMap={ayahTextMap}
+        assignedKeys={assignedKeys}
         readonly={readonly}
-        onAyahClick={readonly ? undefined : addAyahStamp}
+        onAyahClick={readonly ? undefined : handleAyahClick}
       />
       <Field>
         <FieldLabel>{t("memorization.grade")}</FieldLabel>
@@ -221,12 +365,16 @@ function HalfPageSession({
         <AssessmentToolbar
           activeType={activeType}
           onTypeChange={setActiveType}
+          selectionGrain={selectionGrain}
+          onSelectionGrainChange={handleSelectionGrainChange}
           onUndo={undoLast}
           onSave={() => void handleSave()}
           tajweedCount={tajweedCount}
           hifzCount={hifzCount}
           isSaving={createAttempt.isPending}
           canUndo={stamps.length > 0}
+          nearCap={nearCap}
+          previewLabel={previewLabel}
         />
       ) : (
         <ReadonlyStampSummary
@@ -281,36 +429,80 @@ export function HalfPageViewer({
   page,
   half,
   readonly,
+  studentName,
 }: HalfPageViewerProps) {
   const { t } = useTranslation("app");
-  const navigate = useNavigate();
+  const otherHalf: PageHalf = half === "A" ? "B" : "A";
 
-  const { data: existingAttempt, isLoading } = useMemorizationAttempt(
+  // Chrome owner: RQ dedupes with HalfPageSession — do not lift session state.
+  const { data: lesson } = useLessonAssignment(studentId, circleId);
+
+  // Full-page UI needs stamps from both halves; URL `half` still owns grade/notes preference.
+  const { data: urlAttempt, isLoading: urlLoading } = useMemorizationAttempt(
     studentId,
     page,
     half,
     circleId,
   );
+  const { data: otherAttempt, isLoading: otherLoading } = useMemorizationAttempt(
+    studentId,
+    page,
+    otherHalf,
+    circleId,
+  );
+
+  const isLoading = urlLoading || otherLoading;
+
+  const existingAttempt = useMemo((): MemorizationAttemptResponse | null => {
+    if (urlAttempt == null && otherAttempt == null) return null;
+    const base = urlAttempt ?? otherAttempt!;
+    return {
+      ...base,
+      grade: urlAttempt != null ? urlAttempt.grade : otherAttempt!.grade,
+      notes: urlAttempt != null ? urlAttempt.notes : otherAttempt!.notes,
+      stamps: mergeAttemptStamps(urlAttempt?.stamps, otherAttempt?.stamps),
+    };
+  }, [urlAttempt, otherAttempt]);
 
   const juz = useMemo(() => getHalfPage(page, half).juz, [page, half]);
 
-  function navigateHalf(nextHalf: PageHalf) {
-    navigate(
-      `/${localePrefix}/memorization/student/${studentId}/page/${page}/half/${nextHalf}?circleId=${circleId}`,
-      { replace: true },
-    );
-  }
+  const sessionKey = isLoading
+    ? "loading"
+    : `${half}-${urlAttempt?.id ?? "new"}-${otherAttempt?.id ?? "new"}`;
 
-  const sessionKey = `${half}-${existingAttempt?.id ?? (isLoading ? "loading" : "new")}`;
+  const homeworkScope = getHomeworkChromeScope(lesson ?? null);
+
+  let homeworkLine: string | null = null;
+  if (homeworkScope?.kind === "half") {
+    const shown = halvesForHomeworkLine(homeworkScope.halves, page);
+    if (shown.length === 1) {
+      const label =
+        shown[0].half === "A"
+          ? t("memorization.halfA")
+          : t("memorization.halfB");
+      homeworkLine = t("memorization.homeworkHalf", { halves: label });
+    } else {
+      homeworkLine = t("memorization.homeworkHalf", {
+        halves: t("memorization.halfPagesCount", { count: shown.length }),
+      });
+    }
+  } else if (homeworkScope?.kind === "ayah") {
+    homeworkLine = t("memorization.homeworkAyahRange", {
+      from: `${homeworkScope.surahFrom}:${homeworkScope.ayahFrom}`,
+      to: `${homeworkScope.surahTo}:${homeworkScope.ayahTo}`,
+    });
+  }
 
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
-        title={t("memorization.halfPageTitle", {
-          page,
-          half: half === "A" ? t("memorization.halfA") : t("memorization.halfB"),
-        })}
-        description={t("memorization.halfPageDescription")}
+        title={t("memorization.pageLabel", { page })}
+        description={
+          studentName
+            ? t("memorization.recordingFor", { name: studentName })
+            : t("memorization.halfPageDescription")
+        }
+        secondary={homeworkLine ?? undefined}
         actions={
           <Button variant="outline" asChild>
             <Link
@@ -333,7 +525,6 @@ export function HalfPageViewer({
           readonly={readonly}
           existingAttempt={existingAttempt}
           juz={juz}
-          onNavigateHalf={navigateHalf}
         />
       ) : null}
     </div>

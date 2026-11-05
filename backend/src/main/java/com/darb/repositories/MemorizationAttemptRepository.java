@@ -3,7 +3,10 @@ package com.darb.repositories;
 import com.darb.entities.MemorizationAttempt;
 import com.darb.entities.enums.PageHalf;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,4 +23,11 @@ public interface MemorizationAttemptRepository extends JpaRepository<Memorizatio
             UUID studentId, UUID circleId, short page);
 
     List<MemorizationAttempt> findByStudentIdAndCircleId(UUID studentId, UUID circleId);
+
+    @Query("""
+            SELECT new com.darb.repositories.AssessedHalf(a.student.id, a.page, a.half, a.sessionDate)
+            FROM MemorizationAttempt a
+            WHERE a.student.id IN :studentIds
+            """)
+    List<AssessedHalf> findAssessedHalvesByStudentIds(@Param("studentIds") Collection<UUID> studentIds);
 }

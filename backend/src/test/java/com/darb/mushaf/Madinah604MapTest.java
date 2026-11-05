@@ -9,7 +9,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.darb.exceptions.BadRequestException;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Madinah604MapTest {
@@ -72,5 +75,26 @@ class Madinah604MapTest {
         HalfPageEntry half = mushafMapService.getHalf(1, "A");
         assertTrue(mushafMapService.isAyahInHalf(1, "A", half.getSurahFrom(), half.getAyahFrom()));
         assertTrue(mushafMapService.isAyahInHalf(1, "A", half.getSurahTo(), half.getAyahTo()));
+    }
+
+    @Test
+    void requireAyahRangeSamePage_acceptsSamePage() {
+        mushafMapService.requireAyahRangeSamePage(1, 1, 1, 7);
+        assertThat(mushafMapService.findPageForAyah(1, 1)).contains(1);
+        assertThat(mushafMapService.findPageForAyah(1, 7)).contains(1);
+    }
+
+    @Test
+    void requireAyahRangeSamePage_rejectsCrossPage() {
+        assertThatThrownBy(() -> mushafMapService.requireAyahRangeSamePage(1, 1, 2, 1))
+                .isInstanceOf(BadRequestException.class)
+                .hasMessage("memorization.ayahRangeInvalid");
+    }
+
+    @Test
+    void requireAyahRangeSamePage_rejectsReversedOrder() {
+        assertThatThrownBy(() -> mushafMapService.requireAyahRangeSamePage(1, 7, 1, 1))
+                .isInstanceOf(BadRequestException.class)
+                .hasMessage("memorization.ayahRangeInvalid");
     }
 }

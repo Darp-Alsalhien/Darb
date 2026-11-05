@@ -42,6 +42,18 @@ public class LessonAssignment extends BaseAuditableEntity {
     @Column(name = "half_page_ids", columnDefinition = "jsonb", nullable = false)
     private List<String> halfPageIds = new ArrayList<>();
 
+    @Column(name = "surah_from")
+    private Integer surahFrom;
+
+    @Column(name = "ayah_from")
+    private Integer ayahFrom;
+
+    @Column(name = "surah_to")
+    private Integer surahTo;
+
+    @Column(name = "ayah_to")
+    private Integer ayahTo;
+
     @Column(columnDefinition = "TEXT")
     private String note;
 

@@ -23,6 +23,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -41,17 +43,28 @@ public class LessonAssignmentService {
     public LessonAssignmentResponse get(UUID callerId, UUID studentId, UUID circleId) {
         mosqueAccessService.assertCanAccessStudent(callerId, studentId);
         requireActiveEnrollment(studentId, circleId);
-        LessonAssignment assignment = lessonAssignmentRepository.findByStudentIdAndCircleId(studentId, circleId)
-                .orElseThrow(() -> new ResourceNotFoundException("LessonAssignment", "studentId/circleId",
-                        studentId + "/" + circleId));
-        return toResponse(assignment);
+        return lessonAssignmentRepository.findByStudentIdAndCircleId(studentId, circleId)
+                .map(this::toResponse)
+                .orElse(null);
     }
 
     @Transactional
     public LessonAssignmentResponse upsert(UUID callerId, UUID studentId, LessonAssignmentUpsertRequest request) {
         assertStaffCanMutate(callerId, studentId);
         requireActiveEnrollment(studentId, request.getCircleId());
-        mushafMapService.requireHalfPageIds(request.getHalfPageIds());
+
+        List<String> halfPageIds = request.getHalfPageIds() == null
+                ? List.of()
+                : request.getHalfPageIds();
+        boolean ayahMode = request.getSurahFrom() != null
+                && request.getAyahFrom() != null
+                && request.getSurahTo() != null
+                && request.getAyahTo() != null;
+        boolean halfMode = !halfPageIds.isEmpty();
+
+        if (ayahMode == halfMode) {
+            throw new BadRequestException("memorization.assignmentModeXor");
+        }
 
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", studentId));
@@ -67,7 +80,26 @@ public class LessonAssignmentService {
                         .circle(circle)
                         .build());
 
-        assignment.setHalfPageIds(request.getHalfPageIds());
+        if (ayahMode) {
+            mushafMapService.requireAyahRangeSamePage(
+                    request.getSurahFrom(),
+                    request.getAyahFrom(),
+                    request.getSurahTo(),
+                    request.getAyahTo());
+            assignment.setHalfPageIds(new ArrayList<>());
+            assignment.setSurahFrom(request.getSurahFrom());
+            assignment.setAyahFrom(request.getAyahFrom());
+            assignment.setSurahTo(request.getSurahTo());
+            assignment.setAyahTo(request.getAyahTo());
+        } else {
+            mushafMapService.requireHalfPageIds(halfPageIds);
+            assignment.setHalfPageIds(new ArrayList<>(halfPageIds));
+            assignment.setSurahFrom(null);
+            assignment.setAyahFrom(null);
+            assignment.setSurahTo(null);
+            assignment.setAyahTo(null);
+        }
+
         assignment.setNote(request.getNote());
         assignment.setAssignedBy(assigner);
         assignment.setAssignedAt(Instant.now());
@@ -99,6 +131,10 @@ public class LessonAssignmentService {
                 .studentId(assignment.getStudent().getId())
                 .circleId(assignment.getCircle().getId())
                 .halfPageIds(assignment.getHalfPageIds())
+                .surahFrom(assignment.getSurahFrom())
+                .ayahFrom(assignment.getAyahFrom())
+                .surahTo(assignment.getSurahTo())
+                .ayahTo(assignment.getAyahTo())
                 .note(assignment.getNote())
                 .assignedBy(assignment.getAssignedBy().getId())
                 .assignedAt(assignment.getAssignedAt())

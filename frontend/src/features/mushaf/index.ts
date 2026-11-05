@@ -9,8 +9,15 @@ export {
   getLocalMushafMetadata,
   getPageMetadata,
   isAyahInHalf,
-  mushafPageImageUrl,
 } from "./lib/mushaf-map.ts";
+export {
+  buildAyahTextMap,
+  fetchPageWords,
+  getAyahText,
+  isSurahOpeningOnPage,
+  PageWordsLoadError,
+} from "./lib/page-words.ts";
+export { usePageWords, mushafPageWordsKeys } from "./hooks/use-page-words.ts";
 export {
   getJuzForPage,
   getJuzPageRange,
@@ -20,8 +27,25 @@ export {
   JUZ_PAGE_STARTS,
   TOTAL_MUSHAF_PAGES,
 } from "./data/juz-page-starts.ts";
-export { getJuzName, JUZ_NAMES } from "./juz-names.ts";
-export { MushafPageImage } from "./components/mushaf-page-image.tsx";
+export {
+  formatSurahHeader,
+  getSurahNameAr,
+  surahHasSeparateBasmala,
+} from "./data/surah-names.ts";
+export {
+  getFormalJuzLabel,
+  getJuzName,
+  toAppLocale,
+} from "./juz-names.ts";
+export { MushafTextPanel } from "./components/mushaf-text-panel.tsx";
+export {
+  getMushafPlateTheme,
+  MUSHAF_PLATE_THEME_STORAGE_KEY,
+  setMushafPlateTheme,
+  subscribeMushafPlateTheme,
+  type MushafPlateTheme,
+} from "./lib/mushaf-plate-theme.ts";
+export { useMushafPlateTheme } from "./hooks/use-mushaf-plate-theme.ts";
 export type {
   AppLocale,
   HalfPageEntry,
@@ -33,3 +57,9 @@ export type {
   PageHalf,
   PageMetadata,
 } from "./types/index.ts";
+export type {
+  AyahRef,
+  PageAyah,
+  PageSurah,
+  PageWords,
+} from "./lib/page-words.ts";

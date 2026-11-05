@@ -109,7 +109,3 @@ export function expandAyahRange(entry: HalfPageEntry): Array<{ surah: number; ay
 
   return ayahs;
 }
-
-export function mushafPageImageUrl(page: number): string {
-  return `/mushaf/madinah-604/${page}.webp`;
-}

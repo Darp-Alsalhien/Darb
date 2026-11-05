@@ -13,6 +13,7 @@
 			"env": {
 				"SPRING_PROFILES_ACTIVE": "dev"
 			}
+			// ponytail: F5 = mvn clean compile then JDWP; use this named config (CodeLens Debug skips preLaunchTask)
 		}
 	]
 }

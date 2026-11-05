@@ -73,7 +73,7 @@ export function MessagesPage() {
       {
         id: "actions",
         header: "",
-        className: "w-40 text-right",
+        className: "w-40 text-end",
         cell: (row: MessageResponse) => {
           const isReceiver = user?.userId === row.receiverId;
           const canMarkRead = isReceiver && row.status !== "READ";

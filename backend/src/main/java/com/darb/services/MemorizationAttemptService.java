@@ -8,6 +8,7 @@ import com.darb.dtos.memorization.StampDto;
 import com.darb.dtos.mushaf.HalfPageEntry;
 import com.darb.entities.Circle;
 import com.darb.entities.Enrollment;
+import com.darb.entities.LessonAssignment;
 import com.darb.entities.MemorizationAttempt;
 import com.darb.entities.Student;
 import com.darb.entities.User;
@@ -20,6 +21,7 @@ import com.darb.exceptions.ForbiddenException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.EnrollmentRepository;
+import com.darb.repositories.LessonAssignmentRepository;
 import com.darb.repositories.MemorizationAttemptRepository;
 import com.darb.repositories.StudentRepository;
 import com.darb.repositories.UserRepository;
@@ -45,6 +47,7 @@ public class MemorizationAttemptService {
     private final StudentRepository studentRepository;
     private final CircleRepository circleRepository;
     private final EnrollmentRepository enrollmentRepository;
+    private final LessonAssignmentRepository lessonAssignmentRepository;
     private final UserRepository userRepository;
     private final MosqueAccessService mosqueAccessService;
     private final MushafMapService mushafMapService;
@@ -56,6 +59,7 @@ public class MemorizationAttemptService {
 
         HalfPageEntry halfMeta = mushafMapService.requireHalf(request.getPage(), request.getHalf());
         validateStamps(halfMeta, request.getStamps());
+        validateStampsAgainstLesson(studentId, request.getCircleId(), request.getStamps());
 
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", studentId));
@@ -116,10 +120,10 @@ public class MemorizationAttemptService {
     public MemorizationAttemptResponse getAttempt(UUID callerId, UUID studentId, short page, PageHalf half, UUID circleId) {
         mosqueAccessService.assertCanAccessStudent(callerId, studentId);
         requireActiveEnrollment(studentId, circleId);
-        MemorizationAttempt attempt = memorizationAttemptRepository
+        return memorizationAttemptRepository
                 .findByStudentIdAndCircleIdAndPageAndHalf(studentId, circleId, page, half)
-                .orElseThrow(() -> new ResourceNotFoundException("MemorizationAttempt", "page/half", page + "/" + half));
-        return toResponse(attempt);
+                .map(this::toResponse)
+                .orElse(null);
     }
 
     @Transactional(readOnly = true)
@@ -225,7 +229,92 @@ public class MemorizationAttemptService {
         }
         for (StampDto stamp : stamps) {
             mushafMapService.validateAyahInHalf(halfMeta, stamp.getSurah(), stamp.getAyah());
+            if (stamp.getWordIndex() != null && stamp.getWordIndex() < 0) {
+                throw new BadRequestException("memorization.invalidWordIndex");
+            }
         }
+    }
+
+    /**
+     * When a lesson exists for the student+circle, every stamp must fall in the assigned ayah set
+     * (half IDs expanded via map bounds, or inclusive ayah range). No lesson → skip.
+     */
+    private void validateStampsAgainstLesson(UUID studentId, UUID circleId, List<StampDto> stamps) {
+        if (stamps == null || stamps.isEmpty()) {
+            return;
+        }
+        lessonAssignmentRepository.findByStudentIdAndCircleId(studentId, circleId).ifPresent(lesson -> {
+            Set<String> assigned = expandAssignedAyahKeys(lesson);
+            for (StampDto stamp : stamps) {
+                if (!assigned.contains(stampKey(stamp.getSurah(), stamp.getAyah()))) {
+                    throw new BadRequestException("memorization.ayahNotInLesson");
+                }
+            }
+        });
+    }
+
+    private Set<String> expandAssignedAyahKeys(LessonAssignment lesson) {
+        Set<String> keys = new HashSet<>();
+        List<String> halfPageIds = lesson.getHalfPageIds();
+        if (halfPageIds != null && !halfPageIds.isEmpty()) {
+            for (String halfPageId : halfPageIds) {
+                mushafMapService.findHalfById(halfPageId).ifPresent(half ->
+                        addAyahsCoveredByHalf(keys, half));
+            }
+            return keys;
+        }
+        if (lesson.getSurahFrom() != null
+                && lesson.getAyahFrom() != null
+                && lesson.getSurahTo() != null
+                && lesson.getAyahTo() != null) {
+            addAyahsInInclusiveRange(
+                    keys,
+                    lesson.getSurahFrom(),
+                    lesson.getAyahFrom(),
+                    lesson.getSurahTo(),
+                    lesson.getAyahTo());
+        }
+        return keys;
+    }
+
+    private void addAyahsCoveredByHalf(Set<String> keys, HalfPageEntry half) {
+        for (int surah = half.getSurahFrom(); surah <= half.getSurahTo(); surah++) {
+            int ayahStart = surah == half.getSurahFrom() ? half.getAyahFrom() : 1;
+            int ayahEnd = surah == half.getSurahTo() ? half.getAyahTo() : 286;
+            for (int ayah = ayahStart; ayah <= ayahEnd; ayah++) {
+                if (mushafMapService.isAyahInHalf(half, surah, ayah)) {
+                    keys.add(stampKey(surah, ayah));
+                }
+            }
+        }
+    }
+
+    /** Inclusive range on one Madinah page (Task A XOR); walk halves on that page and keep ordinals in range. */
+    private void addAyahsInInclusiveRange(
+            Set<String> keys, int surahFrom, int ayahFrom, int surahTo, int ayahTo) {
+        int fromOrd = MushafMapService.ayahOrdinal(surahFrom, ayahFrom);
+        int toOrd = MushafMapService.ayahOrdinal(surahTo, ayahTo);
+        mushafMapService.findPageForAyah(surahFrom, ayahFrom).ifPresent(page -> {
+            for (HalfPageEntry half : mushafMapService.getHalvesForPage(page)) {
+                for (int surah = half.getSurahFrom(); surah <= half.getSurahTo(); surah++) {
+                    int ayahStart = surah == half.getSurahFrom() ? half.getAyahFrom() : 1;
+                    int ayahEnd = surah == half.getSurahTo() ? half.getAyahTo() : 286;
+                    for (int ayah = ayahStart; ayah <= ayahEnd; ayah++) {
+                        if (!mushafMapService.isAyahInHalf(half, surah, ayah)) {
+                            continue;
+                        }
+                        int ord = MushafMapService.ayahOrdinal(surah, ayah);
+                        if (ord >= fromOrd && ord <= toOrd) {
+                            keys.add(stampKey(surah, ayah));
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    private static String stampKey(int surah, int ayah) {
+        return surah + ":" + ayah;
     }
 
     private void requireActiveEnrollment(UUID studentId, UUID circleId) {
@@ -258,6 +347,7 @@ public class MemorizationAttemptService {
             entityStamp.setAyah(stamp.getAyah());
             entityStamp.setX(stamp.getX());
             entityStamp.setY(stamp.getY());
+            entityStamp.setWordIndex(stamp.getWordIndex());
             entityStamps.add(entityStamp);
         }
         return entityStamps;
@@ -274,6 +364,7 @@ public class MemorizationAttemptService {
                         .ayah(s.getAyah())
                         .x(s.getX())
                         .y(s.getY())
+                        .wordIndex(s.getWordIndex())
                         .build())
                 .toList();
     }

@@ -10,7 +10,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card.tsx";
-import { parseHalfPageId } from "@/features/mushaf/index.ts";
+import {
+  getAllHalves,
+  isAyahInHalf,
+  parseHalfPageId,
+  type PageHalf,
+} from "@/features/mushaf/index.ts";
 import type { LessonAssignmentResponse } from "@/features/memorization/types/index.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 
@@ -20,19 +25,44 @@ interface LessonCardProps {
   localePrefix: string;
 }
 
+function hasAyahRange(lesson: LessonAssignmentResponse): boolean {
+  return (
+    lesson.surahFrom != null &&
+    lesson.ayahFrom != null &&
+    lesson.surahTo != null &&
+    lesson.ayahTo != null
+  );
+}
+
+function resolvePrimaryTarget(
+  lesson: LessonAssignmentResponse,
+): { page: number; half: PageHalf } | null {
+  const primaryHalfId = lesson.halfPageIds[0];
+  if (primaryHalfId) {
+    try {
+      return parseHalfPageId(primaryHalfId);
+    } catch {
+      return null;
+    }
+  }
+
+  if (!hasAyahRange(lesson)) return null;
+
+  for (const half of getAllHalves()) {
+    if (isAyahInHalf(half.page, half.half, lesson.surahFrom!, lesson.ayahFrom!)) {
+      return { page: half.page, half: half.half };
+    }
+  }
+  return null;
+}
+
 export function LessonCard({ lesson, studentId, localePrefix }: LessonCardProps) {
   const { t } = useTranslation("app");
-  const primaryHalfId = lesson.halfPageIds[0];
-  if (!primaryHalfId) return null;
+  const target = resolvePrimaryTarget(lesson);
+  if (!target) return null;
 
-  let parsed: { page: number; half: "A" | "B" };
-  try {
-    parsed = parseHalfPageId(primaryHalfId);
-  } catch {
-    return null;
-  }
-  const { page, half } = parsed;
-
+  const { page, half } = target;
+  const ayahMode = hasAyahRange(lesson) && lesson.halfPageIds.length === 0;
   const halfLabel =
     half === "A" ? t("memorization.halfA") : t("memorization.halfB");
 
@@ -46,19 +76,31 @@ export function LessonCard({ lesson, studentId, localePrefix }: LessonCardProps)
         <CardDescription>{t("memorization.lessonDescription")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1 text-sm">
-          <span>
-            {t("memorization.pageLabel", { page })} · {halfLabel}
-          </span>
-          {lesson.note ? (
-            <p className="text-muted-foreground">{lesson.note}</p>
-          ) : null}
-          {lesson.halfPageIds.length > 1 ? (
-            <span className="text-muted-foreground">
-              {t("memorization.halfPagesCount", {
-                count: lesson.halfPageIds.length,
+        <div className="flex flex-col gap-1">
+          {ayahMode ? (
+            <span className="text-base font-semibold">
+              {t("memorization.pageLabel", { page })} ·{" "}
+              {t("memorization.lessonAyahRange", {
+                from: `${lesson.surahFrom}:${lesson.ayahFrom}`,
+                to: `${lesson.surahTo}:${lesson.ayahTo}`,
               })}
             </span>
+          ) : (
+            <>
+              <span className="text-base font-semibold">
+                {t("memorization.pageLabel", { page })} · {halfLabel}
+              </span>
+              {lesson.halfPageIds.length > 1 ? (
+                <span className="text-sm text-muted-foreground">
+                  {t("memorization.halfPagesCount", {
+                    count: lesson.halfPageIds.length,
+                  })}
+                </span>
+              ) : null}
+            </>
+          )}
+          {lesson.note ? (
+            <p className="text-sm text-muted-foreground">{lesson.note}</p>
           ) : null}
         </div>
         <Button asChild>

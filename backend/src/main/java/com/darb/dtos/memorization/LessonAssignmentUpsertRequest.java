@@ -1,6 +1,5 @@
 package com.darb.dtos.memorization;
 
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -19,8 +18,13 @@ public class LessonAssignmentUpsertRequest {
     @NotNull
     private UUID circleId;
 
-    @NotEmpty
+    /** Half mode: non-empty. Ayah mode: empty or omitted. Validated in service (XOR). */
     private List<String> halfPageIds;
+
+    private Integer surahFrom;
+    private Integer ayahFrom;
+    private Integer surahTo;
+    private Integer ayahTo;
 
     private String note;
 }

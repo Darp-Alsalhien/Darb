@@ -83,7 +83,7 @@ export function NotificationsPage() {
       {
         id: "actions",
         header: "",
-        className: "w-32 text-right",
+        className: "w-32 text-end",
         cell: (row: NotificationResponse) =>
           row.status !== "READ" ? (
             <Button

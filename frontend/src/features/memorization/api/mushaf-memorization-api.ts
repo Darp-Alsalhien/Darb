@@ -1,9 +1,7 @@
 import { fetchData, mutateData } from "@/lib/api/pagination.ts";
-import type {
-  JuzMetadataResponse,
-  MushafMetadataResponse,
-  PageMetadata,
-} from "@/features/mushaf/types/index.ts";
+import type { ApiResponse } from "@/lib/types/api.ts";
+import { apiFetch } from "@/lib/api-client.ts";
+import type { JuzMetadataResponse } from "@/features/mushaf/types/index.ts";
 import {
   getHalvesForJuz,
   getLocalMushafMetadata,
@@ -18,9 +16,17 @@ import type {
   MemorizationAttemptCreateRequest,
   MemorizationAttemptResponse,
 } from "../types/index.ts";
-import { normalizePageMetadata } from "./normalize-page-metadata.ts";
+import {
+  normalizeCoverageResponse,
+  type RawCoverageResponse,
+} from "./normalize-coverage-response.ts";
 
 const BASE = "/api/v1/memorization";
+
+async function fetchNullable<T>(path: string): Promise<T | null> {
+  const response = await apiFetch<ApiResponse<T>>(path, { auth: true });
+  return response.data ?? null;
+}
 
 function buildQuery(params: Record<string, string | number | undefined>): string {
   const search = new URLSearchParams();
@@ -33,56 +39,39 @@ function buildQuery(params: Record<string, string | number | undefined>): string
   return query ? `?${query}` : "";
 }
 
-async function fetchWithLocalFallback<T>(
-  path: string,
-  fallback: () => T,
-): Promise<T> {
-  try {
-    return await fetchData<T>(path);
-  } catch {
-    return fallback();
-  }
-}
-
 export const mushafMemorizationApi = {
   fetchMushafMetadata() {
-    return fetchWithLocalFallback<MushafMetadataResponse>(
-      `${BASE}/mushaf/madinah-604/metadata`,
-      getLocalMushafMetadata,
-    );
+    return Promise.resolve(getLocalMushafMetadata());
   },
 
-  fetchJuzMetadata(juz: number) {
-    return fetchWithLocalFallback<JuzMetadataResponse>(
-      `${BASE}/mushaf/madinah-604/metadata/juz/${juz}`,
-      () => {
-        const halves = getHalvesForJuz(juz);
-        const pageFrom = halves[0]?.page ?? 1;
-        const pageTo = halves[halves.length - 1]?.page ?? pageFrom;
-        return { juz, pageFrom, pageTo, halves };
-      },
-    );
+  fetchJuzMetadata(juz: number): Promise<JuzMetadataResponse> {
+    const halves = getHalvesForJuz(juz);
+    const pageFrom = halves[0]?.page ?? 1;
+    const pageTo = halves[halves.length - 1]?.page ?? pageFrom;
+    return Promise.resolve({ juz, pageFrom, pageTo, halves });
   },
 
-  async fetchPageMetadata(page: number): Promise<PageMetadata> {
+  fetchPageMetadata(page: number) {
+    return Promise.resolve(getPageMetadata(page));
+  },
+
+  async fetchCoverage(
+    studentId: string,
+    circleId: string,
+    grain: CoverageGrain,
+  ): Promise<CoverageResponse> {
     try {
-      const data = await fetchData<unknown>(
-        `${BASE}/mushaf/madinah-604/pages/${page}`,
+      const raw = await fetchData<RawCoverageResponse>(
+        `${BASE}/students/${studentId}/coverage${buildQuery({ circleId, grain })}`,
       );
-      return normalizePageMetadata(data);
+      return normalizeCoverageResponse(raw, grain);
     } catch {
-      return getPageMetadata(page);
+      return {
+        grain,
+        circleId,
+        entries: [],
+      };
     }
-  },
-
-  fetchCoverage(studentId: string, circleId: string, grain: CoverageGrain) {
-    return fetchData<CoverageResponse>(
-      `${BASE}/students/${studentId}/coverage${buildQuery({ circleId, grain })}`,
-    ).catch(() => ({
-      grain,
-      circleId,
-      entries: [],
-    }));
   },
 
   fetchAttempts(
@@ -100,9 +89,9 @@ export const mushafMemorizationApi = {
     half: string,
     circleId: string,
   ) {
-    return fetchData<MemorizationAttemptResponse>(
+    return fetchNullable<MemorizationAttemptResponse>(
       `${BASE}/students/${studentId}/attempts/${page}/${half}${buildQuery({ circleId })}`,
-    ).catch(() => null);
+    );
   },
 
   createAttempt(studentId: string, body: MemorizationAttemptCreateRequest) {
@@ -116,9 +105,9 @@ export const mushafMemorizationApi = {
   },
 
   fetchLesson(studentId: string, circleId: string) {
-    return fetchData<LessonAssignmentResponse>(
+    return fetchNullable<LessonAssignmentResponse>(
       `${BASE}/students/${studentId}/lesson${buildQuery({ circleId })}`,
-    ).catch(() => null);
+    );
   },
 
   upsertLesson(studentId: string, body: LessonAssignmentUpsertRequest) {

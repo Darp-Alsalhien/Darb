@@ -18,26 +18,29 @@ import {
   useStudentEnrollments,
 } from "@/features/enrollments/hooks/use-enrollments.ts";
 import { PageHalfGrid } from "@/features/memorization/components/page-half-grid.tsx";
-import {
-  useJuzMetadata,
-  useMemorizationCoverage,
-} from "@/features/memorization/hooks/use-mushaf-memorization.ts";
+import { useMemorizationCoverage } from "@/features/memorization/hooks/use-mushaf-memorization.ts";
 import { canAccessStudentMemorization } from "@/features/memorization/lib/access.ts";
-import { getPagesInJuz } from "@/features/mushaf/index.ts";
+import {
+  getFormalJuzLabel,
+  getPagesInJuz,
+  toAppLocale,
+} from "@/features/mushaf/index.ts";
+import { useStudent } from "@/features/students/hooks/use-students.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
 
 export function JuzMemorizationPage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { studentId, juz: juzParam, locale } = useParams<{
     studentId: string;
     juz: string;
     locale: string;
   }>();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const localePrefix = locale ?? DEFAULT_LOCALE;
+  const appLocale = toAppLocale(i18n.language);
   const juz = Number(juzParam);
   const { user } = useAuth();
   const { profile } = useWorkspace();
@@ -45,6 +48,21 @@ export function JuzMemorizationPage() {
   const role = user ? normalizeApiRole(user.role) : null;
   // ponytail: STUDENT/PARENT can't list staff enrollments (403)
   const studentPath = role === "STUDENT" || role === "PARENT";
+
+  const { data: student } = useStudent(studentId ?? "", {
+    enabled: Boolean(studentId),
+  });
+  const studentName =
+    student?.fullName?.trim() || formatShortId(studentId ?? "");
+
+  const viewMode = searchParams.get("view") === "list" ? "list" : "tiles";
+
+  function setViewMode(next: "tiles" | "list") {
+    const nextParams = new URLSearchParams(searchParams);
+    if (next === "tiles") nextParams.delete("view");
+    else nextParams.set("view", "list");
+    setSearchParams(nextParams, { replace: true });
+  }
 
   const { data: studentEnrollmentsPage } = useStudentEnrollments(
     studentId,
@@ -80,7 +98,6 @@ export function JuzMemorizationPage() {
   );
   const activeCircleId = circleId || enrolledCircles[0]?.circleId || "";
 
-  useJuzMetadata(Number.isFinite(juz) ? juz : undefined);
   const pages = useMemo(
     () => (Number.isFinite(juz) && juz >= 1 && juz <= 30 ? getPagesInJuz(juz) : []),
     [juz],
@@ -106,18 +123,33 @@ export function JuzMemorizationPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t("memorization.juzTitle", {
-          juz,
-          name: t(`memorization.juzNames.${juz}`),
-        })}
-        description={t("memorization.juzDescription")}
+        title={getFormalJuzLabel(juz, appLocale)}
+        description={t("memorization.recordingFor", { name: studentName })}
         actions={
-          <Button variant="outline" asChild>
-            <Link to={`/${localePrefix}/memorization/student/${studentId}`}>
-              <ChevronLeftIcon className="size-4" aria-hidden />
-              {t("memorization.back")}
-            </Link>
-          </Button>
+          <>
+            <Button
+              type="button"
+              size="sm"
+              variant={viewMode === "tiles" ? "default" : "outline"}
+              onClick={() => setViewMode("tiles")}
+            >
+              {t("memorization.viewTiles")}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={viewMode === "list" ? "default" : "outline"}
+              onClick={() => setViewMode("list")}
+            >
+              {t("memorization.viewList")}
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to={`/${localePrefix}/memorization/student/${studentId}`}>
+                <ChevronLeftIcon className="size-4" aria-hidden />
+                {t("memorization.back")}
+              </Link>
+            </Button>
+          </>
         }
       />
 
@@ -145,6 +177,7 @@ export function JuzMemorizationPage() {
         pages={pages}
         coverage={coverage?.entries}
         isLoading={isLoading}
+        viewMode={viewMode}
       />
     </div>
   );

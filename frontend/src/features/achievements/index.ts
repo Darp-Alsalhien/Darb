@@ -1,4 +1,5 @@
 export { achievementsApi } from "./api/achievements-api.ts";
+export { ManualAwardsPanel } from "./components/manual-awards-panel.tsx";
 export { achievementKeys } from "./hooks/achievement-keys.ts";
 export {
   useAchievement,

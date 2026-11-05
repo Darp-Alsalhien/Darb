@@ -92,7 +92,7 @@ function ChildAttendanceTable({
     {
       id: "excuse",
       header: "",
-      className: "text-right",
+      className: "text-end",
       cell: (row: AttendanceResponse) => {
         if (row.status === "EXCUSED") {
           return (

@@ -105,6 +105,32 @@ public class MushafMapService {
         }
     }
 
+    /**
+     * Validates an inclusive ayah range lies on a single Madinah page.
+     * Start must be ≤ end; both endpoints must exist in the map and share a page.
+     */
+    public void requireAyahRangeSamePage(int surahFrom, int ayahFrom, int surahTo, int ayahTo) {
+        if (compareAyah(surahFrom, ayahFrom, surahTo, ayahTo) > 0) {
+            throw new BadRequestException("memorization.ayahRangeInvalid");
+        }
+        int pageFrom = findPageForAyah(surahFrom, ayahFrom)
+                .orElseThrow(() -> new BadRequestException("memorization.ayahRangeInvalid"));
+        int pageTo = findPageForAyah(surahTo, ayahTo)
+                .orElseThrow(() -> new BadRequestException("memorization.ayahRangeInvalid"));
+        if (pageFrom != pageTo) {
+            throw new BadRequestException("memorization.ayahRangeInvalid");
+        }
+    }
+
+    public Optional<Integer> findPageForAyah(int surah, int ayah) {
+        for (HalfPageEntry half : allHalves) {
+            if (isAyahInHalf(half, surah, ayah)) {
+                return Optional.of(half.getPage());
+            }
+        }
+        return Optional.empty();
+    }
+
     public boolean isAyahInHalf(int page, String half, int surah, int ayah) {
         return isAyahInHalf(getHalf(page, half), surah, ayah);
     }

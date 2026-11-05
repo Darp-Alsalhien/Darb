@@ -19,6 +19,10 @@ public class LessonAssignmentResponse {
     private UUID studentId;
     private UUID circleId;
     private List<String> halfPageIds;
+    private Integer surahFrom;
+    private Integer ayahFrom;
+    private Integer surahTo;
+    private Integer ayahTo;
     private String note;
     private UUID assignedBy;
     private Instant assignedAt;

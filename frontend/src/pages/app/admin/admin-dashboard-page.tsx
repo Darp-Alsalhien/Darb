@@ -48,6 +48,7 @@ export function AdminDashboardPage() {
   const { user } = useAuth();
   const { locale } = useParams<{ locale: string }>();
   const localePrefix = locale ?? "en";
+  const pendingEnrollmentsHref = `/${localePrefix}/enrollments?status=PENDING`;
   const { mosqueId } = useWorkspace();
   const role = user ? normalizeApiRole(user.role) : null;
   const isSuperAdmin = role === "SUPER_ADMIN";
@@ -208,11 +209,16 @@ export function AdminDashboardPage() {
           value={circlesQuery.data?.totalElements ?? "—"}
           icon={CircleDot}
         />
-        <StatCard
-          title={t("admin.stats.pendingEnrollments")}
-          value={pendingEnrollmentCount}
-          icon={GraduationCap}
-        />
+        <Link
+          to={pendingEnrollmentsHref}
+          className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <StatCard
+            title={t("admin.stats.pendingEnrollments")}
+            value={pendingEnrollmentCount}
+            icon={GraduationCap}
+          />
+        </Link>
         {PAYMENTS_UI_ENABLED ? (
           <StatCard
             title={t("admin.stats.overduePayments")}
@@ -338,7 +344,11 @@ export function AdminDashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t("admin.sections.pendingEnrollments")}</CardTitle>
+          <CardTitle>
+            <Link to={pendingEnrollmentsHref} className="hover:underline">
+              {t("admin.sections.pendingEnrollments")}
+            </Link>
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <DataTable
@@ -349,7 +359,11 @@ export function AdminDashboardPage() {
               {
                 id: "student",
                 header: t("students.title"),
-                cell: (row) => row.studentName ?? formatShortId(row.studentId),
+                cell: (row) => (
+                  <Link to={pendingEnrollmentsHref} className="hover:underline">
+                    {row.studentName ?? formatShortId(row.studentId)}
+                  </Link>
+                ),
               },
               {
                 id: "circle",

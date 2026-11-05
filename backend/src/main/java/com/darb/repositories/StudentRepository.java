@@ -4,6 +4,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.darb.entities.Student;
 import com.darb.entities.enums.EnrollmentStatus;
@@ -17,6 +19,14 @@ public interface StudentRepository extends JpaRepository<Student, UUID>, JpaSpec
     Page<Student> findByMosqueId(UUID mosqueId, Pageable pageable);
     List<Student> findByStatus(EnrollmentStatus status);
     List<Student> findByStatusNot(EnrollmentStatus status);
+
+    @Query("""
+            SELECT s FROM Student s JOIN FETCH s.user u
+            WHERE s.mosque.id = :mosqueId AND s.status = :status
+            ORDER BY u.fullName, s.id
+            """)
+    List<Student> findWithUserByMosqueIdAndStatus(
+            @Param("mosqueId") UUID mosqueId, @Param("status") EnrollmentStatus status);
 
     java.util.Optional<Student> findByParentInviteCode(String parentInviteCode);
 

@@ -14,6 +14,8 @@ export interface MemorizationStamp {
   type: StampType;
   surah: number;
   ayah: number;
+  /** 0-based word in ayah; null/undefined = full ayah */
+  wordIndex?: number | null;
   x?: number;
   y?: number;
 }
@@ -51,6 +53,10 @@ export interface LessonAssignmentResponse {
   studentId: Uuid;
   circleId: Uuid;
   halfPageIds: string[];
+  surahFrom?: number | null;
+  ayahFrom?: number | null;
+  surahTo?: number | null;
+  ayahTo?: number | null;
   note?: string;
   assignedBy: Uuid;
   assignedAt: Instant;
@@ -59,6 +65,10 @@ export interface LessonAssignmentResponse {
 export interface LessonAssignmentUpsertRequest {
   circleId: Uuid;
   halfPageIds: string[];
+  surahFrom?: number | null;
+  ayahFrom?: number | null;
+  surahTo?: number | null;
+  ayahTo?: number | null;
   note?: string;
 }
 

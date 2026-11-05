@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 type PageHeaderProps = {
   title: string;
   description?: string;
+  /** Optional muted secondary line under description (e.g. homework scope). */
+  secondary?: string;
   actions?: ReactNode;
   className?: string;
 };
@@ -12,6 +14,7 @@ type PageHeaderProps = {
 export function PageHeader({
   title,
   description,
+  secondary,
   actions,
   className,
 }: PageHeaderProps) {
@@ -28,6 +31,9 @@ export function PageHeader({
         </h1>
         {description ? (
           <p className="text-sm text-muted-foreground">{description}</p>
+        ) : null}
+        {secondary ? (
+          <p className="text-sm text-muted-foreground">{secondary}</p>
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}

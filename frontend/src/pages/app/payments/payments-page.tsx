@@ -124,7 +124,7 @@ export function PaymentsPage() {
       {
         id: "actions",
         header: "",
-        className: "w-24 text-right",
+        className: "w-24 text-end",
         cell: (row: PaymentResponse) => (
           <Button variant="ghost" size="sm" onClick={() => setEditing(row)}>
             {t("actions.edit")}

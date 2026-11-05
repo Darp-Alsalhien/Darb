@@ -153,7 +153,7 @@ export function AttendancePage() {
       {
         id: "actions",
         header: "",
-        className: "text-right",
+        className: "text-end",
         cell: (row: CircleResponse) =>
           row.status === "ENDED" ? (
             <Button variant="outline" size="sm" disabled>

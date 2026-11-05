@@ -96,7 +96,7 @@ export function ReportsPage() {
       {
         id: "actions",
         header: "",
-        className: "w-32 text-right",
+        className: "w-32 text-end",
         cell: (row: ReportResponse) =>
           row.fileUrl ? (
             <Button variant="outline" size="sm" asChild>

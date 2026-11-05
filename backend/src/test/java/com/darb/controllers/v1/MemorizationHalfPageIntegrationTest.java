@@ -61,7 +61,7 @@ class MemorizationHalfPageIntegrationTest extends PostgresIntegrationTestBase {
                                   "grade": "GOOD",
                                   "notes": "Review madd",
                                   "stamps": [
-                                    { "type": "TAJWEED", "surah": 1, "ayah": 1, "x": 0.45, "y": 0.22 },
+                                    { "type": "TAJWEED", "surah": 1, "ayah": 1, "x": 0.45, "y": 0.22, "wordIndex": 0 },
                                     { "type": "HIFZ", "surah": 1, "ayah": 2 }
                                   ]
                                 }
@@ -71,7 +71,32 @@ class MemorizationHalfPageIntegrationTest extends PostgresIntegrationTestBase {
                 .andExpect(jsonPath("$.data.tajweedCount").value(1))
                 .andExpect(jsonPath("$.data.hifzCount").value(1))
                 .andExpect(jsonPath("$.data.page").value(1))
-                .andExpect(jsonPath("$.data.half").value("A"));
+                .andExpect(jsonPath("$.data.half").value("A"))
+                .andExpect(jsonPath("$.data.stamps[0].wordIndex").value(0))
+                .andExpect(jsonPath("$.data.stamps[1].wordIndex").doesNotExist());
+    }
+
+    @Test
+    void teacher_createsAttempt_negativeWordIndex_returns400() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(post("/api/v1/memorization/students/" + fx.studentId() + "/attempts")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "page": 1,
+                                  "half": "A",
+                                  "sessionDate": "2026-08-25",
+                                  "stamps": [
+                                    { "type": "TAJWEED", "surah": 1, "ayah": 1, "wordIndex": -1 }
+                                  ]
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isBadRequest())
+                // @Min(0) on StampDto fires before service memorization.invalidWordIndex
+                .andExpect(jsonPath("$.message").value("Validation failed"));
     }
 
     @Test
@@ -132,6 +157,7 @@ class MemorizationHalfPageIntegrationTest extends PostgresIntegrationTestBase {
                                 """.formatted(fx.circleId())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.halfPageIds[0]").value("1-A"))
+                .andExpect(jsonPath("$.data.surahFrom").doesNotExist())
                 .andExpect(jsonPath("$.data.note").value("Start here"));
 
         mockMvc.perform(get("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
@@ -139,6 +165,179 @@ class MemorizationHalfPageIntegrationTest extends PostgresIntegrationTestBase {
                         .param("circleId", fx.circleId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.halfPageIds[1]").value("1-B"));
+    }
+
+    @Test
+    void lesson_ayahRange_storesEmptyHalves() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(put("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "halfPageIds": [],
+                                  "surahFrom": 1,
+                                  "ayahFrom": 1,
+                                  "surahTo": 1,
+                                  "ayahTo": 7,
+                                  "note": "Fatiha page"
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.halfPageIds").isEmpty())
+                .andExpect(jsonPath("$.data.surahFrom").value(1))
+                .andExpect(jsonPath("$.data.ayahFrom").value(1))
+                .andExpect(jsonPath("$.data.surahTo").value(1))
+                .andExpect(jsonPath("$.data.ayahTo").value(7))
+                .andExpect(jsonPath("$.data.note").value("Fatiha page"));
+    }
+
+    @Test
+    void lesson_bothModes_returns400() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(put("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "halfPageIds": ["1-A"],
+                                  "surahFrom": 1,
+                                  "ayahFrom": 1,
+                                  "surahTo": 1,
+                                  "ayahTo": 4
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("memorization.assignmentModeXor"));
+    }
+
+    @Test
+    void lesson_neitherMode_returns400() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(put("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "halfPageIds": []
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("memorization.assignmentModeXor"));
+    }
+
+    @Test
+    void lesson_crossPageAyahRange_returns400() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(put("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "halfPageIds": [],
+                                  "surahFrom": 1,
+                                  "ayahFrom": 1,
+                                  "surahTo": 2,
+                                  "ayahTo": 1
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("memorization.ayahRangeInvalid"));
+    }
+
+    @Test
+    void lesson_halfA_stampInA_ok_stampInB_returns400() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(put("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "halfPageIds": ["1-A"]
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/v1/memorization/students/" + fx.studentId() + "/attempts")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "page": 1,
+                                  "half": "A",
+                                  "sessionDate": "2026-08-25",
+                                  "stamps": [
+                                    { "type": "TAJWEED", "surah": 1, "ayah": 1 }
+                                  ]
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.tajweedCount").value(1));
+
+        mockMvc.perform(post("/api/v1/memorization/students/" + fx.studentId() + "/attempts")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "page": 1,
+                                  "half": "B",
+                                  "sessionDate": "2026-08-25",
+                                  "stamps": [
+                                    { "type": "TAJWEED", "surah": 1, "ayah": 5 }
+                                  ]
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("memorization.ayahNotInLesson"));
+    }
+
+    @Test
+    void lesson_ayahRange_stampOutside_returns400() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(put("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "halfPageIds": [],
+                                  "surahFrom": 1,
+                                  "ayahFrom": 1,
+                                  "surahTo": 1,
+                                  "ayahTo": 3
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/v1/memorization/students/" + fx.studentId() + "/attempts")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "circleId": "%s",
+                                  "page": 1,
+                                  "half": "A",
+                                  "sessionDate": "2026-08-25",
+                                  "stamps": [
+                                    { "type": "TAJWEED", "surah": 1, "ayah": 4 }
+                                  ]
+                                }
+                                """.formatted(fx.circleId())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("memorization.ayahNotInLesson"));
     }
 
     @Test
@@ -177,6 +376,25 @@ class MemorizationHalfPageIntegrationTest extends PostgresIntegrationTestBase {
         org.assertj.core.api.Assertions.assertThat(secondId).isEqualTo(firstId);
         org.assertj.core.api.Assertions.assertThat((Integer) com.jayway.jsonpath.JsonPath.read(
                 second.getResponse().getContentAsString(), "$.data.hifzCount")).isEqualTo(1);
+    }
+
+    @Test
+    void missingLessonAndAttempt_return200WithNullData() throws Exception {
+        Fixture fx = seedFixture();
+
+        mockMvc.perform(get("/api/v1/memorization/students/" + fx.studentId() + "/lesson")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .param("circleId", fx.circleId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data").doesNotExist());
+
+        mockMvc.perform(get("/api/v1/memorization/students/" + fx.studentId() + "/attempts/1/A")
+                        .header("Authorization", "Bearer " + fx.teacherToken())
+                        .param("circleId", fx.circleId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data").doesNotExist());
     }
 
     @Test

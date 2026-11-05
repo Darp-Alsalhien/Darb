@@ -87,5 +87,6 @@ public class MemorizationAttempt extends BaseAuditableEntity {
         private Integer ayah;
         private Double x;
         private Double y;
+        private Integer wordIndex;
     }
 }

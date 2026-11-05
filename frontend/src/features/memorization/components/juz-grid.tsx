@@ -4,6 +4,10 @@ import { Link } from "react-router-dom";
 import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import type { CoverageEntry } from "@/features/memorization/types/index.ts";
+import {
+  getFormalJuzLabel,
+  toAppLocale,
+} from "@/features/mushaf/index.ts";
 import { cn } from "@/lib/utils";
 
 interface JuzGridProps {
@@ -21,7 +25,8 @@ export function JuzGrid({
   coverage = [],
   isLoading,
 }: JuzGridProps) {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
+  const locale = toAppLocale(i18n.language);
 
   const coverageByJuz = new Map<number, CoverageEntry>();
   for (const entry of coverage) {
@@ -48,26 +53,38 @@ export function JuzGrid({
         const progress = entry?.progressPercent ?? 0;
 
         const query = circleId ? `?circleId=${circleId}` : "";
+        const juzName = getFormalJuzLabel(juz, locale);
+        const progressLabel = t("memorization.juzProgressLabel", {
+          juz,
+          name: juzName,
+          percent: Math.round(progress),
+        });
 
         return (
           <Link
             key={juz}
             to={`/${localePrefix}/memorization/student/${studentId}/juz/${juz}${query}`}
+            aria-label={progressLabel}
             className={cn(
               "flex flex-col gap-2 rounded-lg border p-3 transition-colors hover:bg-muted/50",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             )}
           >
             <div className="flex items-baseline justify-between gap-1">
-              <span className="text-lg font-semibold tabular-nums">{juz}</span>
-              <span className="text-xs text-muted-foreground tabular-nums">
+              <span className="text-lg font-semibold tabular-nums" aria-hidden>
+                {juz}
+              </span>
+              <span
+                className="text-xs text-muted-foreground tabular-nums"
+                aria-hidden
+              >
                 {Math.round(progress)}%
               </span>
             </div>
-            <p className="line-clamp-2 text-sm leading-snug">
-              {t(`memorization.juzNames.${juz}`)}
+            <p className="line-clamp-2 text-sm leading-snug" aria-hidden>
+              {juzName}
             </p>
-            <Progress value={progress} className="h-1.5" />
+            <Progress value={progress} className="h-1.5" aria-hidden />
           </Link>
         );
       })}

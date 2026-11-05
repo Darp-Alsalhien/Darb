@@ -16,10 +16,11 @@ export function usePagination(defaultSize = DEFAULT_SIZE) {
   const country = searchParams.get("country") || undefined;
   const city = searchParams.get("city") || undefined;
   const mosqueId = searchParams.get("mosqueId") || undefined;
+  const status = searchParams.get("status") || undefined;
 
   const params: PageParams = useMemo(
-    () => ({ page, size, sort, q, country, city, mosqueId }),
-    [page, size, sort, q, country, city, mosqueId],
+    () => ({ page, size, sort, q, country, city, mosqueId, status }),
+    [page, size, sort, q, country, city, mosqueId, status],
   );
 
   const setPage = useCallback(
@@ -62,7 +63,7 @@ export function usePagination(defaultSize = DEFAULT_SIZE) {
   );
 
   const setFilter = useCallback(
-    (partial: Partial<Pick<PageParams, "q" | "country" | "city" | "mosqueId">>) => {
+    (partial: Partial<Pick<PageParams, "q" | "country" | "city" | "mosqueId" | "status">>) => {
       setSearchParams(
         (prev) => {
           const next = new URLSearchParams(prev);
@@ -90,6 +91,7 @@ export function usePagination(defaultSize = DEFAULT_SIZE) {
     country,
     city,
     mosqueId,
+    status,
     params,
     setPage,
     setSize,

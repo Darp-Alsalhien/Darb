@@ -1,0 +1,9 @@
+﻿rtk : [RTK:PASSTHROUGH] vitest parser: All parsing tiers failed
+In Zeile:1 Zeichen:1
++ rtk vitest src/features/memorization/hooks/use-stamp-session.test.ts  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([RTK:PASSTHROUG...ng tiers failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+JSON report written to C:/Workspace/Darb/frontend/.vitest/json/output.json
+

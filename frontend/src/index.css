@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
+/* Class-based dark mode (independent of mushaf plate theme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Refined sanctuary — warm parchment, deep teal, gold accent */
 @theme {
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant", ui-serif, Georgia, serif;
+  --font-arabic: "Amiri Quran", "Amiri", "Scheherazade New", "Noto Naskh Arabic",
+    serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -73,6 +78,54 @@
 
   --sans: var(--font-sans);
   --heading: var(--font-serif);
+}
+
+html.dark {
+  --background: #141210;
+  --foreground: #f0ebe3;
+  --card: #1c1916;
+  --card-foreground: #f0ebe3;
+  --popover: #1c1916;
+  --popover-foreground: #f0ebe3;
+  --primary: #2a8a90;
+  --primary-foreground: #f0ebe3;
+  --secondary: #2a2622;
+  --secondary-foreground: #e8e2d6;
+  --muted: #2a2622;
+  --muted-foreground: #a39e94;
+  --accent: #c4a35a;
+  --accent-foreground: #1a1814;
+  --destructive: #e05a4e;
+  --destructive-foreground: #fffdf8;
+  --border: #3a3530;
+  --input: #3a3530;
+  --ring: #2a8a90;
+
+  --sidebar: #1c1916;
+  --sidebar-foreground: #f0ebe3;
+  --sidebar-primary: #2a8a90;
+  --sidebar-primary-foreground: #f0ebe3;
+  --sidebar-accent: #2a2622;
+  --sidebar-accent-foreground: #e8e2d6;
+  --sidebar-border: #3a3530;
+  --sidebar-ring: #2a8a90;
+}
+
+/* Mushaf reading plate — scoped; must not overwrite app --background */
+[data-mushaf-plate="day"] {
+  --mushaf-plate-bg: #f4ecd8;
+  --mushaf-plate-ink: #1a1510;
+  --mushaf-plate-muted: #6b6458;
+  --mushaf-plate-border: #c4b89a;
+  --mushaf-plate-marker: #0c4a4e;
+}
+
+[data-mushaf-plate="night"] {
+  --mushaf-plate-bg: #1a1f24;
+  --mushaf-plate-ink: #e8e2d6;
+  --mushaf-plate-muted: #9a9488;
+  --mushaf-plate-border: #3a424a;
+  --mushaf-plate-marker: #c4a35a;
 }
 
 @layer base {
@@ -169,4 +222,13 @@
       color-mix(in srgb, var(--primary-foreground) 12%, transparent) 0%,
       transparent 40%
     );
+}
+
+@keyframes journey-self-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

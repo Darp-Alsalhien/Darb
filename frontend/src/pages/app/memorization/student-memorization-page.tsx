@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 
 import { PageHeader } from "@/components/shared/page-header.tsx";
@@ -49,6 +49,8 @@ export function StudentMemorizationPage() {
   });
   // ponytail: Former = WITHDRAWN; no isActive on StudentResponse
   const studentActive = Boolean(student && student.status !== "WITHDRAWN");
+  const studentName =
+    student?.fullName?.trim() || formatShortId(studentId ?? "");
 
   const { data: studentEnrollmentsPage } = useStudentEnrollments(
     studentId,
@@ -100,7 +102,7 @@ export function StudentMemorizationPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={t("memorization.title")}
-        description={t("memorization.hubDescription")}
+        description={t("memorization.recordingFor", { name: studentName })}
         actions={
           canManage && studentActive && enrolledCircles.length > 0 ? (
             <AssignLessonDialog
@@ -158,6 +160,23 @@ export function StudentMemorizationPage() {
               isLoading={coverageLoading && !!activeCircleId}
             />
           </section>
+
+          <p className="text-xs text-muted-foreground">
+            <Trans
+              i18nKey="memorization.attributionTanzil"
+              ns="app"
+              components={{
+                tanzilLink: (
+                  <a
+                    href="https://tanzil.net"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-foreground"
+                  />
+                ),
+              }}
+            />
+          </p>
         </TabsContent>
 
         <TabsContent

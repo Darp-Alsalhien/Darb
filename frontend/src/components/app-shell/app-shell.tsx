@@ -31,6 +31,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
+import { AppThemeToggle } from "@/features/theme/index.ts";
 import { isRtlLocale, translateRole } from "@/i18n/index.ts";
 import { getNavItemsForRole, mosqueNavMeta } from "@/lib/navigation/app-nav.ts";
 import { hasRole } from "@/lib/navigation/role-permissions.ts";
@@ -117,12 +118,19 @@ export function AppShell({ children }: AppShellProps) {
             {hasRole(user?.role, NOTIFICATION_BELL_ROLES) ? (
               <NotificationsBell />
             ) : null}
-            <LocaleSwitcher />
+            <AppThemeToggle />
+            <LocaleSwitcher className="min-w-0" />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label={user?.fullName ?? t("nav.account")}
+                >
                   <UserIcon data-icon="inline-start" />
-                  {user?.fullName ?? t("nav.account")}
+                  <span className="hidden max-w-40 truncate sm:inline">
+                    {user?.fullName ?? t("nav.account")}
+                  </span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
