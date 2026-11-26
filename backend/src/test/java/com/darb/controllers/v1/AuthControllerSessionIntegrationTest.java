@@ -1,5 +1,8 @@
 package com.darb.controllers.v1;
 
+import com.darb.dtos.user.UserUpdateRequest;
+import com.darb.entities.enums.UserRole;
+import com.darb.services.UserService;
 import com.darb.support.PostgresIntegrationTestBase;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.Test;
@@ -11,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -23,6 +27,9 @@ class AuthControllerSessionIntegrationTest extends PostgresIntegrationTestBase {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private UserService userService;
 
     @Test
     void changePassword_unauthenticated_returns401() throws Exception {
@@ -57,6 +64,45 @@ class AuthControllerSessionIntegrationTest extends PostgresIntegrationTestBase {
                                   "refreshToken": "%s"
                                 }
                                 """.formatted(refreshToken)))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void login_logout_thenAccessProfileWithOldToken_returns401() throws Exception {
+        String email = "session-logout-access@test.darb";
+        register(email);
+
+        MvcResult login = login(email);
+        String accessToken = JsonPath.read(login.getResponse().getContentAsString(), "$.data.accessToken");
+
+        // Bare student has no workspace seat → 404 while authenticated; proves Bearer is accepted
+        mockMvc.perform(get("/api/v1/me/profile")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(post("/api/v1/auth/logout")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/me/profile")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void login_roleChange_thenAccessProfileWithOldToken_returns401() throws Exception {
+        String email = "session-role-demote@test.darb";
+        register(email);
+
+        MvcResult login = login(email);
+        String accessToken = JsonPath.read(login.getResponse().getContentAsString(), "$.data.accessToken");
+
+        UserUpdateRequest demote = new UserUpdateRequest();
+        demote.setRole(UserRole.PARENT);
+        userService.updateByEmail(email, demote);
+
+        mockMvc.perform(get("/api/v1/me/profile")
+                        .header("Authorization", "Bearer " + accessToken))
                 .andExpect(status().isUnauthorized());
     }
 

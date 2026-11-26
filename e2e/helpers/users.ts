@@ -1,7 +1,8 @@
 import {
-  createStudentProfile,
-  createTeacherProfile,
   E2E_PASSWORD,
+  joinParentByInviteCode,
+  joinStudentByInviteCode,
+  joinTeacherByInviteCode,
   loginUser,
   onboardMosque,
   registerUser,
@@ -20,7 +21,43 @@ export type TestUser = {
 
 export type MosqueAdminFixture = TestUser & {
   mosqueId: string;
+  teacherInviteCode?: string;
+  studentInviteCode?: string;
 };
+
+export type LinkedParentFixture = TestUser & {
+  mosqueId: string;
+  studentId: string;
+  linkedStudentEmail: string;
+};
+
+/** Demo SUPER_ADMIN — public register cannot create this role. */
+const SUPER_ADMIN_EMAIL =
+  process.env.E2E_SUPER_ADMIN_EMAIL ?? "admin@darb.app";
+const SUPER_ADMIN_PASSWORD =
+  process.env.E2E_SUPER_ADMIN_PASSWORD ?? E2E_PASSWORD;
+
+/**
+ * Resolve the seeded platform SUPER_ADMIN (local demo account).
+ * Override with E2E_SUPER_ADMIN_EMAIL / E2E_SUPER_ADMIN_PASSWORD if needed.
+ */
+export async function createSuperAdmin(): Promise<TestUser> {
+  const session = await loginUser(SUPER_ADMIN_EMAIL, SUPER_ADMIN_PASSWORD);
+  if (session.role !== "SUPER_ADMIN") {
+    throw new Error(
+      `Expected SUPER_ADMIN for ${SUPER_ADMIN_EMAIL}, got ${session.role}`,
+    );
+  }
+
+  return {
+    email: SUPER_ADMIN_EMAIL,
+    password: SUPER_ADMIN_PASSWORD,
+    fullName: session.fullName ?? "Darb Super Admin",
+    role: session.role,
+    userId: session.userId,
+    accessToken: session.accessToken,
+  };
+}
 
 export async function createMosqueAdminWithMosque(): Promise<MosqueAdminFixture> {
   const email = uniqueEmail("mosque-admin");
@@ -29,11 +66,14 @@ export async function createMosqueAdminWithMosque(): Promise<MosqueAdminFixture>
   await registerUser({ email, fullName, role: "mosque_admin" });
   const session = await loginUser(email);
 
-  const { mosqueId } = await onboardMosque(session.accessToken, {
-    name: `E2E Mosque ${Date.now()}`,
-    city: "Riyadh",
-    addressState: "Riyadh Province",
-  });
+  const { mosqueId, teacherInviteCode, studentInviteCode } = await onboardMosque(
+    session.accessToken,
+    {
+      name: `E2E Mosque ${Date.now()}`,
+      city: "Riyadh",
+      addressState: "Riyadh Province",
+    },
+  );
 
   return {
     email,
@@ -43,22 +83,25 @@ export async function createMosqueAdminWithMosque(): Promise<MosqueAdminFixture>
     userId: session.userId,
     accessToken: session.accessToken,
     mosqueId,
+    teacherInviteCode,
+    studentInviteCode,
   };
 }
 
 export async function createTeacherForMosque(
   admin: MosqueAdminFixture,
 ): Promise<TestUser> {
+  if (!admin.teacherInviteCode) {
+    throw new Error("Mosque admin fixture is missing teacherInviteCode");
+  }
+
   const email = uniqueEmail("teacher");
   const fullName = "E2E Teacher";
 
   await registerUser({ email, fullName, role: "teacher" });
   const session = await loginUser(email);
 
-  await createTeacherProfile(admin.accessToken, {
-    userId: session.userId,
-    mosqueId: admin.mosqueId,
-  });
+  await joinTeacherByInviteCode(session.accessToken, admin.teacherInviteCode);
 
   return {
     email,
@@ -72,17 +115,21 @@ export async function createTeacherForMosque(
 
 export async function createStudentForMosque(
   admin: MosqueAdminFixture,
-): Promise<TestUser> {
+): Promise<TestUser & { studentId: string; parentInviteCode?: string }> {
+  if (!admin.studentInviteCode) {
+    throw new Error("Mosque admin fixture is missing studentInviteCode");
+  }
+
   const email = uniqueEmail("student");
   const fullName = "E2E Student";
 
   await registerUser({ email, fullName, role: "student" });
   const session = await loginUser(email);
 
-  await createStudentProfile(admin.accessToken, {
-    userId: session.userId,
-    mosqueId: admin.mosqueId,
-  });
+  const seated = await joinStudentByInviteCode(
+    session.accessToken,
+    admin.studentInviteCode,
+  );
 
   return {
     email,
@@ -91,6 +138,41 @@ export async function createStudentForMosque(
     role: session.role,
     userId: session.userId,
     accessToken: session.accessToken,
+    studentId: seated.id,
+    parentInviteCode: seated.parentInviteCode,
+  };
+}
+
+/**
+ * PARENT registered and linked to a seated student in the admin's mosque
+ * via the student's parentInviteCode.
+ */
+export async function createLinkedParentForMosque(
+  admin: MosqueAdminFixture,
+): Promise<LinkedParentFixture> {
+  const student = await createStudentForMosque(admin);
+  if (!student.parentInviteCode) {
+    throw new Error("Seated student is missing parentInviteCode");
+  }
+
+  const email = uniqueEmail("parent");
+  const fullName = "E2E Parent";
+
+  await registerUser({ email, fullName, role: "parent" });
+  const session = await loginUser(email);
+
+  await joinParentByInviteCode(session.accessToken, student.parentInviteCode);
+
+  return {
+    email,
+    password: E2E_PASSWORD,
+    fullName,
+    role: session.role,
+    userId: session.userId,
+    accessToken: session.accessToken,
+    mosqueId: admin.mosqueId,
+    studentId: student.studentId,
+    linkedStudentEmail: student.email,
   };
 }
 

@@ -93,6 +93,11 @@ public class JwtService {
         return parseToken(token).get("token_type", String.class);
     }
 
+    public Instant getIssuedAtFromToken(String token) {
+        Date issuedAt = parseToken(token).getIssuedAt();
+        return issuedAt != null ? issuedAt.toInstant() : null;
+    }
+
     public boolean isTokenValid(String token) {
         try {
             parseToken(token);

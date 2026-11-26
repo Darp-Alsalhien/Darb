@@ -58,6 +58,10 @@ public class User extends BaseAuditableEntity {
     @Column(name = "last_login")
     private Instant lastLogin;
 
+    /** When set, access JWTs with iat ≤ this instant are rejected. Cleared on login. */
+    @Column(name = "tokens_revoked_at")
+    private Instant tokensRevokedAt;
+
     @Column(length = 100)
     private String city;
 

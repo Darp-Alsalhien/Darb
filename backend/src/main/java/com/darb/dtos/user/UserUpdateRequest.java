@@ -8,6 +8,7 @@ import lombok.Data;
 import java.time.LocalDate;
 
 import com.darb.entities.enums.Gender;
+import com.darb.entities.enums.UserRole;
 
 @Data
 @Schema(description = "Request body for updating a user profile")
@@ -19,6 +20,9 @@ public class UserUpdateRequest {
 
     @Schema(description = "Phone number", example = "+966501234567")
     private String phone;
+
+    @Schema(description = "Assigned role (SUPER_ADMIN only)", example = "STUDENT")
+    private UserRole role;
 
     @Schema(description = "Gender", example = "MALE")
     private Gender gender;

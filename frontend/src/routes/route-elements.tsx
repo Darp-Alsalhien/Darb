@@ -177,6 +177,8 @@ export function RootRedirect() {
     if (path) {
       return <Navigate to={path} replace />;
     }
+    // Profile/role still hydrating — do not bounce to login
+    return null;
   }
   return <Navigate to={`/${locale}/login`} replace />;
 }

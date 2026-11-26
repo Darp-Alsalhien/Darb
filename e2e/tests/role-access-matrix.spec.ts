@@ -1,20 +1,29 @@
 import { test } from "@playwright/test";
 
 import {
+  assertGuestRedirectsToLogin,
   assertRouteAccess,
   loginViaUI,
+  logoutViaUI,
   waitForAssignedProfile,
 } from "../helpers/auth.ts";
 import {
+  createLinkedParentForMosque,
   createMosqueAdminWithMosque,
   createStudentForMosque,
+  createSuperAdmin,
   createTeacherForMosque,
   type TestUser,
 } from "../helpers/users.ts";
 
 const LOCALE = "en";
 
-type SeedRole = "mosque_admin" | "teacher" | "student";
+type SeedRole =
+  | "super_admin"
+  | "mosque_admin"
+  | "teacher"
+  | "student"
+  | "parent";
 
 type RouteExpectation = {
   path: string;
@@ -34,13 +43,21 @@ type RoleAccessRow = {
  */
 const ROLE_ACCESS_MATRIX: RoleAccessRow[] = [
   {
+    role: "super_admin",
+    prepare: () => createSuperAdmin(),
+    cases: [
+      { path: "/mosque-admins", allowed: true, heading: "Mosque admins" },
+      { path: "/mosques", allowed: true },
+    ],
+  },
+  {
     role: "mosque_admin",
     prepare: () => createMosqueAdminWithMosque(),
     cases: [
       { path: "/admin", allowed: true, heading: "Mosque command center" },
+      { path: "/mosque-admins", allowed: false },
       { path: "/payments", allowed: false },
       { path: "/messages", allowed: false },
-      { path: "/mosque-admins", allowed: false },
     ],
   },
   {
@@ -51,6 +68,7 @@ const ROLE_ACCESS_MATRIX: RoleAccessRow[] = [
     },
     cases: [
       { path: "/circles", allowed: true, heading: "Study circles" },
+      { path: "/parent-students", allowed: false },
       { path: "/payments", allowed: false },
       { path: "/messages", allowed: false },
     ],
@@ -65,6 +83,18 @@ const ROLE_ACCESS_MATRIX: RoleAccessRow[] = [
       { path: "/dashboard", allowed: true, heading: "Dashboard" },
       { path: "/admin", allowed: false },
       { path: "/messages", allowed: false },
+    ],
+  },
+  {
+    role: "parent",
+    prepare: async () => {
+      const admin = await createMosqueAdminWithMosque();
+      return createLinkedParentForMosque(admin);
+    },
+    cases: [
+      { path: "/students", allowed: true, heading: "Students" },
+      { path: "/parent-students", allowed: false },
+      { path: "/admin", allowed: false },
     ],
   },
 ];
@@ -90,4 +120,31 @@ test.describe("Role access matrix", () => {
       }
     });
   }
+
+  test.describe("guest / logout harness", () => {
+    test("guest /dashboard redirects to login after networkidle", async ({
+      page,
+    }) => {
+      await assertGuestRedirectsToLogin(page, {
+        locale: LOCALE,
+        path: "/dashboard",
+      });
+    });
+
+    test("real Sign out then protected route redirects to login", async ({
+      page,
+    }) => {
+      const admin = await createMosqueAdminWithMosque();
+      await loginViaUI(page, admin.email, admin.password, LOCALE);
+      await waitForAssignedProfile(page);
+
+      await page.goto(`/${LOCALE}/admin`);
+      await logoutViaUI(page, { accountName: admin.fullName });
+
+      await assertGuestRedirectsToLogin(page, {
+        locale: LOCALE,
+        path: "/dashboard",
+      });
+    });
+  });
 });

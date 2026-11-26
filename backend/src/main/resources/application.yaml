@@ -4,6 +4,11 @@ spring:
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
 
+# Always-on feature defaults (mirrors FE MESSAGES_UI_ENABLED=false)
+darb:
+  features:
+    messages-ui-enabled: false
+
 ---
 spring:
   config:
@@ -34,6 +39,9 @@ darb:
       secret: ${JWT_SECRET}
       access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:900000}
       refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:604800000}
+  features:
+    messages-ui-enabled: false
+    payments-ui-enabled: false
 
 springdoc:
   swagger-ui:
@@ -75,6 +83,9 @@ darb:
       secret: ${JWT_SECRET}
       access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:900000}
       refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:604800000}
+  features:
+    messages-ui-enabled: false
+    payments-ui-enabled: false
 
 springdoc:
   swagger-ui:
@@ -115,6 +126,10 @@ darb:
       secret: testSecretKeyWithAtLeast256BitsForHS256AlgorithmTestingOnly
       access-token-expiration: 900000
       refresh-token-expiration: 604800000
+  features:
+    # ponytail: on in test so API authz tests can hit controllers; product default remains false
+    messages-ui-enabled: true
+    payments-ui-enabled: true
 
 springdoc:
   swagger-ui:
@@ -150,6 +165,9 @@ darb:
       secret: openApiProfileSecretKeyWithAtLeast256BitsForHS256Algorithm
       access-token-expiration: 900000
       refresh-token-expiration: 604800000
+  features:
+    messages-ui-enabled: false
+    payments-ui-enabled: false
 
 springdoc:
   swagger-ui:

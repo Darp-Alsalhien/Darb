@@ -33,6 +33,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
@@ -91,6 +92,10 @@ public class UserService {
     @Transactional
     public UserResponse update(UUID callerId, UUID targetId, UserUpdateRequest request) {
         mosqueAccessService.assertCanAccessUser(callerId, targetId);
+        if (request.getRole() != null
+                && findEntityOrThrow(callerId).getRole() != UserRole.SUPER_ADMIN) {
+            throw new ForbiddenException("Only SUPER_ADMIN can change user roles");
+        }
         User user = findEntityOrThrow(targetId);
         applyUpdate(user, request);
         return toResponse(userRepository.save(user), true);
@@ -301,6 +306,11 @@ public class UserService {
         }
         if (request.getPhone() != null) {
             user.setPhone(request.getPhone());
+        }
+        if (request.getRole() != null && request.getRole() != user.getRole()) {
+            user.setRole(request.getRole());
+            // Kill access JWTs that still carry the old role claim
+            user.setTokensRevokedAt(Instant.now());
         }
         if (request.getGender() != null) {
             user.setGender(request.getGender());

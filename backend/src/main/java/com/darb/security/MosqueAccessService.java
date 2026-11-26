@@ -1,8 +1,10 @@
 package com.darb.security;
 
+import com.darb.entities.MosqueAdmin;
 import com.darb.entities.ParentStudent;
 import com.darb.entities.Student;
 import com.darb.entities.Teacher;
+import com.darb.entities.enums.AdminPermission;
 import com.darb.entities.enums.EnrollmentStatus;
 import com.darb.entities.enums.UserRole;
 import com.darb.exceptions.BadRequestException;
@@ -116,6 +118,29 @@ public class MosqueAccessService {
         if (role == UserRole.MOSQUE_ADMIN
                 && mosqueAdminRepository.existsByUserIdAndMosqueIdAndIsActiveTrue(callerId, mosqueId)) {
             return;
+        }
+        throw new ForbiddenException("Access denied to this mosque");
+    }
+
+    /**
+     * MA mutation gate: SUPER_ADMIN bypass; FULL_ACCESS satisfies any required;
+     * otherwise the active MosqueAdmin.permission must equal {@code required}. Fail closed.
+     */
+    public void requireMosqueAdminPermission(UUID callerId, UUID mosqueId, AdminPermission required) {
+        UserRole role = findUserRole(callerId);
+        if (role == UserRole.SUPER_ADMIN) {
+            return;
+        }
+        if (role == UserRole.MOSQUE_ADMIN) {
+            MosqueAdmin admin = mosqueAdminRepository.findByUserIdAndMosqueId(callerId, mosqueId)
+                    .orElse(null);
+            if (admin != null
+                    && Boolean.TRUE.equals(admin.getIsActive())
+                    && admin.getPermission() != null
+                    && (admin.getPermission() == AdminPermission.FULL_ACCESS
+                            || admin.getPermission() == required)) {
+                return;
+            }
         }
         throw new ForbiddenException("Access denied to this mosque");
     }

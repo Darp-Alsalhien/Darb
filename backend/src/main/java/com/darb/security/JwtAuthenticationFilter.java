@@ -1,5 +1,6 @@
 package com.darb.security;
 
+import com.darb.repositories.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +15,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 
 @Slf4j
@@ -25,6 +27,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private static final String BEARER_PREFIX = "Bearer ";
 
     private final JwtService jwtService;
+    private final UserRepository userRepository;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -38,6 +41,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             var userId = jwtService.getUserIdFromToken(token);
             var role = jwtService.getRoleFromToken(token);
             if (!StringUtils.hasText(role)) {
+                filterChain.doFilter(request, response);
+                return;
+            }
+
+            // Fail closed: missing user or revoked access JWT → no SecurityContext
+            var user = userRepository.findById(userId).orElse(null);
+            if (user == null) {
+                filterChain.doFilter(request, response);
+                return;
+            }
+            Instant revokedAt = user.getTokensRevokedAt();
+            Instant tokenIat = jwtService.getIssuedAtFromToken(token);
+            if (revokedAt != null && (tokenIat == null || !tokenIat.isAfter(revokedAt))) {
                 filterChain.doFilter(request, response);
                 return;
             }

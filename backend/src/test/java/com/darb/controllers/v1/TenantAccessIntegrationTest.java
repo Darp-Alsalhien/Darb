@@ -154,6 +154,17 @@ class TenantAccessIntegrationTest extends PostgresIntegrationTestBase {
     }
 
     @Test
+    void mosqueAdmin_cannotListMosqueAdmins() throws Exception {
+        String email = "admin-list-forbidden@test.darb";
+        registerMosqueAdmin(email);
+        String token = login(email);
+
+        mockMvc.perform(get("/api/v1/mosque-admins")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void mosqueAdmin_canSearchUserInOwnMosque() throws Exception {
         String adminAEmail = "admin-a-search-own@test.darb";
         registerMosqueAdmin(adminAEmail);

@@ -78,7 +78,7 @@ public class MosqueAdminController {
     @GetMapping
     @Operation(
             summary = "List all mosque admin assignments",
-            description = "Returns a paginated list of all mosque admin assignments. Accessible by SUPER_ADMIN and MOSQUE_ADMIN."
+            description = "Returns a paginated list of all mosque admin assignments. Only accessible by SUPER_ADMIN."
     )
     @io.swagger.v3.oas.annotations.responses.ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Mosque admins retrieved successfully"),
@@ -86,7 +86,7 @@ public class MosqueAdminController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<PageResponse<MosqueAdminResponse>>> findAll(
             Authentication authentication,
             @RequestParam(required = false) UUID mosqueId,

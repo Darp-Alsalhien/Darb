@@ -42,7 +42,7 @@ public class PaymentController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN') and @featureFlags.paymentsUiEnabled()")
     public ResponseEntity<ApiResponse<PageResponse<PaymentResponse>>> findAll(
             Authentication authentication,
             @RequestParam(required = false) UUID mosqueId,
@@ -76,7 +76,7 @@ public class PaymentController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Payment not found")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN') and @featureFlags.paymentsUiEnabled()")
     public ResponseEntity<ApiResponse<PaymentResponse>> findById(
             Authentication authentication,
             @Parameter(description = "Payment UUID", required = true) @PathVariable UUID id) {
@@ -99,7 +99,7 @@ public class PaymentController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Mosque not found")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN') and @featureFlags.paymentsUiEnabled()")
     public ResponseEntity<ApiResponse<PageResponse<PaymentResponse>>> findByMosque(
             Authentication authentication,
             @Parameter(description = "Mosque UUID", required = true) @PathVariable UUID mosqueId,
@@ -132,7 +132,7 @@ public class PaymentController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN') and @featureFlags.paymentsUiEnabled()")
     public ResponseEntity<ApiResponse<PaymentResponse>> create(
             Authentication authentication,
             @Valid @RequestBody PaymentCreateRequest request) {
@@ -157,7 +157,7 @@ public class PaymentController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Payment not found")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN') and @featureFlags.paymentsUiEnabled()")
     public ResponseEntity<ApiResponse<PaymentResponse>> update(
             Authentication authentication,
             @Parameter(description = "Payment UUID", required = true) @PathVariable UUID id,

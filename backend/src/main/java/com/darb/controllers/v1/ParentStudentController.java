@@ -47,7 +47,7 @@ public class ParentStudentController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN', 'PARENT', 'TEACHER', 'STUDENT')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN', 'PARENT')")
     public ResponseEntity<ApiResponse<PageResponse<ParentStudentResponse>>> findAll(
             Authentication authentication,
             @RequestParam(required = false) UUID mosqueId,

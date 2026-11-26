@@ -24,6 +24,15 @@ export const PAYMENTS_UI_ENABLED = false;
 /** ponytail: flip to true to show messages nav + screen */
 export const MESSAGES_UI_ENABLED = false;
 
+/** Roles that pass RoleRoute when a path is open to every authenticated app role. */
+export const ALL_APP_ROLES: UserRole[] = [
+  "SUPER_ADMIN",
+  "MOSQUE_ADMIN",
+  "TEACHER",
+  "STUDENT",
+  "PARENT",
+];
+
 export type NavItem = {
   id: string;
   labelKey: string;
@@ -117,8 +126,8 @@ export const APP_NAV_ITEMS: NavItem[] = [
     labelKey: "nav.notifications",
     href: "/notifications",
     icon: Bell,
-    // chrome: AppShell NotificationsBell
-    roles: [],
+    // RoleRoute = all 5; sidebar still chrome-only via getNavItemsForRole
+    roles: ALL_APP_ROLES,
   },
   {
     id: "payments",
@@ -146,13 +155,16 @@ export const APP_NAV_ITEMS: NavItem[] = [
     labelKey: "nav.progress",
     href: "/dashboard",
     icon: BookOpen,
-    roles: ["STUDENT", "PARENT"],
+    roles: ALL_APP_ROLES,
   },
 ];
 
 export function getNavItemsForRole(role: string): NavItem[] {
   const normalized = role.toUpperCase().replace(/-/g, "_") as UserRole;
-  return APP_NAV_ITEMS.filter((item) => item.roles.includes(normalized));
+  // ponytail: notifications stay in AppShell bell, not sidebar
+  return APP_NAV_ITEMS.filter(
+    (item) => item.roles.includes(normalized) && item.id !== "notifications",
+  );
 }
 
 export function mosqueNavMeta(role: string): { labelKey: string; icon: LucideIcon } {

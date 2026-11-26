@@ -42,6 +42,120 @@ class FindByIdAccessIntegrationTest extends PostgresIntegrationTestBase {
     private TeacherRepository teacherRepository;
 
     @Test
+    void parent_cannotAccessForeignStudentOrAttendance() throws Exception {
+        String adminEmail = "admin-foreign-parent-access@test.darb";
+        String parentEmail = "parent-foreign-access@test.darb";
+        registerMosqueAdmin(adminEmail);
+        registerParent(parentEmail);
+
+        String adminToken = login(adminEmail);
+        String parentToken = login(parentEmail);
+        String mosqueId = onboardMosque(adminToken, "Mosque Foreign Parent Access");
+
+        registerStudent("student-foreign-parent-access@test.darb");
+        String studentUserId = userRepository.findByEmail("student-foreign-parent-access@test.darb")
+                .orElseThrow().getId().toString();
+        String studentId = createStudent(adminToken, studentUserId, mosqueId);
+
+        registerTeacher("teacher-foreign-parent-access@test.darb");
+        String teacherUserId = userRepository.findByEmail("teacher-foreign-parent-access@test.darb")
+                .orElseThrow().getId().toString();
+        String teacherId = createTeacher(adminToken, teacherUserId, mosqueId);
+        String circleId = createCircle(adminToken, mosqueId, teacherId, "Circle Foreign Parent");
+        String enrollmentId = createEnrollment(adminToken, studentId, circleId);
+        String attendanceId = createAttendance(adminToken, enrollmentId, circleId);
+
+        mockMvc.perform(get("/api/v1/students/" + studentId)
+                        .header("Authorization", "Bearer " + parentToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/" + attendanceId)
+                        .header("Authorization", "Bearer " + parentToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/student/" + studentId)
+                        .header("Authorization", "Bearer " + parentToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void student_cannotAccessOtherStudentOrAttendance() throws Exception {
+        String adminEmail = "admin-foreign-student-access@test.darb";
+        String selfEmail = "student-self-access@test.darb";
+        String otherEmail = "student-other-access@test.darb";
+        registerMosqueAdmin(adminEmail);
+        registerStudent(selfEmail);
+        registerStudent(otherEmail);
+
+        String adminToken = login(adminEmail);
+        String selfToken = login(selfEmail);
+        String mosqueId = onboardMosque(adminToken, "Mosque Foreign Student Access");
+
+        String otherUserId = userRepository.findByEmail(otherEmail).orElseThrow().getId().toString();
+        String otherStudentId = createStudent(adminToken, otherUserId, mosqueId);
+        String selfUserId = userRepository.findByEmail(selfEmail).orElseThrow().getId().toString();
+        createStudent(adminToken, selfUserId, mosqueId);
+
+        registerTeacher("teacher-foreign-student-access@test.darb");
+        String teacherUserId = userRepository.findByEmail("teacher-foreign-student-access@test.darb")
+                .orElseThrow().getId().toString();
+        String teacherId = createTeacher(adminToken, teacherUserId, mosqueId);
+        String circleId = createCircle(adminToken, mosqueId, teacherId, "Circle Foreign Student");
+        String enrollmentId = createEnrollment(adminToken, otherStudentId, circleId);
+        String attendanceId = createAttendance(adminToken, enrollmentId, circleId);
+
+        mockMvc.perform(get("/api/v1/students/" + otherStudentId)
+                        .header("Authorization", "Bearer " + selfToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/" + attendanceId)
+                        .header("Authorization", "Bearer " + selfToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/student/" + otherStudentId)
+                        .header("Authorization", "Bearer " + selfToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void teacher_cannotAccessForeignMosqueStudentOrAttendance() throws Exception {
+        String adminAEmail = "admin-a-foreign-teacher@test.darb";
+        String adminBEmail = "admin-b-foreign-teacher@test.darb";
+        String teacherAEmail = "teacher-a-foreign@test.darb";
+        registerMosqueAdmin(adminAEmail);
+        registerMosqueAdmin(adminBEmail);
+        registerTeacher(teacherAEmail);
+
+        String tokenA = login(adminAEmail);
+        String tokenB = login(adminBEmail);
+        String mosqueAId = onboardMosque(tokenA, "Mosque Alpha Foreign Teacher");
+        String mosqueBId = onboardMosque(tokenB, "Mosque Beta Foreign Teacher");
+
+        String teacherAUserId = userRepository.findByEmail(teacherAEmail).orElseThrow().getId().toString();
+        createTeacher(tokenA, teacherAUserId, mosqueAId);
+        String teacherAToken = login(teacherAEmail);
+
+        registerStudent("student-b-foreign-teacher@test.darb");
+        String studentBUserId = userRepository.findByEmail("student-b-foreign-teacher@test.darb")
+                .orElseThrow().getId().toString();
+        String studentBId = createStudent(tokenB, studentBUserId, mosqueBId);
+
+        registerTeacher("teacher-b-foreign-seat@test.darb");
+        String teacherBUserId = userRepository.findByEmail("teacher-b-foreign-seat@test.darb")
+                .orElseThrow().getId().toString();
+        String teacherBId = createTeacher(tokenB, teacherBUserId, mosqueBId);
+        String circleBId = createCircle(tokenB, mosqueBId, teacherBId, "Circle Beta Foreign Teacher");
+        String enrollmentBId = createEnrollment(tokenB, studentBId, circleBId);
+        String attendanceBId = createAttendance(tokenB, enrollmentBId, circleBId);
+
+        mockMvc.perform(get("/api/v1/students/" + studentBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/" + attendanceBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/student/" + studentBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void mosqueAdmin_cannotGetAttendanceFromOtherMosque() throws Exception {
         String adminAEmail = "admin-a-attendance-findbyid@test.darb";
         String adminBEmail = "admin-b-attendance-findbyid@test.darb";

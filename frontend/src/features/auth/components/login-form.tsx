@@ -62,15 +62,25 @@ export function LoginForm() {
     const result = await login(values);
     if (result.ok) {
       toast.success(t("login.success"));
-      const profile = await workspaceApi.getProfile();
-      const profileStatus = deriveProfileStatus(profile, false);
+      const session = getUserSession();
+      const role = session?.role ?? "";
+      // Role must be hydrated before default landing (avoids empty→/dashboard flash)
+      if (!role) return;
+
+      let profileStatus = deriveProfileStatus(null, true);
+      try {
+        const profile = await workspaceApi.getProfile();
+        profileStatus = deriveProfileStatus(profile, false);
+      } catch {
+        // Leave unknown — SUPER_ADMIN still lands; others wait for GuestRoute
+      }
+
       const returnTo =
         (location.state as { from?: { pathname?: string } } | null)?.from
           ?.pathname ?? null;
-      const session = getUserSession();
       const path = resolvePostAuthPath({
         locale: localePrefix,
-        role: session?.role ?? "",
+        role,
         profileStatus,
         returnTo,
         inviteCode: searchParams.get("code"),

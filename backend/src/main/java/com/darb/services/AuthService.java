@@ -95,6 +95,7 @@ public class AuthService {
         // Kill all prior refresh hashes before minting a new session
         revokeAllRefreshTokens(user.getId());
 
+        user.setTokensRevokedAt(null);
         user.setLastLogin(Instant.now());
         userRepository.save(user);
 
@@ -154,12 +155,17 @@ public class AuthService {
         }
 
         user.setPasswordHash(passwordEncoder.encode(request.getNewPassword()));
+        user.setTokensRevokedAt(Instant.now());
         userRepository.save(user);
         revokeAllRefreshTokens(userId);
     }
 
     @Transactional
     public void logout(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BadRequestException("User not found"));
+        user.setTokensRevokedAt(Instant.now());
+        userRepository.save(user);
         revokeAllRefreshTokens(userId);
     }
 

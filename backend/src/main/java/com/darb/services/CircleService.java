@@ -6,6 +6,7 @@ import com.darb.dtos.circle.CircleUpdateRequest;
 import com.darb.entities.Circle;
 import com.darb.entities.Mosque;
 import com.darb.entities.Teacher;
+import com.darb.entities.enums.AdminPermission;
 import com.darb.entities.enums.CircleStatus;
 import com.darb.entities.enums.UserRole;
 import com.darb.exceptions.BadRequestException;
@@ -75,6 +76,7 @@ public class CircleService {
     @Transactional
     public CircleResponse create(UUID callerId, CircleCreateRequest request) {
         UUID mosqueId = mosqueAccessService.resolveMosqueIdForAdminMutation(callerId, request.getMosqueId());
+        mosqueAccessService.requireMosqueAdminPermission(callerId, mosqueId, AdminPermission.MANAGE_CIRCLES);
         Mosque mosque = mosqueRepository.findById(mosqueId)
                 .orElseThrow(() -> new ResourceNotFoundException("Mosque", "id", mosqueId));
         Teacher teacher = teacherRepository.findById(request.getTeacherId())
@@ -104,6 +106,8 @@ public class CircleService {
     public CircleResponse update(UUID callerId, UUID id, CircleUpdateRequest request) {
         Circle circle = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessMosque(callerId, circle.getMosque().getId());
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, circle.getMosque().getId(), AdminPermission.MANAGE_CIRCLES);
 
         if (request.getName() != null) {
             circle.setName(request.getName());
@@ -146,6 +150,8 @@ public class CircleService {
     public void delete(UUID callerId, UUID id, String auditReasonHeader, String auditReasonBody) {
         Circle circle = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessMosque(callerId, circle.getMosque().getId());
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, circle.getMosque().getId(), AdminPermission.MANAGE_CIRCLES);
         String auditReason = overrideAuditService.gateSuperAdmin(callerId, auditReasonHeader, auditReasonBody);
         if (auditReason != null) {
             overrideAuditService.record(

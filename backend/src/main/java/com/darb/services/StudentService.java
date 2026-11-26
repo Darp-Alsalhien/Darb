@@ -9,6 +9,7 @@ import com.darb.dtos.user.UserCreateRequest;
 import com.darb.entities.Mosque;
 import com.darb.entities.Student;
 import com.darb.entities.User;
+import com.darb.entities.enums.AdminPermission;
 import com.darb.entities.enums.EnrollmentStatus;
 import com.darb.entities.enums.JoinRequestStatus;
 import com.darb.entities.enums.UserRole;
@@ -94,6 +95,7 @@ public class StudentService {
     @Transactional
     public MemberJoinRequestResponse create(UUID callerId, StudentCreateRequest request) {
         UUID mosqueId = mosqueAccessService.resolveMosqueIdForAdminMutation(callerId, request.getMosqueId());
+        mosqueAccessService.requireMosqueAdminPermission(callerId, mosqueId, AdminPermission.MANAGE_STUDENTS);
         return joinRequestService.getObject().invite(
                 callerId, request.getUserId(), mosqueId, UserRole.STUDENT, null, null);
     }
@@ -101,6 +103,7 @@ public class StudentService {
     @Transactional
     public StudentResponse provision(UUID callerId, StudentProvisionRequest request) {
         UUID mosqueId = mosqueAccessService.resolveMosqueIdForAdminMutation(callerId, request.getMosqueId());
+        mosqueAccessService.requireMosqueAdminPermission(callerId, mosqueId, AdminPermission.MANAGE_STUDENTS);
         UserCreateRequest userRequest = new UserCreateRequest();
         userRequest.setFullName(request.getFullName());
         userRequest.setEmail(request.getEmail());
@@ -211,6 +214,8 @@ public class StudentService {
     public StudentResponse update(UUID callerId, UUID id, StudentUpdateRequest request) {
         Student student = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessStudent(callerId, student);
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, student.getMosque().getId(), AdminPermission.MANAGE_STUDENTS);
 
         if (request.getMedicalNotes() != null) {
             student.setMedicalNotes(request.getMedicalNotes());
@@ -232,6 +237,8 @@ public class StudentService {
     public void delete(UUID callerId, UUID id) {
         Student student = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessStudent(callerId, student);
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, student.getMosque().getId(), AdminPermission.MANAGE_STUDENTS);
         student.setStatus(EnrollmentStatus.WITHDRAWN);
         studentRepository.save(student);
     }

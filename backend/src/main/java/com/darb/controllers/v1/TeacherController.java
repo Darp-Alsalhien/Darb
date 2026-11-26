@@ -38,14 +38,15 @@ public class TeacherController {
     @GetMapping
     @Operation(
             summary = "List all teachers",
-            description = "Returns a paginated list of all teacher profiles. Accessible to any authenticated user."
+            description = "Returns a paginated list of all teacher profiles. Accessible by SUPER_ADMIN and MOSQUE_ADMIN."
     )
     @io.swagger.v3.oas.annotations.responses.ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Teachers retrieved successfully"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid pagination parameters"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
     public ResponseEntity<ApiResponse<PageResponse<TeacherResponse>>> findAll(
             Authentication authentication,
             @RequestParam(required = false) UUID mosqueId,

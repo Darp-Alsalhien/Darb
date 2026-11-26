@@ -8,6 +8,8 @@ import com.darb.entities.Mosque;
 import com.darb.entities.Payment;
 import com.darb.entities.Student;
 import com.darb.entities.User;
+import com.darb.entities.enums.AdminPermission;
+import com.darb.exceptions.ForbiddenException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.MosqueRepository;
@@ -74,10 +76,15 @@ public class PaymentService {
     @Transactional
     public PaymentResponse create(UUID callerId, PaymentCreateRequest request) {
         UUID mosqueId = mosqueAccessService.resolveMosqueIdForAdminMutation(callerId, request.getMosqueId());
+        mosqueAccessService.requireMosqueAdminPermission(callerId, mosqueId, AdminPermission.MANAGE_PAYMENTS);
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", request.getStudentId()));
         Circle circle = circleRepository.findById(request.getCircleId())
                 .orElseThrow(() -> new ResourceNotFoundException("Circle", "id", request.getCircleId()));
+        // ponytail: direct mosque equality — no extra access helper
+        if (!student.getMosque().getId().equals(mosqueId) || !circle.getMosque().getId().equals(mosqueId)) {
+            throw new ForbiddenException("Student and circle must belong to the payment mosque");
+        }
         Mosque mosque = mosqueRepository.findById(mosqueId)
                 .orElseThrow(() -> new ResourceNotFoundException("Mosque", "id", mosqueId));
         User recordedBy = userRepository.findById(request.getRecordedBy())
@@ -107,6 +114,8 @@ public class PaymentService {
     public PaymentResponse update(UUID callerId, UUID id, PaymentUpdateRequest request) {
         Payment payment = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessMosque(callerId, payment.getMosque().getId());
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, payment.getMosque().getId(), AdminPermission.MANAGE_PAYMENTS);
 
         if (request.getDiscount() != null) {
             payment.setDiscount(request.getDiscount());
@@ -140,6 +149,8 @@ public class PaymentService {
     public void delete(UUID callerId, UUID id) {
         Payment payment = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessMosque(callerId, payment.getMosque().getId());
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, payment.getMosque().getId(), AdminPermission.MANAGE_PAYMENTS);
         paymentRepository.deleteById(id);
     }
 

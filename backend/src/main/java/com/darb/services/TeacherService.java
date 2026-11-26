@@ -9,6 +9,7 @@ import com.darb.dtos.user.UserCreateRequest;
 import com.darb.entities.Mosque;
 import com.darb.entities.Teacher;
 import com.darb.entities.User;
+import com.darb.entities.enums.AdminPermission;
 import com.darb.entities.enums.JoinRequestStatus;
 import com.darb.entities.enums.UserRole;
 import com.darb.exceptions.ForbiddenException;
@@ -69,6 +70,7 @@ public class TeacherService {
     @Transactional
     public MemberJoinRequestResponse create(UUID callerId, TeacherCreateRequest request) {
         UUID mosqueId = mosqueAccessService.resolveMosqueIdForAdminMutation(callerId, request.getMosqueId());
+        mosqueAccessService.requireMosqueAdminPermission(callerId, mosqueId, AdminPermission.MANAGE_TEACHERS);
         return joinRequestService.getObject().invite(
                 callerId, request.getUserId(), mosqueId, UserRole.TEACHER, null, null);
     }
@@ -76,6 +78,7 @@ public class TeacherService {
     @Transactional
     public TeacherResponse provision(UUID callerId, TeacherProvisionRequest request) {
         UUID mosqueId = mosqueAccessService.resolveMosqueIdForAdminMutation(callerId, request.getMosqueId());
+        mosqueAccessService.requireMosqueAdminPermission(callerId, mosqueId, AdminPermission.MANAGE_TEACHERS);
         UserCreateRequest userRequest = new UserCreateRequest();
         userRequest.setFullName(request.getFullName());
         userRequest.setEmail(request.getEmail());
@@ -190,6 +193,8 @@ public class TeacherService {
     public TeacherResponse update(UUID callerId, UUID id, TeacherUpdateRequest request) {
         Teacher teacher = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessTeacher(callerId, teacher);
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, teacher.getMosque().getId(), AdminPermission.MANAGE_TEACHERS);
 
         if (request.getSpecialization() != null) {
             teacher.setSpecialization(request.getSpecialization());
@@ -214,6 +219,8 @@ public class TeacherService {
     public void delete(UUID callerId, UUID id) {
         Teacher teacher = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessTeacher(callerId, teacher);
+        mosqueAccessService.requireMosqueAdminPermission(
+                callerId, teacher.getMosque().getId(), AdminPermission.MANAGE_TEACHERS);
         teacher.setIsActive(false);
         teacherRepository.save(teacher);
     }

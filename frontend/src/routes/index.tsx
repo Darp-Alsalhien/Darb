@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import {
+  ALL_APP_ROLES,
   MESSAGES_UI_ENABLED,
   PAYMENTS_UI_ENABLED,
 } from "@/lib/navigation/app-nav.ts";
@@ -114,7 +115,9 @@ export const router = createBrowserRouter([
         path: "dashboard",
         element: (
           <ProtectedAppPage>
-            <DashboardPage />
+            <RoleRoute allowed={[...ALL_APP_ROLES]}>
+              <DashboardPage />
+            </RoleRoute>
           </ProtectedAppPage>
         ),
       },
@@ -234,7 +237,9 @@ export const router = createBrowserRouter([
         path: "notifications",
         element: (
           <ProtectedAppPage>
-            <NotificationsPage />
+            <RoleRoute allowed={[...ALL_APP_ROLES]}>
+              <NotificationsPage />
+            </RoleRoute>
           </ProtectedAppPage>
         ),
       },
