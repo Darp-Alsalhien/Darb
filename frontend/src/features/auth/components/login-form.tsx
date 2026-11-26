@@ -19,7 +19,7 @@ import { AuthShell } from "@/features/auth/components/auth-shell.tsx";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
 import { getUserSession } from "@/features/auth/session/storage.ts";
 import {
-  loginSchema,
+  createLoginSchema,
   type LoginFormValues,
 } from "@/features/auth/schemas/login.schema.ts";
 import {
@@ -49,7 +49,9 @@ export function LoginForm() {
     setError,
     formState: { errors },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    // ponytail: rebuild schema each validate so locale switch picks up messages
+    resolver: (values, context, options) =>
+      zodResolver(createLoginSchema(t))(values, context, options),
     defaultValues: {
       email: searchParams.get("email") ?? "",
       password: "",
@@ -60,15 +62,25 @@ export function LoginForm() {
     const result = await login(values);
     if (result.ok) {
       toast.success(t("login.success"));
-      const profile = await workspaceApi.getProfile();
-      const profileStatus = deriveProfileStatus(profile, false);
+      const session = getUserSession();
+      const role = session?.role ?? "";
+      // Role must be hydrated before default landing (avoids empty→/dashboard flash)
+      if (!role) return;
+
+      let profileStatus = deriveProfileStatus(null, true);
+      try {
+        const profile = await workspaceApi.getProfile();
+        profileStatus = deriveProfileStatus(profile, false);
+      } catch {
+        // Leave unknown — SUPER_ADMIN still lands; others wait for GuestRoute
+      }
+
       const returnTo =
         (location.state as { from?: { pathname?: string } } | null)?.from
           ?.pathname ?? null;
-      const session = getUserSession();
       const path = resolvePostAuthPath({
         locale: localePrefix,
-        role: session?.role ?? "",
+        role,
         profileStatus,
         returnTo,
         inviteCode: searchParams.get("code"),

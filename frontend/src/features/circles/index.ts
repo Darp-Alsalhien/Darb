@@ -1,4 +1,5 @@
 export { circlesApi } from "./api/circles-api.ts";
+export { CircleCards } from "./components/circle-cards.tsx";
 export {
   circleKeys,
   useCircle,
@@ -7,6 +8,13 @@ export {
   useDeleteCircle,
   useUpdateCircle,
 } from "./hooks/index.ts";
+export {
+  parseCircleViewParam,
+  resolveCircleViewMode,
+  setCircleViewMode,
+  type CircleViewMode,
+} from "./lib/circle-view-mode.ts";
+export { formatSchedule } from "./lib/format-schedule.ts";
 export {
   circleCreateSchema,
   circleUpdateSchema,

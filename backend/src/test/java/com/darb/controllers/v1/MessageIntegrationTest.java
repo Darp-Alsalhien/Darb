@@ -1,5 +1,7 @@
 package com.darb.controllers.v1;
 
+import com.darb.repositories.StudentRepository;
+import com.darb.repositories.TeacherRepository;
 import com.darb.repositories.UserRepository;
 import com.darb.support.PostgresIntegrationTestBase;
 import org.junit.jupiter.api.Test;
@@ -13,10 +15,11 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = "darb.features.messages-ui-enabled=true")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class MessageIntegrationTest extends PostgresIntegrationTestBase {
@@ -28,6 +31,12 @@ class MessageIntegrationTest extends PostgresIntegrationTestBase {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+    @Autowired
+    private TeacherRepository teacherRepository;
 
     @Test
     void findByCircle_includesSenderReceiverAndCircleNames() throws Exception {
@@ -99,6 +108,37 @@ class MessageIntegrationTest extends PostgresIntegrationTestBase {
                 .andExpect(jsonPath("$.success").value(false));
     }
 
+    @Test
+    void markAsRead_foreignCaller_returnsForbidden() throws Exception {
+        String adminEmail = "admin-idor-messages@test.darb";
+        registerMosqueAdmin(adminEmail);
+        String adminToken = login(adminEmail);
+        String mosqueId = onboardMosque(adminToken, "IDOR Messages Mosque");
+
+        String teacherEmail = "teacher-idor-messages@test.darb";
+        registerUser(teacherEmail, "Teacher IDOR", "teacher");
+        String teacherUserId = userRepository.findByEmail(teacherEmail).orElseThrow().getId().toString();
+        String teacherId = createTeacher(adminToken, teacherUserId, mosqueId);
+
+        String senderEmail = "sender-idor-messages@test.darb";
+        String receiverEmail = "receiver-idor-messages@test.darb";
+        registerUser(senderEmail, "Sender IDOR", "student");
+        registerUser(receiverEmail, "Receiver IDOR", "student");
+        String senderUserId = userRepository.findByEmail(senderEmail).orElseThrow().getId().toString();
+        String receiverUserId = userRepository.findByEmail(receiverEmail).orElseThrow().getId().toString();
+        createStudent(adminToken, senderUserId, mosqueId);
+        createStudent(adminToken, receiverUserId, mosqueId);
+
+        String circleId = createCircle(adminToken, mosqueId, teacherId, "IDOR Circle");
+        String senderToken = login(senderEmail);
+        String messageId = sendMessage(senderToken, receiverUserId, circleId, "Private IDOR message");
+
+        mockMvc.perform(put("/api/v1/messages/" + messageId + "/read")
+                        .header("Authorization", "Bearer " + senderToken))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.success").value(false));
+    }
+
     private void registerMosqueAdmin(String email) throws Exception {
         registerUser(email, "Mosque Admin", "mosque_admin");
     }
@@ -154,39 +194,13 @@ class MessageIntegrationTest extends PostgresIntegrationTestBase {
     }
 
     private String createStudent(String adminToken, String userId, String mosqueId) throws Exception {
-        MvcResult result = mockMvc.perform(post("/api/v1/students")
-                        .header("Authorization", "Bearer " + adminToken)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "userId": "%s",
-                                  "mosqueId": "%s"
-                                }
-                                """.formatted(userId, mosqueId)))
-                .andExpect(status().isCreated())
-                .andReturn();
-
-        return com.jayway.jsonpath.JsonPath.read(
-                result.getResponse().getContentAsString(),
-                "$.data.id");
+        return com.darb.support.MembershipFixtures.seatStudent(
+                mockMvc, userRepository, studentRepository, adminToken, userId, mosqueId, PASSWORD);
     }
 
     private String createTeacher(String adminToken, String userId, String mosqueId) throws Exception {
-        MvcResult result = mockMvc.perform(post("/api/v1/teachers")
-                        .header("Authorization", "Bearer " + adminToken)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "userId": "%s",
-                                  "mosqueId": "%s"
-                                }
-                                """.formatted(userId, mosqueId)))
-                .andExpect(status().isCreated())
-                .andReturn();
-
-        return com.jayway.jsonpath.JsonPath.read(
-                result.getResponse().getContentAsString(),
-                "$.data.id");
+        return com.darb.support.MembershipFixtures.seatTeacher(
+                mockMvc, userRepository, teacherRepository, adminToken, userId, mosqueId, PASSWORD);
     }
 
     private String createCircle(String adminToken, String mosqueId, String teacherId, String name) throws Exception {
@@ -213,8 +227,8 @@ class MessageIntegrationTest extends PostgresIntegrationTestBase {
                 "$.data.id");
     }
 
-    private void sendMessage(String senderToken, String receiverId, String circleId, String content) throws Exception {
-        mockMvc.perform(post("/api/v1/messages")
+    private String sendMessage(String senderToken, String receiverId, String circleId, String content) throws Exception {
+        MvcResult result = mockMvc.perform(post("/api/v1/messages")
                         .header("Authorization", "Bearer " + senderToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -225,6 +239,12 @@ class MessageIntegrationTest extends PostgresIntegrationTestBase {
                                   "content": "%s"
                                 }
                                 """.formatted(receiverId, circleId, content)))
-                .andExpect(status().isCreated());
+                .andExpect(status().isCreated())
+                .andReturn();
+
+        return com.jayway.jsonpath.JsonPath.read(
+                result.getResponse().getContentAsString(),
+                "$.data.id");
     }
 }
+

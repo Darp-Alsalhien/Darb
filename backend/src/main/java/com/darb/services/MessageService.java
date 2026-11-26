@@ -7,6 +7,7 @@ import com.darb.entities.Circle;
 import com.darb.entities.Message;
 import com.darb.entities.User;
 import com.darb.entities.enums.MessageStatus;
+import com.darb.exceptions.ForbiddenException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.MessageRepository;
@@ -43,14 +44,23 @@ public class MessageService {
     }
 
     @Transactional
-    public MessageResponse create(MessageCreateRequest request) {
-        User sender = userRepository.findById(request.getSenderId())
-                .orElseThrow(() -> new ResourceNotFoundException("User", "id", request.getSenderId()));
+    public MessageResponse create(UUID callerId, MessageCreateRequest request) {
+        // ponytail: reject spoofed senderId rather than silently overwriting
+        if (!callerId.equals(request.getSenderId())) {
+            throw new ForbiddenException("Sender must be the authenticated user");
+        }
+
+        User sender = userRepository.findById(callerId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", callerId));
         User receiver = userRepository.findById(request.getReceiverId())
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", request.getReceiverId()));
 
         Circle circle = circleRepository.findById(request.getCircleId())
                 .orElseThrow(() -> new ResourceNotFoundException("Circle", "id", request.getCircleId()));
+
+        UUID mosqueId = circle.getMosque().getId();
+        mosqueAccessService.assertCanAccessMosque(callerId, mosqueId);
+        mosqueAccessService.assertCanAccessMosque(receiver.getId(), mosqueId);
 
         Message message = Message.builder()
                 .sender(sender)
@@ -83,8 +93,11 @@ public class MessageService {
     }
 
     @Transactional
-    public MessageResponse markAsRead(UUID id) {
+    public MessageResponse markAsRead(UUID callerId, UUID id) {
         Message message = findEntityOrThrow(id);
+        if (!message.getReceiver().getId().equals(callerId)) {
+            throw new ForbiddenException("Only the receiver can mark a message as read");
+        }
         message.setStatus(MessageStatus.READ);
         message.setReadAt(Instant.now());
         return toResponse(messageRepository.save(message));

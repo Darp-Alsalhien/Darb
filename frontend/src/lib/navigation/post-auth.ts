@@ -1,7 +1,8 @@
 import {
+  APP_NAV_ITEMS,
   getDefaultLandingPath,
-  getNavItemsForRole,
 } from "@/lib/navigation/app-nav.ts";
+import type { UserRole } from "@/lib/types/api.ts";
 
 import type { WorkspaceProfile } from "@/features/workspace/context/workspace-provider.tsx";
 
@@ -27,9 +28,26 @@ function stripLocalePrefix(path: string): string {
   return path.replace(/^\/[a-z]{2}(?=\/)/, "") || path;
 }
 
+function normalizeRoleKey(role: string): string {
+  return role.toUpperCase().replace(/-/g, "_");
+}
+
+function landingPath(locale: string, role: string, returnTo?: string | null): string {
+  if (returnTo && isPathAllowedForRole(role, returnTo)) {
+    const path = returnTo.startsWith("/") ? returnTo : `/${returnTo}`;
+    // re-prefix with current locale so polluted /en/... returnTo never sticks after /ar login
+    return `/${locale}${stripLocalePrefix(path)}`;
+  }
+  return `/${locale}${getDefaultLandingPath(role)}`;
+}
+
 export function isPathAllowedForRole(role: string, path: string): boolean {
   const normalized = stripLocalePrefix(path);
-  const allowed = getNavItemsForRole(role).map((item) => item.href);
+  const roleKey = normalizeRoleKey(role) as UserRole;
+  // Use full APP_NAV_ITEMS (incl. chrome-only notifications) — not sidebar filter
+  const allowed = APP_NAV_ITEMS.filter((item) =>
+    item.roles.includes(roleKey),
+  ).map((item) => item.href);
   return allowed.some(
     (href) => normalized === href || normalized.startsWith(`${href}/`),
   );
@@ -47,13 +65,19 @@ export function resolvePostAuthPath(options: {
   const { locale, role, profileStatus, returnTo, inviteCode, roleHint } =
     options;
 
+  const roleKey = normalizeRoleKey(role);
+  // Wait until role is present — empty role would default-land on /dashboard
+  if (!roleKey) return null;
+
+  // SUPER_ADMIN never onboards; do not wait on mosque profile hydration
+  if (roleKey === "SUPER_ADMIN") {
+    return landingPath(locale, role, returnTo);
+  }
+
   if (profileStatus === "unknown") return null;
 
   if (profileStatus === "assigned") {
-    if (returnTo && isPathAllowedForRole(role, returnTo)) {
-      return returnTo.startsWith("/") ? returnTo : `/${locale}${returnTo}`;
-    }
-    return `/${locale}${getDefaultLandingPath(role)}`;
+    return landingPath(locale, role, returnTo);
   }
 
   if (profileStatus === "pending") {
@@ -70,7 +94,11 @@ export function resolvePostAuthPath(options: {
 export const JOIN_INTENT_KEY = "darb.joinIntent";
 
 export function saveJoinIntent(code: string, role: string): void {
-  sessionStorage.setItem(JOIN_INTENT_KEY, JSON.stringify({ code, role }));
+  // Store API enum form (TEACHER) so member/parent onboarding can === / toUpperCase match
+  sessionStorage.setItem(
+    JOIN_INTENT_KEY,
+    JSON.stringify({ code, role: role.trim().toUpperCase() }),
+  );
 }
 
 export function consumeJoinIntent(): { code: string; role: string } | null {

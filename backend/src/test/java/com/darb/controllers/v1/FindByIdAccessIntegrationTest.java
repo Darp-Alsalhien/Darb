@@ -1,5 +1,8 @@
 package com.darb.controllers.v1;
 
+import com.darb.repositories.StudentRepository;
+import com.darb.repositories.TeacherRepository;
+import com.darb.repositories.ParentStudentRepository;
 import com.darb.repositories.UserRepository;
 import com.darb.support.PostgresIntegrationTestBase;
 import org.junit.jupiter.api.Test;
@@ -28,6 +31,129 @@ class FindByIdAccessIntegrationTest extends PostgresIntegrationTestBase {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+    @Autowired
+    private ParentStudentRepository parentStudentRepository;
+
+    @Autowired
+    private TeacherRepository teacherRepository;
+
+    @Test
+    void parent_cannotAccessForeignStudentOrAttendance() throws Exception {
+        String adminEmail = "admin-foreign-parent-access@test.darb";
+        String parentEmail = "parent-foreign-access@test.darb";
+        registerMosqueAdmin(adminEmail);
+        registerParent(parentEmail);
+
+        String adminToken = login(adminEmail);
+        String parentToken = login(parentEmail);
+        String mosqueId = onboardMosque(adminToken, "Mosque Foreign Parent Access");
+
+        registerStudent("student-foreign-parent-access@test.darb");
+        String studentUserId = userRepository.findByEmail("student-foreign-parent-access@test.darb")
+                .orElseThrow().getId().toString();
+        String studentId = createStudent(adminToken, studentUserId, mosqueId);
+
+        registerTeacher("teacher-foreign-parent-access@test.darb");
+        String teacherUserId = userRepository.findByEmail("teacher-foreign-parent-access@test.darb")
+                .orElseThrow().getId().toString();
+        String teacherId = createTeacher(adminToken, teacherUserId, mosqueId);
+        String circleId = createCircle(adminToken, mosqueId, teacherId, "Circle Foreign Parent");
+        String enrollmentId = createEnrollment(adminToken, studentId, circleId);
+        String attendanceId = createAttendance(adminToken, enrollmentId, circleId);
+
+        mockMvc.perform(get("/api/v1/students/" + studentId)
+                        .header("Authorization", "Bearer " + parentToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/" + attendanceId)
+                        .header("Authorization", "Bearer " + parentToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/student/" + studentId)
+                        .header("Authorization", "Bearer " + parentToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void student_cannotAccessOtherStudentOrAttendance() throws Exception {
+        String adminEmail = "admin-foreign-student-access@test.darb";
+        String selfEmail = "student-self-access@test.darb";
+        String otherEmail = "student-other-access@test.darb";
+        registerMosqueAdmin(adminEmail);
+        registerStudent(selfEmail);
+        registerStudent(otherEmail);
+
+        String adminToken = login(adminEmail);
+        String selfToken = login(selfEmail);
+        String mosqueId = onboardMosque(adminToken, "Mosque Foreign Student Access");
+
+        String otherUserId = userRepository.findByEmail(otherEmail).orElseThrow().getId().toString();
+        String otherStudentId = createStudent(adminToken, otherUserId, mosqueId);
+        String selfUserId = userRepository.findByEmail(selfEmail).orElseThrow().getId().toString();
+        createStudent(adminToken, selfUserId, mosqueId);
+
+        registerTeacher("teacher-foreign-student-access@test.darb");
+        String teacherUserId = userRepository.findByEmail("teacher-foreign-student-access@test.darb")
+                .orElseThrow().getId().toString();
+        String teacherId = createTeacher(adminToken, teacherUserId, mosqueId);
+        String circleId = createCircle(adminToken, mosqueId, teacherId, "Circle Foreign Student");
+        String enrollmentId = createEnrollment(adminToken, otherStudentId, circleId);
+        String attendanceId = createAttendance(adminToken, enrollmentId, circleId);
+
+        mockMvc.perform(get("/api/v1/students/" + otherStudentId)
+                        .header("Authorization", "Bearer " + selfToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/" + attendanceId)
+                        .header("Authorization", "Bearer " + selfToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/student/" + otherStudentId)
+                        .header("Authorization", "Bearer " + selfToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void teacher_cannotAccessForeignMosqueStudentOrAttendance() throws Exception {
+        String adminAEmail = "admin-a-foreign-teacher@test.darb";
+        String adminBEmail = "admin-b-foreign-teacher@test.darb";
+        String teacherAEmail = "teacher-a-foreign@test.darb";
+        registerMosqueAdmin(adminAEmail);
+        registerMosqueAdmin(adminBEmail);
+        registerTeacher(teacherAEmail);
+
+        String tokenA = login(adminAEmail);
+        String tokenB = login(adminBEmail);
+        String mosqueAId = onboardMosque(tokenA, "Mosque Alpha Foreign Teacher");
+        String mosqueBId = onboardMosque(tokenB, "Mosque Beta Foreign Teacher");
+
+        String teacherAUserId = userRepository.findByEmail(teacherAEmail).orElseThrow().getId().toString();
+        createTeacher(tokenA, teacherAUserId, mosqueAId);
+        String teacherAToken = login(teacherAEmail);
+
+        registerStudent("student-b-foreign-teacher@test.darb");
+        String studentBUserId = userRepository.findByEmail("student-b-foreign-teacher@test.darb")
+                .orElseThrow().getId().toString();
+        String studentBId = createStudent(tokenB, studentBUserId, mosqueBId);
+
+        registerTeacher("teacher-b-foreign-seat@test.darb");
+        String teacherBUserId = userRepository.findByEmail("teacher-b-foreign-seat@test.darb")
+                .orElseThrow().getId().toString();
+        String teacherBId = createTeacher(tokenB, teacherBUserId, mosqueBId);
+        String circleBId = createCircle(tokenB, mosqueBId, teacherBId, "Circle Beta Foreign Teacher");
+        String enrollmentBId = createEnrollment(tokenB, studentBId, circleBId);
+        String attendanceBId = createAttendance(tokenB, enrollmentBId, circleBId);
+
+        mockMvc.perform(get("/api/v1/students/" + studentBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/" + attendanceBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/attendance/student/" + studentBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
+    }
 
     @Test
     void mosqueAdmin_cannotGetAttendanceFromOtherMosque() throws Exception {
@@ -401,40 +527,13 @@ class FindByIdAccessIntegrationTest extends PostgresIntegrationTestBase {
     }
 
     private String createStudent(String adminToken, String userId, String mosqueId) throws Exception {
-        MvcResult result = mockMvc.perform(post("/api/v1/students")
-                        .header("Authorization", "Bearer " + adminToken)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "userId": "%s",
-                                  "mosqueId": "%s"
-                                }
-                                """.formatted(userId, mosqueId)))
-                .andExpect(status().isCreated())
-                .andReturn();
-
-        return com.jayway.jsonpath.JsonPath.read(
-                result.getResponse().getContentAsString(),
-                "$.data.id");
+        return com.darb.support.MembershipFixtures.seatStudent(
+                mockMvc, userRepository, studentRepository, adminToken, userId, mosqueId, PASSWORD);
     }
 
     private String createTeacher(String adminToken, String userId, String mosqueId) throws Exception {
-        MvcResult result = mockMvc.perform(post("/api/v1/teachers")
-                        .header("Authorization", "Bearer " + adminToken)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "userId": "%s",
-                                  "mosqueId": "%s",
-                                  "specialization": "Hifz"
-                                }
-                                """.formatted(userId, mosqueId)))
-                .andExpect(status().isCreated())
-                .andReturn();
-
-        return com.jayway.jsonpath.JsonPath.read(
-                result.getResponse().getContentAsString(),
-                "$.data.id");
+        return com.darb.support.MembershipFixtures.seatTeacher(
+                mockMvc, userRepository, teacherRepository, adminToken, userId, mosqueId, PASSWORD);
     }
 
     private String createCircle(String adminToken, String mosqueId, String teacherId, String name) throws Exception {
@@ -544,9 +643,17 @@ class FindByIdAccessIntegrationTest extends PostgresIntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andReturn();
 
-        return com.jayway.jsonpath.JsonPath.read(
+        String requestId = com.jayway.jsonpath.JsonPath.read(
                 result.getResponse().getContentAsString(),
                 "$.data.id");
+        var parent = userRepository.findById(java.util.UUID.fromString(parentUserId)).orElseThrow();
+        com.darb.support.MembershipFixtures.acceptParentInvite(mockMvc, parent.getEmail(), PASSWORD, requestId);
+        return parentStudentRepository.findByParentId(parent.getId()).stream()
+                .filter(link -> link.getStudent().getId().toString().equals(studentId))
+                .findFirst()
+                .orElseThrow()
+                .getId()
+                .toString();
     }
 
     private String createGoal(String adminToken, String studentId, String circleId) throws Exception {

@@ -21,6 +21,7 @@ export type AuthSession = {
   userId: string;
   role: string;
   email: string;
+  fullName?: string;
 };
 
 type OnboardData = {
@@ -129,6 +130,59 @@ export async function onboardMosque(
   };
 }
 
+export type JoinedStudent = {
+  id: string;
+  mosqueId: string;
+  parentInviteCode?: string;
+};
+
+/** Seat an existing STUDENT via mosque student invite code (immediate ASSIGNED). */
+export async function joinStudentByInviteCode(
+  studentToken: string,
+  inviteCode: string,
+): Promise<JoinedStudent> {
+  const response = await request<JoinedStudent>("/api/v1/students/join", {
+    method: "POST",
+    token: studentToken,
+    body: JSON.stringify({ inviteCode }),
+  });
+  if (!response.success || !response.data?.id) {
+    throw new Error(response.message || "Student join failed");
+  }
+  return response.data;
+}
+
+/** Seat an existing TEACHER via mosque teacher invite code (immediate ASSIGNED). */
+export async function joinTeacherByInviteCode(
+  teacherToken: string,
+  inviteCode: string,
+): Promise<void> {
+  const response = await request<unknown>("/api/v1/teachers/join", {
+    method: "POST",
+    token: teacherToken,
+    body: JSON.stringify({ inviteCode }),
+  });
+  if (!response.success) {
+    throw new Error(response.message || "Teacher join failed");
+  }
+}
+
+/** Link PARENT to a student via that student's parentInviteCode. */
+export async function joinParentByInviteCode(
+  parentToken: string,
+  inviteCode: string,
+): Promise<void> {
+  const response = await request<unknown>("/api/v1/parent-students/join", {
+    method: "POST",
+    token: parentToken,
+    body: JSON.stringify({ inviteCode }),
+  });
+  if (!response.success) {
+    throw new Error(response.message || "Parent link join failed");
+  }
+}
+
+/** @deprecated Prefer joinTeacherByInviteCode — POST /teachers only creates an invite. */
 export async function createTeacherProfile(
   adminToken: string,
   body: { userId: string; mosqueId: string },
@@ -143,6 +197,7 @@ export async function createTeacherProfile(
   }
 }
 
+/** @deprecated Prefer joinStudentByInviteCode — POST /students only creates an invite. */
 export async function createStudentProfile(
   adminToken: string,
   body: { userId: string; mosqueId: string },

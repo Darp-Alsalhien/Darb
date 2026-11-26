@@ -51,41 +51,61 @@ const ROLES_NEEDING_PROFILE: UserRole[] = [
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const { user, isAuthenticated } = useAuth();
   const [profile, setProfile] = useState<WorkspaceProfile | null>(null);
-  const [isLoading, setIsLoading] = useState(isAuthenticated && user !== null);
+  // Derived loading: auth user present but profile fetch not finished for that userId
+  const [loadedForUserId, setLoadedForUserId] = useState<string | null>(null);
+
+  const activeUserId = isAuthenticated && user ? user.userId : null;
+  const isLoading = activeUserId !== null && loadedForUserId !== activeUserId;
+  // Hide stale profile until fetch completes for the current user
+  const visibleProfile =
+    activeUserId && loadedForUserId === activeUserId ? profile : null;
 
   const refreshProfile = useCallback(async () => {
     if (!user) {
       setProfile(null);
-      setIsLoading(false);
+      setLoadedForUserId(null);
       return;
     }
 
-    setIsLoading(true);
+    const userId = user.userId;
+    setLoadedForUserId(null);
     try {
       const resolved = await workspaceApi.getProfile();
       setProfile(resolved);
     } catch {
       setProfile(null);
     } finally {
-      setIsLoading(false);
+      setLoadedForUserId(userId);
     }
   }, [user]);
 
   useEffect(() => {
+    if (!activeUserId) return;
+
+    let cancelled = false;
     void (async () => {
-      if (isAuthenticated && user) {
-        setIsLoading(true);
-        await refreshProfile();
-      } else {
-        setProfile(null);
-        setIsLoading(false);
+      try {
+        const resolved = await workspaceApi.getProfile();
+        if (!cancelled) {
+          setProfile(resolved);
+          setLoadedForUserId(activeUserId);
+        }
+      } catch {
+        if (!cancelled) {
+          setProfile(null);
+          setLoadedForUserId(activeUserId);
+        }
       }
     })();
-  }, [isAuthenticated, user, refreshProfile]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeUserId]);
 
   const profileStatus = useMemo(
-    () => deriveProfileStatus(profile, isLoading),
-    [profile, isLoading],
+    () => deriveProfileStatus(visibleProfile, isLoading),
+    [visibleProfile, isLoading],
   );
 
   const needsOnboarding = useMemo(() => {
@@ -97,14 +117,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({
-      profile,
-      mosqueId: profile?.mosqueId ?? null,
+      profile: visibleProfile,
+      mosqueId: visibleProfile?.mosqueId ?? null,
       profileStatus,
       isLoading,
       needsOnboarding,
       refreshProfile,
     }),
-    [profile, profileStatus, isLoading, needsOnboarding, refreshProfile],
+    [visibleProfile, profileStatus, isLoading, needsOnboarding, refreshProfile],
   );
 
   return (

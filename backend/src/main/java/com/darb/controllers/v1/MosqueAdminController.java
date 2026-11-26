@@ -48,35 +48,37 @@ public class MosqueAdminController {
     }
 
     @PostMapping("/join-requests/{id}/approve")
-    @PreAuthorize("hasRole('MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
     public ResponseEntity<ApiResponse<MemberJoinRequestResponse>> approveJoinRequest(
             Authentication authentication,
-            @PathVariable UUID id) {
+            @PathVariable UUID id,
+            @RequestHeader(value = "X-Audit-Reason", required = false) String auditReasonHeader) {
         UUID userId = (UUID) authentication.getPrincipal();
         return ResponseEntity.ok(ApiResponse.<MemberJoinRequestResponse>builder()
                 .success(true)
                 .message("Join request approved")
-                .data(joinRequestService.approve(userId, id))
+                .data(joinRequestService.approve(userId, id, auditReasonHeader, null))
                 .build());
     }
 
     @PostMapping("/join-requests/{id}/reject")
-    @PreAuthorize("hasRole('MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
     public ResponseEntity<ApiResponse<MemberJoinRequestResponse>> rejectJoinRequest(
             Authentication authentication,
-            @PathVariable UUID id) {
+            @PathVariable UUID id,
+            @RequestHeader(value = "X-Audit-Reason", required = false) String auditReasonHeader) {
         UUID userId = (UUID) authentication.getPrincipal();
         return ResponseEntity.ok(ApiResponse.<MemberJoinRequestResponse>builder()
                 .success(true)
                 .message("Join request rejected")
-                .data(joinRequestService.reject(userId, id))
+                .data(joinRequestService.reject(userId, id, auditReasonHeader, null))
                 .build());
     }
 
     @GetMapping
     @Operation(
             summary = "List all mosque admin assignments",
-            description = "Returns a paginated list of all mosque admin assignments. Accessible by SUPER_ADMIN and MOSQUE_ADMIN."
+            description = "Returns a paginated list of all mosque admin assignments. Only accessible by SUPER_ADMIN."
     )
     @io.swagger.v3.oas.annotations.responses.ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Mosque admins retrieved successfully"),
@@ -84,11 +86,14 @@ public class MosqueAdminController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<PageResponse<MosqueAdminResponse>>> findAll(
             Authentication authentication,
+            @RequestParam(required = false) UUID mosqueId,
+            @RequestParam(required = false) String q,
             @PageableDefault(size = 20) Pageable pageable) {
-        Page<MosqueAdminResponse> page = mosqueAdminService.findAll((UUID) authentication.getPrincipal(), pageable);
+        Page<MosqueAdminResponse> page = mosqueAdminService.findAll(
+                (UUID) authentication.getPrincipal(), pageable, mosqueId, q);
         return ResponseEntity.ok(ApiResponse.<PageResponse<MosqueAdminResponse>>builder()
                 .success(true)
                 .message("Mosque admins retrieved successfully")

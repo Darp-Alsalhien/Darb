@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "test:journey-map": "node --test \"src/features/journey-map/**/*.test.ts\"",
+    "preview": "vite preview",
+    "fetch:quran-pages": "node scripts/fetch-tanzil-quran.mjs --all"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

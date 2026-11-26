@@ -40,7 +40,7 @@ public class MessageController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid pagination parameters"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("isAuthenticated() and @featureFlags.messagesUiEnabled()")
     public ResponseEntity<ApiResponse<PageResponse<MessageResponse>>> findMine(
             Authentication authentication,
             @PageableDefault(size = 20) Pageable pageable) {
@@ -71,7 +71,7 @@ public class MessageController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Circle not found")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("isAuthenticated() and @featureFlags.messagesUiEnabled()")
     public ResponseEntity<ApiResponse<PageResponse<MessageResponse>>> findByCircle(
             Authentication authentication,
             @Parameter(description = "Circle UUID", required = true) @PathVariable UUID circleId,
@@ -101,16 +101,17 @@ public class MessageController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request body or validation errors"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("isAuthenticated() and @featureFlags.messagesUiEnabled()")
     public ResponseEntity<ApiResponse<MessageResponse>> create(
             Authentication authentication,
             @Valid @RequestBody MessageCreateRequest request) {
-        request.setSenderId((UUID) authentication.getPrincipal());
+        UUID callerId = (UUID) authentication.getPrincipal();
+        request.setSenderId(callerId);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.<MessageResponse>builder()
                         .success(true)
                         .message("Message sent successfully")
-                        .data(messageService.create(request))
+                        .data(messageService.create(callerId, request))
                         .build());
     }
 
@@ -125,13 +126,15 @@ public class MessageController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Message not found")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("isAuthenticated() and @featureFlags.messagesUiEnabled()")
     public ResponseEntity<ApiResponse<MessageResponse>> markAsRead(
+            Authentication authentication,
             @Parameter(description = "Message UUID", required = true) @PathVariable UUID id) {
+        UUID callerId = (UUID) authentication.getPrincipal();
         return ResponseEntity.ok(ApiResponse.<MessageResponse>builder()
                 .success(true)
                 .message("Message marked as read")
-                .data(messageService.markAsRead(id))
+                .data(messageService.markAsRead(callerId, id))
                 .build());
     }
 }

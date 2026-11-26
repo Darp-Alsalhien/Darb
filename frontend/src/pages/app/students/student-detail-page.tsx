@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { ManualAwardsPanel } from "@/features/achievements/components/manual-awards-panel.tsx";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
 import { StudentDetailCard } from "@/features/students/components/student-detail-card.tsx";
 import { StudentFormDialog } from "@/features/students/components/student-form-dialog.tsx";
@@ -19,9 +20,9 @@ import {
 } from "@/features/students/hooks/use-students.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
+import { MESSAGES_UI_ENABLED } from "@/lib/navigation/app-nav.ts";
 import { canManageStudents } from "@/lib/navigation/role-permissions.ts";
 import {
-  Award,
   BookOpen,
   ChevronLeftIcon,
   CircleDot,
@@ -127,6 +128,11 @@ export function StudentDetailPage() {
       </Button>
       <StudentDetailCard student={student} />
 
+      <ManualAwardsPanel
+        studentId={student.id}
+        mosqueId={student.mosqueId}
+      />
+
       {canWrite && displayParentInviteCode ? (
         <Card className="border-border/70">
           <CardHeader>
@@ -181,18 +187,16 @@ export function StudentDetailPage() {
               title: t("studentRecord.goals"),
               description: t("studentRecord.goalsDescription"),
             },
-            {
-              to: `/${localePrefix}/achievements`,
-              icon: Award,
-              title: t("studentRecord.achievements"),
-              description: t("studentRecord.achievementsDescription"),
-            },
-            {
-              to: `/${localePrefix}/messages`,
-              icon: MessageSquare,
-              title: t("studentRecord.messages"),
-              description: t("studentRecord.messagesDescription"),
-            },
+            ...(MESSAGES_UI_ENABLED
+              ? [
+                  {
+                    to: `/${localePrefix}/messages`,
+                    icon: MessageSquare,
+                    title: t("studentRecord.messages"),
+                    description: t("studentRecord.messagesDescription"),
+                  },
+                ]
+              : []),
           ].map((link) => (
             <Link key={link.to} to={link.to}>
               <Card className="h-full transition-colors hover:bg-muted/40">

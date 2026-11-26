@@ -6,10 +6,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.darb.entities.Enrollment;
 import com.darb.entities.enums.EnrollmentStatus;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,9 +22,19 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID>, J
     Page<Enrollment> findByStudentId(UUID studentId, Pageable pageable);
     List<Enrollment> findByCircleId(UUID circleId);
     List<Enrollment> findByStatus(EnrollmentStatus status);
+    long countByCircleIdAndStatus(UUID circleId, EnrollmentStatus status);
     boolean existsByStudentIdAndCircleId(UUID studentId, UUID circleId);
 
     @Lock(LockModeType.OPTIMISTIC)
     Optional<Enrollment> findByStudentIdAndCircleId(UUID studentId, UUID circleId);
     Page<Enrollment> findByCircle_MosqueId(UUID mosqueId, Pageable pageable);
+
+    @Query("""
+            SELECT new com.darb.repositories.ActiveCircleRef(e.student.id, e.circle.id, e.circle.name)
+            FROM Enrollment e
+            WHERE e.student.id IN :studentIds AND e.status = :status
+            ORDER BY e.circle.name, e.circle.id
+            """)
+    List<ActiveCircleRef> findCircleRefsByStudentIdsAndStatus(
+            @Param("studentIds") Collection<UUID> studentIds, @Param("status") EnrollmentStatus status);
 }

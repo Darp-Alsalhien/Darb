@@ -463,3 +463,9 @@ dist
 build
 out
 .m2
+
+# Audit browser profiles / Playwright chrome user-data (not product source)
+gates/full-role-audit/chrome*/
+gates/full-role-audit/**/Extensions/
+gates/**/chrome-profile/
+gates/**/chrome-manual/

@@ -4,10 +4,13 @@
 		{
 			"label": "Darb: clean & compile backend",
 			"type": "shell",
-			"command": "cmd",
-			"args": ["/c", "mvnw.cmd", "-q", "clean", "compile"],
+			"command": ".\\mvnw.cmd -q clean compile",
 			"options": {
-				"cwd": "${workspaceFolder}/backend"
+				"cwd": "${workspaceFolder}/backend",
+				"shell": {
+					"executable": "powershell.exe",
+					"args": ["-NoProfile", "-Command"]
+				}
 			},
 			"group": {
 				"kind": "build",

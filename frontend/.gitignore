@@ -25,3 +25,6 @@ dist-ssr
 
 .local-memory-mcp
 
+
+# Fetched Tanzil page JSON (~604 files; npm run fetch:quran-pages)
+public/mushaf/tanzil/pages/*.json

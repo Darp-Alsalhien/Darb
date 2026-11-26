@@ -1,26 +1,28 @@
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 
 import { DataTable } from "@/components/shared/data-table.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { PageHeader } from "@/components/shared/page-header.tsx";
+import { CircleCards } from "@/features/circles/components/circle-cards.tsx";
 import { circlesApi } from "@/features/circles/api/circles-api.ts";
 import { circleKeys } from "@/features/circles/hooks/query-keys.ts";
+import {
+  resolveCircleViewMode,
+  setCircleViewMode,
+} from "@/features/circles/lib/circle-view-mode.ts";
+import { formatSchedule } from "@/features/circles/lib/format-schedule.ts";
 import { enrollmentsApi } from "@/features/enrollments/api/enrollments-api.ts";
 import { enrollmentKeys } from "@/features/enrollments/hooks/query-keys.ts";
 import type { CircleResponse } from "@/features/circles/types/index.ts";
 import type { PageResponse } from "@/lib/types/api.ts";
+import { useIsMobile } from "@/hooks/use-mobile.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 
 const ENROLLMENT_LIST_PARAMS = { page: 0, size: 500 } as const;
-
-function formatSchedule(circle: CircleResponse): string {
-  const days = circle.daysOfWeek ?? "—";
-  const start = circle.startTime?.slice(0, 5) ?? "—";
-  const end = circle.endTime?.slice(0, 5) ?? "—";
-  return `${days} · ${start}–${end}`;
-}
 
 type ParentCirclesViewProps = {
   parentStudentIds: string[];
@@ -29,6 +31,9 @@ type ParentCirclesViewProps = {
 export function ParentCirclesView({ parentStudentIds }: ParentCirclesViewProps) {
   const { t } = useTranslation("app");
   const { page, size, setPage } = usePagination();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const isMobile = useIsMobile();
+  const effectiveView = resolveCircleViewMode(searchParams, isMobile);
 
   const enrollmentQueries = useQueries({
     queries: parentStudentIds.map((studentId) => ({
@@ -91,6 +96,11 @@ export function ParentCirclesView({ parentStudentIds }: ParentCirclesViewProps) 
       ),
     },
     {
+      id: "teacher",
+      header: t("circles.teacher"),
+      cell: (row: CircleResponse) => row.teacherName?.trim() || "—",
+    },
+    {
       id: "level",
       header: t("circles.level"),
       cell: (row: CircleResponse) => t(`enums.circleLevel.${row.level}`),
@@ -131,13 +141,77 @@ export function ParentCirclesView({ parentStudentIds }: ParentCirclesViewProps) 
       <PageHeader
         title={t("circles.title")}
         description={t("circles.description")}
+        actions={
+          <>
+            <Button
+              type="button"
+              size="sm"
+              variant={effectiveView === "list" ? "default" : "outline"}
+              onClick={() =>
+                setCircleViewMode(searchParams, setSearchParams, "list", isMobile)
+              }
+            >
+              {t("circles.viewList")}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={effectiveView === "cards" ? "default" : "outline"}
+              onClick={() =>
+                setCircleViewMode(searchParams, setSearchParams, "cards", isMobile)
+              }
+            >
+              {t("circles.viewCards")}
+            </Button>
+          </>
+        }
       />
-      <DataTable
-        columns={columns}
-        data={paginatedData}
-        isLoading={isLoading}
-        onPageChange={setPage}
-      />
+      {effectiveView === "cards" ? (
+        <>
+          <CircleCards
+            circles={paginatedData?.content ?? []}
+            isLoading={isLoading}
+            canWrite={false}
+          />
+          {/* ponytail: Prev/Next only — CirclesTable cards mode still lacks this */}
+          {paginatedData && paginatedData.totalPages > 1 ? (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">
+                {t("table.pageInfo", {
+                  page: paginatedData.pageNumber + 1,
+                  total: paginatedData.totalPages,
+                  count: paginatedData.totalElements,
+                })}
+              </p>
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={paginatedData.pageNumber <= 0}
+                  onClick={() => setPage(paginatedData.pageNumber - 1)}
+                >
+                  {t("table.previous")}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={paginatedData.last}
+                  onClick={() => setPage(paginatedData.pageNumber + 1)}
+                >
+                  {t("table.next")}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <DataTable
+          columns={columns}
+          data={paginatedData}
+          isLoading={isLoading}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 }
