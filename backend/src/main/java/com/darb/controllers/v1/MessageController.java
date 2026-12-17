@@ -127,11 +127,12 @@ public class MessageController {
     })
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<MessageResponse>> markAsRead(
+            Authentication authentication,
             @Parameter(description = "Message UUID", required = true) @PathVariable UUID id) {
         return ResponseEntity.ok(ApiResponse.<MessageResponse>builder()
                 .success(true)
                 .message("Message marked as read")
-                .data(messageService.markAsRead(id))
+                .data(messageService.markAsRead((UUID) authentication.getPrincipal(), id))
                 .build());
     }
 }

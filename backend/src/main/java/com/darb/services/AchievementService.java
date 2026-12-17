@@ -7,6 +7,7 @@ import com.darb.entities.Achievement;
 import com.darb.entities.Mosque;
 import com.darb.entities.Student;
 import com.darb.entities.User;
+import com.darb.exceptions.BadRequestException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.AchievementRepository;
 import com.darb.repositories.MosqueRepository;
@@ -34,8 +35,12 @@ public class AchievementService {
     private final MosqueAccessService mosqueAccessService;
 
     @Transactional(readOnly = true)
-    public Page<AchievementResponse> findAll(Pageable pageable) {
-        return achievementRepository.findAll(pageable).map(this::toResponse);
+    public Page<AchievementResponse> findAll(UUID callerId, Pageable pageable) {
+        return mosqueAccessService.pageForCaller(
+                callerId, pageable,
+                mosqueId -> achievementRepository.findByMosqueId(mosqueId, pageable),
+                achievementRepository::findAll
+        ).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
@@ -46,21 +51,28 @@ public class AchievementService {
     }
 
     @Transactional(readOnly = true)
-    public Page<AchievementResponse> findByStudentId(UUID studentId, Pageable pageable) {
+    public Page<AchievementResponse> findByStudentId(UUID callerId, UUID studentId, Pageable pageable) {
+        mosqueAccessService.assertCanAccessStudent(callerId, studentId);
         return achievementRepository.findByStudentId(studentId, pageable).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
-    public Page<AchievementResponse> findByMosqueId(UUID mosqueId, Pageable pageable) {
+    public Page<AchievementResponse> findByMosqueId(UUID callerId, UUID mosqueId, Pageable pageable) {
+        mosqueAccessService.assertCanAccessMosque(callerId, mosqueId);
         return achievementRepository.findByMosqueId(mosqueId, pageable).map(this::toResponse);
     }
 
     @Transactional
-    public AchievementResponse create(AchievementCreateRequest request) {
+    public AchievementResponse create(UUID callerId, AchievementCreateRequest request) {
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", request.getStudentId()));
+        mosqueAccessService.assertCanAccessStudent(callerId, student);
         Mosque mosque = mosqueRepository.findById(request.getMosqueId())
                 .orElseThrow(() -> new ResourceNotFoundException("Mosque", "id", request.getMosqueId()));
+        mosqueAccessService.assertCanAccessMosque(callerId, mosque.getId());
+        if (!student.getMosque().getId().equals(mosque.getId())) {
+            throw new BadRequestException("Student and mosque must match");
+        }
         User awardedBy = userRepository.findById(request.getAwardedBy())
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", request.getAwardedBy()));
 
@@ -79,8 +91,9 @@ public class AchievementService {
     }
 
     @Transactional
-    public AchievementResponse update(UUID id, AchievementUpdateRequest request) {
+    public AchievementResponse update(UUID callerId, UUID id, AchievementUpdateRequest request) {
         Achievement achievement = findEntityOrThrow(id);
+        mosqueAccessService.assertCanAccessStudent(callerId, achievement.getStudent());
 
         if (request.getTitle() != null) {
             achievement.setTitle(request.getTitle());
@@ -96,7 +109,9 @@ public class AchievementService {
     }
 
     @Transactional
-    public void delete(UUID id) {
+    public void delete(UUID callerId, UUID id) {
+        Achievement achievement = findEntityOrThrow(id);
+        mosqueAccessService.assertCanAccessStudent(callerId, achievement.getStudent());
         achievementRepository.deleteById(id);
     }
 

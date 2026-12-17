@@ -41,6 +41,8 @@ class TeacherStudentOnboardIntegrationTest extends PostgresIntegrationTestBase {
     private UserRepository userRepository;
 
     private UUID mosqueId;
+    private String teacherInviteCode;
+    private String studentInviteCode;
 
     @BeforeEach
     void seedMosque() throws Exception {
@@ -64,22 +66,28 @@ class TeacherStudentOnboardIntegrationTest extends PostgresIntegrationTestBase {
         mosqueId = UUID.fromString(com.jayway.jsonpath.JsonPath.read(
                 result.getResponse().getContentAsString(),
                 "$.data.mosque.id"));
+        teacherInviteCode = com.jayway.jsonpath.JsonPath.read(
+                result.getResponse().getContentAsString(),
+                "$.data.teacherInviteCode");
+        studentInviteCode = com.jayway.jsonpath.JsonPath.read(
+                result.getResponse().getContentAsString(),
+                "$.data.studentInviteCode");
     }
 
     @Test
-    void teacherOnboard_createsProfile() throws Exception {
+    void teacherJoinByInvite_createsProfile() throws Exception {
         String email = "teacher-onboard-ok@test.darb";
         registerRole(email, "teacher");
         String token = login(email);
 
-        mockMvc.perform(post("/api/v1/teachers/onboard")
+        mockMvc.perform(post("/api/v1/teachers/join")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "mosqueId": "%s"
+                                  "inviteCode": "%s"
                                 }
-                                """.formatted(mosqueId)))
+                                """.formatted(teacherInviteCode)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data.mosqueId").value(mosqueId.toString()))
@@ -90,23 +98,23 @@ class TeacherStudentOnboardIntegrationTest extends PostgresIntegrationTestBase {
     }
 
     @Test
-    void teacherOnboard_whenAlreadyAssigned_returns403() throws Exception {
+    void teacherJoinByInvite_whenAlreadyAssigned_returns403() throws Exception {
         String email = "teacher-onboard-dup@test.darb";
         registerRole(email, "teacher");
         String token = login(email);
         String body = """
                 {
-                  "mosqueId": "%s"
+                  "inviteCode": "%s"
                 }
-                """.formatted(mosqueId);
+                """.formatted(teacherInviteCode);
 
-        mockMvc.perform(post("/api/v1/teachers/onboard")
+        mockMvc.perform(post("/api/v1/teachers/join")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(post("/api/v1/teachers/onboard")
+        mockMvc.perform(post("/api/v1/teachers/join")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
@@ -115,48 +123,82 @@ class TeacherStudentOnboardIntegrationTest extends PostgresIntegrationTestBase {
     }
 
     @Test
-    void studentOnboard_createsProfile() throws Exception {
+    void studentJoinByInvite_createsProfile() throws Exception {
         String email = "student-onboard-ok@test.darb";
         registerRole(email, "student");
         String token = login(email);
 
-        mockMvc.perform(post("/api/v1/students/onboard")
+        mockMvc.perform(post("/api/v1/students/join")
                         .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "inviteCode": "%s"
+                                }
+                                """.formatted(studentInviteCode)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.mosqueId").value(mosqueId.toString()))
+                .andExpect(jsonPath("$.data.mosqueName").isNotEmpty());
+
+        var user = userRepository.findByEmail(email).orElseThrow();
+        assertThat(studentRepository.findByUserId(user.getId())).hasSize(1);
+    }
+
+    @Test
+    void studentJoinByInvite_whenAlreadyAssigned_returns403() throws Exception {
+        String email = "student-onboard-dup@test.darb";
+        registerRole(email, "student");
+        String token = login(email);
+        String body = """
+                {
+                  "inviteCode": "%s"
+                }
+                """.formatted(studentInviteCode);
+
+        mockMvc.perform(post("/api/v1/students/join")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(post("/api/v1/students/join")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.success").value(false));
+    }
+
+    @Test
+    void publicOnboardEndpoints_areGone() throws Exception {
+        String studentEmail = "student-onboard-gone@test.darb";
+        registerRole(studentEmail, "student");
+        String studentToken = login(studentEmail);
+
+        mockMvc.perform(post("/api/v1/students/onboard")
+                        .header("Authorization", "Bearer " + studentToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
                                   "mosqueId": "%s"
                                 }
                                 """.formatted(mosqueId)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.success").value(true))
-                .andExpect(jsonPath("$.data.mosqueId").value(mosqueId.toString()))
-                .andExpect(jsonPath("$.data.mosqueName").isNotEmpty());
-    }
+                .andExpect(status().isMethodNotAllowed());
 
-    @Test
-    void studentOnboard_whenAlreadyAssigned_returns403() throws Exception {
-        String email = "student-onboard-dup@test.darb";
-        registerRole(email, "student");
-        String token = login(email);
-        String body = """
-                {
-                  "mosqueId": "%s"
-                }
-                """.formatted(mosqueId);
+        String teacherEmail = "teacher-onboard-gone@test.darb";
+        registerRole(teacherEmail, "teacher");
+        String teacherToken = login(teacherEmail);
 
-        mockMvc.perform(post("/api/v1/students/onboard")
-                        .header("Authorization", "Bearer " + token)
+        mockMvc.perform(post("/api/v1/teachers/onboard")
+                        .header("Authorization", "Bearer " + teacherToken)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
-                .andExpect(status().isCreated());
-
-        mockMvc.perform(post("/api/v1/students/onboard")
-                        .header("Authorization", "Bearer " + token)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.success").value(false));
+                        .content("""
+                                {
+                                  "mosqueId": "%s"
+                                }
+                                """.formatted(mosqueId)))
+                .andExpect(status().isMethodNotAllowed());
     }
 
     private void registerRole(String email, String role) throws Exception {

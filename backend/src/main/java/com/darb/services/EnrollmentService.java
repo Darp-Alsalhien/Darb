@@ -60,11 +60,13 @@ public class EnrollmentService {
     }
 
     @Transactional
-    public EnrollmentResponse create(EnrollmentCreateRequest request) {
+    public EnrollmentResponse create(UUID callerId, EnrollmentCreateRequest request) {
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", request.getStudentId()));
         Circle circle = circleRepository.findById(request.getCircleId())
                 .orElseThrow(() -> new ResourceNotFoundException("Circle", "id", request.getCircleId()));
+
+        mosqueAccessService.assertCanAccessStudent(callerId, student);
 
         if (!student.getMosque().getId().equals(circle.getMosque().getId())) {
             throw new BadRequestException("Student and circle must belong to the same mosque");

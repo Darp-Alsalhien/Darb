@@ -16,4 +16,5 @@ public interface GoalRepository extends JpaRepository<Goal, UUID>, JpaSpecificat
     List<Goal> findByCircleId(UUID circleId);
     List<Goal> findByStatus(GoalStatus status);
     Page<Goal> findByStudentId(UUID studentId, Pageable pageable);
+    Page<Goal> findByStudent_MosqueId(UUID mosqueId, Pageable pageable);
 }
