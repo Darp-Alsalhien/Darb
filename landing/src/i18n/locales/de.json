@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "title": "Darb — Koran-Lernkreise für jede Moschee",
+    "description": "Darb hilft Moscheen, Koran-Kreise klar zu führen: Stundenpläne, Anwesenheit, Memorierungsfortschritt und Familien-Updates — heute im Web, Android- und iOS-Apps folgen."
+  },
+  "nav": {
+    "features": "Funktionen",
+    "how": "So funktioniert’s",
+    "audiences": "Für wen",
+    "apps": "Mobile Apps",
+    "openApp": "Web-App öffnen",
+    "language": "Sprache",
+    "menu": "Menü"
+  },
+  "hero": {
+    "brand": "Darb",
+    "headline": "Koran-Kreise, die gemeinsam auf dem Weg bleiben.",
+    "subhead": "Darb ist die ruhige Heimat für Lernen in der Moschee: Halqat planen, Anwesenheit und Memorierung verfolgen, Familien nah halten — jetzt im Web, native Apps für Android und iOS folgen bald.",
+    "primaryCta": "Im Web starten",
+    "secondaryCta": "Mobile Apps ansehen",
+    "trust": "Für Moscheen, Lehrkräfte, Schülerinnen und Schüler sowie Familien"
+  },
+  "features": {
+    "eyebrow": "Warum Darb",
+    "title": "Alles, was ein Kreis braucht — ohne Lärm.",
+    "subtitle": "Ein Ort für den Rhythmus der Koranbildung: ruhig, klar und vertrauenswürdig.",
+    "items": {
+      "circles": {
+        "title": "Organisierte Halqat",
+        "body": "Pläne, Gruppen und Sitzungsstruktur — jeder Kreis weiß, wann und wo er sich trifft."
+      },
+      "progress": {
+        "title": "Memorierung, die man sieht",
+        "body": "Verfolge den Weg jeder Schülerin und jedes Schülers mit Fortschritt, den Lehrkräfte und Eltern sofort verstehen."
+      },
+      "attendance": {
+        "title": "Anwesenheit ohne Reibung",
+        "body": "Präsenz schnell erfassen, Lücken früh erkennen und den Rhythmus des Kreises ehrlich halten."
+      },
+      "families": {
+        "title": "Familien bleiben informiert",
+        "body": "Eltern sehen, was zählt — Fortschritt und Anwesenheit — ohne Updates in Chats zu jagen."
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "So funktioniert’s",
+    "title": "Drei Schritte von der Moschee zum Alltag.",
+    "steps": {
+      "one": {
+        "title": "Moschee einrichten",
+        "body": "Raum anlegen, Lehrkräfte einladen und Kreise in Minuten definieren."
+      },
+      "two": {
+        "title": "Sitzungen klar führen",
+        "body": "Anwesenheit und Memorierung während des Lernens erfassen — ohne Tabellenchaos."
+      },
+      "three": {
+        "title": "Alle ausrichten",
+        "body": "Schülerinnen und Schüler, Lehrkräfte und Eltern teilen eine Wahrheitsquelle — im Web und bald mobil."
+      }
+    }
+  },
+  "audiences": {
+    "eyebrow": "Für wen",
+    "title": "Eine Plattform, vier Wege.",
+    "subtitle": "Darb trifft jede Rolle dort, wo sie ist — ohne einen Workflow allen aufzuzwingen.",
+    "roles": {
+      "admin": {
+        "title": "Moschee-Admins",
+        "body": "Kreise und Lehrkräfte im Blick behalten — mit weniger Betriebsaufwand."
+      },
+      "teacher": {
+        "title": "Lehrkräfte",
+        "body": "Fokus auf die Lernenden: Sitzungen, Anwesenheit und Memorierung im ruhigen Tagesfluss."
+      },
+      "student": {
+        "title": "Schülerinnen & Schüler",
+        "body": "Den eigenen Weg klar sehen — was memoriert ist und was als Nächstes kommt."
+      },
+      "parent": {
+        "title": "Eltern",
+        "body": "Nah am Lernen des Kindes bleiben, ohne den Kreis zu stören."
+      }
+    }
+  },
+  "apps": {
+    "eyebrow": "Mobil",
+    "title": "Darb in der Tasche — Android & iOS.",
+    "subtitle": "Wir bauen native Apps, damit Lehrkräfte und Familien unterwegs nachsehen können. Die Web-App ist heute bereit; Mobil folgt.",
+    "android": "Google Play",
+    "ios": "App Store",
+    "comingSoon": "Demnächst",
+    "notify": "Nutzen Sie jetzt die Web-App — Store-Links erscheinen hier nach der Veröffentlichung.",
+    "webHint": "Admin-Arbeit lieber am Desktop? Das volle Web-Erlebnis ist bereit."
+  },
+  "cta": {
+    "title": "Beginnen Sie den Weg mit Darb.",
+    "subtitle": "Öffnen Sie die Web-App, um Ihren Moschee-Raum zu erstellen — oder entdecken Sie, wie Mobil Sie unterwegs begleitet.",
+    "primary": "Web-App öffnen",
+    "secondary": "Mobile Apps ansehen"
+  },
+  "footer": {
+    "tagline": "Plattform für Koran-Lernkreise",
+    "product": "Produkt",
+    "webApp": "Web-Anwendung",
+    "android": "Android-App",
+    "ios": "iOS-App",
+    "languages": "Sprachen",
+    "rights": "Alle Rechte vorbehalten.",
+    "secureNote": "Externe Links öffnen sicher in einem neuen Tab."
+  }
+}

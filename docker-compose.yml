@@ -33,5 +33,16 @@ services:
       postgres:
         condition: service_healthy
 
+  landing:
+    build:
+      context: ./landing
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://darb.app}
+        VITE_WEB_APP_URL: ${VITE_WEB_APP_URL:-https://app.darb.app}
+        VITE_PLAY_STORE_URL: ${VITE_PLAY_STORE_URL:-}
+        VITE_APP_STORE_URL: ${VITE_APP_STORE_URL:-}
+    ports:
+      - "${LANDING_PORT:-3080}:80"
+
 volumes:
   pgdata:
