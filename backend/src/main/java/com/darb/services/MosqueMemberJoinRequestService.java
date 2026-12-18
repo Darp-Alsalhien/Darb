@@ -140,7 +140,7 @@ public class MosqueMemberJoinRequestService {
         request.setBody(body);
         request.setChannel(NotificationChannel.IN_APP);
         request.setStatus(NotificationStatus.PENDING);
-        notificationService.create(request);
+        notificationService.create(adminUserId, request);
     }
 
     private void assertEligibleForJoinRequest(User user) {

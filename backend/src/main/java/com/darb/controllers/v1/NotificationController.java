@@ -73,11 +73,12 @@ public class NotificationController {
     })
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<NotificationResponse>> markAsRead(
+            Authentication authentication,
             @Parameter(description = "Notification UUID", required = true) @PathVariable UUID id) {
         return ResponseEntity.ok(ApiResponse.<NotificationResponse>builder()
                 .success(true)
                 .message("Notification marked as read")
-                .data(notificationService.markAsRead(id))
+                .data(notificationService.markAsRead((UUID) authentication.getPrincipal(), id))
                 .build());
     }
 
@@ -101,7 +102,7 @@ public class NotificationController {
                 .body(ApiResponse.<NotificationResponse>builder()
                         .success(true)
                         .message("Notification sent successfully")
-                        .data(notificationService.create(request))
+                        .data(notificationService.create((UUID) authentication.getPrincipal(), request))
                         .build());
     }
 }
