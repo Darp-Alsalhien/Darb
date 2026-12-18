@@ -14,7 +14,10 @@ Thumbs.db
 !.env.example
 
 # --- Cursor ---
-.cursor/
+# Ignore Cursor local state, but keep shared project rules tracked
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
 
 # --- Java / JVM (repo-wide; prefer backend/target/ for build output) ---
 *.class
