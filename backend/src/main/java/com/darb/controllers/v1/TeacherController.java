@@ -2,7 +2,6 @@ package com.darb.controllers.v1;
 
 import com.darb.dtos.common.ApiResponse;
 import com.darb.dtos.common.InviteCodeJoinRequest;
-import com.darb.dtos.common.MosqueIdRequest;
 import com.darb.dtos.common.PageResponse;
 import com.darb.dtos.teacher.TeacherCreateRequest;
 import com.darb.dtos.teacher.TeacherResponse;
@@ -95,31 +94,6 @@ public class TeacherController {
                         .success(true)
                         .message("Joined mosque successfully")
                         .data(teacherService.joinByInviteCode(userId, request.getInviteCode()))
-                        .build());
-    }
-
-    @PostMapping("/onboard")
-    @Operation(
-            summary = "Self-onboard as a teacher",
-            description = "Links the authenticated teacher user to a mosque. Rejects if a profile already exists."
-    )
-    @io.swagger.v3.oas.annotations.responses.ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201", description = "Teacher onboarded successfully"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request body or validation errors"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Wrong role or profile already exists"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Mosque not found")
-    })
-    @PreAuthorize("hasRole('TEACHER')")
-    public ResponseEntity<ApiResponse<TeacherResponse>> onboard(
-            Authentication authentication,
-            @Valid @RequestBody MosqueIdRequest request) {
-        UUID userId = (UUID) authentication.getPrincipal();
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.<TeacherResponse>builder()
-                        .success(true)
-                        .message("Teacher onboarded successfully")
-                        .data(teacherService.onboard(userId, request.getMosqueId()))
                         .build());
     }
 

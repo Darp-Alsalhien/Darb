@@ -7,6 +7,7 @@ import com.darb.entities.Circle;
 import com.darb.entities.Goal;
 import com.darb.entities.Student;
 import com.darb.entities.User;
+import com.darb.exceptions.BadRequestException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.GoalRepository;
@@ -34,8 +35,12 @@ public class GoalService {
     private final MosqueAccessService mosqueAccessService;
 
     @Transactional(readOnly = true)
-    public Page<GoalResponse> findAll(Pageable pageable) {
-        return goalRepository.findAll(pageable).map(this::toResponse);
+    public Page<GoalResponse> findAll(UUID callerId, Pageable pageable) {
+        return mosqueAccessService.pageForCaller(
+                callerId, pageable,
+                mosqueId -> goalRepository.findByStudent_MosqueId(mosqueId, pageable),
+                goalRepository::findAll
+        ).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
@@ -46,16 +51,21 @@ public class GoalService {
     }
 
     @Transactional(readOnly = true)
-    public Page<GoalResponse> findByStudentId(UUID studentId, Pageable pageable) {
+    public Page<GoalResponse> findByStudentId(UUID callerId, UUID studentId, Pageable pageable) {
+        mosqueAccessService.assertCanAccessStudent(callerId, studentId);
         return goalRepository.findByStudentId(studentId, pageable).map(this::toResponse);
     }
 
     @Transactional
-    public GoalResponse create(GoalCreateRequest request) {
+    public GoalResponse create(UUID callerId, GoalCreateRequest request) {
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", request.getStudentId()));
+        mosqueAccessService.assertCanAccessStudent(callerId, student);
         Circle circle = circleRepository.findById(request.getCircleId())
                 .orElseThrow(() -> new ResourceNotFoundException("Circle", "id", request.getCircleId()));
+        if (!student.getMosque().getId().equals(circle.getMosque().getId())) {
+            throw new BadRequestException("Student and circle must belong to the same mosque");
+        }
         User setBy = userRepository.findById(request.getSetBy())
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", request.getSetBy()));
 
@@ -74,8 +84,9 @@ public class GoalService {
     }
 
     @Transactional
-    public GoalResponse update(UUID id, GoalUpdateRequest request) {
+    public GoalResponse update(UUID callerId, UUID id, GoalUpdateRequest request) {
         Goal goal = findEntityOrThrow(id);
+        mosqueAccessService.assertCanAccessStudent(callerId, goal.getStudent());
 
         if (request.getTitle() != null) {
             goal.setTitle(request.getTitle());
@@ -100,7 +111,9 @@ public class GoalService {
     }
 
     @Transactional
-    public void delete(UUID id) {
+    public void delete(UUID callerId, UUID id) {
+        Goal goal = findEntityOrThrow(id);
+        mosqueAccessService.assertCanAccessStudent(callerId, goal.getStudent());
         goalRepository.deleteById(id);
     }
 

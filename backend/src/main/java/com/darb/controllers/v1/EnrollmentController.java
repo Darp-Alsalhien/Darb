@@ -134,7 +134,7 @@ public class EnrollmentController {
                 .body(ApiResponse.<EnrollmentResponse>builder()
                         .success(true)
                         .message("Enrollment created successfully")
-                        .data(enrollmentService.create(request))
+                        .data(enrollmentService.create((UUID) authentication.getPrincipal(), request))
                         .build());
     }
 

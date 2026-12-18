@@ -7,10 +7,12 @@ import com.darb.entities.Mosque;
 import com.darb.entities.Notification;
 import com.darb.entities.User;
 import com.darb.entities.enums.NotificationStatus;
+import com.darb.exceptions.ForbiddenException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.MosqueRepository;
 import com.darb.repositories.NotificationRepository;
 import com.darb.repositories.UserRepository;
+import com.darb.security.MosqueAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -29,6 +31,7 @@ public class NotificationService {
     private final NotificationRepository notificationRepository;
     private final MosqueRepository mosqueRepository;
     private final UserRepository userRepository;
+    private final MosqueAccessService mosqueAccessService;
 
     @Transactional(readOnly = true)
     public Page<NotificationResponse> findAll(Pageable pageable) {
@@ -41,7 +44,8 @@ public class NotificationService {
     }
 
     @Transactional
-    public NotificationResponse create(NotificationCreateRequest request) {
+    public NotificationResponse create(UUID callerId, NotificationCreateRequest request) {
+        mosqueAccessService.assertCanAccessMosque(callerId, request.getMosqueId());
         Mosque mosque = mosqueRepository.findById(request.getMosqueId())
                 .orElseThrow(() -> new ResourceNotFoundException("Mosque", "id", request.getMosqueId()));
         User recipient = userRepository.findById(request.getRecipientUserId())
@@ -70,8 +74,11 @@ public class NotificationService {
     }
 
     @Transactional
-    public NotificationResponse markAsRead(UUID id) {
+    public NotificationResponse markAsRead(UUID callerId, UUID id) {
         Notification notification = findEntityOrThrow(id);
+        if (!notification.getRecipient().getId().equals(callerId)) {
+            throw new ForbiddenException("Access denied to this notification");
+        }
         notification.setStatus(NotificationStatus.READ);
         notification.setDeliveredAt(Instant.now());
         return toResponse(notificationRepository.save(notification));

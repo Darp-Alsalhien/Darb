@@ -8,6 +8,7 @@ import com.darb.entities.Mosque;
 import com.darb.entities.Teacher;
 import com.darb.entities.enums.CircleStatus;
 import com.darb.entities.enums.UserRole;
+import com.darb.exceptions.BadRequestException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.MosqueRepository;
@@ -70,6 +71,9 @@ public class CircleService {
         mosqueAccessService.assertCanAccessMosque(callerId, mosque.getId());
         Teacher teacher = teacherRepository.findById(request.getTeacherId())
                 .orElseThrow(() -> new ResourceNotFoundException("Teacher", "id", request.getTeacherId()));
+        if (!teacher.getMosque().getId().equals(mosque.getId())) {
+            throw new BadRequestException("Teacher must belong to the mosque");
+        }
 
         Circle circle = Circle.builder()
                 .mosque(mosque)
