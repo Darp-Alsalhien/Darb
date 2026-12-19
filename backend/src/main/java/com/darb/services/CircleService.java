@@ -22,6 +22,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.data.domain.PageImpl;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -47,6 +51,21 @@ public class CircleService {
                     .orElseThrow(() -> new ResourceNotFoundException("Teacher", "userId", callerId));
             return circleRepository.findByTeacherId(teacher.getId(), pageable)
                     .map(this::toResponse);
+        }
+
+        if (role == UserRole.PARENT) {
+            List<CircleResponse> circles = new ArrayList<>();
+            for (UUID mosqueId : mosqueAccessService.mosqueIdsForParent(callerId)) {
+                circleRepository.findByMosqueId(mosqueId).stream()
+                        .map(this::toResponse)
+                        .forEach(circles::add);
+            }
+            int start = (int) pageable.getOffset();
+            int end = Math.min(start + pageable.getPageSize(), circles.size());
+            List<CircleResponse> slice = start >= circles.size()
+                    ? List.of()
+                    : circles.subList(start, end);
+            return new PageImpl<>(slice, pageable, circles.size());
         }
 
         return mosqueAccessService.pageForCaller(

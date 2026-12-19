@@ -18,11 +18,14 @@ import com.darb.entities.enums.JoinRequestStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -38,6 +41,23 @@ public class TeacherService {
 
     @Transactional(readOnly = true)
     public Page<TeacherResponse> findAll(UUID callerId, Pageable pageable) {
+        UserRole role = userRepository.findById(callerId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", callerId))
+                .getRole();
+        if (role == UserRole.PARENT) {
+            List<TeacherResponse> teachers = new ArrayList<>();
+            for (UUID mosqueId : mosqueAccessService.mosqueIdsForParent(callerId)) {
+                teacherRepository.findByMosqueId(mosqueId).stream()
+                        .map(this::toResponse)
+                        .forEach(teachers::add);
+            }
+            int start = (int) pageable.getOffset();
+            int end = Math.min(start + pageable.getPageSize(), teachers.size());
+            List<TeacherResponse> slice = start >= teachers.size()
+                    ? List.of()
+                    : teachers.subList(start, end);
+            return new PageImpl<>(slice, pageable, teachers.size());
+        }
         return mosqueAccessService.pageForCaller(
                 callerId,
                 pageable,
