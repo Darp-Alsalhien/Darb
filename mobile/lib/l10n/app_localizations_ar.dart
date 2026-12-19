@@ -1,0 +1,1020 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'درب';
+
+  @override
+  String get loginTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get loginSubtitle => 'سجّل الدخول لمتابعة طريقك';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get loginButton => 'تسجيل الدخول';
+
+  @override
+  String get logoutButton => 'تسجيل الخروج';
+
+  @override
+  String homeGreeting(String name) {
+    return 'السلام عليكم، $name';
+  }
+
+  @override
+  String get homeStub => 'يبدأ طريقك المسائي من هنا.';
+
+  @override
+  String get homePathHint => 'يبدأ طريقك المسائي من هنا.';
+
+  @override
+  String get homeShortcuts => 'مساحة عملك';
+
+  @override
+  String get loginFailed => 'تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.';
+
+  @override
+  String get fieldRequired => 'مطلوب';
+
+  @override
+  String get invalidEmail => 'أدخل بريدًا صالحًا';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navMore => 'المزيد';
+
+  @override
+  String get navAdmin => 'الإدارة';
+
+  @override
+  String get navMosques => 'المساجد';
+
+  @override
+  String get navMosqueAdmins => 'مديرو المساجد';
+
+  @override
+  String get navTeachers => 'المعلمون';
+
+  @override
+  String get navStudents => 'الطلاب';
+
+  @override
+  String get navParentStudents => 'روابط الأولياء';
+
+  @override
+  String get navCircles => 'الحلقات';
+
+  @override
+  String get navEnrollments => 'التسجيلات';
+
+  @override
+  String get navAttendance => 'الحضور';
+
+  @override
+  String get navAchievements => 'الإنجازات';
+
+  @override
+  String get navMessages => 'الرسائل';
+
+  @override
+  String get navNotifications => 'الإشعارات';
+
+  @override
+  String get navPayments => 'المدفوعات';
+
+  @override
+  String get navReports => 'التقارير';
+
+  @override
+  String get navProgress => 'التقدم';
+
+  @override
+  String get navProfile => 'الملف';
+
+  @override
+  String get forbiddenTitle => 'غير مسموح';
+
+  @override
+  String get forbiddenBody => 'دورك لا يسمح بفتح هذه المنطقة.';
+
+  @override
+  String get backHome => 'العودة للرئيسية';
+
+  @override
+  String get refresh => 'تحديث';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get loadFailed => 'تعذّر التحميل';
+
+  @override
+  String get emptyList => 'لا يوجد شيء بعد';
+
+  @override
+  String get emptyListHint => 'عند توفر بيانات لمسجدك ستظهر هنا.';
+
+  @override
+  String get detailsTitle => 'التفاصيل';
+
+  @override
+  String get fabCreateTooltip => 'إنشاء جديد';
+
+  @override
+  String get createMemorizationTitle => 'جلسة حفظ جديدة';
+
+  @override
+  String get createMemorizationSubmit => 'حفظ الجلسة';
+
+  @override
+  String get createMemorizationSuccess => 'تم تسجيل الجلسة';
+
+  @override
+  String get createAttendanceTitle => 'تسجيل الحضور';
+
+  @override
+  String get createAttendanceSubmit => 'حفظ الحضور';
+
+  @override
+  String get createAttendanceSuccess => 'تم تسجيل الحضور';
+
+  @override
+  String get submitExcuseTitle => 'تقديم عذر';
+
+  @override
+  String get submitExcuseSubmit => 'تقديم العذر';
+
+  @override
+  String get submitExcuseSuccess => 'تم تقديم العذر';
+
+  @override
+  String get submitExcuseLink => 'تقديم عذر';
+
+  @override
+  String get createCircleTitle => 'حلقة جديدة';
+
+  @override
+  String get createCircleSubmit => 'إنشاء الحلقة';
+
+  @override
+  String get createCircleSuccess => 'تم إنشاء الحلقة';
+
+  @override
+  String get joinMosqueTitle => 'الانضمام لمسجد';
+
+  @override
+  String get joinMosqueSubtitle => 'أدخل رمز الدعوة';
+
+  @override
+  String get joinMosqueHint => 'اختر دورك وانضم بالرمز من مسجدك.';
+
+  @override
+  String get joinMosqueInviteCode => 'رمز الدعوة';
+
+  @override
+  String get joinMosqueInviteRequired => 'رمز الدعوة مطلوب';
+
+  @override
+  String get joinMosqueSubmit => 'انضمام';
+
+  @override
+  String get joinMosquePreview => 'تحقق من الدعوة';
+
+  @override
+  String get joinMosqueSuccess => 'تم الانضمام بنجاح';
+
+  @override
+  String get editMemorizationTitle => 'تعديل الجلسة';
+
+  @override
+  String get editMemorizationSubmit => 'حفظ التغييرات';
+
+  @override
+  String get editMemorizationSuccess => 'تم تحديث الجلسة';
+
+  @override
+  String get editAttendanceTitle => 'تعديل الحضور';
+
+  @override
+  String get editAttendanceSubmit => 'حفظ التغييرات';
+
+  @override
+  String get editAttendanceSuccess => 'تم تحديث الحضور';
+
+  @override
+  String get editLink => 'تعديل';
+
+  @override
+  String get joinMosqueCta => 'انضم إلى مسجد';
+
+  @override
+  String get joinMosqueCtaHint =>
+      'لست منسوبًا إلى مسجد بعد. أدخل رمز دعوة للانضمام.';
+
+  @override
+  String get joinRoleStudent => 'طالب';
+
+  @override
+  String get joinRoleTeacher => 'معلم';
+
+  @override
+  String get joinRoleParent => 'ولي أمر';
+
+  @override
+  String get fieldMosqueId => 'معرّف المسجد';
+
+  @override
+  String get fieldTeacherId => 'المعلم';
+
+  @override
+  String get fieldTeacher => 'المعلم';
+
+  @override
+  String get fieldStudentId => 'معرّف الطالب';
+
+  @override
+  String get fieldCircleId => 'معرّف الحلقة';
+
+  @override
+  String get fieldEnrollmentId => 'التسجيل';
+
+  @override
+  String get fieldEnrollment => 'التسجيل';
+
+  @override
+  String get fieldSessionDate => 'تاريخ الجلسة (YYYY-MM-DD)';
+
+  @override
+  String get fieldSessionDateInvalid => 'استخدم YYYY-MM-DD';
+
+  @override
+  String get fieldSurahNumber => 'رقم السورة';
+
+  @override
+  String get fieldAyahFrom => 'من الآية';
+
+  @override
+  String get fieldAyahTo => 'إلى الآية';
+
+  @override
+  String get fieldGradeOptional => 'التقدير (اختياري)';
+
+  @override
+  String get fieldTajweedOptional => 'درجة التجويد (اختياري)';
+
+  @override
+  String get fieldTeacherNotesOptional => 'ملاحظات المعلم (اختياري)';
+
+  @override
+  String get fieldStatus => 'الحالة';
+
+  @override
+  String get fieldScheduledStartOptional => 'البدء المجدول (اختياري)';
+
+  @override
+  String get fieldActualCheckInOptional => 'وقت الحضور الفعلي (اختياري)';
+
+  @override
+  String get fieldMinutesLateOptional => 'دقائق التأخر (اختياري)';
+
+  @override
+  String get fieldAbsenceReasonOptional => 'سبب الغياب (اختياري)';
+
+  @override
+  String get createAttendanceSubtitle => 'حالة جلسة الحلقة لتسجيل طالب';
+
+  @override
+  String get fieldCircleName => 'اسم الحلقة';
+
+  @override
+  String get fieldCircleLevel => 'المستوى';
+
+  @override
+  String get fieldCircleType => 'النوع';
+
+  @override
+  String get fieldCircleStatusOptional => 'الحالة (اختياري)';
+
+  @override
+  String get fieldCapacityOptional => 'السعة (اختياري)';
+
+  @override
+  String get fieldStartTimeOptional => 'وقت البدء HH:mm (اختياري)';
+
+  @override
+  String get fieldEndTimeOptional => 'وقت الانتهاء HH:mm (اختياري)';
+
+  @override
+  String get fieldDaysOfWeekOptional => 'أيام الأسبوع (اختياري)';
+
+  @override
+  String get fieldRoomOrLinkOptional => 'القاعة أو الرابط (اختياري)';
+
+  @override
+  String get fieldLateThresholdOptional => 'حد التأخر بالدقائق (اختياري)';
+
+  @override
+  String get fieldMonthlyFeeOptional => 'الرسوم الشهرية (اختياري)';
+
+  @override
+  String get fieldNone => 'بدون';
+
+  @override
+  String get pickerHint => 'اختر';
+
+  @override
+  String get fieldChild => 'الابن';
+
+  @override
+  String get fieldMosque => 'المسجد';
+
+  @override
+  String get fieldStudent => 'الطالب';
+
+  @override
+  String get fieldCircle => 'الحلقة';
+
+  @override
+  String get fieldReceiver => 'المستلم';
+
+  @override
+  String get fieldMessage => 'الرسالة';
+
+  @override
+  String get fieldFullName => 'الاسم الكامل';
+
+  @override
+  String get fieldPhoneOptional => 'الهاتف (اختياري)';
+
+  @override
+  String get fieldRole => 'الدور';
+
+  @override
+  String get fieldSearch => 'بحث';
+
+  @override
+  String get fieldSearchUsers => 'بحث المستخدمين';
+
+  @override
+  String get fieldUser => 'المستخدم';
+
+  @override
+  String get fieldMosqueName => 'اسم المسجد';
+
+  @override
+  String get fieldCity => 'المدينة';
+
+  @override
+  String get fieldState => 'المنطقة';
+
+  @override
+  String get fieldAmount => 'المبلغ';
+
+  @override
+  String get fieldDueDate => 'تاريخ الاستحقاق (YYYY-MM-DD)';
+
+  @override
+  String get fieldAmountPaid => 'المبلغ المدفوع';
+
+  @override
+  String get fieldNotesOptional => 'ملاحظات (اختياري)';
+
+  @override
+  String get fieldTitle => 'العنوان';
+
+  @override
+  String get fieldDescriptionOptional => 'الوصف (اختياري)';
+
+  @override
+  String get fieldGoalTitle => 'عنوان الهدف';
+
+  @override
+  String get fieldNationalIdOptional => 'رقم الهوية (اختياري)';
+
+  @override
+  String get fieldSpecializationOptional => 'التخصص (اختياري)';
+
+  @override
+  String get fieldCurrentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get fieldNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get registerTitle => 'إنشاء حساب';
+
+  @override
+  String get registerSubmit => 'تسجيل';
+
+  @override
+  String get registerSuccess => 'تم إنشاء الحساب. سجّل الدخول للمتابعة.';
+
+  @override
+  String get registerCta => 'إنشاء حساب';
+
+  @override
+  String get onboardingTitle => 'الانضمام لمسجد';
+
+  @override
+  String get onboardingSuccess => 'تم حفظ الطلب';
+
+  @override
+  String get onboardingPending => 'طلب الانضمام بانتظار موافقة المسجد.';
+
+  @override
+  String get onboardingCancelRequest => 'إلغاء الطلب';
+
+  @override
+  String get onboardingCreateMosque => 'إنشاء مسجد';
+
+  @override
+  String get onboardingJoinExisting => 'الانضمام لمسجد قائم';
+
+  @override
+  String get onboardingSearchMosque => 'البحث عن مساجد';
+
+  @override
+  String get onboardingRequestJoin => 'طلب الانضمام';
+
+  @override
+  String get inviteCodesTitle => 'رموز الدعوة';
+
+  @override
+  String get approve => 'موافقة';
+
+  @override
+  String get reject => 'رفض';
+
+  @override
+  String get circleChatTitle => 'محادثة الحلقة';
+
+  @override
+  String get sendMessage => 'إرسال';
+
+  @override
+  String get markRead => 'تعليم كمقروء';
+
+  @override
+  String get createPaymentTitle => 'دفعة جديدة';
+
+  @override
+  String get editPaymentTitle => 'تعديل الدفعة';
+
+  @override
+  String get createEnrollmentTitle => 'تسجيل جديد';
+
+  @override
+  String get createEnrollmentSubmit => 'تسجيل الطالب';
+
+  @override
+  String get awardAchievementTitle => 'منح إنجاز';
+
+  @override
+  String get awardAchievementSubmit => 'منح';
+
+  @override
+  String get generateReportTitle => 'إنشاء تقرير';
+
+  @override
+  String get generateReportSubmit => 'إنشاء';
+
+  @override
+  String get goalsTitle => 'الأهداف';
+
+  @override
+  String get createGoal => 'إضافة هدف';
+
+  @override
+  String get markComplete => 'تعليم كمكتمل';
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get changePasswordSubmit => 'تحديث كلمة المرور';
+
+  @override
+  String get changePasswordSuccess => 'تم تحديث كلمة المرور';
+
+  @override
+  String get profileSaved => 'تم حفظ الملف';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get languageTitle => 'اللغة';
+
+  @override
+  String get circleRosterTitle => 'حضور الحلقة';
+
+  @override
+  String get createStudentTitle => 'إضافة طالب';
+
+  @override
+  String get createTeacherTitle => 'إضافة معلم';
+
+  @override
+  String get createParentLinkTitle => 'ربط ولي أمر';
+
+  @override
+  String get createMosqueAdminTitle => 'تعيين مدير مسجد';
+
+  @override
+  String get searchAction => 'بحث';
+
+  @override
+  String get editCircleTitle => 'تعديل الحلقة';
+
+  @override
+  String get deleteAction => 'حذف';
+
+  @override
+  String get showInviteCodes => 'عرض رموز الدعوة';
+
+  @override
+  String get rotateInviteCodes => 'تدوير رموز الدعوة';
+
+  @override
+  String get copyAction => 'نسخ';
+
+  @override
+  String get roleMosqueAdmin => 'مدير المسجد';
+
+  @override
+  String get roleSuperAdmin => 'المشرف العام';
+
+  @override
+  String get openCircleChat => 'فتح المحادثة';
+
+  @override
+  String get viewGoals => 'الأهداف';
+
+  @override
+  String get linkAnotherChild => 'ربط ابن آخر';
+
+  @override
+  String get recordOneAttendance => 'تسجيل حضور واحد';
+
+  @override
+  String get sendNotificationTitle => 'إرسال إشعار';
+
+  @override
+  String get notificationTitleLabel => 'عنوان الإشعار';
+
+  @override
+  String get notificationBodyLabel => 'نص الإشعار';
+
+  @override
+  String get fieldPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get fieldPaymentCycle => 'دورة الفوترة';
+
+  @override
+  String get editMosque => 'تعديل المسجد';
+
+  @override
+  String get mosqueSaved => 'تم حفظ المسجد';
+
+  @override
+  String get deleteConfirm => 'هل تريد حذف هذا السجل؟';
+
+  @override
+  String get auditReasonTitle => 'سبب التدقيق';
+
+  @override
+  String get auditReasonHint => 'اشرح تجاوز المشرف العام';
+
+  @override
+  String get auditReasonSubmit => 'متابعة';
+
+  @override
+  String get auditReasonRequired => 'أدخل سبب تدقيق لا يقل عن 8 أحرف.';
+
+  @override
+  String get inviteCodeAdmin => 'دعوة المشرف';
+
+  @override
+  String get inviteCodeTeacher => 'دعوة المعلم';
+
+  @override
+  String get inviteCodeStudent => 'دعوة الطالب';
+
+  @override
+  String get onboardingContinue => 'متابعة';
+
+  @override
+  String get createMosqueTitle => 'مسجد جديد';
+
+  @override
+  String get createMosqueSubmit => 'إنشاء مسجد';
+
+  @override
+  String get reactivateMosque => 'إعادة تفعيل المسجد';
+
+  @override
+  String get deactivateMosque => 'إيقاف المسجد';
+
+  @override
+  String get mosqueReactivated => 'تم إعادة تفعيل المسجد';
+
+  @override
+  String get fieldMedicalNotesOptional => 'ملاحظات طبية (اختياري)';
+
+  @override
+  String get fieldMemorizedJuzOptional => 'الأجزاء المحفوظة (اختياري)';
+
+  @override
+  String get fieldTimezoneOptional => 'المنطقة الزمنية (اختياري)';
+
+  @override
+  String get editStudentTitle => 'تعديل الطالب';
+
+  @override
+  String get editTeacherTitle => 'تعديل المعلم';
+
+  @override
+  String get editParentLinkTitle => 'تعديل ربط ولي الأمر';
+
+  @override
+  String get editMosqueAdminTitle => 'تعديل مشرف المسجد';
+
+  @override
+  String get fieldPermission => 'الصلاحية';
+
+  @override
+  String get fieldRelationship => 'صلة القرابة';
+
+  @override
+  String get fieldBioOptional => 'نبذة (اختياري)';
+
+  @override
+  String get fieldAvailable => 'متاح';
+
+  @override
+  String get fieldPrimary => 'أساسي';
+
+  @override
+  String get regenerateParentInvite => 'إعادة إنشاء دعوة ولي الأمر';
+
+  @override
+  String get parentInviteCode => 'رمز دعوة ولي الأمر';
+
+  @override
+  String get passwordMinLength => 'استخدم 8 أحرف على الأقل';
+
+  @override
+  String get fieldAudioUrlOptional => 'رابط الصوت (اختياري)';
+
+  @override
+  String get fieldExcuseDocumentUrlOptional => 'رابط مستند العذر (اختياري)';
+
+  @override
+  String get memorizationNumbersInvalid =>
+      'يجب أن تكون حقول السورة والآيات أرقاماً';
+
+  @override
+  String get fieldAbsenceReason => 'سبب الغياب';
+
+  @override
+  String get viewProgress => 'التقدم';
+
+  @override
+  String get viewAttendance => 'الحضور';
+
+  @override
+  String get viewAchievements => 'الإنجازات';
+
+  @override
+  String get takeCircleRoster => 'تسجيل الحضور';
+
+  @override
+  String get statusPresent => 'حاضر';
+
+  @override
+  String get statusLate => 'متأخر';
+
+  @override
+  String get statusAbsent => 'غائب';
+
+  @override
+  String get statusExcused => 'معذور';
+
+  @override
+  String get statusHoliday => 'إجازة';
+
+  @override
+  String get reasonSick => 'مرض';
+
+  @override
+  String get reasonFamily => 'عائلي';
+
+  @override
+  String get reasonTravel => 'سفر';
+
+  @override
+  String get reasonPersonal => 'شخصي';
+
+  @override
+  String get reasonOther => 'أخرى';
+
+  @override
+  String get fieldAllChildren => 'كل الأبناء';
+
+  @override
+  String get travelerName => 'مسافر';
+
+  @override
+  String get couldNotRegister => 'تعذر إنشاء الحساب';
+
+  @override
+  String get couldNotChangePassword => 'تعذر تغيير كلمة المرور';
+
+  @override
+  String get couldNotPreviewInvite => 'تعذر التحقق من الدعوة';
+
+  @override
+  String get couldNotJoin => 'تعذر الانضمام';
+
+  @override
+  String get couldNotCreateCircle => 'تعذر إنشاء الحلقة';
+
+  @override
+  String get couldNotCreateMemorization => 'تعذر تسجيل جلسة الحفظ';
+
+  @override
+  String get couldNotUpdate => 'تعذر التحديث';
+
+  @override
+  String get couldNotRecordAttendance => 'تعذر تسجيل الحضور';
+
+  @override
+  String get couldNotSubmitExcuse => 'تعذر إرسال العذر';
+
+  @override
+  String get statusActive => 'نشط';
+
+  @override
+  String get statusPending => 'قيد الانتظار';
+
+  @override
+  String get statusRejected => 'مرفوض';
+
+  @override
+  String get statusCompleted => 'مكتمل';
+
+  @override
+  String get statusInProgress => 'قيد التنفيذ';
+
+  @override
+  String get statusPlanning => 'تخطيط';
+
+  @override
+  String get statusPaused => 'متوقف';
+
+  @override
+  String get statusEnded => 'منتهية';
+
+  @override
+  String get statusArchived => 'مؤرشف';
+
+  @override
+  String get statusCancelled => 'ملغى';
+
+  @override
+  String get statusPaid => 'مدفوع';
+
+  @override
+  String get statusPartial => 'جزئي';
+
+  @override
+  String get statusOverdue => 'متأخر';
+
+  @override
+  String get statusWaived => 'معفى';
+
+  @override
+  String get statusRefunded => 'مسترد';
+
+  @override
+  String get statusSent => 'مرسل';
+
+  @override
+  String get levelBeginner => 'مبتدئ';
+
+  @override
+  String get levelIntermediate => 'متوسط';
+
+  @override
+  String get levelAdvanced => 'متقدم';
+
+  @override
+  String get levelMemorization => 'حفظ';
+
+  @override
+  String get levelIjazah => 'إجازة';
+
+  @override
+  String get typeInPerson => 'حضوري';
+
+  @override
+  String get typeOnline => 'عن بعد';
+
+  @override
+  String get typeHybrid => 'هجين';
+
+  @override
+  String get gradeExcellent => 'ممتاز';
+
+  @override
+  String get gradeVeryGood => 'جيد جداً';
+
+  @override
+  String get gradeGood => 'جيد';
+
+  @override
+  String get gradeAcceptable => 'مقبول';
+
+  @override
+  String get gradeFair => 'متوسط';
+
+  @override
+  String get gradePoor => 'ضعيف';
+
+  @override
+  String get methodCash => 'نقداً';
+
+  @override
+  String get methodBankTransfer => 'تحويل بنكي';
+
+  @override
+  String get methodCard => 'بطاقة';
+
+  @override
+  String get methodOnline => 'دفع إلكتروني';
+
+  @override
+  String get methodOther => 'طريقة دفع أخرى';
+
+  @override
+  String get cycleMonthly => 'شهري';
+
+  @override
+  String get cycleQuarterly => 'ربع سنوي';
+
+  @override
+  String get cycleSemester => 'فصلي';
+
+  @override
+  String get cycleAnnual => 'سنوي';
+
+  @override
+  String get cycleOneTime => 'مرة واحدة';
+
+  @override
+  String get permissionFullAccess => 'صلاحية كاملة';
+
+  @override
+  String get permissionManageTeachers => 'إدارة المعلمين';
+
+  @override
+  String get permissionManageStudents => 'إدارة الطلاب';
+
+  @override
+  String get permissionManageCircles => 'إدارة الحلقات';
+
+  @override
+  String get permissionManagePayments => 'إدارة المدفوعات';
+
+  @override
+  String get permissionViewReports => 'عرض التقارير';
+
+  @override
+  String get reportAttendanceSummary => 'ملخص الحضور';
+
+  @override
+  String get reportFinancial => 'مالي';
+
+  @override
+  String get reportStudentProgress => 'تقدم الطالب';
+
+  @override
+  String get reportTeacherPerformance => 'أداء المعلم';
+
+  @override
+  String get reportEnrollment => 'التسجيل';
+
+  @override
+  String get achievementAttendance => 'الحضور';
+
+  @override
+  String get achievementMemorization => 'إنجاز حفظ';
+
+  @override
+  String get achievementRecitation => 'التلاوة';
+
+  @override
+  String get achievementCompetition => 'المسابقة';
+
+  @override
+  String get achievementMilestone => 'إنجاز مرحلي';
+
+  @override
+  String get channelInApp => 'داخل التطبيق';
+
+  @override
+  String get channelEmail => 'البريد';
+
+  @override
+  String get channelSms => 'رسالة نصية';
+
+  @override
+  String get channelPush => 'إشعار';
+
+  @override
+  String get fieldFilters => 'عوامل التصفية';
+
+  @override
+  String get fieldFiltersHint => 'عوامل تصفية JSON اختيارية';
+
+  @override
+  String get fieldTargetSurah => 'السورة المستهدفة (اختياري)';
+
+  @override
+  String get fieldTargetJuz => 'الجزء المستهدف (اختياري)';
+
+  @override
+  String get invalidDate => 'أدخل التاريخ بصيغة YYYY-MM-DD';
+
+  @override
+  String get confirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get fieldGenderOptional => 'الجنس (اختياري)';
+
+  @override
+  String get genderMale => 'ذكر';
+
+  @override
+  String get genderFemale => 'أنثى';
+
+  @override
+  String get fieldDateOfBirthOptional => 'تاريخ الميلاد (اختياري)';
+
+  @override
+  String get couldNotMarkRead => 'تعذر التعليم كمقروء';
+
+  @override
+  String onboardingPendingMosque(String mosque) {
+    return 'بانتظار موافقة $mosque';
+  }
+
+  @override
+  String juzTitle(String number) {
+    return 'الجزء $number';
+  }
+
+  @override
+  String get fieldCountry => 'الدولة';
+
+  @override
+  String get onboardingInvitePrefill => 'رمز الدعوة من الرابط';
+
+  @override
+  String get adminStatStudents => 'الطلاب';
+
+  @override
+  String get adminStatCircles => 'الحلقات';
+
+  @override
+  String get adminStatPendingEnrollments => 'تسجيلات قيد الانتظار';
+
+  @override
+  String get adminStatOverduePayments => 'مدفوعات متأخرة';
+
+  @override
+  String surahTitle(String number) {
+    return 'سورة $number';
+  }
+}
