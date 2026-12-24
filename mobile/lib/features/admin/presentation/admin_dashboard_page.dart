@@ -8,6 +8,7 @@ import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/network/mosque_scope.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/invite_codes_card.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -194,7 +195,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
       ],
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : _error != null
               ? Center(child: Text(_error!))
               : ListView(

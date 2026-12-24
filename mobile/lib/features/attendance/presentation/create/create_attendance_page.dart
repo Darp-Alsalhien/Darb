@@ -7,6 +7,7 @@ import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/network/audit_reason.dart';
 import '../../../../core/network/mutation_client.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../core/ui/entity_picker_field.dart';
 import '../../../../core/ui/form_guards.dart';
 import '../../../../core/ui/lookup_scope.dart';
@@ -355,9 +356,9 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
                                   ? SizedBox(
                                       height: 22,
                                       width: 22,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: tokens.ink,
+                                      child: NuqtaLoader(
+                                        size: 8,
+                                        color: tokens.onLantern,
                                       ),
                                     )
                                   : Text(l10n.createAttendanceSubmit),

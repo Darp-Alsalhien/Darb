@@ -5,6 +5,7 @@ import '../../../../app/di.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/network/mutation_client.dart';
 import '../../../../core/l10n/enum_labels.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../core/ui/form_guards.dart';
 import '../../../../core/ui/lantern_form.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -159,7 +160,7 @@ class _EditCirclePageState extends State<EditCirclePage> {
     return LanternPage(
       title: l10n.editCircleTitle,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [

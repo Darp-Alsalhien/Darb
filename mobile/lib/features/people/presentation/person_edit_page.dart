@@ -6,6 +6,7 @@ import '../../../core/error/failure.dart';
 import '../../../core/network/audit_reason.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import 'person_form_page.dart';
@@ -145,7 +146,7 @@ class _PersonEditPageState extends State<PersonEditPage> {
     return LanternPage(
       title: title,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : Form(
               key: _formKey,
               child: ListView(

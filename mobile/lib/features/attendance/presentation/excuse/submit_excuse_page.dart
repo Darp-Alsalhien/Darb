@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/di.dart';
 import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/network/mutation_client.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/lantern_sky_background.dart';
 import '../../domain/entities/attendance_create_input.dart';
@@ -190,9 +191,9 @@ class _SubmitExcuseViewState extends State<_SubmitExcuseView> {
                                   ? SizedBox(
                                       height: 22,
                                       width: 22,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: tokens.ink,
+                                      child: NuqtaLoader(
+                                        size: 8,
+                                        color: tokens.onLantern,
                                       ),
                                     )
                                   : Text(l10n.submitExcuseSubmit),

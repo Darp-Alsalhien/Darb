@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/di.dart';
 import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/l10n/enum_labels.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../core/ui/entity_picker_field.dart';
 import '../../../../core/ui/lookup_scope.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -331,9 +332,9 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
                         ? SizedBox(
                             height: 22,
                             width: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: tokens.ink,
+                            child: NuqtaLoader(
+                              size: 8,
+                              color: tokens.onLantern,
                             ),
                           )
                         : Text(

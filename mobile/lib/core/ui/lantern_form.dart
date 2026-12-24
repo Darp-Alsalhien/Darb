@@ -2,13 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_theme_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import 'darb_chrome.dart';
+import 'darb_mark.dart';
 
+/// Page scaffold with the Sanctuary sky, optional actions, FAB and bottom bar.
+///
+/// Usage: `LanternPage(title: l10n.navHome, child: body, bottomBar: submit)`
 class LanternPage extends StatelessWidget {
   const LanternPage({
     required this.title,
     required this.child,
     this.actions,
     this.fab,
+    this.bottomBar,
     super.key,
   });
 
@@ -16,6 +22,7 @@ class LanternPage extends StatelessWidget {
   final Widget child;
   final List<Widget>? actions;
   final Widget? fab;
+  final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +31,20 @@ class LanternPage extends StatelessWidget {
       backgroundColor: tokens.sky,
       appBar: AppBar(
         title: Text(title),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
         actions: actions,
       ),
       floatingActionButton: fab,
+      bottomNavigationBar:
+          bottomBar == null ? null : DarbBottomBar(child: bottomBar!),
       body: child,
     );
   }
 }
 
-class LanternField extends StatelessWidget {
+/// Standard labelled text field used across forms.
+///
+/// Usage: `LanternField(controller: email, label: l10n.emailLabel)`
+class LanternField extends StatefulWidget {
   const LanternField({
     required this.controller,
     required this.label,
@@ -44,6 +54,11 @@ class LanternField extends StatelessWidget {
     this.maxLines = 1,
     this.minLength,
     this.validator,
+    this.autofillHints,
+    this.textInputAction,
+    this.prefixIcon,
+    this.hint,
+    this.helper,
     super.key,
   });
 
@@ -55,35 +70,72 @@ class LanternField extends StatelessWidget {
   final int maxLines;
   final int? minLength;
   final String? Function(String?)? validator;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final Widget? prefixIcon;
+  final String? hint;
+  final String? helper;
+
+  @override
+  State<LanternField> createState() => _LanternFieldState();
+}
+
+class _LanternFieldState extends State<LanternField> {
+  late bool _obscured = widget.obscure;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    final keyboard = widget.keyboardType ??
+        (widget.obscure
+            ? TextInputType.visiblePassword
+            : (widget.maxLines > 1
+                ? TextInputType.multiline
+                : TextInputType.text));
     return TextFormField(
-      controller: controller,
-      obscureText: obscure,
-      keyboardType: keyboardType,
-      maxLines: maxLines,
+      controller: widget.controller,
+      obscureText: widget.obscure && _obscured,
+      keyboardType: keyboard,
+      maxLines: widget.obscure ? 1 : widget.maxLines,
+      textInputAction: widget.textInputAction,
+      autofillHints: widget.autofillHints,
       style: TextStyle(color: tokens.ink),
       decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: tokens.fieldFill,
+        labelText: widget.label,
+        hintText: widget.hint,
+        helperText: widget.helper,
+        prefixIcon: widget.prefixIcon,
+        suffixIcon: widget.obscure
+            ? IconButton(
+                tooltip: _obscured ? l10n.showPassword : l10n.hidePassword,
+                onPressed: () => setState(() => _obscured = !_obscured),
+                icon: Icon(
+                  _obscured
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                ),
+              )
+            : null,
       ),
       validator: (value) {
         final l10n = AppLocalizations.of(context);
-        if (requiredField && (value == null || value.trim().isEmpty)) {
+        if (widget.requiredField && (value == null || value.trim().isEmpty)) {
           return l10n.fieldRequired;
         }
-        if (minLength != null && (value ?? '').trim().length < minLength!) {
+        if (widget.minLength != null &&
+            (value ?? '').trim().length < widget.minLength!) {
           return l10n.passwordMinLength;
         }
-        return validator?.call(value);
+        return widget.validator?.call(value);
       },
     );
   }
 }
 
+/// Primary submit control. Uses onLantern text and a nuqta loader when busy.
+///
+/// Usage: `LanternSubmitButton(label: l10n.loginButton, onPressed: submit)`
 class LanternSubmitButton extends StatelessWidget {
   const LanternSubmitButton({
     required this.label,
@@ -99,20 +151,19 @@ class LanternSubmitButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
+    final l10n = AppLocalizations.of(context);
     return FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: tokens.lantern,
-        foregroundColor: tokens.ink,
+        foregroundColor: tokens.onLantern,
+        minimumSize: const Size.fromHeight(52),
       ),
       onPressed: busy ? null : onPressed,
       child: busy
-          ? SizedBox(
-              height: 22,
-              width: 22,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: tokens.ink,
-              ),
+          ? NuqtaLoader(
+              size: 8,
+              color: tokens.onLantern,
+              semanticsLabel: l10n.loadingLabel,
             )
           : Text(label),
     );

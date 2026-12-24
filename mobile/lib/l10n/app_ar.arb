@@ -89,7 +89,7 @@
   "fieldCircleId": "معرّف الحلقة",
   "fieldEnrollmentId": "التسجيل",
   "fieldEnrollment": "التسجيل",
-  "fieldSessionDate": "تاريخ الجلسة (YYYY-MM-DD)",
+  "fieldSessionDate": "تاريخ الجلسة",
   "fieldSessionDateInvalid": "استخدم YYYY-MM-DD",
   "fieldSurahNumber": "رقم السورة",
   "fieldAyahFrom": "من الآية",
@@ -108,8 +108,8 @@
   "fieldCircleType": "النوع",
   "fieldCircleStatusOptional": "الحالة (اختياري)",
   "fieldCapacityOptional": "السعة (اختياري)",
-  "fieldStartTimeOptional": "وقت البدء HH:mm (اختياري)",
-  "fieldEndTimeOptional": "وقت الانتهاء HH:mm (اختياري)",
+  "fieldStartTimeOptional": "وقت البدء (اختياري)",
+  "fieldEndTimeOptional": "وقت الانتهاء (اختياري)",
   "fieldDaysOfWeekOptional": "أيام الأسبوع (اختياري)",
   "fieldRoomOrLinkOptional": "القاعة أو الرابط (اختياري)",
   "fieldLateThresholdOptional": "حد التأخر بالدقائق (اختياري)",
@@ -132,7 +132,7 @@
   "fieldCity": "المدينة",
   "fieldState": "المنطقة",
   "fieldAmount": "المبلغ",
-  "fieldDueDate": "تاريخ الاستحقاق (YYYY-MM-DD)",
+  "fieldDueDate": "تاريخ الاستحقاق",
   "fieldAmountPaid": "المبلغ المدفوع",
   "fieldNotesOptional": "ملاحظات (اختياري)",
   "fieldTitle": "العنوان",
@@ -358,6 +358,56 @@
     "placeholders": {
       "number": {
         "type": "String"
+      }
+    }
+  },
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "registerSubtitle": "ابدأ طريقك مع درب",
+  "haveAccountCta": "لديك حساب؟ سجّل الدخول",
+  "clearAction": "مسح",
+  "chooseDate": "اختر تاريخًا",
+  "chooseTime": "اختر وقتًا",
+  "noResults": "لا توجد نتائج",
+  "loadingLabel": "جارٍ التحميل",
+  "codeCopied": "تم نسخ الرمز",
+  "sectionDetails": "التفاصيل",
+  "sectionSchedule": "الجدول",
+  "sectionOptional": "تفاصيل اختيارية",
+  "sectionActions": "الإجراءات",
+  "moreGroupLearning": "التعلّم",
+  "moreGroupPeople": "الأشخاص",
+  "moreGroupManagement": "الإدارة",
+  "moreGroupAccount": "الحساب",
+  "homeAllAreas": "كل الأقسام الأخرى",
+  "chatEmpty": "لا رسائل بعد",
+  "chatEmptyHint": "اكتب أول ملاحظة لهذه الحلقة.",
+  "chatComposerHint": "اكتب رسالة",
+  "chatYou": "أنت",
+  "goalsEmpty": "لا أهداف بعد",
+  "goalsEmptyHint": "ستظهر هنا الأهداف التي تضعها لهذا الطالب.",
+  "adminOverview": "نظرة عامة",
+  "adminJoinRequests": "طلبات الانضمام",
+  "adminNeedsAttention": "يحتاج إلى متابعة",
+  "rosterPresentCount": "{present} من {total} حاضرون",
+  "@rosterPresentCount": {
+    "placeholders": {
+      "present": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "{current} من {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
     }
   }

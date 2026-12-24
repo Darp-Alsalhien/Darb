@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -246,9 +247,9 @@ class _JoinViewState extends State<_JoinView> {
                                 ? SizedBox(
                                     height: 18,
                                     width: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: tokens.ink,
+                                    child: NuqtaLoader(
+                                      size: 8,
+                                      color: tokens.onLantern,
                                     ),
                                   )
                                 : Text(l10n.joinMosquePreview),
@@ -325,9 +326,9 @@ class _JoinViewState extends State<_JoinView> {
                                 ? SizedBox(
                                     height: 22,
                                     width: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: tokens.ink,
+                                    child: NuqtaLoader(
+                                      size: 8,
+                                      color: tokens.onLantern,
                                     ),
                                   )
                                 : Text(l10n.joinMosqueSubmit),

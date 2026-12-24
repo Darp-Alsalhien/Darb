@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_theme_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import 'darb_card.dart';
+import 'darb_metrics.dart';
 
 /// Human-readable mosque invite codes extracted from API maps.
 final class InviteCodeBundle {
@@ -49,6 +51,9 @@ final class InviteCodeBundle {
   }
 }
 
+/// Invite codes, each readable and individually copyable.
+///
+/// Usage: `InviteCodesCard(codes: mosque.inviteCodes)`
 class InviteCodesCard extends StatelessWidget {
   const InviteCodesCard({required this.codes, super.key});
 
@@ -57,35 +62,79 @@ class InviteCodesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = AppThemeTokens.of(context);
     final bundle = InviteCodeBundle.fromMap(codes);
     if (bundle.isEmpty) return const SizedBox.shrink();
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: BorderRadius.circular(tokens.radius),
-        border: Border.all(color: tokens.surfaceBorder),
-      ),
+    return DarbCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.inviteCodesTitle,
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
+          Text(
+            l10n.inviteCodesTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: DarbSpace.sm),
           if (bundle.admin != null)
-            Text('${l10n.inviteCodeAdmin}: ${bundle.admin}'),
+            _CodeRow(label: l10n.inviteCodeAdmin, code: bundle.admin!),
           if (bundle.teacher != null)
-            Text('${l10n.inviteCodeTeacher}: ${bundle.teacher}'),
+            _CodeRow(label: l10n.inviteCodeTeacher, code: bundle.teacher!),
           if (bundle.student != null)
-            Text('${l10n.inviteCodeStudent}: ${bundle.student}'),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: () =>
-                  Clipboard.setData(ClipboardData(text: bundle.copyText)),
-              child: Text(l10n.copyAction),
+            _CodeRow(label: l10n.inviteCodeStudent, code: bundle.student!),
+        ],
+      ),
+    );
+  }
+}
+
+class _CodeRow extends StatelessWidget {
+  const _CodeRow({required this.label, required this.code});
+
+  final String label;
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: DarbSpace.xs),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: tokens.muted),
+                ),
+                const SizedBox(height: 2),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    code,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontFamily: 'monospace',
+                          letterSpacing: 0.6,
+                          color: tokens.ink,
+                        ),
+                  ),
+                ),
+              ],
             ),
+          ),
+          IconButton(
+            tooltip: l10n.copyAction,
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: code));
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.codeCopied)),
+              );
+            },
+            icon: const Icon(Icons.copy_outlined),
           ),
         ],
       ),
