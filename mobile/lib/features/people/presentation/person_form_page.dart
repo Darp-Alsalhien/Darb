@@ -233,22 +233,18 @@ class _PersonFormPageState extends State<PersonFormPage> {
           if (widget.kind == PersonFormKind.mosqueAdmin) ...[
             const SizedBox(height: DarbSpace.lg),
             DarbSectionHeader(title: l10n.fieldPermission),
-            DropdownButtonFormField<String>(
-              initialValue: _permission,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: l10n.fieldPermission),
-              items: _permissions
-                  .map(
-                    (s) => DropdownMenuItem(
-                      value: s,
-                      child: Text(
-                        enumLabel(l10n, s),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (v) => setState(() => _permission = v ?? _permission),
+            EntityPickerField(
+              label: l10n.fieldPermission,
+              options: [
+                for (final permission in _permissions)
+                  LookupOption(
+                    id: permission,
+                    label: enumLabel(l10n, permission),
+                  ),
+              ],
+              value: _permission,
+              onChanged: (o) =>
+                  setState(() => _permission = o?.id ?? _permission),
             ),
           ],
         ],

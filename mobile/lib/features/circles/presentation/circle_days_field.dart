@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -91,19 +93,61 @@ class _CircleDaysFieldState extends State<CircleDaysField> {
               ),
         ),
         const SizedBox(height: DarbSpace.xs),
-        Wrap(
-          spacing: DarbSpace.xs,
-          runSpacing: DarbSpace.xs,
-          children: [
-            for (final code in codes)
-              _DayToggle(
-                code: code,
-                selected: parsed.contains(code),
-                shortLabel: _shortDay(l10n, code),
-                fullLabel: _fullDay(locale, code),
-                onTap: () => _toggle(code),
-              ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final maxWidth = constraints.maxWidth;
+            final size = math.min(48.0, (maxWidth - 6 * 4) / 7);
+            final oneRow = size >= 44;
+            final circleSize = oneRow ? size : 48.0;
+            final toggles = [
+              for (final code in codes)
+                _DayToggle(
+                  code: code,
+                  size: circleSize,
+                  selected: parsed.contains(code),
+                  shortLabel: _shortDay(l10n, code),
+                  fullLabel: _fullDay(locale, code),
+                  onTap: () => _toggle(code),
+                ),
+            ];
+            if (oneRow) {
+              final rowWidth = math.min(maxWidth, 7 * size + 6 * 12);
+              return Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SizedBox(
+                  width: rowWidth,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: toggles,
+                  ),
+                ),
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < 4; i++) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      toggles[i],
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 4; i < 7; i++) ...[
+                      if (i > 4) const SizedBox(width: 8),
+                      toggles[i],
+                    ],
+                  ],
+                ),
+              ],
+            );
+          },
         ),
       ],
     );
@@ -113,6 +157,7 @@ class _CircleDaysFieldState extends State<CircleDaysField> {
 class _DayToggle extends StatelessWidget {
   const _DayToggle({
     required this.code,
+    required this.size,
     required this.selected,
     required this.shortLabel,
     required this.fullLabel,
@@ -120,6 +165,7 @@ class _DayToggle extends StatelessWidget {
   });
 
   final String code;
+  final double size;
   final bool selected;
   final String shortLabel;
   final String fullLabel;
@@ -148,8 +194,8 @@ class _DayToggle extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: SizedBox(
-            width: 48,
-            height: 48,
+            width: size,
+            height: size,
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -168,7 +214,7 @@ class _DayToggle extends StatelessWidget {
                 if (selected)
                   PositionedDirectional(
                     top: 4,
-                    child: Nuqta(size: 5, color: tokens.gold),
+                    child: Nuqta(size: 5, color: tokens.onLantern),
                   ),
               ],
             ),
