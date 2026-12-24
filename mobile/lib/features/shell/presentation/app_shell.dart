@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -155,9 +157,36 @@ class _DarbTabBar extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth / tabs.length;
-              final rtl = Directionality.of(context) == TextDirection.rtl;
-              final visualIndex =
-                  rtl ? tabs.length - 1 - selectedIndex : selectedIndex;
+              final textTheme = Theme.of(context).textTheme;
+              final labelStyle = textTheme.labelSmall ?? const TextStyle();
+              final baseSize = MediaQuery.textScalerOf(context)
+                  .scale(labelStyle.fontSize ?? 12);
+              final direction = Directionality.of(context);
+              var widest = 0.0;
+              for (final tab in tabs) {
+                final painter = TextPainter(
+                  text: TextSpan(
+                    text: tab.label,
+                    style: labelStyle.copyWith(
+                      fontSize: baseSize,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  maxLines: 1,
+                  textDirection: direction,
+                  textScaler: TextScaler.noScaling,
+                )..layout();
+                if (painter.width > widest) widest = painter.width;
+                painter.dispose();
+              }
+              final available = width - 6;
+              final labelFontSize = widest <= available || widest == 0
+                  ? baseSize
+                  : math.max(9.0, baseSize * available / widest);
+              final rtl = direction == TextDirection.rtl;
+              final visualIndex = rtl
+                  ? tabs.length - 1 - selectedIndex
+                  : selectedIndex;
               const nuqtaWidth = 8.0;
               return Stack(
                 children: [
@@ -178,6 +207,7 @@ class _DarbTabBar extends StatelessWidget {
                             spec: tabs[i],
                             selected: i == selectedIndex,
                             onTap: () => onSelect(i),
+                            fontSize: labelFontSize,
                           ),
                         ),
                     ],
@@ -197,11 +227,13 @@ class _TabButton extends StatelessWidget {
     required this.spec,
     required this.selected,
     required this.onTap,
+    required this.fontSize,
   });
 
   final _TabSpec spec;
   final bool selected;
   final VoidCallback onTap;
+  final double fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -230,18 +262,18 @@ class _TabButton extends StatelessWidget {
                 const SizedBox(height: 2),
                 SizedBox(
                   width: double.infinity,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      spec.label,
-                      maxLines: 1,
-                      softWrap: false,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: color,
-                            height: 1.2,
-                            fontWeight:
-                                selected ? FontWeight.w600 : FontWeight.w500,
-                          ),
+                  child: Text(
+                    spec.label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    textScaler: TextScaler.noScaling,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: color,
+                      height: 1.2,
+                      fontSize: fontSize,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                     ),
                   ),
                 ),
