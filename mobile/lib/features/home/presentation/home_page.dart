@@ -375,10 +375,10 @@ class _HomeHero extends StatelessWidget {
     final tokens = AppThemeTokens.of(context);
     final l10n = AppLocalizations.of(context);
     final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-    // Hero path sits in the top ~20% of the card and enters at the greeting
-    // edge. Reserve a full band, including at textScale 1.3, so the gold
-    // stroke never crosses the words.
-    final pathBand = 72.0 * scale.clamp(1.0, 1.3);
+    // The hero path enters near 20% of the card height and climbs to its
+    // crest above the greeting. Reserve a compact band at the text scale so
+    // the gold stroke never crosses the greeting text.
+    final pathBand = 44.0 * scale.clamp(1.0, 1.3);
     final showMosque = mosqueName != null && mosqueName!.isNotEmpty;
     final showRole = roleLabel != null && roleLabel!.isNotEmpty;
     final showHint = !compact;
@@ -517,27 +517,63 @@ class _PrimaryDestinations extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!featuredFirst) {
-      return LayoutBuilder(
-        builder: (context, constraints) {
-          final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
-          final stack = constraints.maxWidth < 340 || scale > 1.15;
-          if (stack || items.length == 1) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < items.length; i++) ...[
-                  if (i > 0) const SizedBox(height: DarbSpace.sm),
-                  _PrimaryTile(
-                    item: items[i],
-                    label: labelOf(items[i]),
-                    featured: false,
-                  ),
-                ],
+      return _PrimaryTileFlow(items: items, labelOf: labelOf);
+    }
+
+    final first = items.first;
+    final rest = items.skip(1).toList(growable: false);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _PrimaryTile(
+          item: first,
+          label: labelOf(first),
+          featured: true,
+          chevron: true,
+        ),
+        if (rest.isNotEmpty) ...[
+          const SizedBox(height: DarbSpace.sm),
+          _PrimaryTileFlow(items: rest, labelOf: labelOf),
+        ],
+      ],
+    );
+  }
+}
+
+class _PrimaryTileFlow extends StatelessWidget {
+  const _PrimaryTileFlow({required this.items, required this.labelOf});
+
+  final List<NavDestination> items;
+  final String Function(NavDestination item) labelOf;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
+        final stack =
+            constraints.maxWidth < 340 ||
+            scale > 1.15 ||
+            !_wordsFit(context, constraints.maxWidth, items, labelOf);
+        if (stack || items.length == 1) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0) const SizedBox(height: DarbSpace.sm),
+                _PrimaryTile(
+                  item: items[i],
+                  label: labelOf(items[i]),
+                  featured: false,
+                  chevron: true,
+                ),
               ],
-            );
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            ],
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = 0; i < items.length; i++) ...[
                 if (i > 0) const SizedBox(width: DarbSpace.sm),
@@ -546,62 +582,48 @@ class _PrimaryDestinations extends StatelessWidget {
                     item: items[i],
                     label: labelOf(items[i]),
                     featured: false,
+                    chevron: false,
                   ),
                 ),
               ],
             ],
-          );
-        },
-      );
-    }
-
-    final first = items.first;
-    final rest = items.skip(1).toList(growable: false);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _PrimaryTile(item: first, label: labelOf(first), featured: true),
-        if (rest.isNotEmpty) ...[
-          const SizedBox(height: DarbSpace.sm),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
-              final stack = constraints.maxWidth < 340 || scale > 1.15;
-              if (stack || rest.length == 1) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < rest.length; i++) ...[
-                      if (i > 0) const SizedBox(height: DarbSpace.sm),
-                      _PrimaryTile(
-                        item: rest[i],
-                        label: labelOf(rest[i]),
-                        featured: false,
-                      ),
-                    ],
-                  ],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < rest.length; i++) ...[
-                    if (i > 0) const SizedBox(width: DarbSpace.sm),
-                    Expanded(
-                      child: _PrimaryTile(
-                        item: rest[i],
-                        label: labelOf(rest[i]),
-                        featured: false,
-                      ),
-                    ),
-                  ],
-                ],
-              );
-            },
           ),
-        ],
-      ],
+        );
+      },
     );
+  }
+
+  bool _wordsFit(
+    BuildContext context,
+    double maxWidth,
+    List<NavDestination> items,
+    String Function(NavDestination item) labelOf,
+  ) {
+    final count = items.length;
+    final room =
+        (maxWidth - DarbSpace.sm * (count - 1)) / count -
+        2 * DarbSpace.md -
+        36 -
+        DarbSpace.sm;
+    if (room <= 0) return false;
+    final style = Theme.of(context).textTheme.titleSmall;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    for (final item in items) {
+      for (final word in labelOf(item).split(RegExp(r'\s+'))) {
+        if (word.isEmpty) continue;
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: style),
+          maxLines: 1,
+          textDirection: direction,
+          textScaler: textScaler,
+        )..layout();
+        final width = painter.width;
+        painter.dispose();
+        if (width > room) return false;
+      }
+    }
+    return true;
   }
 }
 
@@ -610,11 +632,13 @@ class _PrimaryTile extends StatelessWidget {
     required this.item,
     required this.label,
     required this.featured,
+    required this.chevron,
   });
 
   final NavDestination item;
   final String label;
   final bool featured;
+  final bool chevron;
 
   @override
   Widget build(BuildContext context) {
@@ -638,7 +662,7 @@ class _PrimaryTile extends StatelessWidget {
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                 ),
-                Icon(Icons.chevron_right, color: tokens.muted),
+                if (chevron) Icon(Icons.chevron_right, color: tokens.muted),
               ],
             )
           : Row(
@@ -651,7 +675,8 @@ class _PrimaryTile extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
-                Icon(Icons.chevron_right, color: tokens.muted, size: 20),
+                if (chevron)
+                  Icon(Icons.chevron_right, color: tokens.muted, size: 20),
               ],
             ),
     );
