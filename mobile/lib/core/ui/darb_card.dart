@@ -18,6 +18,7 @@ class DarbCard extends StatelessWidget {
     this.onTap,
     this.padding,
     this.tone = DarbCardTone.surface,
+    this.heroPathBand,
     super.key,
   });
 
@@ -25,6 +26,9 @@ class DarbCard extends StatelessWidget {
   final VoidCallback? onTap;
   final EdgeInsetsGeometry? padding;
   final DarbCardTone tone;
+
+  /// Distance from the card top reserved for the hero path drawing.
+  final double? heroPathBand;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +50,7 @@ class DarbCard extends StatelessWidget {
                 painter: _HeroPathPainter(
                   gold: tokens.heroGold,
                   rtl: rtl,
+                  bandHeight: heroPathBand,
                 ),
               ),
             ),
@@ -114,10 +119,11 @@ class DarbCard extends StatelessWidget {
 }
 
 class _HeroPathPainter extends CustomPainter {
-  _HeroPathPainter({required this.gold, required this.rtl});
+  _HeroPathPainter({required this.gold, required this.rtl, this.bandHeight});
 
   final Color gold;
   final bool rtl;
+  final double? bandHeight;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -126,9 +132,16 @@ class _HeroPathPainter extends CustomPainter {
     double x(double t) => rtl ? size.width * (1 - t) : size.width * t;
 
     // Shallow path across the upper trailing band so body text stays clear.
-    final enterY = size.height * 0.20;
-    final leaveY = size.height * 0.16;
-    final crestY = math.max(10.0, size.height * 0.08);
+    final band = bandHeight;
+    final enterY = band == null
+        ? size.height * 0.20
+        : math.min(size.height * 0.20, band * 0.72);
+    final leaveY = band == null
+        ? size.height * 0.16
+        : math.min(size.height * 0.16, band * 0.60);
+    final crestY = band == null
+        ? math.max(10.0, size.height * 0.08)
+        : math.max(10.0, math.min(size.height * 0.08, band * 0.32));
     final crestT = 0.74;
 
     final path = Path()
@@ -172,5 +185,7 @@ class _HeroPathPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _HeroPathPainter oldDelegate) =>
-      oldDelegate.gold != gold || oldDelegate.rtl != rtl;
+      oldDelegate.gold != gold ||
+      oldDelegate.rtl != rtl ||
+      oldDelegate.bandHeight != bandHeight;
 }

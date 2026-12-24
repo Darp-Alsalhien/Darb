@@ -379,15 +379,17 @@ class _HomeHero extends StatelessWidget {
     // crest above the greeting. Reserve a compact band at the text scale so
     // the gold stroke never crosses the greeting text.
     final pathBand = 44.0 * scale.clamp(1.0, 1.3);
+    final topPadding = compact ? DarbSpace.sm : DarbSpace.md;
     final showMosque = mosqueName != null && mosqueName!.isNotEmpty;
     final showRole = roleLabel != null && roleLabel!.isNotEmpty;
     final showHint = !compact;
 
     return DarbCard(
       tone: DarbCardTone.hero,
+      heroPathBand: topPadding + pathBand,
       padding: EdgeInsetsDirectional.fromSTEB(
         DarbSpace.lg,
-        compact ? DarbSpace.sm : DarbSpace.md,
+        topPadding,
         DarbSpace.lg,
         compact ? DarbSpace.sm : DarbSpace.md,
       ),
@@ -420,8 +422,6 @@ class _HomeHero extends StatelessWidget {
                 if (showMosque)
                   Text(
                     mosqueName!,
-                    maxLines: compact ? 1 : 2,
-                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: tokens.onHero.withValues(alpha: 0.82),
                     ),
