@@ -441,7 +441,7 @@ class _PickerDecorator extends StatelessWidget {
           children: [
             ExcludeSemantics(
               child: InputDecorator(
-                isEmpty: display.isEmpty,
+                isEmpty: false,
                 decoration: InputDecoration(
                   labelText: label,
                   errorText: errorText,
@@ -538,7 +538,6 @@ class DarbChoiceField<T> extends StatelessWidget {
                         onLantern: tokens.onLantern,
                         ink: tokens.ink,
                         sunken: tokens.sunken,
-                        gold: tokens.gold,
                         outline: tokens.outline,
                         tone: toneOf?.call(value),
                         tokens: tokens,
@@ -572,7 +571,6 @@ class _ChoiceChip extends StatelessWidget {
     required this.onLantern,
     required this.ink,
     required this.sunken,
-    required this.gold,
     required this.outline,
     required this.tokens,
     this.tone,
@@ -587,7 +585,6 @@ class _ChoiceChip extends StatelessWidget {
   final Color onLantern;
   final Color ink;
   final Color sunken;
-  final Color gold;
   final Color outline;
   final StatusTone? tone;
   final AppThemeTokens tokens;
@@ -603,6 +600,7 @@ class _ChoiceChip extends StatelessWidget {
     final textColor = !enabled
         ? tokens.muted
         : (selected ? selectedInk : ink);
+    final outlined = selected && enabled && tones != null;
     return Semantics(
       button: true,
       enabled: enabled,
@@ -612,7 +610,11 @@ class _ChoiceChip extends StatelessWidget {
       onTap: enabled ? onTap : null,
       child: Material(
         color: fill,
-        borderRadius: BorderRadius.circular(DarbRadius.pill),
+        shape: StadiumBorder(
+          side: outlined
+              ? BorderSide(color: tones.foreground, width: 1.5)
+              : BorderSide.none,
+        ),
         child: InkWell(
           onTap: enabled ? onTap : null,
           borderRadius: BorderRadius.circular(DarbRadius.pill),
@@ -628,7 +630,7 @@ class _ChoiceChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (selected) ...[
-                    Nuqta(size: 8, color: gold),
+                    Nuqta(size: 8, color: textColor),
                     const SizedBox(width: 8),
                   ],
                   ConstrainedBox(

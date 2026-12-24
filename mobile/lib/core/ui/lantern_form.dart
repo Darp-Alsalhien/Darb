@@ -94,6 +94,8 @@ class _LanternFieldState extends State<LanternField> {
             : (widget.maxLines > 1
                 ? TextInputType.multiline
                 : TextInputType.text));
+    final compact = MediaQuery.sizeOf(context).width < 360 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.15;
     return TextFormField(
       controller: widget.controller,
       obscureText: widget.obscure && _obscured,
@@ -106,6 +108,13 @@ class _LanternFieldState extends State<LanternField> {
         labelText: widget.label,
         hintText: widget.hint,
         helperText: widget.helper,
+        helperMaxLines: 3,
+        errorMaxLines: 3,
+        alignLabelWithHint:
+            !widget.obscure && widget.maxLines > 1 ? true : null,
+        floatingLabelBehavior: compact
+            ? FloatingLabelBehavior.always
+            : FloatingLabelBehavior.auto,
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.obscure
             ? IconButton(
