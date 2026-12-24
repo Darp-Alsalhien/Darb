@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
+import '../../../core/ui/darb_app_bar.dart';
 import '../../../core/ui/darb_card.dart';
 import '../../../core/ui/darb_chrome.dart';
 import '../../../core/ui/darb_fields.dart';
@@ -105,9 +106,14 @@ class _JoinViewState extends State<_JoinView> {
 
     return Scaffold(
       backgroundColor: tokens.sky,
-      appBar: AppBar(title: Text(l10n.joinMosqueTitle)),
+      extendBodyBehindAppBar: true,
+      appBar: DarbAppBar(
+        title: l10n.joinMosqueTitle,
+        backgroundColor: Colors.transparent,
+      ),
       body: LanternSkyBackground(
         child: SafeArea(
+          bottom: false,
           child: BlocConsumer<JoinCubit, JoinState>(
             listenWhen: (prev, next) => !prev.success && next.success,
             listener: (context, state) async {
@@ -322,6 +328,7 @@ class _InviteCodeField extends StatelessWidget {
       onFieldSubmitted: (_) => onSubmitted(),
       decoration: InputDecoration(
         labelText: l10n.joinMosqueInviteCode,
+        floatingLabelBehavior: lanternLabelBehavior(context),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: DarbSpace.md,
           vertical: DarbSpace.lg,

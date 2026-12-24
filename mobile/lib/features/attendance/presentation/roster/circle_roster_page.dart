@@ -285,7 +285,7 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
                             _loadCircles(mosqueId: o?.id);
                           },
                         ),
-                        const SizedBox(height: DarbSpace.xs),
+                        const SizedBox(height: DarbSpace.sm),
                       ],
                       RosterCirclePicker(
                         options: _circles,
@@ -295,7 +295,7 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
                           if (o != null) _loadRoster(o.id);
                         },
                       ),
-                      const SizedBox(height: DarbSpace.xs),
+                      const SizedBox(height: DarbSpace.sm),
                       DarbDateField(
                         controller: _sessionDateController,
                         label: l10n.fieldSessionDate,
