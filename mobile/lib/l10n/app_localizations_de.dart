@@ -1202,6 +1202,307 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatYou => 'Du';
 
   @override
+  String get statusRead => 'Gelesen';
+
+  @override
+  String get statusDelivered => 'Zugestellt';
+
+  @override
+  String get statusFailed => 'Fehlgeschlagen';
+
+  @override
+  String get statusWithdrawn => 'Ausgetreten';
+
+  @override
+  String get fieldOther => 'Sonstiges';
+
+  @override
+  String ayahRange(String range) {
+    return 'Aya $range';
+  }
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldGrade => 'Note';
+
+  @override
+  String get fieldTajweedScore => 'Tajweed-Punktzahl';
+
+  @override
+  String get fieldTeacherNotes => 'Lehrernotizen';
+
+  @override
+  String get fieldScheduledStart => 'Geplanter Start';
+
+  @override
+  String get fieldActualCheckIn => 'Tatsächlicher Check-in';
+
+  @override
+  String get fieldMinutesLate => 'Verspätung in Minuten';
+
+  @override
+  String get fieldCapacity => 'Kapazität';
+
+  @override
+  String get fieldStartTime => 'Startzeit';
+
+  @override
+  String get fieldEndTime => 'Endzeit';
+
+  @override
+  String get fieldDaysOfWeek => 'Wochentage';
+
+  @override
+  String get fieldRoomOrLink => 'Raum oder Link';
+
+  @override
+  String get fieldPhone => 'Telefon';
+
+  @override
+  String get fieldNationalId => 'Ausweisnummer';
+
+  @override
+  String get fieldSpecialization => 'Spezialisierung';
+
+  @override
+  String get fieldMedicalNotes => 'Medizinische Notizen';
+
+  @override
+  String get fieldMemorizedJuz => 'Auswendig gelernte Juz';
+
+  @override
+  String get fieldTimezone => 'Zeitzone';
+
+  @override
+  String get fieldBio => 'Bio';
+
+  @override
+  String get fieldDescription => 'Beschreibung';
+
+  @override
+  String get fieldNotes => 'Notizen';
+
+  @override
+  String get fieldAudioUrl => 'Audio-URL';
+
+  @override
+  String get fieldGender => 'Geschlecht';
+
+  @override
+  String get fieldDateOfBirth => 'Geburtsdatum';
+
+  @override
+  String get fieldChannel => 'Kanal';
+
+  @override
+  String get fieldContent => 'Nachricht';
+
+  @override
+  String get fieldCreatedAt => 'Erstellt';
+
+  @override
+  String get fieldUpdatedAt => 'Aktualisiert';
+
+  @override
+  String get fieldUserName => 'Benutzername';
+
+  @override
+  String get fieldParentName => 'Elternteil';
+
+  @override
+  String get fieldBody => 'Nachricht';
+
+  @override
+  String get fieldSenderName => 'Von';
+
+  @override
+  String get fieldReceiverName => 'An';
+
+  @override
+  String get fieldActive => 'Aktiv';
+
+  @override
+  String get fieldLastLogin => 'Letzte Anmeldung';
+
+  @override
+  String get fieldYearsExperience => 'Jahre Erfahrung';
+
+  @override
+  String get fieldIjazahChain => 'Ijazah-Kette';
+
+  @override
+  String get fieldJoinedAt => 'Beigetreten';
+
+  @override
+  String get fieldTotalAbsences => 'Fehlzeiten insgesamt';
+
+  @override
+  String get fieldTotalLateArrivals => 'Verspätungen insgesamt';
+
+  @override
+  String get fieldEnrolledAt => 'Eingeschrieben';
+
+  @override
+  String get fieldDiscount => 'Rabatt';
+
+  @override
+  String get fieldPaidDate => 'Bezahlt am';
+
+  @override
+  String get fieldReceiptUrl => 'Beleg';
+
+  @override
+  String get fieldGeneratedAt => 'Erstellt';
+
+  @override
+  String get fieldFileUrl => 'Datei';
+
+  @override
+  String get fieldReceivesNotifications => 'Erhält Mitteilungen';
+
+  @override
+  String get fieldSentAt => 'Gesendet';
+
+  @override
+  String get fieldDeliveredAt => 'Zugestellt';
+
+  @override
+  String get fieldMetadata => 'Weitere Angaben';
+
+  @override
+  String get fieldPrimaryAdmin => 'Hauptverwaltung';
+
+  @override
+  String get fieldAssignedAt => 'Zugewiesen';
+
+  @override
+  String get fieldPostalCode => 'Postleitzahl';
+
+  @override
+  String get fieldStreet => 'Straße';
+
+  @override
+  String get fieldHouseNumber => 'Hausnummer';
+
+  @override
+  String get fieldLogoUrl => 'Logo';
+
+  @override
+  String get fieldSettings => 'Einstellungen';
+
+  @override
+  String get fieldReviewedAt => 'Geprüft';
+
+  @override
+  String get fieldLateThreshold => 'Verspätungsschwelle (Minuten)';
+
+  @override
+  String get fieldMonthlyFee => 'Monatsgebühr';
+
+  @override
+  String get fieldParentNotified => 'Eltern benachrichtigt';
+
+  @override
+  String get fieldExcuseDocumentUrl => 'Entschuldigungsdokument';
+
+  @override
+  String get fieldBadgeUrl => 'Abzeichen';
+
+  @override
+  String get fieldAwardedDate => 'Verliehen';
+
+  @override
+  String get fieldCompletedDate => 'Abgeschlossen';
+
+  @override
+  String get fieldEnrolledDate => 'Eingeschrieben';
+
+  @override
+  String get fieldWithdrawnDate => 'Ausgetreten';
+
+  @override
+  String get fieldTargetSurahDetail => 'Ziel-Sure';
+
+  @override
+  String get fieldTargetJuzDetail => 'Ziel-Dschuz';
+
+  @override
+  String get fieldAvatarUrl => 'Foto';
+
+  @override
+  String get fieldSummary => 'Zusammenfassung';
+
+  @override
+  String get fieldKind => 'Art';
+
+  @override
+  String get fieldReadAt => 'Gelesen';
+
+  @override
+  String get fieldDensityScore => 'Dichtewert';
+
+  @override
+  String get fieldRecordedBy => 'Erfasst von';
+
+  @override
+  String get fieldAwardedBy => 'Verliehen von';
+
+  @override
+  String get fieldAssignedBy => 'Zugewiesen von';
+
+  @override
+  String get fieldApprovedBy => 'Freigegeben von';
+
+  @override
+  String get fieldGeneratedBy => 'Erstellt von';
+
+  @override
+  String get fieldSetBy => 'Gesetzt von';
+
+  @override
+  String get valueYes => 'Ja';
+
+  @override
+  String get valueNo => 'Nein';
+
+  @override
+  String get relationshipFather => 'Vater';
+
+  @override
+  String get relationshipMother => 'Mutter';
+
+  @override
+  String get relationshipGuardian => 'Erziehungsberechtigte Person';
+
+  @override
+  String get relationshipOther => 'Andere';
+
+  @override
+  String get chatToday => 'Heute';
+
+  @override
+  String get chatYesterday => 'Gestern';
+
+  @override
+  String get chatChooseReceiver => 'Wähle, wer diese Nachricht erhält';
+
+  @override
+  String get notificationUnread => 'Ungelesen';
+
+  @override
+  String juzPathLabel(int count) {
+    return '$count von 30 Dschuz';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'Diesen Eintrag löschen?';
+
+  @override
+  String get deactivateMosqueTitle => 'Diese Moschee deaktivieren?';
+
+  @override
   String get goalsEmpty => 'Noch keine Ziele';
 
   @override

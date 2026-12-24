@@ -5,6 +5,8 @@ import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/invite_codes_card.dart';
 import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -45,30 +47,35 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
 
   Future<void> _loadCodes() async {
     try {
-      final codes = await getIt<MutationClient>()
-          .getMap('/api/v1/mosques/${widget.mosqueId}/invite-codes');
+      final codes = await getIt<MutationClient>().getMap(
+        '/api/v1/mosques/${widget.mosqueId}/invite-codes',
+      );
       if (mounted) setState(() => _codes = codes);
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
   Future<void> _rotate() async {
     try {
-      final codes = await getIt<MutationClient>()
-          .post('/api/v1/mosques/${widget.mosqueId}/invite-codes/rotate');
+      final codes = await getIt<MutationClient>().post(
+        '/api/v1/mosques/${widget.mosqueId}/invite-codes/rotate',
+      );
       if (mounted) setState(() => _codes = codes);
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
   Future<void> _startEdit() async {
     try {
-      final mosque =
-          await getIt<MutationClient>().getMap('/api/v1/mosques/${widget.mosqueId}');
+      final mosque = await getIt<MutationClient>().getMap(
+        '/api/v1/mosques/${widget.mosqueId}',
+      );
       _name.text = '${mosque['name'] ?? ''}';
       _city.text = '${mosque['city'] ?? ''}';
       _state.text = '${mosque['addressState'] ?? ''}';
@@ -80,21 +87,24 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
       if (mounted) setState(() => _editing = true);
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
   Future<void> _reactivate() async {
     try {
-      await getIt<MutationClient>()
-          .post('/api/v1/mosques/${widget.mosqueId}/reactivate');
+      await getIt<MutationClient>().post(
+        '/api/v1/mosques/${widget.mosqueId}/reactivate',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context).mosqueReactivated)),
       );
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -113,7 +123,8 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
         'name': _name.text.trim(),
         'city': _city.text.trim(),
         'addressState': _state.text.trim(),
-        if (_country != null && _country!.isNotEmpty) 'addressCountry': _country,
+        if (_country != null && _country!.isNotEmpty)
+          'addressCountry': _country,
         if (_timezone != null && _timezone!.isNotEmpty) 'timezone': _timezone,
         if (_phone.text.trim().isNotEmpty) 'phone': _phone.text.trim(),
         if (_email.text.trim().isNotEmpty) 'email': _email.text.trim(),
@@ -129,7 +140,8 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
     } on Failure catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -146,57 +158,84 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: 8,
+        DarbGroup(
+          title: l10n.sectionActions,
           children: [
-            TextButton(onPressed: _startEdit, child: Text(l10n.editMosque)),
-            TextButton(onPressed: _loadCodes, child: Text(l10n.showInviteCodes)),
-            TextButton(onPressed: _rotate, child: Text(l10n.rotateInviteCodes)),
+            DarbTile(
+              leading: const DarbIconBadge(icon: Icons.edit_outlined),
+              title: l10n.editMosque,
+              onTap: _startEdit,
+              chevron: true,
+            ),
+            DarbTile(
+              leading: const DarbIconBadge(icon: Icons.vpn_key_outlined),
+              title: l10n.showInviteCodes,
+              onTap: _loadCodes,
+              chevron: true,
+            ),
+            DarbTile(
+              leading: const DarbIconBadge(icon: Icons.autorenew),
+              title: l10n.rotateInviteCodes,
+              onTap: _rotate,
+              chevron: true,
+            ),
             if (normalizeRole(role) == 'SUPER_ADMIN')
-              TextButton(
-                onPressed: _reactivate,
-                child: Text(l10n.reactivateMosque),
+              DarbTile(
+                leading: const DarbIconBadge(icon: Icons.restart_alt),
+                title: l10n.reactivateMosque,
+                onTap: _reactivate,
+                chevron: true,
               ),
           ],
         ),
         if (_editing) ...[
+          const SizedBox(height: DarbSpace.lg),
+          DarbSectionHeader(title: l10n.editMosque),
+          const SizedBox(height: DarbSpace.sm),
           LanternField(controller: _name, label: l10n.fieldMosqueName),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.sm),
           LanternField(controller: _city, label: l10n.fieldCity),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.sm),
           LanternField(controller: _state, label: l10n.fieldState),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.sm),
           IsoCountryDropdown(
             label: l10n.fieldCountry,
             value: _country,
             onChanged: (value) => setState(() => _country = value),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.sm),
           CanonicalTimeZoneDropdown(
             label: l10n.fieldTimezoneOptional,
             value: _timezone,
             onChanged: (value) => setState(() => _timezone = value),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.lg),
+          DarbSectionHeader(title: l10n.sectionOptional),
+          const SizedBox(height: DarbSpace.sm),
           LanternField(
             controller: _phone,
             label: l10n.fieldPhoneOptional,
             requiredField: false,
+            keyboardType: TextInputType.phone,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.sm),
           LanternField(
             controller: _email,
             label: l10n.emailLabel,
             requiredField: false,
+            keyboardType: TextInputType.emailAddress,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: DarbSpace.md),
           LanternSubmitButton(
             label: l10n.saveChanges,
             busy: _saving,
             onPressed: _saveMosque,
           ),
         ],
-        if (_codes != null) InviteCodesCard(codes: _codes),
+        if (_codes != null) ...[
+          const SizedBox(height: DarbSpace.md),
+          InviteCodesCard(codes: _codes),
+        ],
       ],
     );
   }

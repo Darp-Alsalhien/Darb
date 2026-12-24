@@ -1190,6 +1190,307 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatYou => 'أنت';
 
   @override
+  String get statusRead => 'مقروء';
+
+  @override
+  String get statusDelivered => 'تم التسليم';
+
+  @override
+  String get statusFailed => 'فشل الإرسال';
+
+  @override
+  String get statusWithdrawn => 'منسحب';
+
+  @override
+  String get fieldOther => 'أخرى';
+
+  @override
+  String ayahRange(String range) {
+    return 'الآيات $range';
+  }
+
+  @override
+  String get fieldName => 'الاسم';
+
+  @override
+  String get fieldGrade => 'التقدير';
+
+  @override
+  String get fieldTajweedScore => 'درجة التجويد';
+
+  @override
+  String get fieldTeacherNotes => 'ملاحظات المعلم';
+
+  @override
+  String get fieldScheduledStart => 'البدء المجدول';
+
+  @override
+  String get fieldActualCheckIn => 'وقت الحضور الفعلي';
+
+  @override
+  String get fieldMinutesLate => 'دقائق التأخر';
+
+  @override
+  String get fieldCapacity => 'السعة';
+
+  @override
+  String get fieldStartTime => 'وقت البدء';
+
+  @override
+  String get fieldEndTime => 'وقت الانتهاء';
+
+  @override
+  String get fieldDaysOfWeek => 'أيام الأسبوع';
+
+  @override
+  String get fieldRoomOrLink => 'القاعة أو الرابط';
+
+  @override
+  String get fieldPhone => 'الهاتف';
+
+  @override
+  String get fieldNationalId => 'رقم الهوية';
+
+  @override
+  String get fieldSpecialization => 'التخصص';
+
+  @override
+  String get fieldMedicalNotes => 'ملاحظات طبية';
+
+  @override
+  String get fieldMemorizedJuz => 'الأجزاء المحفوظة';
+
+  @override
+  String get fieldTimezone => 'المنطقة الزمنية';
+
+  @override
+  String get fieldBio => 'نبذة';
+
+  @override
+  String get fieldDescription => 'الوصف';
+
+  @override
+  String get fieldNotes => 'ملاحظات';
+
+  @override
+  String get fieldAudioUrl => 'رابط الصوت';
+
+  @override
+  String get fieldGender => 'الجنس';
+
+  @override
+  String get fieldDateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get fieldChannel => 'القناة';
+
+  @override
+  String get fieldContent => 'الرسالة';
+
+  @override
+  String get fieldCreatedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldUpdatedAt => 'آخر تحديث';
+
+  @override
+  String get fieldUserName => 'اسم المستخدم';
+
+  @override
+  String get fieldParentName => 'ولي الأمر';
+
+  @override
+  String get fieldBody => 'الرسالة';
+
+  @override
+  String get fieldSenderName => 'من';
+
+  @override
+  String get fieldReceiverName => 'إلى';
+
+  @override
+  String get fieldActive => 'نشط';
+
+  @override
+  String get fieldLastLogin => 'آخر دخول';
+
+  @override
+  String get fieldYearsExperience => 'سنوات الخبرة';
+
+  @override
+  String get fieldIjazahChain => 'سلسلة الإجازة';
+
+  @override
+  String get fieldJoinedAt => 'تاريخ الانضمام';
+
+  @override
+  String get fieldTotalAbsences => 'مجموع الغياب';
+
+  @override
+  String get fieldTotalLateArrivals => 'مجموع التأخر';
+
+  @override
+  String get fieldEnrolledAt => 'تاريخ التسجيل';
+
+  @override
+  String get fieldDiscount => 'الخصم';
+
+  @override
+  String get fieldPaidDate => 'تاريخ الدفع';
+
+  @override
+  String get fieldReceiptUrl => 'الإيصال';
+
+  @override
+  String get fieldGeneratedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldFileUrl => 'الملف';
+
+  @override
+  String get fieldReceivesNotifications => 'يستلم الإشعارات';
+
+  @override
+  String get fieldSentAt => 'تاريخ الإرسال';
+
+  @override
+  String get fieldDeliveredAt => 'تاريخ التسليم';
+
+  @override
+  String get fieldMetadata => 'تفاصيل إضافية';
+
+  @override
+  String get fieldPrimaryAdmin => 'المسؤول الرئيسي';
+
+  @override
+  String get fieldAssignedAt => 'تاريخ التعيين';
+
+  @override
+  String get fieldPostalCode => 'الرمز البريدي';
+
+  @override
+  String get fieldStreet => 'الشارع';
+
+  @override
+  String get fieldHouseNumber => 'رقم المنزل';
+
+  @override
+  String get fieldLogoUrl => 'الشعار';
+
+  @override
+  String get fieldSettings => 'الإعدادات';
+
+  @override
+  String get fieldReviewedAt => 'تاريخ المراجعة';
+
+  @override
+  String get fieldLateThreshold => 'حد التأخر (دقائق)';
+
+  @override
+  String get fieldMonthlyFee => 'الرسوم الشهرية';
+
+  @override
+  String get fieldParentNotified => 'أُبلغ ولي الأمر';
+
+  @override
+  String get fieldExcuseDocumentUrl => 'مستند العذر';
+
+  @override
+  String get fieldBadgeUrl => 'الشارة';
+
+  @override
+  String get fieldAwardedDate => 'تاريخ المنح';
+
+  @override
+  String get fieldCompletedDate => 'تاريخ الإكمال';
+
+  @override
+  String get fieldEnrolledDate => 'تاريخ التسجيل';
+
+  @override
+  String get fieldWithdrawnDate => 'تاريخ الانسحاب';
+
+  @override
+  String get fieldTargetSurahDetail => 'السورة المستهدفة';
+
+  @override
+  String get fieldTargetJuzDetail => 'الجزء المستهدف';
+
+  @override
+  String get fieldAvatarUrl => 'الصورة';
+
+  @override
+  String get fieldSummary => 'الملخص';
+
+  @override
+  String get fieldKind => 'النوع';
+
+  @override
+  String get fieldReadAt => 'وقت القراءة';
+
+  @override
+  String get fieldDensityScore => 'درجة الكثافة';
+
+  @override
+  String get fieldRecordedBy => 'سجّله';
+
+  @override
+  String get fieldAwardedBy => 'منحه';
+
+  @override
+  String get fieldAssignedBy => 'عيّنه';
+
+  @override
+  String get fieldApprovedBy => 'وافق عليه';
+
+  @override
+  String get fieldGeneratedBy => 'أصدره';
+
+  @override
+  String get fieldSetBy => 'حدّده';
+
+  @override
+  String get valueYes => 'نعم';
+
+  @override
+  String get valueNo => 'لا';
+
+  @override
+  String get relationshipFather => 'الأب';
+
+  @override
+  String get relationshipMother => 'الأم';
+
+  @override
+  String get relationshipGuardian => 'ولي الأمر';
+
+  @override
+  String get relationshipOther => 'آخر';
+
+  @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String get chatYesterday => 'أمس';
+
+  @override
+  String get chatChooseReceiver => 'اختر من يستلم هذه الرسالة';
+
+  @override
+  String get notificationUnread => 'غير مقروء';
+
+  @override
+  String juzPathLabel(int count) {
+    return '$count من 30 جزءاً';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'حذف هذا السجل؟';
+
+  @override
+  String get deactivateMosqueTitle => 'إلغاء تفعيل هذا المسجد؟';
+
+  @override
   String get goalsEmpty => 'لا أهداف بعد';
 
   @override
