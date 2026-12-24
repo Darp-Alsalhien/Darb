@@ -31,22 +31,64 @@ class DarbAppBar extends StatelessWidget implements PreferredSizeWidget {
         builder: (context, constraints) {
           final theme = Theme.of(context);
           final baseStyle = theme.textTheme.titleLarge ?? const TextStyle();
+          final padEnd = dismissible && (actions == null || actions!.isEmpty);
+          final endPadding = padEnd ? 16.0 : 0.0;
+          final maxWidth =
+              (constraints.maxWidth - endPadding).clamp(0.0, double.infinity);
+          final direction = Directionality.of(context);
+          final scaler = MediaQuery.textScalerOf(context);
+          final locale = Localizations.maybeLocaleOf(context);
+
+          bool fitsTitleMedium() {
+            final painter = TextPainter(
+              text: TextSpan(
+                text: title,
+                style: theme.textTheme.titleMedium ?? baseStyle,
+              ),
+              maxLines: 2,
+              textDirection: direction,
+              textScaler: scaler,
+              locale: locale,
+            )..layout(maxWidth: maxWidth);
+            final fits = !painter.didExceedMaxLines;
+            painter.dispose();
+            return fits;
+          }
+
           final painter = TextPainter(
             text: TextSpan(text: title, style: baseStyle),
             maxLines: 1,
-            textDirection: Directionality.of(context),
-            textScaler: MediaQuery.textScalerOf(context),
-            locale: Localizations.maybeLocaleOf(context),
-          )..layout(maxWidth: constraints.maxWidth);
+            textDirection: direction,
+            textScaler: scaler,
+            locale: locale,
+          )..layout(maxWidth: maxWidth);
           final fits = !painter.didExceedMaxLines;
           painter.dispose();
-          if (fits) return Text(title);
-          return Text(
-            title,
-            style: theme.textTheme.titleMedium ?? baseStyle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            softWrap: true,
+
+          final Widget child;
+          if (fits) {
+            child = Text(title);
+          } else if (fitsTitleMedium()) {
+            child = Text(
+              title,
+              style: theme.textTheme.titleMedium ?? baseStyle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              softWrap: true,
+            );
+          } else {
+            child = Text(
+              title,
+              style: theme.textTheme.titleSmall ?? baseStyle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              softWrap: true,
+            );
+          }
+          if (endPadding == 0) return child;
+          return Padding(
+            padding: const EdgeInsetsDirectional.only(end: 16),
+            child: child,
           );
         },
       ),

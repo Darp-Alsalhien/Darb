@@ -205,7 +205,6 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
                   const SizedBox(height: DarbSpace.md),
                 ],
                 DarbSectionHeader(title: l10n.sectionWho),
-                const SizedBox(height: DarbSpace.xs),
                 if (needsMosquePicker(context)) ...[
                   MosqueScopePicker(
                     options: _mosques,
@@ -302,7 +301,6 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
                 ),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionPassage),
-                const SizedBox(height: DarbSpace.xs),
                 LanternField(
                   controller: _surahNumber,
                   label: l10n.fieldSurahNumber,
@@ -342,7 +340,6 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
                 ),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionOptional),
-                const SizedBox(height: DarbSpace.xs),
                 LanternField(
                   controller: _tajweedScore,
                   label: l10n.fieldTajweedOptional,

@@ -42,6 +42,13 @@ class LanternPage extends StatelessWidget {
   }
 }
 
+/// Floats the label early on narrow screens or large text.
+FloatingLabelBehavior lanternLabelBehavior(BuildContext context) {
+  final compact = MediaQuery.sizeOf(context).width < 360 ||
+      MediaQuery.textScalerOf(context).scale(1) > 1.15;
+  return compact ? FloatingLabelBehavior.always : FloatingLabelBehavior.auto;
+}
+
 /// Standard labelled text field used across forms.
 ///
 /// Usage: `LanternField(controller: email, label: l10n.emailLabel)`
@@ -94,8 +101,9 @@ class _LanternFieldState extends State<LanternField> {
             : (widget.maxLines > 1
                 ? TextInputType.multiline
                 : TextInputType.text));
-    final compact = MediaQuery.sizeOf(context).width < 360 ||
-        MediaQuery.textScalerOf(context).scale(1) > 1.15;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final latin = keyboard == TextInputType.phone ||
+        keyboard == TextInputType.emailAddress;
     return TextFormField(
       controller: widget.controller,
       obscureText: widget.obscure && _obscured,
@@ -103,6 +111,10 @@ class _LanternFieldState extends State<LanternField> {
       maxLines: widget.obscure ? 1 : widget.maxLines,
       textInputAction: widget.textInputAction,
       autofillHints: widget.autofillHints,
+      textDirection: latin ? TextDirection.ltr : null,
+      textAlign: latin
+          ? (rtl ? TextAlign.right : TextAlign.left)
+          : TextAlign.start,
       style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: tokens.ink),
       decoration: InputDecoration(
         labelText: widget.label,
@@ -112,9 +124,7 @@ class _LanternFieldState extends State<LanternField> {
         errorMaxLines: 3,
         alignLabelWithHint:
             !widget.obscure && widget.maxLines > 1 ? true : null,
-        floatingLabelBehavior: compact
-            ? FloatingLabelBehavior.always
-            : FloatingLabelBehavior.auto,
+        floatingLabelBehavior: lanternLabelBehavior(context),
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.obscure
             ? IconButton(

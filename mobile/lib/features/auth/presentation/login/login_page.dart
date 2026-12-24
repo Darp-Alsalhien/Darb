@@ -157,6 +157,8 @@ class _LoginViewState extends State<_LoginView> {
                                     ),
                                     decoration: InputDecoration(
                                       labelText: l10n.emailLabel,
+                                      floatingLabelBehavior:
+                                          lanternLabelBehavior(context),
                                     ),
                                     validator: (v) {
                                       if (v == null || v.trim().isEmpty) {
@@ -184,6 +186,8 @@ class _LoginViewState extends State<_LoginView> {
                                     ),
                                     decoration: InputDecoration(
                                       labelText: l10n.passwordLabel,
+                                      floatingLabelBehavior:
+                                          lanternLabelBehavior(context),
                                       suffixIcon: IconButton(
                                         tooltip: _obscure
                                             ? l10n.showPassword

@@ -36,6 +36,10 @@ class DarbMessagePane extends StatelessWidget {
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
+              minWidth: constraints.maxWidth.isFinite
+                  ? (constraints.maxWidth - DarbSpace.lg * 2)
+                      .clamp(0, double.infinity)
+                  : 0,
               minHeight: constraints.maxHeight.isFinite
                   ? (constraints.maxHeight - DarbSpace.xl * 2)
                       .clamp(0, double.infinity)

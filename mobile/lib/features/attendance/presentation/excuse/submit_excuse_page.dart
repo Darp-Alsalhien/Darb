@@ -172,7 +172,6 @@ class _SubmitExcuseViewState extends State<_SubmitExcuseView> {
                 ),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionOptional),
-                const SizedBox(height: DarbSpace.xs),
                 LanternField(
                   controller: _documentUrl,
                   label: l10n.fieldExcuseDocumentUrlOptional,

@@ -176,7 +176,12 @@ class _ProfilePageState extends State<ProfilePage> {
                 LanternField(controller: _name, label: l10n.fieldFullName),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionOptional),
-                _PhoneField(controller: _phone, label: l10n.fieldPhoneOptional),
+                LanternField(
+                  controller: _phone,
+                  label: l10n.fieldPhoneOptional,
+                  requiredField: false,
+                  keyboardType: TextInputType.phone,
+                ),
                 const SizedBox(height: DarbSpace.sm),
                 DarbChoiceField<String?>(
                   label: l10n.fieldGenderOptional,
@@ -256,28 +261,6 @@ String _roleLabel(AppLocalizations l10n, String role) {
     'SUPER_ADMIN' => l10n.roleSuperAdmin,
     _ => role,
   };
-}
-
-/// Phone stays LTR; the label and the number sit on the page reading edge.
-class _PhoneField extends StatelessWidget {
-  const _PhoneField({required this.controller, required this.label});
-
-  final TextEditingController controller;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppThemeTokens.of(context);
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    return TextFormField(
-      controller: controller,
-      keyboardType: TextInputType.phone,
-      textDirection: TextDirection.ltr,
-      textAlign: rtl ? TextAlign.right : TextAlign.left,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: tokens.ink),
-      decoration: InputDecoration(labelText: label),
-    );
-  }
 }
 
 class LanguagePage extends StatelessWidget {
