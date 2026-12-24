@@ -2,13 +2,19 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/di.dart';
+import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/network/mutation_client.dart';
 import '../../../../core/l10n/enum_labels.dart';
+import '../../../../core/ui/darb_fields.dart';
+import '../../../../core/ui/darb_list.dart';
 import '../../../../core/ui/darb_mark.dart';
+import '../../../../core/ui/darb_metrics.dart';
+import '../../../../core/ui/darb_status.dart';
 import '../../../../core/ui/form_guards.dart';
 import '../../../../core/ui/lantern_form.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../circle_days_field.dart';
 
 class EditCirclePage extends StatefulWidget {
   const EditCirclePage({required this.circleId, super.key});
@@ -138,7 +144,10 @@ class _EditCirclePageState extends State<EditCirclePage> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.deleteAction),
+            child: Text(
+              l10n.deleteAction,
+              style: TextStyle(color: AppThemeTokens.of(dialogContext).danger),
+            ),
           ),
         ],
       ),
@@ -159,94 +168,84 @@ class _EditCirclePageState extends State<EditCirclePage> {
     final l10n = AppLocalizations.of(context);
     return LanternPage(
       title: l10n.editCircleTitle,
+      bottomBar: _loading
+          ? null
+          : LanternSubmitButton(
+              label: l10n.saveChanges,
+              busy: _saving,
+              onPressed: _save,
+            ),
       child: _loading
-          ? const Center(child: NuqtaLoader())
+          ? Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel))
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
               children: [
+                DarbSectionHeader(title: l10n.sectionIdentity),
                 LanternField(controller: _name, label: l10n.fieldCircleName),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _level,
-                  decoration: InputDecoration(labelText: l10n.fieldCircleLevel),
-                  items: _levelValues
-                      .map(
-                        (s) => DropdownMenuItem(
-                          value: s,
-                          child: Text(enumLabel(l10n, s)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _level = v ?? _level),
+                const SizedBox(height: DarbSpace.sm),
+                DarbChoiceField<String>(
+                  label: l10n.fieldCircleLevel,
+                  values: _levelValues,
+                  selected: _level,
+                  labelOf: (s) => enumLabel(l10n, s),
+                  onChanged: (v) => setState(() => _level = v),
                 ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _type,
-                  decoration: InputDecoration(labelText: l10n.fieldCircleType),
-                  items: _typeValues
-                      .map(
-                        (s) => DropdownMenuItem(
-                          value: s,
-                          child: Text(enumLabel(l10n, s)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _type = v ?? _type),
+                const SizedBox(height: DarbSpace.sm),
+                DarbChoiceField<String>(
+                  label: l10n.fieldCircleType,
+                  values: _typeValues,
+                  selected: _type,
+                  labelOf: (s) => enumLabel(l10n, s),
+                  onChanged: (v) => setState(() => _type = v),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionSchedule),
+                CircleDaysField(controller: _daysOfWeek),
+                const SizedBox(height: DarbSpace.sm),
+                _TimePair(
+                  start: _startTime,
+                  end: _endTime,
+                  startLabel: l10n.fieldStartTimeOptional,
+                  endLabel: l10n.fieldEndTimeOptional,
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionPlace),
+                LanternField(
+                  controller: _roomOrLink,
+                  label: l10n.fieldRoomOrLinkOptional,
+                  requiredField: false,
+                ),
+                const SizedBox(height: DarbSpace.sm),
                 LanternField(
                   controller: _capacity,
                   label: l10n.fieldCapacityOptional,
                   requiredField: false,
                   keyboardType: TextInputType.number,
                 ),
-                const SizedBox(height: 12),
-                LanternField(
-                  controller: _startTime,
-                  label: l10n.fieldStartTimeOptional,
-                  requiredField: false,
-                ),
-                const SizedBox(height: 12),
-                LanternField(
-                  controller: _endTime,
-                  label: l10n.fieldEndTimeOptional,
-                  requiredField: false,
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _status,
-                  decoration:
-                      InputDecoration(labelText: l10n.fieldCircleStatusOptional),
-                  items: _statusValues
-                      .map(
-                        (s) => DropdownMenuItem(
-                          value: s,
-                          child: Text(enumLabel(l10n, s)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _status = v ?? _status),
-                ),
-                const SizedBox(height: 12),
-                LanternField(
-                  controller: _daysOfWeek,
-                  label: l10n.fieldDaysOfWeekOptional,
-                  requiredField: false,
-                ),
-                const SizedBox(height: 12),
-                LanternField(
-                  controller: _roomOrLink,
-                  label: l10n.fieldRoomOrLinkOptional,
-                  requiredField: false,
-                ),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.sm),
                 LanternField(
                   controller: _lateThreshold,
                   label: l10n.fieldLateThresholdOptional,
                   requiredField: false,
                   keyboardType: TextInputType.number,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionOptional),
+                DarbChoiceField<String>(
+                  label: l10n.fieldCircleStatusOptional,
+                  values: _statusValues,
+                  selected: _status,
+                  requiredField: false,
+                  labelOf: (s) => enumLabel(l10n, s),
+                  toneOf: toneForStatus,
+                  onChanged: (v) => setState(() => _status = v),
+                ),
+                const SizedBox(height: DarbSpace.sm),
                 LanternField(
                   controller: _monthlyFee,
                   label: l10n.fieldMonthlyFeeOptional,
@@ -255,18 +254,72 @@ class _EditCirclePageState extends State<EditCirclePage> {
                     decimal: true,
                   ),
                 ),
-                const SizedBox(height: 20),
-                LanternSubmitButton(
-                  label: l10n.saveChanges,
-                  busy: _saving,
-                  onPressed: _save,
-                ),
-                TextButton(
-                  onPressed: _delete,
-                  child: Text(l10n.deleteAction),
+                const SizedBox(height: DarbSpace.xl),
+                DarbGroup(
+                  title: l10n.sectionActions,
+                  children: [
+                    DarbTile(
+                      title: l10n.deleteAction,
+                      destructive: true,
+                      leading: const DarbIconBadge(
+                        icon: Icons.delete_outline,
+                        tone: StatusTone.danger,
+                      ),
+                      onTap: _delete,
+                    ),
+                  ],
                 ),
               ],
             ),
+    );
+  }
+}
+
+class _TimePair extends StatelessWidget {
+  const _TimePair({
+    required this.start,
+    required this.end,
+    required this.startLabel,
+    required this.endLabel,
+  });
+
+  final TextEditingController start;
+  final TextEditingController end;
+  final String startLabel;
+  final String endLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        final stacked = constraints.maxWidth < 340 || scale > 1.15;
+        final startField = DarbTimeField(
+          controller: start,
+          label: startLabel,
+        );
+        final endField = DarbTimeField(
+          controller: end,
+          label: endLabel,
+        );
+        if (stacked) {
+          return Column(
+            children: [
+              startField,
+              const SizedBox(height: DarbSpace.sm),
+              endField,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: startField),
+            const SizedBox(width: DarbSpace.sm),
+            Expanded(child: endField),
+          ],
+        );
+      },
     );
   }
 }

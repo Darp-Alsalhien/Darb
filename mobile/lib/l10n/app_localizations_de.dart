@@ -1098,6 +1098,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sectionActions => 'Aktionen';
 
   @override
+  String get sectionIdentity => 'Angaben';
+
+  @override
+  String get sectionPlace => 'Ort und Grenzen';
+
+  @override
+  String get sectionLocation => 'Ort';
+
+  @override
+  String get sectionWho => 'Personen';
+
+  @override
+  String get sectionWhen => 'Zeitpunkt';
+
+  @override
+  String get sectionHow => 'Zahlungsweise';
+
+  @override
+  String get sectionMessage => 'Nachricht';
+
+  @override
+  String get sectionReportKind => 'Berichtsart';
+
+  @override
+  String get searchUsersEmpty => 'Keine passenden Nutzer';
+
+  @override
+  String get daySunShort => 'So';
+
+  @override
+  String get dayMonShort => 'Mo';
+
+  @override
+  String get dayTueShort => 'Di';
+
+  @override
+  String get dayWedShort => 'Mi';
+
+  @override
+  String get dayThuShort => 'Do';
+
+  @override
+  String get dayFriShort => 'Fr';
+
+  @override
+  String get daySatShort => 'Sa';
+
+  @override
   String get moreGroupLearning => 'Lernen';
 
   @override
