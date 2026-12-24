@@ -16,6 +16,7 @@ import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
+import '../../auth/presentation/session/auth_session_state.dart';
 import 'locale_cubit.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -105,6 +106,11 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = Theme.of(context);
+    final role = context.select<AuthSessionCubit, String>(
+      (cubit) =>
+          cubit.state.mapOrNull(authenticated: (s) => s.session.role) ?? '',
+    );
+    final roleLabel = _roleLabel(l10n, role);
     final compact =
         MediaQuery.sizeOf(context).height < 640 ||
         MediaQuery.textScalerOf(context).scale(15) / 15 > 1.15;
@@ -138,7 +144,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 DarbSpace.pageGutter,
                 DarbSpace.md,
                 DarbSpace.pageGutter,
-                compact ? 180 : 160,
+                compact ? 220 : 180,
               ),
               children: [
                 Column(
@@ -153,6 +159,16 @@ class _ProfilePageState extends State<ProfilePage> {
                         style: tokens.textTheme.headlineSmall,
                       ),
                     ),
+                    if (roleLabel.isNotEmpty) ...[
+                      const SizedBox(height: DarbSpace.xxs),
+                      Text(
+                        roleLabel,
+                        textAlign: TextAlign.center,
+                        style: tokens.textTheme.bodySmall?.copyWith(
+                          color: AppThemeTokens.of(context).muted,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: DarbSpace.lg),
@@ -160,12 +176,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 LanternField(controller: _name, label: l10n.fieldFullName),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionOptional),
-                LanternField(
-                  controller: _phone,
-                  label: l10n.fieldPhoneOptional,
-                  requiredField: false,
-                  keyboardType: TextInputType.phone,
-                ),
+                _PhoneField(controller: _phone, label: l10n.fieldPhoneOptional),
                 const SizedBox(height: DarbSpace.sm),
                 DarbChoiceField<String?>(
                   label: l10n.fieldGenderOptional,
@@ -235,6 +246,40 @@ String _languageName(AppLocalizations l10n, String code) {
   };
 }
 
+String _roleLabel(AppLocalizations l10n, String role) {
+  if (role.isEmpty) return '';
+  return switch (role.toUpperCase().replaceAll('-', '_')) {
+    'STUDENT' => l10n.joinRoleStudent,
+    'TEACHER' => l10n.joinRoleTeacher,
+    'PARENT' => l10n.joinRoleParent,
+    'MOSQUE_ADMIN' => l10n.roleMosqueAdmin,
+    'SUPER_ADMIN' => l10n.roleSuperAdmin,
+    _ => role,
+  };
+}
+
+/// Phone stays LTR; the label and the number sit on the page reading edge.
+class _PhoneField extends StatelessWidget {
+  const _PhoneField({required this.controller, required this.label});
+
+  final TextEditingController controller;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return TextFormField(
+      controller: controller,
+      keyboardType: TextInputType.phone,
+      textDirection: TextDirection.ltr,
+      textAlign: rtl ? TextAlign.right : TextAlign.left,
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: tokens.ink),
+      decoration: InputDecoration(labelText: label),
+    );
+  }
+}
+
 class LanguagePage extends StatelessWidget {
   const LanguagePage({super.key});
 
@@ -298,16 +343,13 @@ class _LanguageRow extends StatelessWidget {
       selected: selected,
       label: selected ? '${l10n.languageSelected}, $label' : label,
       excludeSemantics: true,
-      child: Directionality(
-        textDirection: code == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-        child: DarbTile(
-          title: label,
-          trailing: selected ? const Nuqta(size: 10) : null,
-          onTap: () async {
-            await context.read<LocaleCubit>().setLocale(Locale(code));
-            if (context.mounted) context.pop();
-          },
-        ),
+      child: DarbTile(
+        title: label,
+        trailing: selected ? const Nuqta(size: 10) : null,
+        onTap: () async {
+          await context.read<LocaleCubit>().setLocale(Locale(code));
+          if (context.mounted) context.pop();
+        },
       ),
     );
   }

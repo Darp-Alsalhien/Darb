@@ -303,42 +303,67 @@ class _StatGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Column(
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    final cells = [
+      _StatCell(label: l10n.adminStatStudents, value: students),
+      _StatCell(label: l10n.adminStatCircles, value: circles),
+      _StatCell(
+        label: l10n.adminStatPendingEnrollments,
+        value: pending,
+        toneWhenPositive: StatusTone.warning,
+      ),
+      _StatCell(
+        label: l10n.adminStatOverduePayments,
+        value: overdue,
+        toneWhenPositive: StatusTone.danger,
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
+        final rows = constraints.maxWidth < 360 || scale > 1.15;
+        if (rows) {
+          return Column(
+            children: [
+              for (var i = 0; i < cells.length; i++) ...[
+                if (i > 0) const SizedBox(height: DarbSpace.sm),
+                _StatRow(
+                  label: cells[i].label,
+                  value: cells[i].value,
+                  toneWhenPositive: cells[i].toneWhenPositive,
+                ),
+              ],
+            ],
+          );
+        }
+        return Column(
           children: [
-            Expanded(
-              child: _StatCell(label: l10n.adminStatStudents, value: students),
-            ),
-            const SizedBox(width: DarbSpace.sm),
-            Expanded(
-              child: _StatCell(label: l10n.adminStatCircles, value: circles),
-            ),
+            _StatPair(left: cells[0], right: cells[1]),
+            const SizedBox(height: DarbSpace.sm),
+            _StatPair(left: cells[2], right: cells[3]),
           ],
-        ),
-        const SizedBox(height: DarbSpace.sm),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _StatCell(
-                label: l10n.adminStatPendingEnrollments,
-                value: pending,
-                toneWhenPositive: StatusTone.warning,
-              ),
-            ),
-            const SizedBox(width: DarbSpace.sm),
-            Expanded(
-              child: _StatCell(
-                label: l10n.adminStatOverduePayments,
-                value: overdue,
-                toneWhenPositive: StatusTone.danger,
-              ),
-            ),
-          ],
-        ),
-      ],
+        );
+      },
+    );
+  }
+}
+
+class _StatPair extends StatelessWidget {
+  const _StatPair({required this.left, required this.right});
+
+  final _StatCell left;
+  final _StatCell right;
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: left),
+          const SizedBox(width: DarbSpace.sm),
+          Expanded(child: right),
+        ],
+      ),
     );
   }
 }
@@ -367,14 +392,59 @@ class _StatCell extends StatelessWidget {
         children: [
           Text(
             value == null ? '—' : '$value',
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(color: colors?.foreground ?? tokens.ink),
+            style: Theme.of(context).textTheme.displayLarge?.copyWith(
+              color: colors?.foreground ?? tokens.ink,
+              fontFeatures: const [FontFeature.liningFigures()],
+            ),
           ),
           const SizedBox(height: DarbSpace.xs),
           Text(
             label,
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: colors?.foreground ?? tokens.muted),
+                ?.copyWith(color: toned ? colors!.foreground : tokens.muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatRow extends StatelessWidget {
+  const _StatRow({
+    required this.label,
+    required this.value,
+    this.toneWhenPositive,
+  });
+
+  final String label;
+  final int? value;
+  final StatusTone? toneWhenPositive;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final toned = toneWhenPositive != null && (value ?? 0) > 0;
+    final colors = toned ? toneColors(tokens, toneWhenPositive!) : null;
+    return DarbCard(
+      tone: DarbCardTone.sunken,
+      padding: const EdgeInsets.all(DarbSpace.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: toned ? colors!.foreground : tokens.muted),
+            ),
+          ),
+          const SizedBox(width: DarbSpace.sm),
+          Text(
+            value == null ? '—' : '$value',
+            style: Theme.of(context).textTheme.displayLarge?.copyWith(
+              color: colors?.foreground ?? tokens.ink,
+              fontFeatures: const [FontFeature.liningFigures()],
+            ),
           ),
         ],
       ),
@@ -407,6 +477,9 @@ class _DecisionCard extends StatelessWidget {
     final email = '${item['userEmail'] ?? ''}'.trim();
     final statusRaw = '${item['status'] ?? item['kind'] ?? ''}'.trim();
     final statusLabel = _localizeStatus(l10n, statusRaw);
+    final summary = '${item['summary'] ?? ''}'.trim();
+    final showStatusPill =
+        statusLabel.isNotEmpty && (mosqueAdmin || summary.isEmpty);
     final card = DarbCard(
       onTap: mosqueAdmin ? null : onOpen,
       padding: const EdgeInsets.all(DarbSpace.md),
@@ -419,16 +492,17 @@ class _DecisionCard extends StatelessWidget {
           ),
           if (email.isNotEmpty) ...[
             const SizedBox(height: DarbSpace.xxs),
-            Directionality(
-              textDirection: TextDirection.ltr,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
               child: Text(
                 email,
+                textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: tokens.muted),
               ),
             ),
           ],
-          if (statusLabel.isNotEmpty) ...[
+          if (showStatusPill) ...[
             const SizedBox(height: DarbSpace.sm),
             Align(
               alignment: AlignmentDirectional.centerStart,

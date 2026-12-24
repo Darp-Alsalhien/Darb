@@ -43,9 +43,13 @@ class HomePage extends StatelessWidget {
               final role = session?.role ?? '';
               final destinations = navForRole(role);
               final primary = primaryTabsForRole(role);
-              final primaryIds = {for (final item in primary) item.id};
+              final create = _primaryCreate(role, destinations);
+              final covered = <AppDestination>{
+                if (create != null) create.$1,
+                for (final item in primary) item.id,
+              };
               final remaining = destinations
-                  .where((item) => !primaryIds.contains(item.id))
+                  .where((item) => !covered.contains(item.id))
                   .toList(growable: false);
 
               return BlocBuilder<WorkspaceCubit, WorkspaceState>(
@@ -73,15 +77,16 @@ class HomePage extends StatelessWidget {
                   final workspaceError = workspaceState.mapOrNull(
                     error: (s) => s.message,
                   );
-                  final create = _primaryCreate(role, destinations);
-                  final compact =
-                      MediaQuery.sizeOf(context).height < 640 ||
-                      MediaQuery.textScalerOf(context).scale(15) / 15 > 1.15;
+                  final compact = _homeCompact(context);
+                  final tileItems = [
+                    for (final item in primary)
+                      if (create == null || item.id != create.$1) item,
+                  ];
 
                   return ListView(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
+                    padding: EdgeInsetsDirectional.fromSTEB(
                       DarbSpace.pageGutter,
-                      DarbSpace.md,
+                      compact ? DarbSpace.xs : DarbSpace.md,
                       DarbSpace.pageGutter,
                       DarbSpace.xl,
                     ),
@@ -95,81 +100,20 @@ class HomePage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: DarbSpace.md),
+                      SizedBox(height: compact ? DarbSpace.xs : DarbSpace.md),
                       DarbEntrance(
                         index: 1,
-                        child: DarbCard(
-                          tone: DarbCardTone.hero,
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                            DarbSpace.lg,
-                            compact
-                                ? DarbSpace.lg
-                                : DarbSpace.xxl + DarbSpace.md,
-                            DarbSpace.lg,
-                            compact ? DarbSpace.md : DarbSpace.lg,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.homeGreetingLead,
-                                style: Theme.of(context).textTheme.titleLarge
-                                    ?.copyWith(color: tokens.onHero),
-                              ),
-                              const SizedBox(height: DarbSpace.xs),
-                              Semantics(
-                                header: true,
-                                child: Text(
-                                  name,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.copyWith(color: tokens.onHero),
-                                ),
-                              ),
-                              if (mosqueName != null &&
-                                  mosqueName.isNotEmpty) ...[
-                                const SizedBox(height: DarbSpace.sm),
-                                Text(
-                                  mosqueName,
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(
-                                        color: tokens.onHero.withValues(
-                                          alpha: 0.82,
-                                        ),
-                                      ),
-                                ),
-                              ],
-                              if (role.isNotEmpty) ...[
-                                const SizedBox(height: DarbSpace.xxs),
-                                Text(
-                                  _roleLabel(l10n, role),
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(
-                                        color: tokens.onHero.withValues(
-                                          alpha: 0.82,
-                                        ),
-                                      ),
-                                ),
-                              ],
-                              const SizedBox(height: DarbSpace.sm),
-                              Text(
-                                l10n.homePathHint,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      color: tokens.heroGold.withValues(
-                                        alpha: 0.92,
-                                      ),
-                                    ),
-                              ),
-                              workspaceState.maybeWhen(
-                                loading: () => const Padding(
-                                  padding: EdgeInsets.only(top: DarbSpace.md),
-                                  child: NuqtaLoader(),
-                                ),
-                                orElse: () => const SizedBox.shrink(),
-                              ),
-                            ],
+                        child: _HomeHero(
+                          name: name,
+                          mosqueName: mosqueName,
+                          roleLabel: role.isEmpty
+                              ? null
+                              : _roleLabel(l10n, role),
+                          pathHint: l10n.homePathHint,
+                          compact: compact,
+                          loading: workspaceState.maybeWhen(
+                            loading: () => true,
+                            orElse: () => false,
                           ),
                         ),
                       ),
@@ -198,27 +142,46 @@ class HomePage extends StatelessWidget {
                         ),
                       ],
                       if (create != null) ...[
-                        const SizedBox(height: DarbSpace.lg),
+                        SizedBox(height: compact ? DarbSpace.md : DarbSpace.lg),
                         DarbEntrance(
                           index: 2,
-                          child: LanternSubmitButton(
+                          child: _HomePrimaryAction(
                             label: _createLabel(create.$1, l10n),
                             onPressed: () => context.push(create.$2),
                           ),
                         ),
                       ],
-                      if (primary.isNotEmpty) ...[
-                        const SizedBox(height: DarbSpace.lg),
+                      if (normalizedRole == 'PARENT' &&
+                          goalsStudentIds.isNotEmpty) ...[
+                        SizedBox(height: compact ? DarbSpace.md : DarbSpace.lg),
+                        _HomeGoalsButtons(
+                          studentIds: goalsStudentIds,
+                          parent: true,
+                          selfName: name,
+                        ),
+                      ],
+                      if (tileItems.isNotEmpty) ...[
+                        SizedBox(height: compact ? DarbSpace.md : DarbSpace.lg),
                         DarbEntrance(
                           index: 3,
                           child: _PrimaryDestinations(
-                            items: primary,
+                            items: tileItems,
+                            featuredFirst: create == null,
                             labelOf: (item) => _label(item.labelKey, l10n),
                           ),
                         ),
                       ],
+                      if (normalizedRole == 'STUDENT' &&
+                          goalsStudentIds.isNotEmpty) ...[
+                        SizedBox(height: compact ? DarbSpace.md : DarbSpace.lg),
+                        _HomeGoalsButtons(
+                          studentIds: goalsStudentIds,
+                          parent: false,
+                          selfName: name,
+                        ),
+                      ],
                       if (canLinkChild) ...[
-                        const SizedBox(height: DarbSpace.lg),
+                        SizedBox(height: compact ? DarbSpace.md : DarbSpace.lg),
                         DarbGroup(
                           children: [
                             DarbTile(
@@ -230,14 +193,6 @@ class HomePage extends StatelessWidget {
                               onTap: () => context.push('/join'),
                             ),
                           ],
-                        ),
-                      ],
-                      if (goalsStudentIds.isNotEmpty) ...[
-                        const SizedBox(height: DarbSpace.lg),
-                        _HomeGoalsButtons(
-                          studentIds: goalsStudentIds,
-                          parent: normalizedRole == 'PARENT',
-                          selfName: name,
                         ),
                       ],
                       if (needsJoin) ...[
@@ -278,7 +233,7 @@ class HomePage extends StatelessWidget {
                         ),
                       ],
                       if (remaining.isNotEmpty) ...[
-                        const SizedBox(height: DarbSpace.lg),
+                        SizedBox(height: compact ? DarbSpace.md : DarbSpace.lg),
                         DarbGroup(
                           title: l10n.homeAllAreas,
                           children: [
@@ -393,6 +348,134 @@ class HomePage extends StatelessWidget {
   }
 }
 
+bool _homeCompact(BuildContext context) {
+  return MediaQuery.sizeOf(context).height < 640 ||
+      MediaQuery.textScalerOf(context).scale(15) / 15 > 1.15;
+}
+
+class _HomeHero extends StatelessWidget {
+  const _HomeHero({
+    required this.name,
+    required this.mosqueName,
+    required this.roleLabel,
+    required this.pathHint,
+    required this.compact,
+    required this.loading,
+  });
+
+  final String name;
+  final String? mosqueName;
+  final String? roleLabel;
+  final String pathHint;
+  final bool compact;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    // Hero path sits in the top ~20% of the card and enters at the greeting
+    // edge. Reserve a full band, including at textScale 1.3, so the gold
+    // stroke never crosses the words.
+    final pathBand = 72.0 * scale.clamp(1.0, 1.3);
+    final showMosque = mosqueName != null && mosqueName!.isNotEmpty;
+    final showRole = roleLabel != null && roleLabel!.isNotEmpty;
+    final showHint = !compact;
+
+    return DarbCard(
+      tone: DarbCardTone.hero,
+      padding: EdgeInsetsDirectional.fromSTEB(
+        DarbSpace.lg,
+        compact ? DarbSpace.sm : DarbSpace.md,
+        DarbSpace.lg,
+        compact ? DarbSpace.sm : DarbSpace.md,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: pathBand),
+          Text(
+            l10n.homeGreetingLead,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(color: tokens.onHero),
+          ),
+          const SizedBox(height: DarbSpace.xxs),
+          Semantics(
+            header: true,
+            child: Text(
+              name,
+              style:
+                  (compact
+                          ? Theme.of(context).textTheme.headlineSmall
+                          : Theme.of(context).textTheme.headlineMedium)
+                      ?.copyWith(color: tokens.onHero),
+            ),
+          ),
+          if (showMosque || showRole) ...[
+            const SizedBox(height: DarbSpace.xs),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (showMosque)
+                  Text(
+                    mosqueName!,
+                    maxLines: compact ? 1 : 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: tokens.onHero.withValues(alpha: 0.82),
+                    ),
+                  ),
+                if (showMosque && showRole)
+                  const SizedBox(height: DarbSpace.xxs),
+                if (showRole)
+                  Text(
+                    roleLabel!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: tokens.onHero.withValues(alpha: 0.82),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+          if (showHint) ...[
+            const SizedBox(height: DarbSpace.xs),
+            Text(
+              pathHint,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: tokens.heroGold.withValues(alpha: 0.92)),
+            ),
+          ],
+          if (loading)
+            const Padding(
+              padding: EdgeInsets.only(top: DarbSpace.sm),
+              child: NuqtaLoader(),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HomePrimaryAction extends StatelessWidget {
+  const _HomePrimaryAction({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: LanternSubmitButton(label: label, onPressed: onPressed),
+    );
+  }
+}
+
 class _ProfileAvatarButton extends StatelessWidget {
   const _ProfileAvatarButton({required this.name});
 
@@ -421,13 +504,57 @@ class _ProfileAvatarButton extends StatelessWidget {
 }
 
 class _PrimaryDestinations extends StatelessWidget {
-  const _PrimaryDestinations({required this.items, required this.labelOf});
+  const _PrimaryDestinations({
+    required this.items,
+    required this.labelOf,
+    required this.featuredFirst,
+  });
 
   final List<NavDestination> items;
   final String Function(NavDestination item) labelOf;
+  final bool featuredFirst;
 
   @override
   Widget build(BuildContext context) {
+    if (!featuredFirst) {
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
+          final stack = constraints.maxWidth < 340 || scale > 1.15;
+          if (stack || items.length == 1) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < items.length; i++) ...[
+                  if (i > 0) const SizedBox(height: DarbSpace.sm),
+                  _PrimaryTile(
+                    item: items[i],
+                    label: labelOf(items[i]),
+                    featured: false,
+                  ),
+                ],
+              ],
+            );
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0) const SizedBox(width: DarbSpace.sm),
+                Expanded(
+                  child: _PrimaryTile(
+                    item: items[i],
+                    label: labelOf(items[i]),
+                    featured: false,
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      );
+    }
+
     final first = items.first;
     final rest = items.skip(1).toList(growable: false);
     return Column(
@@ -496,9 +623,9 @@ class _PrimaryTile extends StatelessWidget {
       onTap: () => context.go(item.path),
       padding: EdgeInsetsDirectional.fromSTEB(
         DarbSpace.md,
-        featured ? DarbSpace.lg : DarbSpace.md,
+        featured ? DarbSpace.md : DarbSpace.sm,
         DarbSpace.md,
-        featured ? DarbSpace.lg : DarbSpace.md,
+        featured ? DarbSpace.md : DarbSpace.sm,
       ),
       child: featured
           ? Row(
@@ -514,12 +641,17 @@ class _PrimaryTile extends StatelessWidget {
                 Icon(Icons.chevron_right, color: tokens.muted),
               ],
             )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          : Row(
               children: [
                 DarbIconBadge(icon: item.icon),
-                const SizedBox(height: DarbSpace.sm),
-                Text(label, style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(width: DarbSpace.sm),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: tokens.muted, size: 20),
               ],
             ),
     );
@@ -570,7 +702,9 @@ class _HomeGoalsButtonsState extends State<_HomeGoalsButtons> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return DarbGroup(
-      title: widget.studentIds.length == 1 ? null : l10n.viewGoals,
+      title: widget.parent && widget.studentIds.length > 1
+          ? l10n.viewGoals
+          : null,
       children: [
         for (final studentId in widget.studentIds)
           DarbTile(
