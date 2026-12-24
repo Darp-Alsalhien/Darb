@@ -193,7 +193,7 @@ final class FakeApi implements HttpClientAdapter {
         'mosqueId': 'm1',
         'status': i == 0
             ? 'PENDING'
-            : i == 1
+            : i == 4
             ? 'WITHDRAWN'
             : 'ACTIVE',
       },
