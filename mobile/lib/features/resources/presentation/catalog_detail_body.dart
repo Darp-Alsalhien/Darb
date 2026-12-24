@@ -59,7 +59,8 @@ class CatalogDetailIdentity extends StatelessWidget {
                       header: true,
                       child: Text(
                         identity.title,
-                        textDirection: _titleDirection(context, identity.title),
+                        textAlign: TextAlign.start,
+                        textDirection: Directionality.of(context),
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
@@ -68,7 +69,8 @@ class CatalogDetailIdentity extends StatelessWidget {
                       header: true,
                       child: Text(
                         identity.title,
-                        textDirection: _titleDirection(context, identity.title),
+                        textAlign: TextAlign.start,
+                        textDirection: Directionality.of(context),
                         style: theme.textTheme.headlineSmall,
                       ),
                     ),
@@ -76,6 +78,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                     const SizedBox(height: DarbSpace.xs),
                     Text(
                       identity.passage!,
+                      textAlign: TextAlign.start,
                       style: theme.textTheme.titleMedium,
                     ),
                   ],
@@ -85,9 +88,14 @@ class CatalogDetailIdentity extends StatelessWidget {
                       identity.subtitle!,
                       maxLines: identity.subtitle!.contains('@') ? 1 : 3,
                       overflow: TextOverflow.ellipsis,
+                      textAlign:
+                          identity.subtitle!.contains('@') &&
+                              Directionality.of(context) == TextDirection.rtl
+                          ? TextAlign.right
+                          : TextAlign.start,
                       textDirection: identity.subtitle!.contains('@')
                           ? TextDirection.ltr
-                          : null,
+                          : Directionality.of(context),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: tokens.muted,
                       ),
@@ -497,9 +505,12 @@ String catalogFieldLabel(AppLocalizations l10n, String key) {
     _ => null,
   };
   if (mapped != null) return mapped;
+  if (key.contains('.')) {
+    return catalogFieldLabel(l10n, key.split('.').last);
+  }
   final fallback = fieldLabel(l10n, key);
   return fallback.replaceAll(
-    RegExp(r'\s*\((optional|اختياري)\)\s*$', caseSensitive: false),
+    RegExp(r'\s*\((optional|Optional|اختياري)\)\s*$'),
     '',
   );
 }
@@ -634,32 +645,18 @@ class _FactValue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ltr = _keepLtr(fieldKey);
-    final text = Text(
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Text(
       value,
-      textAlign: alignEnd ? TextAlign.end : TextAlign.start,
-      maxLines: _keepLtr(fieldKey) ? 1 : 4,
-      overflow: _keepLtr(fieldKey) ? TextOverflow.ellipsis : TextOverflow.fade,
+      textAlign: alignEnd
+          ? TextAlign.end
+          : (ltr && rtl ? TextAlign.right : TextAlign.start),
+      textDirection: ltr ? TextDirection.ltr : null,
+      maxLines: ltr ? 1 : 4,
+      overflow: ltr ? TextOverflow.ellipsis : TextOverflow.fade,
       style: Theme.of(context).textTheme.bodyMedium,
     );
-    if (!ltr) return text;
-    return Directionality(textDirection: TextDirection.ltr, child: text);
   }
-}
-
-TextDirection _titleDirection(BuildContext context, String text) {
-  for (final rune in text.runes) {
-    if ((rune >= 0x0590 && rune <= 0x08FF) ||
-        (rune >= 0xFB1D && rune <= 0xFDFF) ||
-        (rune >= 0xFE70 && rune <= 0xFEFF)) {
-      return TextDirection.rtl;
-    }
-    if ((rune >= 0x0041 && rune <= 0x005A) ||
-        (rune >= 0x0061 && rune <= 0x007A) ||
-        (rune >= 0x00C0 && rune <= 0x024F)) {
-      return TextDirection.ltr;
-    }
-  }
-  return Directionality.of(context);
 }
 
 bool _keepLtr(String key) {

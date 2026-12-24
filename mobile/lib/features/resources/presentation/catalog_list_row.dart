@@ -608,10 +608,8 @@ class _CatalogInkRow extends StatelessWidget {
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               softWrap: true,
-                              textDirection: _directionFor(
-                                title,
-                                Directionality.of(context),
-                              ),
+                              textAlign: TextAlign.start,
+                              textDirection: Directionality.of(context),
                               style: theme.textTheme.titleSmall?.copyWith(
                                 color: tokens.ink,
                                 fontWeight: titleWeight,
@@ -733,6 +731,7 @@ class _SubtitleLines extends StatelessWidget {
     final cleaned = temporal
         ? line.replaceAll(RegExp(r'[\u2066-\u2069\u200E\u200F]'), '')
         : line;
+    final ltrToken = temporal || email;
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Text(
@@ -740,10 +739,10 @@ class _SubtitleLines extends StatelessWidget {
         maxLines: email ? 1 : maxLines,
         overflow: TextOverflow.ellipsis,
         softWrap: !email,
-        textAlign: TextAlign.start,
-        textDirection: temporal || email
-            ? TextDirection.ltr
-            : _directionFor(cleaned, fallback),
+        textAlign: ltrToken && fallback == TextDirection.rtl
+            ? TextAlign.right
+            : TextAlign.start,
+        textDirection: ltrToken ? TextDirection.ltr : fallback,
         style: style,
       ),
     );
@@ -757,22 +756,6 @@ bool _looksTemporal(String line) {
   return RegExp(
     r'^[0-9\u0660-\u0669\u06F0-\u06F9]{1,2}:[0-9\u0660-\u0669\u06F0-\u06F9]{2}(?:\s*[–-]\s*[0-9\u0660-\u0669\u06F0-\u06F9]{1,2}:[0-9\u0660-\u0669\u06F0-\u06F9]{2})?$',
   ).hasMatch(text);
-}
-
-TextDirection _directionFor(String text, TextDirection fallback) {
-  for (final rune in text.runes) {
-    if ((rune >= 0x0590 && rune <= 0x08FF) ||
-        (rune >= 0xFB1D && rune <= 0xFDFF) ||
-        (rune >= 0xFE70 && rune <= 0xFEFF)) {
-      return TextDirection.rtl;
-    }
-    if ((rune >= 0x0041 && rune <= 0x005A) ||
-        (rune >= 0x0061 && rune <= 0x007A) ||
-        (rune >= 0x00C0 && rune <= 0x024F)) {
-      return TextDirection.ltr;
-    }
-  }
-  return fallback;
 }
 
 class CatalogFilterBar extends StatelessWidget {
