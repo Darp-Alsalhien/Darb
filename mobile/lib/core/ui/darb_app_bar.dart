@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'darb_text_metrics.dart';
+
 /// App bar with a 60px toolbar whose title drops to two lines when one is tight.
 ///
 /// Usage: `DarbAppBar(title: l10n.pageTitle, actions: const [IconButton(...)])`
@@ -17,29 +19,6 @@ class DarbAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => const Size.fromHeight(60);
-
-  double _longestWordWidth({
-    required String text,
-    required TextStyle style,
-    required TextDirection direction,
-    required TextScaler scaler,
-    required Locale? locale,
-  }) {
-    var widest = 0.0;
-    for (final word in text.split(RegExp(r'\s+'))) {
-      if (word.isEmpty) continue;
-      final painter = TextPainter(
-        text: TextSpan(text: word, style: style),
-        maxLines: 1,
-        textDirection: direction,
-        textScaler: scaler,
-        locale: locale,
-      )..layout();
-      if (painter.width > widest) widest = painter.width;
-      painter.dispose();
-    }
-    return widest;
-  }
 
   bool _titleFits({
     required String text,
@@ -61,11 +40,11 @@ class DarbAppBar extends StatelessWidget implements PreferredSizeWidget {
     painter.dispose();
     if (!fits) return false;
     if (maxLines == 1) return true;
-    return _longestWordWidth(
+    return darbLongestWordWidth(
           text: text,
           style: style,
           direction: direction,
-          scaler: scaler,
+          textScaler: scaler,
           locale: locale,
         ) <=
         maxWidth;
@@ -128,11 +107,11 @@ class DarbAppBar extends StatelessWidget implements PreferredSizeWidget {
             );
           } else {
             final smallStyle = theme.textTheme.titleSmall ?? baseStyle;
-            final wordWidth = _longestWordWidth(
+            final wordWidth = darbLongestWordWidth(
               text: title,
               style: smallStyle,
               direction: direction,
-              scaler: scaler,
+              textScaler: scaler,
               locale: locale,
             );
             final fittedStyle = wordWidth > maxWidth && maxWidth > 0
