@@ -1158,6 +1158,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatYou => 'أنت';
 
   @override
+  String get statusRead => 'مقروء';
+
+  @override
+  String get statusDelivered => 'تم التسليم';
+
+  @override
+  String get statusFailed => 'فشل الإرسال';
+
+  @override
+  String get statusWithdrawn => 'منسحب';
+
+  @override
+  String get fieldOther => 'أخرى';
+
+  @override
   String ayahRange(String range) {
     return 'الآيات $range';
   }
@@ -1242,6 +1257,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldCreatedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldUpdatedAt => 'آخر تحديث';
 
   @override
   String get fieldUserName => 'اسم المستخدم';

@@ -408,6 +408,11 @@
   "chatEmptyHint": "اكتب أول ملاحظة لهذه الحلقة.",
   "chatComposerHint": "اكتب رسالة",
   "chatYou": "أنت",
+  "statusRead": "مقروء",
+  "statusDelivered": "تم التسليم",
+  "statusFailed": "فشل الإرسال",
+  "statusWithdrawn": "منسحب",
+  "fieldOther": "أخرى",
   "ayahRange": "الآيات {range}",
   "@ayahRange": {
     "placeholders": {
@@ -443,6 +448,7 @@
   "fieldChannel": "القناة",
   "fieldContent": "الرسالة",
   "fieldCreatedAt": "تاريخ الإنشاء",
+  "fieldUpdatedAt": "آخر تحديث",
   "fieldUserName": "اسم المستخدم",
   "fieldParentName": "ولي الأمر",
   "fieldBody": "الرسالة",

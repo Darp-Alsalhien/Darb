@@ -1170,6 +1170,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatYou => 'Du';
 
   @override
+  String get statusRead => 'Gelesen';
+
+  @override
+  String get statusDelivered => 'Zugestellt';
+
+  @override
+  String get statusFailed => 'Fehlgeschlagen';
+
+  @override
+  String get statusWithdrawn => 'Ausgetreten';
+
+  @override
+  String get fieldOther => 'Sonstiges';
+
+  @override
   String ayahRange(String range) {
     return 'Aya $range';
   }
@@ -1254,6 +1269,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fieldCreatedAt => 'Erstellt';
+
+  @override
+  String get fieldUpdatedAt => 'Aktualisiert';
 
   @override
   String get fieldUserName => 'Benutzername';
@@ -1424,7 +1442,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get relationshipMother => 'Mutter';
 
   @override
-  String get relationshipGuardian => 'Erziehungsberechtigt';
+  String get relationshipGuardian => 'Erziehungsberechtigte Person';
 
   @override
   String get relationshipOther => 'Andere';

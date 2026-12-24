@@ -333,6 +333,7 @@ class _DetailReady extends StatelessWidget {
         (item.fields['status'] ?? '').toUpperCase() == 'PENDING';
     final circleStaff =
         destination == AppDestination.circles && roleCanMutateStaff(role);
+    final parentExcuse = showExcuse && normalizeRole(role) == 'PARENT';
 
     Widget? primary;
     if (pendingEnrollment) {
@@ -358,7 +359,7 @@ class _DetailReady extends StatelessWidget {
         primaryLabel: l10n.editLink,
         onPrimary: () => host._openAndReload(context, '/payments/$id/edit'),
       );
-    } else if (showExcuse) {
+    } else if (parentExcuse) {
       primary = CatalogPrimaryBar(
         primaryLabel: l10n.submitExcuseLink,
         onPrimary: () => host._openAndReload(context, '/attendance/$id/excuse'),
@@ -455,6 +456,20 @@ class _DetailReady extends StatelessWidget {
         ),
     ];
 
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final stackedPrimary =
+        pendingEnrollment &&
+        catalogPrimaryBarStacks(
+          context,
+          primaryLabel: l10n.approve,
+          secondaryLabel: l10n.reject,
+        );
+    final barReserve = primary == null
+        ? 0.0
+        : stackedPrimary
+        ? 132.0
+        : 68.0;
+
     return LanternPage(
       title: _detailTitle(destination, l10n),
       bottomBar: primary,
@@ -463,9 +478,7 @@ class _DetailReady extends StatelessWidget {
           DarbSpace.pageGutter,
           DarbSpace.md,
           DarbSpace.pageGutter,
-          primary == null
-              ? 160 + MediaQuery.paddingOf(context).bottom
-              : 260 + MediaQuery.paddingOf(context).bottom,
+          32 * scale + barReserve + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
           CatalogDetailIdentity(destination: destination, item: item),

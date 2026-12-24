@@ -2371,6 +2371,36 @@ abstract class AppLocalizations {
   /// **'You'**
   String get chatYou;
 
+  /// No description provided for @statusRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get statusRead;
+
+  /// No description provided for @statusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get statusDelivered;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get statusFailed;
+
+  /// No description provided for @statusWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get statusWithdrawn;
+
+  /// No description provided for @fieldOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get fieldOther;
+
   /// No description provided for @ayahRange.
   ///
   /// In en, this message translates to:
@@ -2538,6 +2568,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Created'**
   String get fieldCreatedAt;
+
+  /// No description provided for @fieldUpdatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get fieldUpdatedAt;
 
   /// No description provided for @fieldUserName.
   ///

@@ -31,7 +31,7 @@ class CatalogDetailIdentity extends StatelessWidget {
     final theme = Theme.of(context);
     final identity = catalogIdentity(context, l10n, destination, item);
     final juz = destination == AppDestination.students
-        ? int.tryParse(item.fields['memorizedJuz'] ?? '')
+        ? int.tryParse((item.fields['memorizedJuz'] ?? '').trim())
         : null;
 
     return Column(
@@ -47,55 +47,35 @@ class CatalogDetailIdentity extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (identity.amount != null) ...[
-                    Text(
+                    _ReadingEdgeText(
                       identity.amount!,
-                      textDirection: TextDirection.ltr,
-                      style: theme.textTheme.headlineSmall?.copyWith(
+                      forceLtr: true,
+                      maxLines: 1,
+                      style: theme.textTheme.headlineMedium?.copyWith(
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
                     const SizedBox(height: DarbSpace.xxs),
                     Semantics(
                       header: true,
-                      child: Text(
+                      child: _ReadingEdgeText(
                         identity.title,
-                        textAlign: TextAlign.start,
-                        textDirection: Directionality.of(context),
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
                   ] else
                     Semantics(
                       header: true,
-                      child: Text(
+                      child: _ReadingEdgeText(
                         identity.title,
-                        textAlign: TextAlign.start,
-                        textDirection: Directionality.of(context),
                         style: theme.textTheme.headlineSmall,
                       ),
                     ),
-                  if (identity.passage != null) ...[
-                    const SizedBox(height: DarbSpace.xs),
-                    Text(
-                      identity.passage!,
-                      textAlign: TextAlign.start,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ],
                   if (identity.subtitle != null) ...[
                     const SizedBox(height: DarbSpace.xxs),
-                    Text(
+                    _ReadingEdgeText(
                       identity.subtitle!,
                       maxLines: identity.subtitle!.contains('@') ? 1 : 3,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign:
-                          identity.subtitle!.contains('@') &&
-                              Directionality.of(context) == TextDirection.rtl
-                          ? TextAlign.right
-                          : TextAlign.start,
-                      textDirection: identity.subtitle!.contains('@')
-                          ? TextDirection.ltr
-                          : Directionality.of(context),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: tokens.muted,
                       ),
@@ -107,7 +87,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                     StatusPill(
                       label: destination == AppDestination.achievements
                           ? achievementTypeLabel(l10n, identity.pillRaw!)
-                          : enumLabel(l10n, identity.pillRaw!),
+                          : _statusLabel(l10n, identity.pillRaw!),
                       tone: toneForStatus(identity.pillRaw!),
                     ),
                   ],
@@ -146,21 +126,74 @@ class CatalogIdentity {
   const CatalogIdentity({
     required this.title,
     this.subtitle,
-    this.passage,
     this.amount,
     this.pillRaw,
-    this.shownValues = const {},
     this.shownKeys = const {},
   });
 
   final String title;
   final String? subtitle;
-  final String? passage;
   final String? amount;
   final String? pillRaw;
-  final Set<String> shownValues;
   final Set<String> shownKeys;
 }
+
+const _identitySourceKeys = <String>{
+  'parentName',
+  'studentName',
+  'fullName',
+  'name',
+  'userName',
+  'userFullName',
+  'title',
+  'subject',
+  'summary',
+  'content',
+  'mosqueName',
+  'email',
+  'circleName',
+  'status',
+  'membershipStatus',
+  'grade',
+  'kind',
+  'teacherName',
+  'sessionDate',
+  'amount',
+  'role',
+  'city',
+  'absenceReason',
+  'level',
+  'startTime',
+  'dueDate',
+};
+
+String? _nonEmpty(String? value) {
+  final text = value?.trim();
+  return text == null || text.isEmpty ? null : text;
+}
+
+Set<String> _fieldKeysWithValue(
+  CatalogItem item,
+  Iterable<String> keys,
+  Object? value,
+) {
+  final target = value?.toString().trim();
+  if (target == null || target.isEmpty) return <String>{};
+  return {
+    for (final key in keys)
+      if ((item.fields[key] ?? '').trim() == target) key,
+  };
+}
+
+Iterable<String> _titleParts(CatalogItem item) => item.title
+    .split(' → ')
+    .map((part) => part.trim())
+    .where((part) => part.isNotEmpty);
+
+Iterable<String> _subtitleRawParts(CatalogItem item) => (item.subtitle ?? '')
+    .split(' · ')
+    .map((part) => part.trim())
+    .where((part) => part.isNotEmpty);
 
 CatalogIdentity catalogIdentity(
   BuildContext context,
@@ -168,126 +201,118 @@ CatalogIdentity catalogIdentity(
   AppDestination destination,
   CatalogItem item,
 ) {
-  final status = item.fields['status'] ?? item.fields['membershipStatus'];
-  final grade = item.fields['grade'];
-  final pillRaw = (status != null && status.isNotEmpty)
-      ? status
-      : (destination == AppDestination.progress ? grade : null);
+  String? status() =>
+      _nonEmpty(item.fields['status']) ??
+      _nonEmpty(item.fields['membershipStatus']);
 
   if (destination == AppDestination.payments) {
-    final amount = item.fields['amount'] ?? item.fields['amountPaid'];
-    final title =
-        item.fields['studentName'] ?? localizeCatalogText(l10n, item.title);
+    final amountKey = _nonEmpty(item.fields['amount']) != null
+        ? 'amount'
+        : (_nonEmpty(item.fields['amountPaid']) != null ? 'amountPaid' : null);
+    final amount = amountKey == null ? null : _nonEmpty(item.fields[amountKey]);
+    final studentName = _nonEmpty(item.fields['studentName']);
+    final title = studentName ?? localizeCatalogText(l10n, item.title);
     final due = formatCatalogField(context, 'dueDate', item.fields['dueDate']);
+    final pillRaw = status();
+    final shownKeys = <String>{
+      ?amountKey,
+      if (studentName != null) 'studentName',
+      if (due != null) 'dueDate',
+      ..._fieldKeysWithValue(item, const [
+        'status',
+        'membershipStatus',
+      ], pillRaw),
+    };
+    if (studentName == null) {
+      shownKeys.addAll(
+        _fieldKeysWithValue(item, _identitySourceKeys, item.title),
+      );
+    }
     return CatalogIdentity(
       title: title,
       amount: amount,
       subtitle: due,
       pillRaw: pillRaw,
-      shownKeys: {
-        if (amount != null) 'amount',
-        'studentName',
-        if (due != null) 'dueDate',
-        if (pillRaw != null) 'status',
-      },
-      shownValues: {
-        title,
-        ?amount,
-        ?due,
-        ?pillRaw,
-        if (pillRaw != null) enumLabel(l10n, pillRaw),
-      },
+      shownKeys: shownKeys,
     );
   }
 
   if (destination == AppDestination.progress) {
-    final surah = item.fields['surahNumber'];
-    final title = surah == null || surah.isEmpty
+    final surah = _nonEmpty(item.fields['surahNumber']);
+    final range = formatAyahRange(l10n, item);
+    final baseTitle = surah == null
         ? localizeCatalogText(l10n, item.title)
         : l10n.surahTitle(surah);
-    final passage = formatAyahRange(l10n, item);
-    final student = item.fields['studentName'];
+    final title = range == null ? baseTitle : '$baseTitle · $range';
+    final student = _nonEmpty(item.fields['studentName']);
+    final grade = _nonEmpty(item.fields['grade']);
+    final pillRaw = status() ?? grade;
+    final shownKeys = <String>{
+      if (surah != null) 'surahNumber',
+      if (range != null) ...const ['ayahFrom', 'ayahTo'],
+      if (student != null) 'studentName',
+      ..._fieldKeysWithValue(item, const [
+        'status',
+        'membershipStatus',
+        'grade',
+      ], pillRaw),
+    };
+    if (surah == null) {
+      shownKeys.addAll(
+        _fieldKeysWithValue(item, _identitySourceKeys, item.title),
+      );
+    }
     return CatalogIdentity(
       title: title,
-      passage: passage,
       subtitle: student,
       pillRaw: pillRaw,
-      shownKeys: {
-        'surahNumber',
-        'ayahFrom',
-        'ayahTo',
-        if (student != null) 'studentName',
-        if (pillRaw != null) 'grade',
-      },
-      shownValues: {
-        title,
-        ?surah,
-        ?passage,
-        ?student,
-        ?pillRaw,
-        if (pillRaw != null) enumLabel(l10n, pillRaw),
-      },
+      shownKeys: shownKeys,
     );
   }
 
   if (destination == AppDestination.achievements) {
+    final titleField = _nonEmpty(item.fields['title']);
+    final type =
+        _nonEmpty(item.fields['type']) ??
+        _nonEmpty(item.fields['achievementType']);
     final title =
-        item.fields['title'] ??
-        (item.fields['type'] == null
+        titleField ??
+        (type == null
             ? localizeCatalogText(l10n, item.title)
-            : achievementTypeLabel(l10n, item.fields['type']!));
-    final student = item.fields['studentName'];
-    final type = item.fields['type'] ?? item.fields['achievementType'];
+            : achievementTypeLabel(l10n, type));
+    final student = _nonEmpty(item.fields['studentName']);
+    final shownKeys = <String>{
+      if (titleField != null) 'title',
+      if (student != null) 'studentName',
+      ..._fieldKeysWithValue(item, const ['type', 'achievementType'], type),
+    };
+    if (titleField == null && type == null) {
+      shownKeys.addAll(
+        _fieldKeysWithValue(item, _identitySourceKeys, item.title),
+      );
+    }
     return CatalogIdentity(
       title: title,
       subtitle: student,
       pillRaw: type,
-      shownKeys: {
-        'title',
-        if (student != null) 'studentName',
-        if (type != null) 'type',
-        if (type != null) 'achievementType',
-      },
-      shownValues: {
-        title,
-        ?student,
-        ?type,
-        if (type != null) achievementTypeLabel(l10n, type),
-      },
+      shownKeys: shownKeys,
     );
   }
 
+  final pillRaw = status();
   final title = localizeCatalogText(l10n, item.title);
-  final subtitle = _identitySubtitle(
-    context,
-    l10n,
-    item,
-    hide: pillRaw,
-  );
+  final subtitle = _identitySubtitle(context, l10n, item, hide: pillRaw);
+  final shownKeys = <String>{
+    ..._fieldKeysWithValue(item, _identitySourceKeys, item.title),
+    for (final part in [..._titleParts(item), ..._subtitleRawParts(item)])
+      ..._fieldKeysWithValue(item, _identitySourceKeys, part),
+    ..._fieldKeysWithValue(item, const ['status', 'membershipStatus'], pillRaw),
+  };
   return CatalogIdentity(
     title: title,
     subtitle: subtitle,
     pillRaw: pillRaw,
-    shownKeys: {
-      if (pillRaw != null) 'status',
-      if (pillRaw != null) 'membershipStatus',
-      'fullName',
-      'name',
-      'studentName',
-      'userName',
-      'userFullName',
-      'title',
-    },
-    shownValues: {
-      title,
-      ?subtitle,
-      ?pillRaw,
-      if (pillRaw != null) enumLabel(l10n, pillRaw),
-      ...?subtitle
-          ?.split(RegExp(r' · |\n'))
-          .map((part) => part.trim())
-          .where((part) => part.isNotEmpty),
-    },
+    shownKeys: shownKeys,
   );
 }
 
@@ -301,7 +326,12 @@ class CatalogFactGroup extends StatelessWidget {
 
   final AppDestination destination;
   final CatalogItem item;
-  final String Function(BuildContext context, AppLocalizations l10n, String key, String value)
+  final String Function(
+    BuildContext context,
+    AppLocalizations l10n,
+    String key,
+    String value,
+  )
   valueOf;
 
   @override
@@ -312,25 +342,27 @@ class CatalogFactGroup extends StatelessWidget {
     final stackFacts =
         MediaQuery.sizeOf(context).width < 360 ||
         MediaQuery.textScalerOf(context).scale(1) > 1.15;
-    final rows = item.fields.entries.where((entry) {
-      if (hideCatalogDetailField(entry.key, entry.value)) return false;
-      if (identity.shownKeys.contains(entry.key)) return false;
-      final formatted = valueOf(context, l10n, entry.key, entry.value);
-      if (identity.shownValues.contains(entry.value) ||
-          identity.shownValues.contains(formatted)) {
-        return false;
-      }
+    final rows = <({String key, String label, String value})>[];
+    for (final entry in item.fields.entries) {
+      if (hideCatalogDetailField(entry.key, entry.value)) continue;
+      if (identity.shownKeys.contains(entry.key)) continue;
       if (destination == AppDestination.students &&
-          entry.key == 'memorizedJuz') {
-        return false;
+          entry.key == 'memorizedJuz' &&
+          int.tryParse(entry.value.trim()) != null) {
+        continue;
       }
-      return true;
-    }).toList();
+      if (entry.value.trim().isEmpty) continue;
+      rows.add((
+        key: entry.key,
+        label: catalogFieldLabel(l10n, entry.key),
+        value: valueOf(context, l10n, entry.key, entry.value),
+      ));
+    }
     if (rows.isEmpty) return const SizedBox.shrink();
     return DarbGroup(
       title: l10n.sectionDetails,
       children: [
-        for (final entry in rows)
+        for (final row in rows)
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
               DarbSpace.md,
@@ -343,16 +375,12 @@ class CatalogFactGroup extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        catalogFieldLabel(l10n, entry.key),
+                        row.label,
                         style: Theme.of(context).textTheme.bodyMedium
                             ?.copyWith(color: tokens.muted),
                       ),
                       const SizedBox(height: 2),
-                      _FactValue(
-                        fieldKey: entry.key,
-                        value: valueOf(context, l10n, entry.key, entry.value),
-                        alignEnd: false,
-                      ),
+                      _FactValue(fieldKey: row.key, value: row.value),
                     ],
                   )
                 : Row(
@@ -361,7 +389,7 @@ class CatalogFactGroup extends StatelessWidget {
                       Expanded(
                         flex: 2,
                         child: Text(
-                          catalogFieldLabel(l10n, entry.key),
+                          row.label,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(color: tokens.muted),
                         ),
@@ -369,10 +397,7 @@ class CatalogFactGroup extends StatelessWidget {
                       const SizedBox(width: DarbSpace.sm),
                       Expanded(
                         flex: 3,
-                        child: _FactValue(
-                          fieldKey: entry.key,
-                          value: valueOf(context, l10n, entry.key, entry.value),
-                        ),
+                        child: _FactValue(fieldKey: row.key, value: row.value),
                       ),
                     ],
                   ),
@@ -385,7 +410,7 @@ class CatalogFactGroup extends StatelessWidget {
 String catalogFieldLabel(AppLocalizations l10n, String key) {
   final mapped = switch (key) {
     'fullName' || 'name' => l10n.fieldName,
-    'mosqueName' => l10n.fieldMosqueName,
+    'mosqueName' || 'pendingMosqueName' => l10n.fieldMosqueName,
     'studentName' => l10n.fieldStudent,
     'teacherName' => l10n.fieldTeacher,
     'circleName' => l10n.fieldCircleName,
@@ -438,6 +463,7 @@ String catalogFieldLabel(AppLocalizations l10n, String key) {
     'channel' => l10n.fieldChannel,
     'content' => l10n.fieldContent,
     'createdAt' => l10n.fieldCreatedAt,
+    'updatedAt' => l10n.fieldUpdatedAt,
     'userName' => l10n.fieldUserName,
     'userFullName' => l10n.fieldFullName,
     'parentName' => l10n.fieldParentName,
@@ -508,11 +534,7 @@ String catalogFieldLabel(AppLocalizations l10n, String key) {
   if (key.contains('.')) {
     return catalogFieldLabel(l10n, key.split('.').last);
   }
-  final fallback = fieldLabel(l10n, key);
-  return fallback.replaceAll(
-    RegExp(r'\s*\((optional|Optional|اختياري)\)\s*$'),
-    '',
-  );
+  return l10n.fieldOther;
 }
 
 String catalogFieldValue(
@@ -521,6 +543,7 @@ String catalogFieldValue(
   String key,
   String value,
 ) {
+  if (value.trim().isEmpty) return value;
   final formatted = formatCatalogField(context, key, value);
   if (formatted != null && formatted != value) return formatted;
   if (key == 'method' || key == 'paymentMethod') {
@@ -534,7 +557,7 @@ String catalogFieldValue(
     return switch (value.toUpperCase()) {
       'MALE' => l10n.genderMale,
       'FEMALE' => l10n.genderFemale,
-      _ => enumLabel(l10n, value),
+      _ => _statusLabel(l10n, value),
     };
   }
   if (key == 'relationship') {
@@ -543,20 +566,33 @@ String catalogFieldValue(
       'MOTHER' => l10n.relationshipMother,
       'GUARDIAN' => l10n.relationshipGuardian,
       'OTHER' => l10n.relationshipOther,
-      _ => enumLabel(l10n, value),
+      _ => _statusLabel(l10n, value),
     };
   }
   if (key == 'role' || key == 'requestedRole') {
     return switch (value.toUpperCase()) {
       'MOSQUE_ADMIN' => l10n.roleMosqueAdmin,
       'SUPER_ADMIN' => l10n.roleSuperAdmin,
-      _ => enumLabel(l10n, value),
+      'TEACHER' => l10n.joinRoleTeacher,
+      'STUDENT' => l10n.joinRoleStudent,
+      'PARENT' => l10n.joinRoleParent,
+      _ => _statusLabel(l10n, value),
     };
   }
   final lower = value.toLowerCase();
   if (lower == 'true') return l10n.valueYes;
   if (lower == 'false') return l10n.valueNo;
-  return enumLabel(l10n, value);
+  return _statusLabel(l10n, value);
+}
+
+String _statusLabel(AppLocalizations l10n, String value) {
+  return switch (value.trim().toUpperCase()) {
+    'READ' => l10n.statusRead,
+    'DELIVERED' => l10n.statusDelivered,
+    'FAILED' => l10n.statusFailed,
+    'WITHDRAWN' => l10n.statusWithdrawn,
+    _ => enumLabel(l10n, value),
+  };
 }
 
 class CatalogActionTile {
@@ -589,16 +625,23 @@ class CatalogPrimaryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final secondary = secondaryLabel;
-    final primary = FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: tokens.lantern,
-        foregroundColor: tokens.onLantern,
-        minimumSize: const Size.fromHeight(52),
-      ),
-      onPressed: onPrimary,
-      child: Text(primaryLabel, textAlign: TextAlign.center),
+    final primaryStyle = FilledButton.styleFrom(
+      backgroundColor: tokens.lantern,
+      foregroundColor: tokens.onLantern,
+      minimumSize: const Size.fromHeight(52),
     );
-    if (secondary == null || onSecondary == null) return primary;
+    if (secondary == null || onSecondary == null) {
+      return FilledButton(
+        style: primaryStyle,
+        onPressed: onPrimary,
+        child: Text(primaryLabel, textAlign: TextAlign.center),
+      );
+    }
+    final primary = FilledButton(
+      style: primaryStyle,
+      onPressed: onPrimary,
+      child: _barLabel(primaryLabel),
+    );
     final reject = OutlinedButton(
       style: OutlinedButton.styleFrom(
         foregroundColor: tokens.danger,
@@ -606,10 +649,13 @@ class CatalogPrimaryBar extends StatelessWidget {
         minimumSize: const Size.fromHeight(52),
       ),
       onPressed: onSecondary,
-      child: Text(secondary, textAlign: TextAlign.center),
+      child: _barLabel(secondary),
     );
-    final scale = MediaQuery.textScalerOf(context).scale(1);
-    final stack = MediaQuery.sizeOf(context).width < 360 || scale > 1.15;
+    final stack = catalogPrimaryBarStacks(
+      context,
+      primaryLabel: primaryLabel,
+      secondaryLabel: secondary,
+    );
     if (stack) {
       return Column(
         mainAxisSize: MainAxisSize.min,
@@ -631,32 +677,143 @@ class CatalogPrimaryBar extends StatelessWidget {
   }
 }
 
+bool catalogPrimaryBarStacks(
+  BuildContext context, {
+  required String primaryLabel,
+  required String secondaryLabel,
+}) {
+  final width = MediaQuery.sizeOf(context).width;
+  if (width < 360) return true;
+  final scaler = MediaQuery.textScalerOf(context);
+  final style = Theme.of(context).textTheme.labelLarge ?? const TextStyle();
+  final direction = Directionality.of(context);
+  double labelWidth(String label) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: style),
+      textDirection: direction,
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    final value = painter.width;
+    painter.dispose();
+    return value;
+  }
+
+  const buttonHorizontalPadding = 24.0 * 2;
+  final available = width - DarbSpace.pageGutter * 2;
+  final half = (available - DarbSpace.sm) / 2;
+  return labelWidth(primaryLabel) + buttonHorizontalPadding > half ||
+      labelWidth(secondaryLabel) + buttonHorizontalPadding > half;
+}
+
+Widget _barLabel(String text) {
+  return FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(
+      text,
+      maxLines: 1,
+      softWrap: false,
+      textAlign: TextAlign.center,
+    ),
+  );
+}
+
 class _FactValue extends StatelessWidget {
-  const _FactValue({
-    required this.fieldKey,
-    required this.value,
-    this.alignEnd = true,
-  });
+  const _FactValue({required this.fieldKey, required this.value});
 
   final String fieldKey;
   final String value;
-  final bool alignEnd;
 
   @override
   Widget build(BuildContext context) {
     final ltr = _keepLtr(fieldKey);
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    return Text(
-      value,
-      textAlign: alignEnd
-          ? TextAlign.end
-          : (ltr && rtl ? TextAlign.right : TextAlign.start),
-      textDirection: ltr ? TextDirection.ltr : null,
-      maxLines: ltr ? 1 : 4,
-      overflow: ltr ? TextOverflow.ellipsis : TextOverflow.fade,
-      style: Theme.of(context).textTheme.bodyMedium,
+    final lines = value.split('\n');
+    if (lines.length == 1) {
+      return _ReadingEdgeText(
+        value,
+        maxLines: ltr ? 1 : 4,
+        forceLtr: ltr,
+        style: Theme.of(context).textTheme.bodyMedium,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final line in lines)
+          _ReadingEdgeText(
+            line,
+            maxLines: 1,
+            forceLtr: ltr || _looksNumericToken(line),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+      ],
     );
   }
+}
+
+class _ReadingEdgeText extends StatelessWidget {
+  const _ReadingEdgeText(
+    this.text, {
+    this.style,
+    this.maxLines = 4,
+    this.forceLtr = false,
+  });
+
+  final String text;
+  final TextStyle? style;
+  final int maxLines;
+  final bool forceLtr;
+
+  @override
+  Widget build(BuildContext context) {
+    final direction = Directionality.of(context);
+    final latin =
+        forceLtr ||
+        (text.contains('@') && !text.contains(' ')) ||
+        _looksLatinOnly(text) ||
+        _looksNumericToken(text);
+    final ltr = latin || forceLtr;
+    final rtl = direction == TextDirection.rtl;
+    return SizedBox(
+      width: double.infinity,
+      child: Text(
+        text,
+        maxLines: maxLines,
+        overflow: TextOverflow.ellipsis,
+        softWrap: maxLines > 1,
+        textAlign: rtl ? TextAlign.right : TextAlign.left,
+        textDirection: ltr ? TextDirection.ltr : direction,
+        style: style,
+      ),
+    );
+  }
+}
+
+bool _looksLatinOnly(String line) {
+  var latin = false;
+  for (final rune in line.runes) {
+    if ((rune >= 0x0590 && rune <= 0x08FF) ||
+        (rune >= 0xFB1D && rune <= 0xFDFF) ||
+        (rune >= 0xFE70 && rune <= 0xFEFF)) {
+      return false;
+    }
+    if ((rune >= 0x0041 && rune <= 0x005A) ||
+        (rune >= 0x0061 && rune <= 0x007A) ||
+        (rune >= 0x00C0 && rune <= 0x024F)) {
+      latin = true;
+    }
+  }
+  return latin;
+}
+
+bool _looksNumericToken(String line) {
+  final text = line
+      .replaceAll(RegExp(r'[\u2066-\u2069\u200E\u200F\u00A0]'), '')
+      .trim();
+  if (text.isEmpty) return false;
+  return RegExp(
+    r'^[0-9\u0660-\u0669\u06F0-\u06F9]+([.:/\-][0-9\u0660-\u0669\u06F0-\u06F9]+)*$',
+  ).hasMatch(text);
 }
 
 bool _keepLtr(String key) {

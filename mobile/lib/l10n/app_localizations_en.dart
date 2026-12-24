@@ -1164,6 +1164,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatYou => 'You';
 
   @override
+  String get statusRead => 'Read';
+
+  @override
+  String get statusDelivered => 'Delivered';
+
+  @override
+  String get statusFailed => 'Failed';
+
+  @override
+  String get statusWithdrawn => 'Withdrawn';
+
+  @override
+  String get fieldOther => 'Other';
+
+  @override
   String ayahRange(String range) {
     return 'Ayah $range';
   }
@@ -1248,6 +1263,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldCreatedAt => 'Created';
+
+  @override
+  String get fieldUpdatedAt => 'Updated';
 
   @override
   String get fieldUserName => 'Username';

@@ -408,6 +408,11 @@
   "chatEmptyHint": "Schreib die erste Nachricht für diesen Kreis.",
   "chatComposerHint": "Nachricht schreiben",
   "chatYou": "Du",
+  "statusRead": "Gelesen",
+  "statusDelivered": "Zugestellt",
+  "statusFailed": "Fehlgeschlagen",
+  "statusWithdrawn": "Ausgetreten",
+  "fieldOther": "Sonstiges",
   "ayahRange": "Aya {range}",
   "@ayahRange": {
     "placeholders": {
@@ -443,6 +448,7 @@
   "fieldChannel": "Kanal",
   "fieldContent": "Nachricht",
   "fieldCreatedAt": "Erstellt",
+  "fieldUpdatedAt": "Aktualisiert",
   "fieldUserName": "Benutzername",
   "fieldParentName": "Elternteil",
   "fieldBody": "Nachricht",
@@ -499,7 +505,7 @@
   "valueNo": "Nein",
   "relationshipFather": "Vater",
   "relationshipMother": "Mutter",
-  "relationshipGuardian": "Erziehungsberechtigt",
+  "relationshipGuardian": "Erziehungsberechtigte Person",
   "relationshipOther": "Andere",
   "chatToday": "Heute",
   "chatYesterday": "Gestern",

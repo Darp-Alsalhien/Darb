@@ -407,6 +407,11 @@
   "chatEmptyHint": "Write the first note for this circle.",
   "chatComposerHint": "Write a message",
   "chatYou": "You",
+  "statusRead": "Read",
+  "statusDelivered": "Delivered",
+  "statusFailed": "Failed",
+  "statusWithdrawn": "Withdrawn",
+  "fieldOther": "Other",
   "ayahRange": "Ayah {range}",
   "@ayahRange": {
     "placeholders": {
@@ -442,6 +447,7 @@
   "fieldChannel": "Channel",
   "fieldContent": "Message",
   "fieldCreatedAt": "Created",
+  "fieldUpdatedAt": "Updated",
   "fieldUserName": "Username",
   "fieldParentName": "Parent",
   "fieldBody": "Message",
