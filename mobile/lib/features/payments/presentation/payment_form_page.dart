@@ -314,23 +314,63 @@ class _AmountHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final theme = Theme.of(context);
+    final amountStyle = theme.textTheme.displayLarge?.copyWith(
+      color: tokens.ink,
+      fontFeatures: const [
+        FontFeature.liningFigures(),
+        FontFeature.tabularFigures(),
+      ],
+    );
+    final hintStyle = theme.textTheme.displayLarge?.copyWith(
+      color: tokens.muted,
+      fontFeatures: const [
+        FontFeature.liningFigures(),
+        FontFeature.tabularFigures(),
+      ],
+    );
     return DarbCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(color: tokens.muted),
+          ExcludeSemantics(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(color: tokens.muted),
+            ),
           ),
           const SizedBox(height: DarbSpace.xs),
-          TextField(
-            controller: controller,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            textAlign: TextAlign.center,
-            textDirection: TextDirection.ltr,
-            style: theme.textTheme.displayLarge?.copyWith(color: tokens.ink),
-            decoration: const InputDecoration(),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 220),
+              child: Semantics(
+                label: label,
+                child: TextField(
+                  controller: controller,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.ltr,
+                  style: amountStyle,
+                  decoration: InputDecoration(
+                    filled: false,
+                    hintText: '0',
+                    hintStyle: hintStyle,
+                    border: UnderlineInputBorder(
+                      borderSide: BorderSide(color: tokens.outline, width: 1),
+                    ),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: tokens.outline, width: 1),
+                    ),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: tokens.lantern, width: 2),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
           if (originalAmount != null && originalAmount!.trim().isNotEmpty) ...[
             const SizedBox(height: DarbSpace.xs),

@@ -8,10 +8,10 @@ import '../../../../core/ui/darb_metrics.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
 
-/// Compact circle control for the roster header.
+/// Circle control for the roster header, styled like the date field below.
 ///
-/// The teacher still picks from the same circle list; the closed row stays one
-/// line so the first student's status buttons remain on screen at 320pt.
+/// The teacher still picks from the same circle list; the closed control stays
+/// one line so the first student's status buttons remain on screen at 320pt.
 class RosterCirclePicker extends StatelessWidget {
   const RosterCirclePicker({
     required this.options,
@@ -54,45 +54,21 @@ class RosterCirclePicker extends StatelessWidget {
       value: display,
       onTap: open,
       excludeSemantics: true,
-      child: Material(
-        color: tokens.surface,
+      child: InkWell(
+        onTap: open,
         borderRadius: BorderRadius.circular(DarbRadius.control),
-        child: InkWell(
-          onTap: open,
-          borderRadius: BorderRadius.circular(DarbRadius.control),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                DarbSpace.md,
-                DarbSpace.xs,
-                DarbSpace.sm,
-                DarbSpace.xs,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          l10n.fieldCircle,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: tokens.muted),
-                        ),
-                        Text(
-                          display,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(color: tokens.ink),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Icon(Icons.expand_more, color: tokens.muted),
-                ],
-              ),
-            ),
+        child: InputDecorator(
+          isEmpty: false,
+          decoration: InputDecoration(
+            labelText: l10n.fieldCircle,
+            suffixIcon: Icon(Icons.expand_more, color: tokens.muted),
+          ),
+          child: Text(
+            display,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyLarge
+                ?.copyWith(color: selected == null ? tokens.muted : tokens.ink),
           ),
         ),
       ),
