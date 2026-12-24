@@ -21,7 +21,8 @@ import 'fake_api.dart';
 ///   DARB_SHOTS=/abs/dir     also write PNGs there (uses the macOS system font)
 ///   DARB_ONLY=login,home    run only screens whose name contains one of these
 ///   DARB_LOCALES=en,ar,de   default: en,de,ar (PNG runs: one locale at a time)
-///   DARB_SIZES=se,max       default: se,max   (se 320x568, pro 402x874, max 440x956)
+///   DARB_SIZES=se,max       default: se,max   (se 320x568, pro 402x874, max 440x956,
+///                           setall/protall: same widths, 1500 high, to see long pages)
 ///   DARB_THEMES=light,dark  default: light,dark
 ///   DARB_TEXT_SCALE=1.3     default: 1.0
 ///   DARB_FONTS=/abs/dir     body font stand-ins for PNG runs
@@ -72,6 +73,7 @@ final _screens = <Screen>[
   _s('detail_student', 'MOSQUE_ADMIN', '/students/s1'),
   _s('detail_attendance_parent', 'PARENT', '/attendance/a3'),
   _s('detail_progress', 'TEACHER', '/dashboard/h1'),
+  _s('list_enrollments', 'MOSQUE_ADMIN', '/enrollments'),
   _s('detail_enrollment', 'MOSQUE_ADMIN', '/enrollments/e1'),
   _s('detail_payment', 'MOSQUE_ADMIN', '/payments/y3'),
   _s('detail_mosque', 'SUPER_ADMIN', '/mosques/m1'),
@@ -110,6 +112,8 @@ const _sizes = {
   'se': Size(320, 568),
   'pro': Size(402, 874),
   'max': Size(440, 956),
+  'setall': Size(320, 1500),
+  'protall': Size(402, 1500),
 };
 
 List<String> _env(String key, String fallback) =>

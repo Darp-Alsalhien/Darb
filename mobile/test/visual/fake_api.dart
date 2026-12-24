@@ -126,10 +126,16 @@ final class FakeApi implements HttpClientAdapter {
         'id': 's${i + 1}',
         'userId': 'us${i + 1}',
         'fullName': _names[i],
-        'email': 'student${i + 1}@example.org',
+        'email': i == 0
+            ? 'yusuf-abdurrahman.rahman@moschee-frankfurt.example.org'
+            : 'student${i + 1}@example.org',
         'mosqueId': 'm1',
         'mosqueName': 'Al-Noor Mosque',
-        'status': i == 3 ? 'PENDING' : 'ACTIVE',
+        'status': i == 3
+            ? 'PENDING'
+            : i == 2
+            ? 'WITHDRAWN'
+            : 'ACTIVE',
         'memorizedJuz': 3 + i,
         'dateOfBirth': '2012-0${i + 1}-14',
         'gender': i.isEven ? 'MALE' : 'FEMALE',
@@ -185,7 +191,11 @@ final class FakeApi implements HttpClientAdapter {
         'circleId': 'c1',
         'circleName': 'Al-Fajr circle',
         'mosqueId': 'm1',
-        'status': i == 0 ? 'PENDING' : 'ACTIVE',
+        'status': i == 0
+            ? 'PENDING'
+            : i == 1
+            ? 'WITHDRAWN'
+            : 'ACTIVE',
       },
   ];
 
