@@ -13,9 +13,30 @@ class LanternSkyBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final top = dark
+        ? Color.lerp(tokens.sky, tokens.surface, 0.62)!
+        : Color.lerp(
+            Color.lerp(tokens.sky, tokens.surface, 0.55)!,
+            tokens.gold,
+            0.045,
+          )!;
     return RepaintBoundary(
-      child: ColoredBox(
-        color: tokens.sky,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              top,
+              Color.lerp(top, tokens.sky, 0.28)!,
+              Color.lerp(top, tokens.sky, 0.58)!,
+              Color.lerp(top, tokens.sky, 0.82)!,
+              tokens.sky,
+            ],
+            stops: const [0.0, 0.22, 0.48, 0.74, 1.0],
+          ),
+        ),
         child: child,
       ),
     );

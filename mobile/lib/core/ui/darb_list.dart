@@ -32,7 +32,6 @@ class DarbGroup extends StatelessWidget {
           DarbSectionHeader(title: title!, trailing: trailing),
         DecoratedBox(
           decoration: BoxDecoration(
-            color: tokens.surface,
             borderRadius: radius,
             boxShadow: tokens.shadow.a == 0
                 ? null
@@ -44,19 +43,24 @@ class DarbGroup extends StatelessWidget {
                     ),
                   ],
           ),
-          child: Column(
-            children: [
-              for (var i = 0; i < children.length; i++) ...[
-                children[i],
-                if (i < children.length - 1)
-                  Divider(
-                    height: 1,
-                    indent: DarbSpace.md,
-                    endIndent: DarbSpace.md,
-                    color: tokens.surfaceBorder,
-                  ),
+          child: Material(
+            color: tokens.surface,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (var i = 0; i < children.length; i++) ...[
+                  children[i],
+                  if (i < children.length - 1)
+                    Divider(
+                      height: 1,
+                      indent: DarbSpace.md,
+                      endIndent: DarbSpace.md,
+                      color: tokens.surfaceBorder,
+                    ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ],
@@ -147,7 +151,6 @@ class DarbTile extends StatelessWidget {
     final tokens = AppThemeTokens.of(context);
     final theme = Theme.of(context);
     final titleColor = destructive ? tokens.danger : tokens.ink;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
@@ -157,57 +160,66 @@ class DarbTile extends StatelessWidget {
           DarbSpace.md,
           DarbSpace.sm,
         ),
-        child: Row(
-          children: [
-            if (leading != null) ...[
-              leading!,
-              const SizedBox(width: DarbSpace.sm),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.titleSmall?.copyWith(color: titleColor),
-                  ),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle!,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(color: tokens.muted),
-                    ),
-                  ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final trailingCap = constraints.maxWidth * 0.45;
+            return Row(
+              children: [
+                if (leading != null) ...[
+                  leading!,
+                  const SizedBox(width: DarbSpace.sm),
                 ],
-              ),
-            ),
-            if (trailing != null) ...[
-              const SizedBox(width: DarbSpace.xs),
-              Flexible(child: trailing!),
-            ],
-            if (chevron)
-              Icon(
-                rtl ? Icons.chevron_left : Icons.chevron_right,
-                color: tokens.muted,
-                size: 22,
-              ),
-          ],
+                Expanded(
+                  child: MergeSemantics(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(color: titleColor),
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitle!,
+                            style: theme.textTheme.bodySmall
+                                ?.copyWith(color: tokens.muted),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                if (trailing != null) ...[
+                  const SizedBox(width: DarbSpace.xs),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: trailingCap),
+                    child: trailing!,
+                  ),
+                ],
+                if (chevron)
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.chevron_right,
+                      color: tokens.muted,
+                      size: 22,
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );
 
-    return Semantics(
-      button: onTap != null,
-      enabled: onTap != null,
-      label: subtitle == null ? title : '$title, $subtitle',
-      child: Material(
-        color: const Color(0x00000000),
-        child: InkWell(
-          onTap: onTap,
-          child: row,
-        ),
+    if (onTap == null) return row;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: row,
       ),
     );
   }
@@ -230,15 +242,17 @@ class DarbIconBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final colors = toneColors(tokens, tone ?? StatusTone.neutral);
-    return Container(
-      width: 36,
-      height: 36,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: colors.background,
-        borderRadius: BorderRadius.circular(DarbRadius.control),
+    return ExcludeSemantics(
+      child: Container(
+        width: 36,
+        height: 36,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: colors.background,
+          borderRadius: BorderRadius.circular(DarbRadius.control),
+        ),
+        child: Icon(icon, size: 20, color: colors.foreground),
       ),
-      child: Icon(icon, size: 20, color: colors.foreground),
     );
   }
 }

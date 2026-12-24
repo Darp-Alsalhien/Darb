@@ -32,4 +32,5 @@ const livingZellijTokens = AppThemeTokens(
   onHero: Color(0xFFF3F6F1),
   heroGold: Color(0xFFD9B45A),
   shadow: Color(0x1A1A4334),
+  markDisc: Color(0xFF0C4A4E),
 );

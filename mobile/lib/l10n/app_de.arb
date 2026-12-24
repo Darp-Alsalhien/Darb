@@ -324,6 +324,7 @@
   "fieldTargetSurah": "Ziel-Sure (optional)",
   "fieldTargetJuz": "Ziel-Dschuz (optional)",
   "invalidDate": "Datum im Format JJJJ-MM-TT eingeben",
+  "invalidTime": "Uhrzeit im Format HH:mm eingeben",
   "confirmPasswordLabel": "Passwort bestätigen",
   "passwordsDoNotMatch": "Passwörter stimmen nicht überein",
   "fieldGenderOptional": "Geschlecht (optional)",

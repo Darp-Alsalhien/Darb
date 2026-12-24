@@ -971,6 +971,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidDate => 'Enter a date as YYYY-MM-DD';
 
   @override
+  String get invalidTime => 'Enter a time as HH:mm';
+
+  @override
   String get confirmPasswordLabel => 'Confirm password';
 
   @override

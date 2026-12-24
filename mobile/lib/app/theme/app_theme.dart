@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,7 +30,8 @@ abstract final class AppTheme {
     final dark = _isDark(tokens);
     final arabic = locale?.languageCode == 'ar';
     final scheme = _colorScheme(tokens, dark);
-    final textTheme = _textTheme(tokens, arabic);
+    final platformFamily = _platformFontFamily(scheme, dark);
+    final textTheme = _textTheme(tokens, arabic, platformFamily);
     final controlRadius = BorderRadius.circular(
       tokens.radius >= DarbRadius.card ? DarbRadius.control : tokens.radius,
     );
@@ -63,6 +65,7 @@ abstract final class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: tokens.sky,
       canvasColor: tokens.surface,
+      fontFamily: platformFamily,
       disabledColor: disabledFg,
       dividerColor: tokens.surfaceBorder,
       extensions: [tokens],
@@ -88,10 +91,14 @@ abstract final class AppTheme {
         fillColor: tokens.fieldFill,
         hintStyle: textTheme.bodyLarge?.copyWith(color: tokens.muted),
         labelStyle: textTheme.bodyLarge?.copyWith(color: tokens.muted),
-        floatingLabelStyle: textTheme.bodyMedium?.copyWith(
-          color: tokens.ink,
-          fontWeight: FontWeight.w600,
-        ),
+        floatingLabelStyle: WidgetStateTextStyle.resolveWith((states) {
+          final focused = states.contains(WidgetState.focused);
+          return (textTheme.bodyMedium ?? const TextStyle()).copyWith(
+            color: focused ? tokens.lantern : tokens.muted,
+            fontWeight: FontWeight.w500,
+            fontFamily: platformFamily,
+          );
+        }),
         helperStyle: textTheme.bodySmall?.copyWith(color: tokens.muted),
         errorStyle: textTheme.bodySmall?.copyWith(color: tokens.danger),
         prefixIconColor: tokens.muted,
@@ -415,7 +422,20 @@ abstract final class AppTheme {
     );
   }
 
-  static TextTheme _textTheme(AppThemeTokens tokens, bool arabic) {
+  static String? _platformFontFamily(ColorScheme scheme, bool dark) {
+    final typography = Typography.material2021(
+      platform: defaultTargetPlatform,
+      colorScheme: scheme,
+    );
+    final theme = dark ? typography.white : typography.black;
+    return theme.bodyMedium?.fontFamily;
+  }
+
+  static TextTheme _textTheme(
+    AppThemeTokens tokens,
+    bool arabic,
+    String? platformFamily,
+  ) {
     final spacing = arabic ? 0.0 : null;
     TextStyle display({
       required double latin,
@@ -443,6 +463,7 @@ abstract final class AppTheme {
       double height = 1.35,
     }) {
       return TextStyle(
+        fontFamily: platformFamily,
         fontWeight: weight,
         fontSize: size,
         height: arabic ? 1.45 : height,

@@ -32,4 +32,5 @@ const lanternNightTokens = AppThemeTokens(
   onHero: Color(0xFFF3EFE6),
   heroGold: Color(0xFFE4A33A),
   shadow: Color(0x00000000),
+  markDisc: Color(0xFF0C4A4E),
 );

@@ -324,6 +324,7 @@
   "fieldTargetSurah": "السورة المستهدفة (اختياري)",
   "fieldTargetJuz": "الجزء المستهدف (اختياري)",
   "invalidDate": "أدخل التاريخ بصيغة YYYY-MM-DD",
+  "invalidTime": "أدخل الوقت بصيغة HH:mm",
   "confirmPasswordLabel": "تأكيد كلمة المرور",
   "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
   "fieldGenderOptional": "الجنس (اختياري)",

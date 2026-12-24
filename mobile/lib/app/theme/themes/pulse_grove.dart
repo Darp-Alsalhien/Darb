@@ -32,4 +32,5 @@ const pulseGroveTokens = AppThemeTokens(
   onHero: Color(0xFFF4F8F4),
   heroGold: Color(0xFFD9B45A),
   shadow: Color(0x1A2F6B4A),
+  markDisc: Color(0xFF0C4A4E),
 );

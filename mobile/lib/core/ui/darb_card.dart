@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_theme_tokens.dart';
+import 'darb_mark.dart';
 import 'darb_metrics.dart';
 
 /// Visual weight of a [DarbCard].
@@ -31,99 +34,143 @@ class DarbCard extends StatelessWidget {
     );
     final inset = padding ?? const EdgeInsets.all(DarbSpace.md);
     final content = Padding(padding: inset, child: child);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
 
-    Widget body;
+    final Widget body;
     switch (tone) {
       case DarbCardTone.hero:
-        body = ClipRRect(
-          borderRadius: radius,
-          child: CustomPaint(
-            painter: _HeroPathPainter(gold: tokens.heroGold),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [tokens.heroTop, tokens.heroBottom],
-                ),
-              ),
-              child: DefaultTextStyle.merge(
-                style: TextStyle(color: tokens.onHero),
-                child: IconTheme.merge(
-                  data: IconThemeData(color: tokens.onHero),
-                  child: content,
+        body = Stack(
+          children: [
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _HeroPathPainter(
+                  gold: tokens.heroGold,
+                  rtl: rtl,
                 ),
               ),
             ),
-          ),
+            DefaultTextStyle.merge(
+              style: TextStyle(color: tokens.onHero),
+              child: IconTheme.merge(
+                data: IconThemeData(color: tokens.onHero),
+                child: content,
+              ),
+            ),
+          ],
         );
       case DarbCardTone.sunken:
-        body = DecoratedBox(
-          decoration: BoxDecoration(
-            color: tokens.sunken,
-            borderRadius: radius,
-          ),
-          child: content,
-        );
       case DarbCardTone.surface:
-        body = DecoratedBox(
-          decoration: BoxDecoration(
-            color: tokens.surface,
-            borderRadius: radius,
-            boxShadow: tokens.shadow.a == 0
-                ? null
-                : [
-                    BoxShadow(
-                      color: tokens.shadow,
-                      blurRadius: 18,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-          ),
-          child: content,
-        );
+        body = content;
     }
 
-    if (onTap == null) return body;
-    return Material(
-      color: const Color(0x00000000),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        child: body,
+    final decoration = BoxDecoration(
+      borderRadius: radius,
+      color: switch (tone) {
+        DarbCardTone.surface => tokens.surface,
+        DarbCardTone.sunken => tokens.sunken,
+        DarbCardTone.hero => null,
+      },
+      gradient: tone == DarbCardTone.hero
+          ? LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [tokens.heroTop, tokens.heroBottom],
+            )
+          : null,
+    );
+
+    final card = Material(
+      color: Colors.transparent,
+      borderRadius: radius,
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: decoration,
+        child: onTap == null
+            ? body
+            : InkWell(
+                onTap: onTap,
+                child: body,
+              ),
       ),
+    );
+
+    if (tokens.shadow.a == 0 || tone != DarbCardTone.surface) {
+      return card;
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: tokens.shadow,
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: card,
     );
   }
 }
 
 class _HeroPathPainter extends CustomPainter {
-  _HeroPathPainter({required this.gold});
+  _HeroPathPainter({required this.gold, required this.rtl});
 
   final Color gold;
+  final bool rtl;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+
+    double x(double t) => rtl ? size.width * (1 - t) : size.width * t;
+
+    // Shallow path across the upper trailing band so body text stays clear.
+    final enterY = size.height * 0.20;
+    final leaveY = size.height * 0.16;
+    final crestY = math.max(10.0, size.height * 0.08);
+    final crestT = 0.74;
+
     final path = Path()
-      ..moveTo(size.width * 0.12, size.height * 0.78)
+      ..moveTo(x(0), enterY)
       ..cubicTo(
-        size.width * 0.32,
-        size.height * 0.28,
-        size.width * 0.68,
-        size.height * 0.28,
-        size.width * 0.88,
-        size.height * 0.78,
+        x(0.28),
+        enterY - size.height * 0.02,
+        x(0.52),
+        crestY + size.height * 0.02,
+        x(crestT),
+        crestY,
+      )
+      ..cubicTo(
+        x(0.86),
+        crestY,
+        x(0.94),
+        leaveY,
+        x(1),
+        leaveY,
       );
+
     canvas.drawPath(
       path,
       Paint()
-        ..color = gold.withValues(alpha: 0.28)
+        ..color = gold.withValues(alpha: 0.40)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
+        ..strokeWidth = 1.75
         ..strokeCap = StrokeCap.round,
     );
+
+    const nuqta = 7.0;
+    final crest = Offset(x(crestT), crestY);
+    canvas.save();
+    canvas.translate(crest.dx - nuqta / 2, crest.dy - nuqta * 0.68);
+    canvas.drawPath(
+      nuqtaPath(const Size(nuqta, nuqta * 1.35)),
+      Paint()..color = gold.withValues(alpha: 0.92),
+    );
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _HeroPathPainter oldDelegate) =>
-      oldDelegate.gold != gold;
+      oldDelegate.gold != gold || oldDelegate.rtl != rtl;
 }

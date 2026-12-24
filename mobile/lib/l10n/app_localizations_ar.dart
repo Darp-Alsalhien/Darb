@@ -965,6 +965,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidDate => 'أدخل التاريخ بصيغة YYYY-MM-DD';
 
   @override
+  String get invalidTime => 'أدخل الوقت بصيغة HH:mm';
+
+  @override
   String get confirmPasswordLabel => 'تأكيد كلمة المرور';
 
   @override

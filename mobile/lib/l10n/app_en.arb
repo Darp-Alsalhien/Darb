@@ -324,6 +324,7 @@
   "fieldTargetSurah": "Target surah (optional)",
   "fieldTargetJuz": "Target juz (optional)",
   "invalidDate": "Enter a date as YYYY-MM-DD",
+  "invalidTime": "Enter a time as HH:mm",
   "confirmPasswordLabel": "Confirm password",
   "passwordsDoNotMatch": "Passwords do not match",
   "fieldGenderOptional": "Gender (optional)",

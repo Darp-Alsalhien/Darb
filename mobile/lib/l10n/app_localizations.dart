@@ -1999,6 +1999,12 @@ abstract class AppLocalizations {
   /// **'Enter a date as YYYY-MM-DD'**
   String get invalidDate;
 
+  /// No description provided for @invalidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time as HH:mm'**
+  String get invalidTime;
+
   /// No description provided for @confirmPasswordLabel.
   ///
   /// In en, this message translates to:

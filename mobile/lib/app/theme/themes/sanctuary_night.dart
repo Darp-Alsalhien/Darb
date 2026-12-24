@@ -32,4 +32,5 @@ const sanctuaryNightTokens = AppThemeTokens(
   onHero: Color(0xFFF7F3EB),
   heroGold: Color(0xFFD9B45A),
   shadow: Color(0x00000000),
+  markDisc: Color(0xFF0C4A4E),
 );

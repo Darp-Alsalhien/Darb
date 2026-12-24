@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_theme_tokens.dart';
+import 'darb_mark.dart';
 import 'darb_metrics.dart';
 
 /// Empty or error state. Scrolls instead of overflowing on short screens.
@@ -43,20 +44,34 @@ class DarbMessagePane extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 40, color: tokens.muted),
+                Nuqta(size: 8, color: tokens.gold),
+                const SizedBox(height: DarbSpace.sm),
+                Container(
+                  width: 72,
+                  height: 72,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: tokens.sunken,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 32, color: tokens.muted),
+                ),
                 const SizedBox(height: DarbSpace.md),
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium,
+                  style: theme.textTheme.titleLarge,
                 ),
                 if (body != null) ...[
                   const SizedBox(height: DarbSpace.xs),
-                  Text(
-                    body!,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: tokens.muted),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 320),
+                    child: Text(
+                      body!,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: tokens.muted),
+                    ),
                   ),
                 ],
                 if (actionLabel != null && onAction != null) ...[

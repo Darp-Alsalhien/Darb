@@ -23,17 +23,18 @@ class DarbMark extends StatelessWidget {
     final tokens = AppThemeTokens.of(context);
     final inverted =
         onDark || Theme.of(context).brightness == Brightness.dark;
+    final disc = inverted ? tokens.markDisc : tokens.lantern;
     return ExcludeSemantics(
       child: SizedBox(
         width: size,
         height: size,
         child: CustomPaint(
           painter: _DarbMarkPainter(
-            disc: inverted ? tokens.onHero : tokens.lantern,
+            disc: disc,
             ring: tokens.gold,
             path: tokens.gold,
             inner: inverted
-                ? tokens.onHero.withValues(alpha: 0.12)
+                ? tokens.gold.withValues(alpha: 0.10)
                 : tokens.lantern.withValues(alpha: 0.08),
           ),
         ),
@@ -67,9 +68,9 @@ class _DarbMarkPainter extends CustomPainter {
       const Offset(16, 16),
       13.5,
       Paint()
-        ..color = ring.withValues(alpha: 0.55)
+        ..color = ring.withValues(alpha: 0.88)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.75,
+        ..strokeWidth = 0.9,
     );
     canvas.drawCircle(const Offset(16, 16), 11, Paint()..color = inner);
 
@@ -296,7 +297,9 @@ class NuqtaPath extends StatelessWidget {
     final done = filled.clamp(0, count);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Semantics(
-      value: semanticsLabel ?? '$done / $count',
+      label: semanticsLabel,
+      value: '$done / $count',
+      excludeSemantics: true,
       child: SizedBox(
         height: 36,
         width: double.infinity,

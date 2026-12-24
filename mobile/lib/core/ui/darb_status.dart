@@ -122,6 +122,7 @@ class StatusPill extends StatelessWidget {
     final colors = toneColors(tokens, tone);
     return Semantics(
       label: label,
+      excludeSemantics: true,
       child: Container(
         padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
         decoration: BoxDecoration(

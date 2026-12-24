@@ -51,6 +51,7 @@ Future<T?> showDarbSheet<T>({
   final tokens = AppThemeTokens.of(context);
   return showModalBottomSheet<T>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: isScrollControlled,
     backgroundColor: tokens.surface,
     showDragHandle: true,
@@ -60,27 +61,36 @@ Future<T?> showDarbSheet<T>({
       ),
     ),
     builder: (sheetContext) {
+      final maxHeight = MediaQuery.sizeOf(sheetContext).height * 0.92;
       return SafeArea(
         child: Padding(
-          padding: EdgeInsets.only(
-            left: DarbSpace.pageGutter,
-            right: DarbSpace.pageGutter,
+          padding: EdgeInsetsDirectional.only(
+            start: DarbSpace.pageGutter,
+            end: DarbSpace.pageGutter,
             bottom: MediaQuery.viewInsetsOf(sheetContext).bottom + DarbSpace.md,
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  title,
-                  style: Theme.of(sheetContext).textTheme.titleLarge,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxHeight),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: Theme.of(sheetContext).textTheme.titleLarge,
+                  ),
                 ),
-              ),
-              const SizedBox(height: DarbSpace.md),
-              builder(sheetContext),
-            ],
+                const SizedBox(height: DarbSpace.md),
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: SingleChildScrollView(
+                    child: builder(sheetContext),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

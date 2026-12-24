@@ -151,21 +151,24 @@ class _DarbTabBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 64,
+          height: 66,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth / tabs.length;
               final rtl = Directionality.of(context) == TextDirection.rtl;
               final visualIndex =
                   rtl ? tabs.length - 1 - selectedIndex : selectedIndex;
+              const nuqtaWidth = 8.0;
               return Stack(
                 children: [
                   AnimatedPositioned(
                     duration: duration,
                     curve: DarbMotion.curve,
-                    left: visualIndex * width + width / 2 - 5,
-                    top: 6,
-                    child: Nuqta(size: 8, color: tokens.gold),
+                    left: visualIndex * width + (width - nuqtaWidth) / 2,
+                    top: 2,
+                    child: const ExcludeSemantics(
+                      child: Nuqta(size: 8),
+                    ),
                   ),
                   Row(
                     children: [
@@ -208,14 +211,16 @@ class _TabButton extends StatelessWidget {
       button: true,
       selected: selected,
       label: spec.label,
+      excludeSemantics: true,
+      onTap: onTap,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
           child: Padding(
-            padding: const EdgeInsets.only(top: 14, bottom: 4),
+            padding: const EdgeInsets.only(top: 18, bottom: 2),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Icon(
                   selected ? spec.selectedIcon : spec.icon,
@@ -233,6 +238,7 @@ class _TabButton extends StatelessWidget {
                       softWrap: false,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                             color: color,
+                            height: 1.2,
                             fontWeight:
                                 selected ? FontWeight.w600 : FontWeight.w500,
                           ),

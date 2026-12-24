@@ -54,7 +54,8 @@ void main() {
     );
 
     final node = tester.getSemantics(find.byType(NuqtaPath));
-    expect(node.value, '3 of 8');
+    expect(node.label, '3 of 8');
+    expect(node.value, '3 / 8');
     expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
     handle.dispose();
   });

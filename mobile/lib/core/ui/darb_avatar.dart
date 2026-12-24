@@ -4,41 +4,52 @@ import '../../app/theme/app_theme_tokens.dart';
 
 /// Initials avatar with a deterministic calm tint from the token palette.
 ///
+/// Decorative by default so a parent tile is not announced twice. Pass
+/// [semanticLabel] when the avatar stands alone.
+///
 /// Usage: `DarbAvatar(name: student.fullName, size: 40)`
 class DarbAvatar extends StatelessWidget {
   const DarbAvatar({
     required this.name,
     this.size = 40,
+    this.semanticLabel,
     super.key,
   });
 
   final String name;
   final double size;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final initials = darbInitials(name);
     final tint = _tint(tokens, name);
-    return Semantics(
-      label: name,
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: tint.background,
-          shape: BoxShape.circle,
-        ),
-        child: Text(
-          initials,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: tint.foreground,
-                fontSize: size * 0.36,
-                height: 1,
-              ),
-        ),
+    final avatar = Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: tint.background,
+        shape: BoxShape.circle,
       ),
+      child: Text(
+        initials,
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: tint.foreground,
+              fontSize: size * 0.36,
+              height: 1,
+            ),
+      ),
+    );
+    final label = semanticLabel;
+    if (label == null || label.isEmpty) {
+      return ExcludeSemantics(child: avatar);
+    }
+    return Semantics(
+      label: label,
+      excludeSemantics: true,
+      child: avatar,
     );
   }
 }

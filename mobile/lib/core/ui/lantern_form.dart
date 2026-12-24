@@ -100,7 +100,7 @@ class _LanternFieldState extends State<LanternField> {
       maxLines: widget.obscure ? 1 : widget.maxLines,
       textInputAction: widget.textInputAction,
       autofillHints: widget.autofillHints,
-      style: TextStyle(color: tokens.ink),
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: tokens.ink),
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hint,

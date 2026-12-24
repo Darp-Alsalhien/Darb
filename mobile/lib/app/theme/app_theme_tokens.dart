@@ -35,6 +35,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
     required this.onHero,
     required this.heroGold,
     required this.shadow,
+    required this.markDisc,
   });
 
   final String id;
@@ -80,6 +81,9 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
   /// Soft surface shadow. Transparent when the palette uses no shadow.
   final Color shadow;
 
+  /// Deep teal disc behind the gold mark, readable on day and night skies.
+  final Color markDisc;
+
   static AppThemeTokens of(BuildContext context) {
     final tokens = Theme.of(context).extension<AppThemeTokens>();
     assert(tokens != null, 'AppThemeTokens missing — wire via AppTheme.build');
@@ -116,6 +120,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
     Color? onHero,
     Color? heroGold,
     Color? shadow,
+    Color? markDisc,
   }) {
     return AppThemeTokens(
       id: id ?? this.id,
@@ -146,6 +151,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       onHero: onHero ?? this.onHero,
       heroGold: heroGold ?? this.heroGold,
       shadow: shadow ?? this.shadow,
+      markDisc: markDisc ?? this.markDisc,
     );
   }
 
@@ -181,6 +187,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       onHero: Color.lerp(onHero, other.onHero, t)!,
       heroGold: Color.lerp(heroGold, other.heroGold, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
+      markDisc: Color.lerp(markDisc, other.markDisc, t)!,
     );
   }
 }
