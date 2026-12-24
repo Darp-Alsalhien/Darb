@@ -6,6 +6,7 @@ import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
+import '../../../core/l10n/enum_labels.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/network/mosque_scope.dart';
 import '../../../core/ui/darb_card.dart';
@@ -542,15 +543,8 @@ class _DecisionCard extends StatelessWidget {
 String _localizeStatus(AppLocalizations l10n, String raw) {
   if (raw.isEmpty) return '';
   return switch (raw.trim().toUpperCase()) {
-    'PENDING' => l10n.statusPending,
-    'ACTIVE' => l10n.statusActive,
-    'REJECTED' => l10n.statusRejected,
-    'OVERDUE' => l10n.statusOverdue,
     'PENDING_ENROLLMENT' => l10n.adminStuckPendingEnrollment,
-    'PAID' => l10n.statusPaid,
-    'PARTIAL' => l10n.statusPartial,
-    'COMPLETED' => l10n.statusCompleted,
-    'IN_PROGRESS' => l10n.statusInProgress,
-    _ => raw,
+    'PENDING_JOIN' => l10n.statusPending,
+    _ => statusLabel(l10n, raw),
   };
 }

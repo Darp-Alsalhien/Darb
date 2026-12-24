@@ -86,9 +86,18 @@ class CatalogDetailIdentity extends StatelessWidget {
                       identity.pillRaw!.isNotEmpty) ...[
                     const SizedBox(height: DarbSpace.sm),
                     StatusPill(
-                      label: destination == AppDestination.achievements
-                          ? achievementTypeLabel(l10n, identity.pillRaw!)
-                          : _statusLabel(l10n, identity.pillRaw!),
+                      label: switch (destination) {
+                        AppDestination.achievements =>
+                          achievementTypeLabel(l10n, identity.pillRaw!),
+                        AppDestination.progress
+                            when _nonEmpty(item.fields['status']) == null &&
+                                _nonEmpty(
+                                      item.fields['membershipStatus'],
+                                    ) ==
+                                    null =>
+                          enumLabel(l10n, identity.pillRaw!),
+                        _ => statusLabel(l10n, identity.pillRaw!),
+                      },
                       tone: toneForStatus(identity.pillRaw!),
                     ),
                   ],
@@ -553,12 +562,15 @@ String catalogFieldValue(
   if (key == 'type' || key == 'achievementType') {
     return achievementTypeLabel(l10n, value);
   }
+  if (key == 'status' || key == 'membershipStatus') {
+    return statusLabel(l10n, value);
+  }
   if (key == 'daysOfWeek') return formatDaysOfWeek(l10n, value);
   if (key == 'gender') {
     return switch (value.toUpperCase()) {
       'MALE' => l10n.genderMale,
       'FEMALE' => l10n.genderFemale,
-      _ => _statusLabel(l10n, value),
+      _ => enumLabel(l10n, value),
     };
   }
   if (key == 'relationship') {
@@ -567,7 +579,7 @@ String catalogFieldValue(
       'MOTHER' => l10n.relationshipMother,
       'GUARDIAN' => l10n.relationshipGuardian,
       'OTHER' => l10n.relationshipOther,
-      _ => _statusLabel(l10n, value),
+      _ => enumLabel(l10n, value),
     };
   }
   if (key == 'role' || key == 'requestedRole') {
@@ -577,23 +589,13 @@ String catalogFieldValue(
       'TEACHER' => l10n.joinRoleTeacher,
       'STUDENT' => l10n.joinRoleStudent,
       'PARENT' => l10n.joinRoleParent,
-      _ => _statusLabel(l10n, value),
+      _ => enumLabel(l10n, value),
     };
   }
   final lower = value.toLowerCase();
   if (lower == 'true') return l10n.valueYes;
   if (lower == 'false') return l10n.valueNo;
-  return _statusLabel(l10n, value);
-}
-
-String _statusLabel(AppLocalizations l10n, String value) {
-  return switch (value.trim().toUpperCase()) {
-    'READ' => l10n.statusRead,
-    'DELIVERED' => l10n.statusDelivered,
-    'FAILED' => l10n.statusFailed,
-    'WITHDRAWN' => l10n.statusWithdrawn,
-    _ => enumLabel(l10n, value),
-  };
+  return enumLabel(l10n, value);
 }
 
 class CatalogActionTile {
@@ -830,6 +832,7 @@ String? _identitySubtitle(
   final localized = formatCatalogLooseText(context, l10n, subtitle);
   if (hide == null || hide.isEmpty) return localized;
   final hideLabel = enumLabel(l10n, hide);
+  final hideStatus = statusLabel(l10n, hide);
   final parts = localized
       .split(' · ')
       .map((part) => part.trim())
@@ -838,6 +841,7 @@ String? _identitySubtitle(
             part.isNotEmpty &&
             part != hide &&
             part != hideLabel &&
+            part != hideStatus &&
             part.toUpperCase() != hide.toUpperCase(),
       )
       .toList();

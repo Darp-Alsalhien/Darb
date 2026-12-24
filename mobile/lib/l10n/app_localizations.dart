@@ -2455,6 +2455,18 @@ abstract class AppLocalizations {
   /// **'Withdrawn'**
   String get statusWithdrawn;
 
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown status'**
+  String get statusUnknown;
+
   /// No description provided for @fieldOther.
   ///
   /// In en, this message translates to:

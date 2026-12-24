@@ -241,7 +241,7 @@ class _EditCirclePageState extends State<EditCirclePage> {
                   values: _statusValues,
                   selected: _status,
                   requiredField: false,
-                  labelOf: (s) => enumLabel(l10n, s),
+                  labelOf: (s) => statusLabel(l10n, s),
                   toneOf: toneForStatus,
                   onChanged: (v) => setState(() => _status = v),
                 ),

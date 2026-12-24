@@ -265,7 +265,7 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
                       enabled: !state.submitting,
                       labelOf: (status) => status == null
                           ? l10n.fieldNone
-                          : enumLabel(l10n, status.apiValue),
+                          : statusLabel(l10n, status.apiValue),
                       toneOf: (status) => status == null
                           ? null
                           : toneForStatus(status.apiValue),

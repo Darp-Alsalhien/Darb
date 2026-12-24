@@ -428,6 +428,8 @@
   "statusDelivered": "Delivered",
   "statusFailed": "Failed",
   "statusWithdrawn": "Withdrawn",
+  "statusApproved": "Approved",
+  "statusUnknown": "Unknown status",
   "fieldOther": "Other",
   "ayahRange": "Ayah {range}",
   "@ayahRange": {

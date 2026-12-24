@@ -1208,6 +1208,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusWithdrawn => 'Withdrawn';
 
   @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusUnknown => 'Unknown status';
+
+  @override
   String get fieldOther => 'Other';
 
   @override
