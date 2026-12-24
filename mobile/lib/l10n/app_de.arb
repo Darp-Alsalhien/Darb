@@ -401,6 +401,24 @@
       }
     }
   },
+  "rosterEmptyTitle": "Keine Schüler in diesem Kreis",
+  "rosterEmptyHint": "Sobald Schüler eingeschrieben sind, kannst du hier die Anwesenheit setzen.",
+  "rosterNoCircleTitle": "Kein Kreis für die Anwesenheit",
+  "rosterNoCircleHint": "Lege zuerst einen Kreis an oder wähle eine andere Moschee.",
+  "rosterStatusSemantics": "{name}, {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionWho": "Wer",
+  "sectionPassage": "Abschnitt",
+  "excuseSubtitle": "Sag uns, warum dieser Termin gefehlt hat.",
   "stepOf": "{current} von {total}",
   "@stepOf": {
     "placeholders": {

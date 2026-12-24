@@ -2275,6 +2275,54 @@ abstract class AppLocalizations {
   /// **'{present} of {total} present'**
   String rosterPresentCount(int present, int total);
 
+  /// No description provided for @rosterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No students in this circle'**
+  String get rosterEmptyTitle;
+
+  /// No description provided for @rosterEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When students are enrolled, you can mark attendance here.'**
+  String get rosterEmptyHint;
+
+  /// No description provided for @rosterNoCircleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No circle to take attendance'**
+  String get rosterNoCircleTitle;
+
+  /// No description provided for @rosterNoCircleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a circle first, or choose another mosque.'**
+  String get rosterNoCircleHint;
+
+  /// No description provided for @rosterStatusSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {status}'**
+  String rosterStatusSemantics(String name, String status);
+
+  /// No description provided for @sectionWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get sectionWho;
+
+  /// No description provided for @sectionPassage.
+  ///
+  /// In en, this message translates to:
+  /// **'Passage'**
+  String get sectionPassage;
+
+  /// No description provided for @excuseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us why this session was missed.'**
+  String get excuseSubtitle;
+
   /// No description provided for @stepOf.
   ///
   /// In en, this message translates to:
