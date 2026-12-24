@@ -7,10 +7,13 @@ import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/audit_reason.dart';
-import '../../../core/l10n/catalog_detail_fields.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_feedback.dart';
+import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -18,7 +21,9 @@ import '../../mosques/presentation/mosque_desk_actions.dart';
 import '../../workspace/presentation/selected_child_cubit.dart';
 import '../../workspace/presentation/workspace_cubit.dart';
 import '../../workspace/presentation/workspace_state.dart';
+import '../domain/entities/catalog_item.dart';
 import '../domain/repositories/resources_repository.dart';
+import 'catalog_detail_body.dart';
 import 'resource_detail_cubit.dart';
 import 'resource_detail_state.dart';
 
@@ -48,10 +53,7 @@ class ResourceDetailPage extends StatelessWidget {
             profile: profile,
             role: role,
           )..load(),
-          child: _ResourceDetailView(
-            destination: destination,
-            id: id,
-          ),
+          child: _ResourceDetailView(destination: destination, id: id),
         );
       },
     );
@@ -61,10 +63,7 @@ class ResourceDetailPage extends StatelessWidget {
 final _markedInboxIds = <String>{};
 
 class _ResourceDetailView extends StatelessWidget {
-  const _ResourceDetailView({
-    required this.destination,
-    required this.id,
-  });
+  const _ResourceDetailView({required this.destination, required this.id});
 
   final AppDestination destination;
   final String id;
@@ -72,33 +71,30 @@ class _ResourceDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = AppThemeTokens.of(context);
     final role = context.select<AuthSessionCubit, String>(
       (c) => c.state.mapOrNull(authenticated: (s) => s.session.role) ?? '',
     );
-    final showExcuse = destination == AppDestination.attendance &&
-        roleCanSubmitExcuse(role);
-    final showEdit = roleCanMutateStaff(role) &&
+    final showExcuse =
+        destination == AppDestination.attendance && roleCanSubmitExcuse(role);
+    final showEdit =
+        roleCanMutateStaff(role) &&
         (destination == AppDestination.attendance ||
             destination == AppDestination.progress);
     final canAdmin = kCircleMutateRoles.contains(normalizeRole(role));
 
-    return Scaffold(
-      backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(l10n.detailsTitle),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
-      ),
-      body: BlocBuilder<ResourceDetailCubit, ResourceDetailState>(
+    return LanternPage(
+      title: l10n.detailsTitle,
+      child: BlocBuilder<ResourceDetailCubit, ResourceDetailState>(
         builder: (context, state) {
           return state.when(
-            loading: () => const Center(child: NuqtaLoader()),
-            error: (message) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(message, textAlign: TextAlign.center),
-              ),
+            loading: () =>
+                Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel)),
+            error: (message) => DarbMessagePane(
+              icon: Icons.error_outline,
+              title: l10n.loadFailed,
+              body: message,
+              actionLabel: l10n.retry,
+              onAction: () => context.read<ResourceDetailCubit>().load(),
             ),
             ready: (item) {
               if (_markedInboxIds.add('$destination-$id')) {
@@ -106,209 +102,16 @@ class _ResourceDetailView extends StatelessWidget {
                   _markInboxRead(context, destination, id);
                 });
               }
-              return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                Text(
-                  localizeCatalogText(l10n, item.title),
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                if (item.subtitle != null) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    localizeCatalogText(l10n, item.subtitle!),
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: tokens.muted),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    if (showEdit)
-                      TextButton.icon(
-                        onPressed: () {
-                          final path = destination == AppDestination.progress
-                              ? '/dashboard/$id/edit'
-                              : '/attendance/$id/edit';
-                          _openAndReload(context, path);
-                        },
-                        icon: const Icon(Icons.edit_outlined),
-                        label: Text(l10n.editLink),
-                      ),
-                    if (showExcuse)
-                      TextButton.icon(
-                        onPressed: () =>
-                            _openAndReload(context, '/attendance/$id/excuse'),
-                        icon: const Icon(Icons.note_alt_outlined),
-                        label: Text(l10n.submitExcuseLink),
-                      ),
-                    if (destination == AppDestination.circles)
-                      TextButton.icon(
-                        onPressed: () =>
-                            _openAndReload(context, '/messages/circle/$id'),
-                        icon: const Icon(Icons.chat_bubble_outline),
-                        label: Text(l10n.openCircleChat),
-                      ),
-                    if (destination == AppDestination.circles &&
-                        roleCanMutateStaff(role))
-                      TextButton(
-                        onPressed: () => _openAndReload(
-                          context,
-                          '/attendance/circle/$id',
-                        ),
-                        child: Text(l10n.viewAttendance),
-                      ),
-                    if (destination == AppDestination.circles &&
-                        roleCanMutateStaff(role))
-                      TextButton(
-                        onPressed: () => _openAndReload(
-                          context,
-                          '/attendance/roster?circleId=$id',
-                        ),
-                        child: Text(l10n.takeCircleRoster),
-                      ),
-                    if (destination == AppDestination.circles &&
-                        roleCanMutateCircles(role))
-                      TextButton.icon(
-                        onPressed: () =>
-                            _openAndReload(context, '/circles/$id/edit'),
-                        icon: const Icon(Icons.edit_outlined),
-                        label: Text(l10n.editLink),
-                      ),
-                    if (destination == AppDestination.payments && canAdmin)
-                      TextButton.icon(
-                        onPressed: () =>
-                            _openAndReload(context, '/payments/$id/edit'),
-                        icon: const Icon(Icons.edit_outlined),
-                        label: Text(l10n.editLink),
-                      ),
-                    if (_canEditPeople(destination, role))
-                      TextButton.icon(
-                        onPressed: () => _openAndReload(
-                          context,
-                          '${kNavDestinations.firstWhere((d) => d.id == destination).path}/$id/edit',
-                        ),
-                        icon: const Icon(Icons.edit_outlined),
-                        label: Text(l10n.editLink),
-                      ),
-                    if (destination == AppDestination.students &&
-                        _canRegenerateParentInvite(role))
-                      TextButton(
-                        onPressed: () => _regenerateParentInvite(context, id),
-                        child: Text(l10n.regenerateParentInvite),
-                      ),
-                    if (destination == AppDestination.enrollments &&
-                        canAdmin &&
-                        (item.fields['status'] ?? '').toUpperCase() ==
-                            'PENDING') ...[
-                      TextButton(
-                        onPressed: () => _updateEnrollment(
-                          context,
-                          id,
-                          'ACTIVE',
-                        ),
-                        child: Text(l10n.approve),
-                      ),
-                      TextButton(
-                        onPressed: () => _updateEnrollment(
-                          context,
-                          id,
-                          'REJECTED',
-                        ),
-                        child: Text(l10n.reject),
-                      ),
-                    ],
-                    if (destination == AppDestination.students) ...[
-                      TextButton(
-                        onPressed: () =>
-                            _openAndReload(context, '/goals/student/$id'),
-                        child: Text(l10n.viewGoals),
-                      ),
-                      TextButton(
-                        onPressed: () => _openAndReload(
-                          context,
-                          '/progress/student/$id',
-                        ),
-                        child: Text(l10n.viewProgress),
-                      ),
-                      TextButton(
-                        onPressed: () => _openAndReload(
-                          context,
-                          '/attendance/student/$id',
-                        ),
-                        child: Text(l10n.viewAttendance),
-                      ),
-                      TextButton(
-                        onPressed: () => _openAndReload(
-                          context,
-                          '/achievements/student/$id',
-                        ),
-                        child: Text(l10n.viewAchievements),
-                      ),
-                    ],
-                    if (destination == AppDestination.progress)
-                      TextButton(
-                        onPressed: () {
-                          final studentId = item.fields['studentId'] ??
-                              context.read<SelectedChildCubit>().state;
-                          if (studentId != null && studentId.isNotEmpty) {
-                            _openAndReload(context, '/goals/student/$studentId');
-                          }
-                        },
-                        child: Text(l10n.viewGoals),
-                      ),
-                    if (_canDelete(destination, role))
-                      TextButton(
-                        onPressed: () => _deleteRecord(context, destination, id),
-                        child: Text(
-                          destination == AppDestination.mosques
-                              ? l10n.deactivateMosque
-                              : l10n.deleteAction,
-                        ),
-                      ),
-                  ],
-                ),
-                if (destination == AppDestination.mosques)
-                  MosqueDeskActions(mosqueId: id),
-                const SizedBox(height: 16),
-                ...item.fields.entries
-                    .where(
-                      (entry) =>
-                          !hideCatalogDetailField(entry.key, entry.value),
-                    )
-                    .map(
-                  (entry) => Container(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: tokens.surface,
-                      borderRadius: BorderRadius.circular(tokens.radius),
-                      border: Border.all(color: tokens.surfaceBorder),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            fieldLabel(l10n, entry.key),
-                            style: TextStyle(color: tokens.muted),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 3,
-                          child: Text(_fieldValue(l10n, entry.key, entry.value)),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            );
+              return _DetailReady(
+                destination: destination,
+                id: id,
+                item: item,
+                role: role,
+                showExcuse: showExcuse,
+                showEdit: showEdit,
+                canAdmin: canAdmin,
+                host: this,
+              );
             },
           );
         },
@@ -393,17 +196,24 @@ class _ResourceDetailView extends StatelessWidget {
 
   Future<void> _regenerateParentInvite(BuildContext context, String id) async {
     try {
-      final result = await getIt<MutationClient>()
-          .post('/api/v1/students/$id/parent-invite-code');
+      final result = await getIt<MutationClient>().post(
+        '/api/v1/students/$id/parent-invite-code',
+      );
       if (!context.mounted) return;
-      final code = result?['parentInviteCode'] ?? result?['inviteCode'] ?? result;
+      final code =
+          result?['parentInviteCode'] ?? result?['inviteCode'] ?? result;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${AppLocalizations.of(context).parentInviteCode}: $code')),
+        SnackBar(
+          content: Text(
+            '${AppLocalizations.of(context).parentInviteCode}: $code',
+          ),
+        ),
       );
       context.read<ResourceDetailCubit>().load();
     } on Failure catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -413,16 +223,25 @@ class _ResourceDetailView extends StatelessWidget {
     String id,
   ) async {
     final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
+        title: Text(
+          destination == AppDestination.mosques
+              ? l10n.deactivateMosqueTitle
+              : l10n.deleteConfirmTitle,
+        ),
         content: Text(l10n.deleteConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(MaterialLocalizations.of(dialogContext).cancelButtonLabel),
+            child: Text(
+              MaterialLocalizations.of(dialogContext).cancelButtonLabel,
+            ),
           ),
           TextButton(
+            style: TextButton.styleFrom(foregroundColor: tokens.danger),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               destination == AppDestination.mosques
@@ -453,7 +272,8 @@ class _ResourceDetailView extends StatelessWidget {
       if (context.mounted && context.canPop()) context.pop();
     } on Failure catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -473,7 +293,239 @@ class _ResourceDetailView extends StatelessWidget {
       }
     } on Failure catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
+  }
+}
+
+class _DetailReady extends StatelessWidget {
+  const _DetailReady({
+    required this.destination,
+    required this.id,
+    required this.item,
+    required this.role,
+    required this.showExcuse,
+    required this.showEdit,
+    required this.canAdmin,
+    required this.host,
+  });
+
+  final AppDestination destination;
+  final String id;
+  final CatalogItem item;
+  final String role;
+  final bool showExcuse;
+  final bool showEdit;
+  final bool canAdmin;
+  final _ResourceDetailView host;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final pendingEnrollment =
+        destination == AppDestination.enrollments &&
+        canAdmin &&
+        (item.fields['status'] ?? '').toUpperCase() == 'PENDING';
+    final circleStaff =
+        destination == AppDestination.circles && roleCanMutateStaff(role);
+
+    Widget? primary;
+    if (pendingEnrollment) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.approve,
+        onPrimary: () => host._updateEnrollment(context, id, 'ACTIVE'),
+        secondaryLabel: l10n.reject,
+        onSecondary: () => host._updateEnrollment(context, id, 'REJECTED'),
+      );
+    } else if (circleStaff) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.takeCircleRoster,
+        onPrimary: () =>
+            host._openAndReload(context, '/attendance/roster?circleId=$id'),
+      );
+    } else if (destination == AppDestination.circles) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.openCircleChat,
+        onPrimary: () => host._openAndReload(context, '/messages/circle/$id'),
+      );
+    } else if (destination == AppDestination.payments && canAdmin) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.editLink,
+        onPrimary: () => host._openAndReload(context, '/payments/$id/edit'),
+      );
+    } else if (showExcuse) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.submitExcuseLink,
+        onPrimary: () => host._openAndReload(context, '/attendance/$id/excuse'),
+      );
+    }
+
+    final actions = <CatalogActionTile>[
+      if (showEdit)
+        CatalogActionTile(
+          icon: Icons.edit_outlined,
+          label: l10n.editLink,
+          onTap: () {
+            final path = destination == AppDestination.progress
+                ? '/dashboard/$id/edit'
+                : '/attendance/$id/edit';
+            host._openAndReload(context, path);
+          },
+        ),
+      if (showExcuse && primary == null)
+        CatalogActionTile(
+          icon: Icons.note_alt_outlined,
+          label: l10n.submitExcuseLink,
+          onTap: () => host._openAndReload(context, '/attendance/$id/excuse'),
+        ),
+      if (destination == AppDestination.circles &&
+          !(destination == AppDestination.circles && !circleStaff))
+        CatalogActionTile(
+          icon: Icons.chat_bubble_outline,
+          label: l10n.openCircleChat,
+          onTap: () => host._openAndReload(context, '/messages/circle/$id'),
+        ),
+      if (destination == AppDestination.circles && roleCanMutateStaff(role))
+        CatalogActionTile(
+          icon: Icons.event_available_outlined,
+          label: l10n.viewAttendance,
+          onTap: () => host._openAndReload(context, '/attendance/circle/$id'),
+        ),
+      if (destination == AppDestination.circles &&
+          roleCanMutateStaff(role) &&
+          !circleStaff)
+        CatalogActionTile(
+          icon: Icons.how_to_reg_outlined,
+          label: l10n.takeCircleRoster,
+          onTap: () =>
+              host._openAndReload(context, '/attendance/roster?circleId=$id'),
+        ),
+      if (destination == AppDestination.circles && roleCanMutateCircles(role))
+        CatalogActionTile(
+          icon: Icons.edit_outlined,
+          label: l10n.editLink,
+          onTap: () => host._openAndReload(context, '/circles/$id/edit'),
+        ),
+      if (destination == AppDestination.payments && canAdmin && primary == null)
+        CatalogActionTile(
+          icon: Icons.edit_outlined,
+          label: l10n.editLink,
+          onTap: () => host._openAndReload(context, '/payments/$id/edit'),
+        ),
+      if (host._canEditPeople(destination, role))
+        CatalogActionTile(
+          icon: Icons.edit_outlined,
+          label: l10n.editLink,
+          onTap: () => host._openAndReload(
+            context,
+            '${kNavDestinations.firstWhere((d) => d.id == destination).path}/$id/edit',
+          ),
+        ),
+      if (destination == AppDestination.students &&
+          host._canRegenerateParentInvite(role))
+        CatalogActionTile(
+          icon: Icons.vpn_key_outlined,
+          label: l10n.regenerateParentInvite,
+          onTap: () => host._regenerateParentInvite(context, id),
+        ),
+      if (destination == AppDestination.students) ...[
+        CatalogActionTile(
+          icon: Icons.flag_outlined,
+          label: l10n.viewGoals,
+          onTap: () => host._openAndReload(context, '/goals/student/$id'),
+        ),
+        CatalogActionTile(
+          icon: Icons.menu_book_outlined,
+          label: l10n.viewProgress,
+          onTap: () => host._openAndReload(context, '/progress/student/$id'),
+        ),
+        CatalogActionTile(
+          icon: Icons.event_available_outlined,
+          label: l10n.viewAttendance,
+          onTap: () => host._openAndReload(context, '/attendance/student/$id'),
+        ),
+        CatalogActionTile(
+          icon: Icons.workspace_premium_outlined,
+          label: l10n.viewAchievements,
+          onTap: () =>
+              host._openAndReload(context, '/achievements/student/$id'),
+        ),
+      ],
+      if (destination == AppDestination.progress)
+        CatalogActionTile(
+          icon: Icons.flag_outlined,
+          label: l10n.viewGoals,
+          onTap: () {
+            final studentId =
+                item.fields['studentId'] ??
+                context.read<SelectedChildCubit>().state;
+            if (studentId != null && studentId.isNotEmpty) {
+              host._openAndReload(context, '/goals/student/$studentId');
+            }
+          },
+        ),
+    ];
+
+    // Chat is primary for non-staff circles; don't repeat it.
+    final visibleActions = [
+      for (final action in actions)
+        if (!(destination == AppDestination.circles &&
+            !circleStaff &&
+            action.label == l10n.openCircleChat))
+          action,
+    ];
+
+    return ListView(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        DarbSpace.pageGutter,
+        DarbSpace.md,
+        DarbSpace.pageGutter,
+        DarbSpace.xl,
+      ),
+      children: [
+        CatalogDetailIdentity(destination: destination, item: item),
+        if (primary != null) ...[const SizedBox(height: DarbSpace.lg), primary],
+        if (visibleActions.isNotEmpty) ...[
+          const SizedBox(height: DarbSpace.lg),
+          DarbGroup(
+            title: l10n.sectionActions,
+            children: [
+              for (final action in visibleActions)
+                DarbTile(
+                  leading: Icon(action.icon),
+                  title: action.label,
+                  onTap: action.onTap,
+                  chevron: true,
+                ),
+            ],
+          ),
+        ],
+        if (destination == AppDestination.mosques) ...[
+          const SizedBox(height: DarbSpace.lg),
+          MosqueDeskActions(mosqueId: id),
+        ],
+        const SizedBox(height: DarbSpace.lg),
+        CatalogFactGroup(
+          item: item,
+          valueOf: host._fieldValue,
+        ),
+        if (host._canDelete(destination, role)) ...[
+          const SizedBox(height: DarbSpace.lg),
+          DarbGroup(
+            children: [
+              DarbTile(
+                leading: const Icon(Icons.delete_outline),
+                title: destination == AppDestination.mosques
+                    ? l10n.deactivateMosque
+                    : l10n.deleteAction,
+                destructive: true,
+                onTap: () => host._deleteRecord(context, destination, id),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
   }
 }

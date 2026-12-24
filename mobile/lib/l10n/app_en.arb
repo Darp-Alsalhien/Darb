@@ -385,6 +385,20 @@
   "chatEmptyHint": "Write the first note for this circle.",
   "chatComposerHint": "Write a message",
   "chatYou": "You",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "chatChooseReceiver": "Choose who receives this message",
+  "notificationUnread": "Unread",
+  "juzPathLabel": "{count} of 30 juz",
+  "@juzPathLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "Delete this record?",
+  "deactivateMosqueTitle": "Deactivate this mosque?",
   "goalsEmpty": "No goals yet",
   "goalsEmptyHint": "Goals you set for this student will appear here.",
   "adminOverview": "Overview",

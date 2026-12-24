@@ -385,6 +385,20 @@
   "chatEmptyHint": "اكتب أول ملاحظة لهذه الحلقة.",
   "chatComposerHint": "اكتب رسالة",
   "chatYou": "أنت",
+  "chatToday": "اليوم",
+  "chatYesterday": "أمس",
+  "chatChooseReceiver": "اختر من يستلم هذه الرسالة",
+  "notificationUnread": "غير مقروء",
+  "juzPathLabel": "{count} من 30 جزءاً",
+  "@juzPathLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "حذف هذا السجل؟",
+  "deactivateMosqueTitle": "إلغاء تفعيل هذا المسجد؟",
   "goalsEmpty": "لا أهداف بعد",
   "goalsEmptyHint": "ستظهر هنا الأهداف التي تضعها لهذا الطالب.",
   "adminOverview": "نظرة عامة",

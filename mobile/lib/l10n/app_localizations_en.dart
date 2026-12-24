@@ -1097,6 +1097,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatYou => 'You';
 
   @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatChooseReceiver => 'Choose who receives this message';
+
+  @override
+  String get notificationUnread => 'Unread';
+
+  @override
+  String juzPathLabel(int count) {
+    return '$count of 30 juz';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'Delete this record?';
+
+  @override
+  String get deactivateMosqueTitle => 'Deactivate this mosque?';
+
+  @override
   String get goalsEmpty => 'No goals yet';
 
   @override

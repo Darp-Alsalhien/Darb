@@ -385,6 +385,20 @@
   "chatEmptyHint": "Schreib die erste Nachricht für diesen Kreis.",
   "chatComposerHint": "Nachricht schreiben",
   "chatYou": "Du",
+  "chatToday": "Heute",
+  "chatYesterday": "Gestern",
+  "chatChooseReceiver": "Wähle, wer diese Nachricht erhält",
+  "notificationUnread": "Ungelesen",
+  "juzPathLabel": "{count} von 30 Dschuz",
+  "@juzPathLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "Diesen Eintrag löschen?",
+  "deactivateMosqueTitle": "Diese Moschee deaktivieren?",
   "goalsEmpty": "Noch keine Ziele",
   "goalsEmptyHint": "Ziele für diesen Schüler erscheinen hier.",
   "adminOverview": "Überblick",

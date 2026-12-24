@@ -2239,6 +2239,48 @@ abstract class AppLocalizations {
   /// **'You'**
   String get chatYou;
 
+  /// No description provided for @chatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// No description provided for @chatYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatYesterday;
+
+  /// No description provided for @chatChooseReceiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who receives this message'**
+  String get chatChooseReceiver;
+
+  /// No description provided for @notificationUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// No description provided for @juzPathLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 30 juz'**
+  String juzPathLabel(int count);
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this record?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deactivateMosqueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate this mosque?'**
+  String get deactivateMosqueTitle;
+
   /// No description provided for @goalsEmpty.
   ///
   /// In en, this message translates to:

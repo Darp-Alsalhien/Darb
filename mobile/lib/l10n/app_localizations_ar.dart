@@ -1091,6 +1091,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatYou => 'أنت';
 
   @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String get chatYesterday => 'أمس';
+
+  @override
+  String get chatChooseReceiver => 'اختر من يستلم هذه الرسالة';
+
+  @override
+  String get notificationUnread => 'غير مقروء';
+
+  @override
+  String juzPathLabel(int count) {
+    return '$count من 30 جزءاً';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'حذف هذا السجل؟';
+
+  @override
+  String get deactivateMosqueTitle => 'إلغاء تفعيل هذا المسجد؟';
+
+  @override
   String get goalsEmpty => 'لا أهداف بعد';
 
   @override
