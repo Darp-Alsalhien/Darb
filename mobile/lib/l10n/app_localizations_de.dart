@@ -262,7 +262,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fieldEnrollment => 'Einschreibung';
 
   @override
-  String get fieldSessionDate => 'Sitzungsdatum (YYYY-MM-DD)';
+  String get fieldSessionDate => 'Sitzungsdatum';
 
   @override
   String get fieldSessionDateInvalid => 'Format YYYY-MM-DD verwenden';
@@ -320,10 +320,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fieldCapacityOptional => 'Kapazität (optional)';
 
   @override
-  String get fieldStartTimeOptional => 'Startzeit HH:mm (optional)';
+  String get fieldStartTimeOptional => 'Startzeit (optional)';
 
   @override
-  String get fieldEndTimeOptional => 'Endzeit HH:mm (optional)';
+  String get fieldEndTimeOptional => 'Endzeit (optional)';
 
   @override
   String get fieldDaysOfWeekOptional => 'Wochentage (optional)';
@@ -393,7 +393,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fieldAmount => 'Betrag';
 
   @override
-  String get fieldDueDate => 'Fälligkeitsdatum (YYYY-MM-DD)';
+  String get fieldDueDate => 'Fälligkeitsdatum';
 
   @override
   String get fieldAmountPaid => 'Gezahlter Betrag';
@@ -1027,5 +1027,99 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String surahTitle(String number) {
     return 'Sure $number';
+  }
+
+  @override
+  String get showPassword => 'Passwort anzeigen';
+
+  @override
+  String get hidePassword => 'Passwort verbergen';
+
+  @override
+  String get registerSubtitle => 'Beginne deinen Weg mit Darb';
+
+  @override
+  String get haveAccountCta => 'Schon ein Konto? Anmelden';
+
+  @override
+  String get clearAction => 'Leeren';
+
+  @override
+  String get chooseDate => 'Datum wählen';
+
+  @override
+  String get chooseTime => 'Uhrzeit wählen';
+
+  @override
+  String get noResults => 'Keine Treffer';
+
+  @override
+  String get loadingLabel => 'Wird geladen';
+
+  @override
+  String get codeCopied => 'Code kopiert';
+
+  @override
+  String get sectionDetails => 'Details';
+
+  @override
+  String get sectionSchedule => 'Zeitplan';
+
+  @override
+  String get sectionOptional => 'Optionale Angaben';
+
+  @override
+  String get sectionActions => 'Aktionen';
+
+  @override
+  String get moreGroupLearning => 'Lernen';
+
+  @override
+  String get moreGroupPeople => 'Personen';
+
+  @override
+  String get moreGroupManagement => 'Verwaltung';
+
+  @override
+  String get moreGroupAccount => 'Konto';
+
+  @override
+  String get homeAllAreas => 'Alles Weitere';
+
+  @override
+  String get chatEmpty => 'Noch keine Nachrichten';
+
+  @override
+  String get chatEmptyHint => 'Schreib die erste Nachricht für diesen Kreis.';
+
+  @override
+  String get chatComposerHint => 'Nachricht schreiben';
+
+  @override
+  String get chatYou => 'Du';
+
+  @override
+  String get goalsEmpty => 'Noch keine Ziele';
+
+  @override
+  String get goalsEmptyHint => 'Ziele für diesen Schüler erscheinen hier.';
+
+  @override
+  String get adminOverview => 'Überblick';
+
+  @override
+  String get adminJoinRequests => 'Beitrittsanfragen';
+
+  @override
+  String get adminNeedsAttention => 'Handlungsbedarf';
+
+  @override
+  String rosterPresentCount(int present, int total) {
+    return '$present von $total anwesend';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return '$current von $total';
   }
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
@@ -98,7 +99,7 @@ class _ProfilePageState extends State<ProfilePage> {
     return LanternPage(
       title: l10n.navProfile,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : _error != null
               ? Center(child: Text(_error!))
               : ListView(

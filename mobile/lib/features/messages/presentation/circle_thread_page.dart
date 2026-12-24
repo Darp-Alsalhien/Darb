@@ -6,6 +6,7 @@ import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
@@ -199,7 +200,7 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
     return LanternPage(
       title: l10n.circleChatTitle,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : _error != null
               ? Center(child: Text(_error!))
               : Column(

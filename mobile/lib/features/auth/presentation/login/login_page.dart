@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/di.dart';
 import '../../../../app/post_auth_redirect.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/presentation/workspace_error_banner.dart';
 import '../session/auth_session_cubit.dart';
@@ -142,12 +143,12 @@ class _LoginViewState extends State<_LoginView> {
                                 ? null
                                 : () => _submit(context),
                             child: state.submitting
-                                ? const SizedBox(
-                                    height: 22,
-                                    width: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
+                                ? NuqtaLoader(
+                                    size: 8,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary,
+                                    semanticsLabel: l10n.loadingLabel,
                                   )
                                 : Text(l10n.loginButton),
                           ),

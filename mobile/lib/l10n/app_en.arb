@@ -89,7 +89,7 @@
   "fieldCircleId": "Circle ID",
   "fieldEnrollmentId": "Enrollment",
   "fieldEnrollment": "Enrollment",
-  "fieldSessionDate": "Session date (YYYY-MM-DD)",
+  "fieldSessionDate": "Session date",
   "fieldSessionDateInvalid": "Use YYYY-MM-DD",
   "fieldSurahNumber": "Surah number",
   "fieldAyahFrom": "Ayah from",
@@ -108,8 +108,8 @@
   "fieldCircleType": "Type",
   "fieldCircleStatusOptional": "Status (optional)",
   "fieldCapacityOptional": "Capacity (optional)",
-  "fieldStartTimeOptional": "Start time HH:mm (optional)",
-  "fieldEndTimeOptional": "End time HH:mm (optional)",
+  "fieldStartTimeOptional": "Start time (optional)",
+  "fieldEndTimeOptional": "End time (optional)",
   "fieldDaysOfWeekOptional": "Days of week (optional)",
   "fieldRoomOrLinkOptional": "Room or link (optional)",
   "fieldLateThresholdOptional": "Late threshold minutes (optional)",
@@ -132,7 +132,7 @@
   "fieldCity": "City",
   "fieldState": "State / region",
   "fieldAmount": "Amount",
-  "fieldDueDate": "Due date (YYYY-MM-DD)",
+  "fieldDueDate": "Due date",
   "fieldAmountPaid": "Amount paid",
   "fieldNotesOptional": "Notes (optional)",
   "fieldTitle": "Title",
@@ -358,6 +358,56 @@
     "placeholders": {
       "number": {
         "type": "String"
+      }
+    }
+  },
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "registerSubtitle": "Start your path with Darb",
+  "haveAccountCta": "Already have an account? Sign in",
+  "clearAction": "Clear",
+  "chooseDate": "Choose a date",
+  "chooseTime": "Choose a time",
+  "noResults": "No matches",
+  "loadingLabel": "Loading",
+  "codeCopied": "Code copied",
+  "sectionDetails": "Details",
+  "sectionSchedule": "Schedule",
+  "sectionOptional": "Optional details",
+  "sectionActions": "Actions",
+  "moreGroupLearning": "Learning",
+  "moreGroupPeople": "People",
+  "moreGroupManagement": "Management",
+  "moreGroupAccount": "Account",
+  "homeAllAreas": "Everything else",
+  "chatEmpty": "No messages yet",
+  "chatEmptyHint": "Write the first note for this circle.",
+  "chatComposerHint": "Write a message",
+  "chatYou": "You",
+  "goalsEmpty": "No goals yet",
+  "goalsEmptyHint": "Goals you set for this student will appear here.",
+  "adminOverview": "Overview",
+  "adminJoinRequests": "Join requests",
+  "adminNeedsAttention": "Needs attention",
+  "rosterPresentCount": "{present} of {total} present",
+  "@rosterPresentCount": {
+    "placeholders": {
+      "present": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "{current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
     }
   }

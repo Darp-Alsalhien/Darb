@@ -10,6 +10,7 @@ import '../../../core/network/audit_reason.dart';
 import '../../../core/l10n/catalog_detail_fields.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -92,7 +93,7 @@ class _ResourceDetailView extends StatelessWidget {
       body: BlocBuilder<ResourceDetailCubit, ResourceDetailState>(
         builder: (context, state) {
           return state.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const Center(child: NuqtaLoader()),
             error: (message) => Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),

@@ -6,6 +6,7 @@ import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -161,7 +162,7 @@ class _ResourceListView extends StatelessWidget {
             child: BlocBuilder<ResourceListCubit, ResourceListState>(
         builder: (context, state) {
           return state.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const Center(child: NuqtaLoader()),
             error: (message) => _MessagePane(
               icon: Icons.error_outline,
               title: l10n.loadFailed,
@@ -494,7 +495,7 @@ class _MosqueWaitPaneState extends State<_MosqueWaitPane> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: NuqtaLoader());
     }
     if (_error != null) {
       return _MessagePane(
@@ -505,6 +506,6 @@ class _MosqueWaitPaneState extends State<_MosqueWaitPane> {
         onAction: _load,
       );
     }
-    return const Center(child: CircularProgressIndicator());
+    return const Center(child: NuqtaLoader());
   }
 }

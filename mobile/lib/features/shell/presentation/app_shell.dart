@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -16,7 +18,6 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = AppThemeTokens.of(context);
     final location = GoRouterState.of(context).uri.path;
     final role = context.select<AuthSessionCubit, String>((cubit) {
       return cubit.state.mapOrNull(
@@ -26,14 +27,25 @@ class AppShell extends StatelessWidget {
     });
     final primary = primaryTabsForRole(role);
     final tabs = <_TabSpec>[
-      _TabSpec(label: l10n.navHome, icon: Icons.home_outlined, path: '/home'),
+      _TabSpec(
+        label: l10n.navHome,
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home,
+        path: '/home',
+      ),
       for (final item in primary)
         _TabSpec(
           label: _label(item.labelKey, l10n),
           icon: item.icon,
+          selectedIcon: _filled(item.icon),
           path: item.path,
         ),
-      _TabSpec(label: l10n.navMore, icon: Icons.more_horiz, path: '/more'),
+      _TabSpec(
+        label: l10n.navMore,
+        icon: Icons.more_horiz,
+        selectedIcon: Icons.more_horiz,
+        path: '/more',
+      ),
     ];
 
     var selected = tabs.indexWhere(
@@ -52,19 +64,10 @@ class AppShell extends StatelessWidget {
 
     return Scaffold(
       body: child,
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: tokens.surface,
-        indicatorColor: tokens.lantern.withValues(alpha: 0.18),
+      bottomNavigationBar: _DarbTabBar(
+        tabs: tabs,
         selectedIndex: selected.clamp(0, tabs.length - 1),
-        onDestinationSelected: (index) => context.go(tabs[index].path),
-        destinations: [
-          for (final tab in tabs)
-            NavigationDestination(
-              icon: Icon(tab.icon),
-              selectedIcon: Icon(tab.icon, color: tokens.lantern),
-              label: tab.label,
-            ),
-        ],
+        onSelect: (index) => context.go(tabs[index].path),
       ),
     );
   }
@@ -90,16 +93,157 @@ class AppShell extends StatelessWidget {
       _ => key,
     };
   }
+
+  IconData _filled(IconData outlined) {
+    return switch (outlined) {
+      Icons.dashboard_outlined => Icons.dashboard,
+      Icons.account_balance_outlined => Icons.account_balance,
+      Icons.admin_panel_settings_outlined => Icons.admin_panel_settings,
+      Icons.school_outlined => Icons.school,
+      Icons.groups_outlined => Icons.groups,
+      Icons.family_restroom_outlined => Icons.family_restroom,
+      Icons.circle_outlined => Icons.circle,
+      Icons.assignment_outlined => Icons.assignment,
+      Icons.fact_check_outlined => Icons.fact_check,
+      Icons.emoji_events_outlined => Icons.emoji_events,
+      Icons.chat_bubble_outline => Icons.chat_bubble,
+      Icons.notifications_outlined => Icons.notifications,
+      Icons.payments_outlined => Icons.payments,
+      Icons.description_outlined => Icons.description,
+      Icons.menu_book_outlined => Icons.menu_book,
+      Icons.person_outline => Icons.person,
+      _ => outlined,
+    };
+  }
 }
 
 final class _TabSpec {
   const _TabSpec({
     required this.label,
     required this.icon,
+    required this.selectedIcon,
     required this.path,
   });
 
   final String label;
   final IconData icon;
+  final IconData selectedIcon;
   final String path;
+}
+
+class _DarbTabBar extends StatelessWidget {
+  const _DarbTabBar({
+    required this.tabs,
+    required this.selectedIndex,
+    required this.onSelect,
+  });
+
+  final List<_TabSpec> tabs;
+  final int selectedIndex;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final duration = DarbMotion.of(context, DarbMotion.normal);
+    return Material(
+      color: tokens.surface,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 64,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth / tabs.length;
+              final rtl = Directionality.of(context) == TextDirection.rtl;
+              final visualIndex =
+                  rtl ? tabs.length - 1 - selectedIndex : selectedIndex;
+              return Stack(
+                children: [
+                  AnimatedPositioned(
+                    duration: duration,
+                    curve: DarbMotion.curve,
+                    left: visualIndex * width + width / 2 - 5,
+                    top: 6,
+                    child: Nuqta(size: 8, color: tokens.gold),
+                  ),
+                  Row(
+                    children: [
+                      for (var i = 0; i < tabs.length; i++)
+                        Expanded(
+                          child: _TabButton(
+                            spec: tabs[i],
+                            selected: i == selectedIndex,
+                            onTap: () => onSelect(i),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TabButton extends StatelessWidget {
+  const _TabButton({
+    required this.spec,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _TabSpec spec;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final color = selected ? tokens.lantern : tokens.muted;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: spec.label,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 14, bottom: 4),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  selected ? spec.selectedIcon : spec.icon,
+                  size: 24,
+                  color: color,
+                ),
+                const SizedBox(height: 2),
+                SizedBox(
+                  width: double.infinity,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      spec.label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: color,
+                            fontWeight:
+                                selected ? FontWeight.w600 : FontWeight.w500,
+                          ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -69,10 +69,15 @@ lib/
 
 ### Swapping UX / UI
 
-Default theme is **Lantern Night** (`AppThemeId.lanternNight` in `lib/app/di.dart`).
+The app follows the system appearance (`ThemeMode.system`). Light is **Sanctuary Day**
+(`kLightTheme`) and dark is **Sanctuary Night** (`kDarkTheme`) in `lib/app/di.dart`.
 
-1. Change `kActiveTheme` to `pulseGrove` or `livingZellij`, **or**
+1. Change `kLightTheme` / `kDarkTheme` to another `AppThemeId` (`lanternNight`,
+   `pulseGrove`, `livingZellij`, `sanctuaryDay`, `sanctuaryNight`), **or**
 2. Add a new token file under `lib/app/theme/themes/` and map it in `AppTheme.tokensFor`.
+
+`AppTheme.build(id)` still accepts a single positional argument. Pass the optional
+named `locale` so Arabic uses Noto Naskh Arabic for display type.
 
 Screens read `AppThemeTokens.of(context)` — they do not hard-code brand colors.
 

@@ -89,7 +89,7 @@
   "fieldCircleId": "Kreis-ID",
   "fieldEnrollmentId": "Einschreibung",
   "fieldEnrollment": "Einschreibung",
-  "fieldSessionDate": "Sitzungsdatum (YYYY-MM-DD)",
+  "fieldSessionDate": "Sitzungsdatum",
   "fieldSessionDateInvalid": "Format YYYY-MM-DD verwenden",
   "fieldSurahNumber": "Surah-Nummer",
   "fieldAyahFrom": "Ayah von",
@@ -108,8 +108,8 @@
   "fieldCircleType": "Typ",
   "fieldCircleStatusOptional": "Status (optional)",
   "fieldCapacityOptional": "Kapazität (optional)",
-  "fieldStartTimeOptional": "Startzeit HH:mm (optional)",
-  "fieldEndTimeOptional": "Endzeit HH:mm (optional)",
+  "fieldStartTimeOptional": "Startzeit (optional)",
+  "fieldEndTimeOptional": "Endzeit (optional)",
   "fieldDaysOfWeekOptional": "Wochentage (optional)",
   "fieldRoomOrLinkOptional": "Raum oder Link (optional)",
   "fieldLateThresholdOptional": "Verspätungsschwelle Minuten (optional)",
@@ -132,7 +132,7 @@
   "fieldCity": "Stadt",
   "fieldState": "Bundesland / Region",
   "fieldAmount": "Betrag",
-  "fieldDueDate": "Fälligkeitsdatum (YYYY-MM-DD)",
+  "fieldDueDate": "Fälligkeitsdatum",
   "fieldAmountPaid": "Gezahlter Betrag",
   "fieldNotesOptional": "Notizen (optional)",
   "fieldTitle": "Titel",
@@ -358,6 +358,56 @@
     "placeholders": {
       "number": {
         "type": "String"
+      }
+    }
+  },
+  "showPassword": "Passwort anzeigen",
+  "hidePassword": "Passwort verbergen",
+  "registerSubtitle": "Beginne deinen Weg mit Darb",
+  "haveAccountCta": "Schon ein Konto? Anmelden",
+  "clearAction": "Leeren",
+  "chooseDate": "Datum wählen",
+  "chooseTime": "Uhrzeit wählen",
+  "noResults": "Keine Treffer",
+  "loadingLabel": "Wird geladen",
+  "codeCopied": "Code kopiert",
+  "sectionDetails": "Details",
+  "sectionSchedule": "Zeitplan",
+  "sectionOptional": "Optionale Angaben",
+  "sectionActions": "Aktionen",
+  "moreGroupLearning": "Lernen",
+  "moreGroupPeople": "Personen",
+  "moreGroupManagement": "Verwaltung",
+  "moreGroupAccount": "Konto",
+  "homeAllAreas": "Alles Weitere",
+  "chatEmpty": "Noch keine Nachrichten",
+  "chatEmptyHint": "Schreib die erste Nachricht für diesen Kreis.",
+  "chatComposerHint": "Nachricht schreiben",
+  "chatYou": "Du",
+  "goalsEmpty": "Noch keine Ziele",
+  "goalsEmptyHint": "Ziele für diesen Schüler erscheinen hier.",
+  "adminOverview": "Überblick",
+  "adminJoinRequests": "Beitrittsanfragen",
+  "adminNeedsAttention": "Handlungsbedarf",
+  "rosterPresentCount": "{present} von {total} anwesend",
+  "@rosterPresentCount": {
+    "placeholders": {
+      "present": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "{current} von {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
     }
   }

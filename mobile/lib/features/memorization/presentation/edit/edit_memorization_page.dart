@@ -7,6 +7,7 @@ import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/enum_labels.dart';
 import '../../../../core/network/mutation_client.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/memorization_session.dart';
 import 'edit_memorization_cubit.dart';
@@ -96,7 +97,7 @@ class _EditMemorizationViewState extends State<_EditMemorizationView> {
         },
         builder: (context, state) {
           if (_loading) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: NuqtaLoader());
           }
           return ListView(
             padding: const EdgeInsets.all(24),
@@ -181,9 +182,9 @@ class _EditMemorizationViewState extends State<_EditMemorizationView> {
                     ? SizedBox(
                         height: 22,
                         width: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: tokens.ink,
+                        child: NuqtaLoader(
+                          size: 8,
+                          color: tokens.onLantern,
                         ),
                       )
                     : Text(l10n.editMemorizationSubmit),

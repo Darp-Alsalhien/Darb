@@ -5,6 +5,7 @@ import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -155,7 +156,7 @@ class _PaymentFormPageState extends State<PaymentFormPage> {
     return LanternPage(
       title: _editing ? l10n.editPaymentTitle : l10n.createPaymentTitle,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [

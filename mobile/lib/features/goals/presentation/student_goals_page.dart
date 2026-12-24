@@ -7,6 +7,7 @@ import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -158,7 +159,7 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
     return LanternPage(
       title: l10n.goalsTitle,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : _error != null
               ? Center(child: Text(_error!))
               : ListView(

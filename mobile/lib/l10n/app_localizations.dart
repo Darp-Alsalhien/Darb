@@ -592,7 +592,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldSessionDate.
   ///
   /// In en, this message translates to:
-  /// **'Session date (YYYY-MM-DD)'**
+  /// **'Session date'**
   String get fieldSessionDate;
 
   /// No description provided for @fieldSessionDateInvalid.
@@ -706,13 +706,13 @@ abstract class AppLocalizations {
   /// No description provided for @fieldStartTimeOptional.
   ///
   /// In en, this message translates to:
-  /// **'Start time HH:mm (optional)'**
+  /// **'Start time (optional)'**
   String get fieldStartTimeOptional;
 
   /// No description provided for @fieldEndTimeOptional.
   ///
   /// In en, this message translates to:
-  /// **'End time HH:mm (optional)'**
+  /// **'End time (optional)'**
   String get fieldEndTimeOptional;
 
   /// No description provided for @fieldDaysOfWeekOptional.
@@ -850,7 +850,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldDueDate.
   ///
   /// In en, this message translates to:
-  /// **'Due date (YYYY-MM-DD)'**
+  /// **'Due date'**
   String get fieldDueDate;
 
   /// No description provided for @fieldAmountPaid.
@@ -2094,6 +2094,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Surah {number}'**
   String surahTitle(String number);
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your path with Darb'**
+  String get registerSubtitle;
+
+  /// No description provided for @haveAccountCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get haveAccountCta;
+
+  /// No description provided for @clearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearAction;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get chooseDate;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get chooseTime;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get noResults;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingLabel;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @sectionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get sectionDetails;
+
+  /// No description provided for @sectionSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get sectionSchedule;
+
+  /// No description provided for @sectionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get sectionOptional;
+
+  /// No description provided for @sectionActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get sectionActions;
+
+  /// No description provided for @moreGroupLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get moreGroupLearning;
+
+  /// No description provided for @moreGroupPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get moreGroupPeople;
+
+  /// No description provided for @moreGroupManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Management'**
+  String get moreGroupManagement;
+
+  /// No description provided for @moreGroupAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get moreGroupAccount;
+
+  /// No description provided for @homeAllAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else'**
+  String get homeAllAreas;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatEmpty;
+
+  /// No description provided for @chatEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the first note for this circle.'**
+  String get chatEmptyHint;
+
+  /// No description provided for @chatComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get chatComposerHint;
+
+  /// No description provided for @chatYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals you set for this student will appear here.'**
+  String get goalsEmptyHint;
+
+  /// No description provided for @adminOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminOverview;
+
+  /// No description provided for @adminJoinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get adminJoinRequests;
+
+  /// No description provided for @adminNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get adminNeedsAttention;
+
+  /// No description provided for @rosterPresentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{present} of {total} present'**
+  String rosterPresentCount(int present, int total);
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String stepOf(int current, int total);
 }
 
 class _AppLocalizationsDelegate

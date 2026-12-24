@@ -259,7 +259,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldEnrollment => 'التسجيل';
 
   @override
-  String get fieldSessionDate => 'تاريخ الجلسة (YYYY-MM-DD)';
+  String get fieldSessionDate => 'تاريخ الجلسة';
 
   @override
   String get fieldSessionDateInvalid => 'استخدم YYYY-MM-DD';
@@ -316,10 +316,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldCapacityOptional => 'السعة (اختياري)';
 
   @override
-  String get fieldStartTimeOptional => 'وقت البدء HH:mm (اختياري)';
+  String get fieldStartTimeOptional => 'وقت البدء (اختياري)';
 
   @override
-  String get fieldEndTimeOptional => 'وقت الانتهاء HH:mm (اختياري)';
+  String get fieldEndTimeOptional => 'وقت الانتهاء (اختياري)';
 
   @override
   String get fieldDaysOfWeekOptional => 'أيام الأسبوع (اختياري)';
@@ -388,7 +388,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldAmount => 'المبلغ';
 
   @override
-  String get fieldDueDate => 'تاريخ الاستحقاق (YYYY-MM-DD)';
+  String get fieldDueDate => 'تاريخ الاستحقاق';
 
   @override
   String get fieldAmountPaid => 'المبلغ المدفوع';
@@ -1016,5 +1016,99 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String surahTitle(String number) {
     return 'سورة $number';
+  }
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get registerSubtitle => 'ابدأ طريقك مع درب';
+
+  @override
+  String get haveAccountCta => 'لديك حساب؟ سجّل الدخول';
+
+  @override
+  String get clearAction => 'مسح';
+
+  @override
+  String get chooseDate => 'اختر تاريخًا';
+
+  @override
+  String get chooseTime => 'اختر وقتًا';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String get loadingLabel => 'جارٍ التحميل';
+
+  @override
+  String get codeCopied => 'تم نسخ الرمز';
+
+  @override
+  String get sectionDetails => 'التفاصيل';
+
+  @override
+  String get sectionSchedule => 'الجدول';
+
+  @override
+  String get sectionOptional => 'تفاصيل اختيارية';
+
+  @override
+  String get sectionActions => 'الإجراءات';
+
+  @override
+  String get moreGroupLearning => 'التعلّم';
+
+  @override
+  String get moreGroupPeople => 'الأشخاص';
+
+  @override
+  String get moreGroupManagement => 'الإدارة';
+
+  @override
+  String get moreGroupAccount => 'الحساب';
+
+  @override
+  String get homeAllAreas => 'كل الأقسام الأخرى';
+
+  @override
+  String get chatEmpty => 'لا رسائل بعد';
+
+  @override
+  String get chatEmptyHint => 'اكتب أول ملاحظة لهذه الحلقة.';
+
+  @override
+  String get chatComposerHint => 'اكتب رسالة';
+
+  @override
+  String get chatYou => 'أنت';
+
+  @override
+  String get goalsEmpty => 'لا أهداف بعد';
+
+  @override
+  String get goalsEmptyHint => 'ستظهر هنا الأهداف التي تضعها لهذا الطالب.';
+
+  @override
+  String get adminOverview => 'نظرة عامة';
+
+  @override
+  String get adminJoinRequests => 'طلبات الانضمام';
+
+  @override
+  String get adminNeedsAttention => 'يحتاج إلى متابعة';
+
+  @override
+  String rosterPresentCount(int present, int total) {
+    return '$present من $total حاضرون';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return '$current من $total';
   }
 }

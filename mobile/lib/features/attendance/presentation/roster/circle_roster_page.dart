@@ -7,6 +7,7 @@ import '../../../../core/network/audit_reason.dart';
 import '../../../../core/network/mutation_client.dart';
 import '../../../../core/ui/entity_picker_field.dart';
 import '../../../../core/ui/form_guards.dart';
+import '../../../../core/ui/darb_mark.dart';
 import '../../../../core/ui/lantern_form.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
@@ -196,7 +197,7 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
     return LanternPage(
       title: l10n.circleRosterTitle,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
