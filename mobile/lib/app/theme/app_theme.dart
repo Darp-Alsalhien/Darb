@@ -57,6 +57,7 @@ abstract final class AppTheme {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       shape: RoundedRectangleBorder(borderRadius: controlRadius),
       textStyle: textTheme.labelLarge,
+      foregroundBuilder: _centerForeground,
     );
 
     return ThemeData(
@@ -138,6 +139,7 @@ abstract final class AppTheme {
           side: BorderSide(color: tokens.outline),
           shape: RoundedRectangleBorder(borderRadius: controlRadius),
           textStyle: textTheme.labelLarge,
+          foregroundBuilder: _centerForeground,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -146,6 +148,7 @@ abstract final class AppTheme {
           disabledForegroundColor: disabledFg,
           minimumSize: const Size(48, 48),
           textStyle: textTheme.labelLarge,
+          foregroundBuilder: _centerForeground,
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -533,6 +536,17 @@ abstract final class AppTheme {
         color: tokens.muted,
         height: 1.25,
       ),
+    );
+  }
+
+  static Widget _centerForeground(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) {
+    return DefaultTextStyle.merge(
+      textAlign: TextAlign.center,
+      child: child ?? const SizedBox.shrink(),
     );
   }
 
