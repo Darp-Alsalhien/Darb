@@ -5,9 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/di.dart';
 import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/l10n/enum_labels.dart';
-import '../../../../core/ui/darb_mark.dart';
+import '../../../../core/ui/darb_fields.dart';
+import '../../../../core/ui/darb_list.dart';
+import '../../../../core/ui/darb_metrics.dart';
+import '../../../../core/ui/darb_status.dart';
 import '../../../../core/ui/entity_picker_field.dart';
 import '../../../../core/ui/form_guards.dart';
+import '../../../../core/ui/lantern_form.dart';
 import '../../../../core/ui/lookup_scope.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
@@ -23,10 +27,7 @@ import 'create_memorization_state.dart';
 ///
 /// Cubit is constructor-injected (DI wiring lands in a later task).
 class CreateMemorizationPage extends StatelessWidget {
-  const CreateMemorizationPage({
-    required this.cubit,
-    super.key,
-  });
+  const CreateMemorizationPage({required this.cubit, super.key});
 
   final CreateMemorizationCubit cubit;
 
@@ -82,10 +83,12 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
   Future<void> _loadLookups({String? mosqueId}) async {
     if (!mounted) return;
     try {
-      final mosques =
-          needsMosquePicker(context) ? await loadMosqueOptions() : const <LookupOption>[];
+      final mosques = needsMosquePicker(context)
+          ? await loadMosqueOptions()
+          : const <LookupOption>[];
       if (!mounted) return;
-      final scopedMosque = mosqueId ??
+      final scopedMosque =
+          mosqueId ??
           currentMosqueId(context) ??
           (needsMosquePicker(context) && mosques.isNotEmpty
               ? mosques.first.id
@@ -93,14 +96,18 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
       if (scopedMosque != null && scopedMosque.isNotEmpty) {
         context.read<MosqueContextCubit>().select(scopedMosque);
       }
-      final students =
-          await getIt<LookupRepository>().students(mosqueId: scopedMosque);
-      final circles =
-          await getIt<LookupRepository>().circles(mosqueId: scopedMosque);
-      final teachers =
-          await getIt<LookupRepository>().teachers(mosqueId: scopedMosque);
-      final enrollments = await getIt<LookupRepository>()
-          .enrollments(mosqueId: scopedMosque);
+      final students = await getIt<LookupRepository>().students(
+        mosqueId: scopedMosque,
+      );
+      final circles = await getIt<LookupRepository>().circles(
+        mosqueId: scopedMosque,
+      );
+      final teachers = await getIt<LookupRepository>().teachers(
+        mosqueId: scopedMosque,
+      );
+      final enrollments = await getIt<LookupRepository>().enrollments(
+        mosqueId: scopedMosque,
+      );
       if (!mounted) return;
       final profile = context.read<WorkspaceCubit>().state.mapOrNull(
         ready: (s) => s.profile,
@@ -117,16 +124,19 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
         _allCircles = circles;
         _enrollments = enrollments;
         _teachers = teachers;
-        _studentId ??= enrollment?.extra['studentId'] ??
+        _studentId ??=
+            enrollment?.extra['studentId'] ??
             (students.isEmpty ? null : students.first.id);
         _circles = circlesForStudent(circles, enrollments, _studentId);
-        _circleId ??= enrollment?.extra['circleId'] ??
+        _circleId ??=
+            enrollment?.extra['circleId'] ??
             (_circles.isEmpty ? null : _circles.first.id);
         if (_circleId != null &&
             _circles.every((circle) => circle.id != _circleId)) {
           _circleId = _circles.isEmpty ? null : _circles.first.id;
         }
-        _teacherId = profile?.teacherId ??
+        _teacherId =
+            profile?.teacherId ??
             _circles
                 .where((circle) => circle.id == _circleId)
                 .map((circle) => circle.extra['teacherId'])
@@ -136,9 +146,7 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$e')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
     }
   }
 
@@ -157,259 +165,201 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
-    final theme = Theme.of(context);
 
-    return Scaffold(
-      backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(l10n.createMemorizationTitle),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
-      ),
-      body: BlocConsumer<CreateMemorizationCubit, CreateMemorizationState>(
-        listenWhen: (prev, next) =>
-            (!prev.success && next.success) ||
-            (prev.errorMessage != next.errorMessage &&
-                next.errorMessage != null),
-        listener: (context, state) {
-          if (state.success) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.createMemorizationSuccess)),
-            );
-            if (context.canPop()) context.pop();
-          }
-        },
-        builder: (context, state) {
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (state.errorMessage != null) ...[
-                    _ErrorBanner(
-                      message: state.errorMessage!,
-                      tokens: tokens,
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  if (needsMosquePicker(context)) ...[
-                    MosqueScopePicker(
-                      options: _mosques,
-                      value: _mosqueId,
-                      onChanged: (o) {
-                        setState(() {
-                          _mosqueId = o?.id;
-                          _studentId = null;
-                          _circleId = null;
-                          _teacherId = null;
-                        });
-                        _loadLookups(mosqueId: o?.id);
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                  EntityPickerField(
-                    label: l10n.fieldStudent,
-                    options: _students,
-                    value: _studentId,
-                    onChanged: (o) => setState(() {
-                      _studentId = o?.id;
-                      _circles = circlesForStudent(
-                        _allCircles,
-                        _enrollments,
-                        _studentId,
-                      );
-                      if (_circleId == null ||
-                          _circles.every((circle) => circle.id != _circleId)) {
-                        _circleId =
-                            _circles.isEmpty ? null : _circles.first.id;
-                        final teacherId = _circles
-                            .where((circle) => circle.id == _circleId)
-                            .map((circle) => circle.extra['teacherId'])
-                            .whereType<String>()
-                            .firstOrNull;
-                        if (teacherId != null && teacherId.isNotEmpty) {
-                          _teacherId = teacherId;
-                        }
-                      }
-                    }),
+    return BlocConsumer<CreateMemorizationCubit, CreateMemorizationState>(
+      listenWhen: (prev, next) =>
+          (!prev.success && next.success) ||
+          (prev.errorMessage != next.errorMessage && next.errorMessage != null),
+      listener: (context, state) {
+        if (state.success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.createMemorizationSuccess)),
+          );
+          if (context.canPop()) context.pop();
+        }
+      },
+      builder: (context, state) {
+        return LanternPage(
+          title: l10n.createMemorizationTitle,
+          bottomBar: LanternSubmitButton(
+            label: l10n.createMemorizationSubmit,
+            busy: state.submitting,
+            onPressed: state.submitting ? null : () => _submit(context),
+          ),
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
+              children: [
+                if (state.errorMessage != null) ...[
+                  Text(
+                    state.errorMessage!,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: tokens.danger),
                   ),
-                  const SizedBox(height: 12),
-                  EntityPickerField(
-                    label: l10n.fieldCircle,
-                    options: _circles,
-                    value: _circleId,
+                  const SizedBox(height: DarbSpace.md),
+                ],
+                DarbSectionHeader(title: l10n.sectionWho),
+                const SizedBox(height: DarbSpace.xs),
+                if (needsMosquePicker(context)) ...[
+                  MosqueScopePicker(
+                    options: _mosques,
+                    value: _mosqueId,
                     onChanged: (o) {
                       setState(() {
-                        _circleId = o?.id;
-                        final teacherId = o?.extra['teacherId'];
-                        if (teacherId != null && teacherId.isNotEmpty) {
-                          _teacherId = teacherId;
-                        }
-                        final matching = _enrollments.where(
-                          (enrollment) =>
-                              enrollment.extra['circleId'] == _circleId &&
-                              (enrollment.extra['status'] ??
-                                      enrollment.subtitle ??
-                                      'ACTIVE')
-                                  .toUpperCase() ==
-                                  'ACTIVE',
-                        );
-                        if (_studentId == null ||
-                            matching.every(
-                              (enrollment) =>
-                                  enrollment.extra['studentId'] != _studentId,
-                            )) {
-                          final next = matching.isEmpty
-                              ? null
-                              : matching.first.extra['studentId'];
-                          if (next != null && next.isNotEmpty) {
-                            _studentId = next;
-                            _circles = circlesForStudent(
-                              _allCircles,
-                              _enrollments,
-                              _studentId,
-                            );
-                          }
-                        }
+                        _mosqueId = o?.id;
+                        _studentId = null;
+                        _circleId = null;
+                        _teacherId = null;
                       });
+                      _loadLookups(mosqueId: o?.id);
                     },
                   ),
-                  const SizedBox(height: 12),
-                  EntityPickerField(
-                    label: l10n.fieldTeacher,
-                    options: _teachers,
-                    value: _teacherId,
-                    onChanged: (o) => setState(() => _teacherId = o?.id),
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _surahNumber,
-                    label: l10n.fieldSurahNumber,
-                    tokens: tokens,
-                    requiredMessage: l10n.fieldRequired,
-                    keyboardType: TextInputType.number,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _ayahFrom,
-                    label: l10n.fieldAyahFrom,
-                    tokens: tokens,
-                    requiredMessage: l10n.fieldRequired,
-                    keyboardType: TextInputType.number,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _ayahTo,
-                    label: l10n.fieldAyahTo,
-                    tokens: tokens,
-                    requiredMessage: l10n.fieldRequired,
-                    keyboardType: TextInputType.number,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _sessionDate,
-                    label: l10n.fieldSessionDate,
-                    tokens: tokens,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<RecitationGrade>(
-                    initialValue: _grade ?? RecitationGrade.good,
-                    decoration: InputDecoration(
-                      labelText: l10n.fieldGradeOptional,
-                      filled: true,
-                      fillColor: tokens.fieldFill,
-                    ),
-                    dropdownColor: tokens.surface,
-                    items: [
-                      ...RecitationGrade.values.map(
-                        (g) => DropdownMenuItem<RecitationGrade>(
-                          value: g,
-                          child: Text(enumLabel(l10n, g.apiValue)),
-                        ),
-                      ),
-                    ],
-                    onChanged: state.submitting
-                        ? null
-                        : (value) => setState(() => _grade = value),
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _tajweedScore,
-                    label: l10n.fieldTajweedOptional,
-                    tokens: tokens,
-                    keyboardType: TextInputType.number,
-                    required: false,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _teacherNotes,
-                    label: l10n.fieldTeacherNotesOptional,
-                    tokens: tokens,
-                    required: false,
-                    maxLines: 3,
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: tokens.lantern,
-                      foregroundColor: tokens.ink,
-                    ),
-                    onPressed:
-                        state.submitting ? null : () => _submit(context),
-                    child: state.submitting
-                        ? SizedBox(
-                            height: 22,
-                            width: 22,
-                            child: NuqtaLoader(
-                              size: 8,
-                              color: tokens.onLantern,
-                            ),
-                          )
-                        : Text(
-                            l10n.createMemorizationSubmit,
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: tokens.ink,
-                            ),
-                          ),
-                  ),
+                  const SizedBox(height: DarbSpace.sm),
                 ],
-              ),
+                EntityPickerField(
+                  label: l10n.fieldStudent,
+                  options: _students,
+                  value: _studentId,
+                  onChanged: (o) => setState(() {
+                    _studentId = o?.id;
+                    _circles = circlesForStudent(
+                      _allCircles,
+                      _enrollments,
+                      _studentId,
+                    );
+                    if (_circleId == null ||
+                        _circles.every((circle) => circle.id != _circleId)) {
+                      _circleId = _circles.isEmpty ? null : _circles.first.id;
+                      final teacherId = _circles
+                          .where((circle) => circle.id == _circleId)
+                          .map((circle) => circle.extra['teacherId'])
+                          .whereType<String>()
+                          .firstOrNull;
+                      if (teacherId != null && teacherId.isNotEmpty) {
+                        _teacherId = teacherId;
+                      }
+                    }
+                  }),
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                EntityPickerField(
+                  label: l10n.fieldCircle,
+                  options: _circles,
+                  value: _circleId,
+                  onChanged: (o) {
+                    setState(() {
+                      _circleId = o?.id;
+                      final teacherId = o?.extra['teacherId'];
+                      if (teacherId != null && teacherId.isNotEmpty) {
+                        _teacherId = teacherId;
+                      }
+                      final matching = _enrollments.where(
+                        (enrollment) =>
+                            enrollment.extra['circleId'] == _circleId &&
+                            (enrollment.extra['status'] ??
+                                        enrollment.subtitle ??
+                                        'ACTIVE')
+                                    .toUpperCase() ==
+                                'ACTIVE',
+                      );
+                      if (_studentId == null ||
+                          matching.every(
+                            (enrollment) =>
+                                enrollment.extra['studentId'] != _studentId,
+                          )) {
+                        final next = matching.isEmpty
+                            ? null
+                            : matching.first.extra['studentId'];
+                        if (next != null && next.isNotEmpty) {
+                          _studentId = next;
+                          _circles = circlesForStudent(
+                            _allCircles,
+                            _enrollments,
+                            _studentId,
+                          );
+                        }
+                      }
+                    });
+                  },
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                EntityPickerField(
+                  label: l10n.fieldTeacher,
+                  options: _teachers,
+                  value: _teacherId,
+                  onChanged: (o) => setState(() => _teacherId = o?.id),
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                DarbDateField(
+                  controller: _sessionDate,
+                  label: l10n.fieldSessionDate,
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionPassage),
+                const SizedBox(height: DarbSpace.xs),
+                LanternField(
+                  controller: _surahNumber,
+                  label: l10n.fieldSurahNumber,
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: LanternField(
+                        controller: _ayahFrom,
+                        label: l10n.fieldAyahFrom,
+                        keyboardType: TextInputType.number,
+                      ),
+                    ),
+                    const SizedBox(width: DarbSpace.sm),
+                    Expanded(
+                      child: LanternField(
+                        controller: _ayahTo,
+                        label: l10n.fieldAyahTo,
+                        keyboardType: TextInputType.number,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbChoiceField<RecitationGrade>(
+                  label: l10n.fieldGradeOptional,
+                  values: RecitationGrade.values,
+                  labelOf: (g) => enumLabel(l10n, g.apiValue),
+                  selected: _grade ?? RecitationGrade.good,
+                  requiredField: false,
+                  enabled: !state.submitting,
+                  toneOf: (g) => toneForStatus(g.apiValue),
+                  onChanged: (value) => setState(() => _grade = value),
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionOptional),
+                const SizedBox(height: DarbSpace.xs),
+                LanternField(
+                  controller: _tajweedScore,
+                  label: l10n.fieldTajweedOptional,
+                  requiredField: false,
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                LanternField(
+                  controller: _teacherNotes,
+                  label: l10n.fieldTeacherNotesOptional,
+                  requiredField: false,
+                  maxLines: 3,
+                ),
+              ],
             ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _field({
-    required TextEditingController controller,
-    required String label,
-    required AppThemeTokens tokens,
-    String? requiredMessage,
-    TextInputType? keyboardType,
-    bool required = true,
-    int maxLines = 1,
-  }) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      maxLines: maxLines,
-      style: TextStyle(color: tokens.ink),
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: tokens.fieldFill,
-      ),
-      validator: (value) {
-        if (!required) return null;
-        if (value == null || value.trim().isEmpty) {
-          return requiredMessage ?? AppLocalizations.of(context).fieldRequired;
-        }
-        return null;
+          ),
+        );
       },
     );
   }
@@ -423,7 +373,9 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
     if (surah == null || from == null || to == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context).memorizationNumbersInvalid),
+          content: Text(
+            AppLocalizations.of(context).memorizationNumbersInvalid,
+          ),
         ),
       );
       return;
@@ -443,52 +395,16 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
       return;
     }
     context.read<CreateMemorizationCubit>().submit(
-          studentId: _studentId!,
-          circleId: _circleId!,
-          teacherId: _teacherId!,
-          surahNumber: surah,
-          ayahFrom: from,
-          ayahTo: to,
-          sessionDate: _sessionDate.text,
-          grade: _grade,
-          tajweedScore: score,
-          teacherNotes: _teacherNotes.text,
-        );
-  }
-}
-
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({
-    required this.message,
-    required this.tokens,
-  });
-
-  final String message;
-  final AppThemeTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: BorderRadius.circular(tokens.radius),
-        border: Border.all(color: tokens.surfaceBorder),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Icon(Icons.error_outline, color: tokens.lantern),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(color: tokens.ink),
-              ),
-            ),
-          ],
-        ),
-      ),
+      studentId: _studentId!,
+      circleId: _circleId!,
+      teacherId: _teacherId!,
+      surahNumber: surah,
+      ayahFrom: from,
+      ayahTo: to,
+      sessionDate: _sessionDate.text,
+      grade: _grade,
+      tajweedScore: score,
+      teacherNotes: _teacherNotes.text,
     );
   }
 }

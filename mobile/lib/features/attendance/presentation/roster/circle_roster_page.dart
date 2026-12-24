@@ -2,18 +2,25 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/di.dart';
+import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/network/audit_reason.dart';
 import '../../../../core/network/mutation_client.dart';
-import '../../../../core/ui/entity_picker_field.dart';
+import '../../../../core/ui/darb_avatar.dart';
+import '../../../../core/ui/darb_feedback.dart';
+import '../../../../core/ui/darb_fields.dart';
+import '../../../../core/ui/darb_list.dart';
+import '../../../../core/ui/darb_metrics.dart';
+import '../../../../core/ui/darb_status.dart';
 import '../../../../core/ui/form_guards.dart';
-import '../../../../core/ui/darb_mark.dart';
 import '../../../../core/ui/lantern_form.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
 import '../../../lookups/domain/repositories/lookup_repository.dart';
 import '../../domain/entities/attendance_create_input.dart';
 import '../attendance_labels.dart';
+import 'roster_circle_picker.dart';
+import 'roster_status_bar.dart';
 
 class CircleRosterPage extends StatefulWidget {
   const CircleRosterPage({super.key, this.initialCircleId});
@@ -33,14 +40,23 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
   final Map<String, String> _existingIdByEnrollment = {};
   String? _circleId;
   late String _sessionDate;
+  late final TextEditingController _sessionDateController;
   bool _loading = true;
   bool _saving = false;
+  String? _loadError;
 
   @override
   void initState() {
     super.initState();
     _sessionDate = _today;
+    _sessionDateController = TextEditingController(text: _sessionDate);
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadCircles());
+  }
+
+  @override
+  void dispose() {
+    _sessionDateController.dispose();
+    super.dispose();
   }
 
   String get _today {
@@ -56,7 +72,8 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
           ? await loadMosqueOptions()
           : const <LookupOption>[];
       if (!mounted) return;
-      final scopedMosque = mosqueId ??
+      final scopedMosque =
+          mosqueId ??
           currentMosqueId(context) ??
           (needsMosquePicker(context) && mosques.isNotEmpty
               ? mosques.first.id
@@ -69,6 +86,7 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
         _mosques = mosques;
         _mosqueId = scopedMosque;
         _circles = circles;
+        _loadError = null;
         final preferred = widget.initialCircleId;
         if (preferred != null &&
             preferred.isNotEmpty &&
@@ -82,15 +100,18 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
       if (_circleId != null) await _loadRoster(_circleId!);
     } on Failure catch (e) {
       if (!mounted) return;
-      setState(() => _loading = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      setState(() {
+        _loading = false;
+        _loadError = e.message;
+      });
     }
   }
 
   Future<void> _loadRoster(String circleId) async {
     try {
-      final enrollments =
-          await getIt<LookupRepository>().enrollments(circleId: circleId);
+      final enrollments = await getIt<LookupRepository>().enrollments(
+        circleId: circleId,
+      );
       final existing = await getIt<MutationClient>().getListAll(
         '/api/v1/attendance/circle/$circleId',
       );
@@ -107,8 +128,7 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
       setState(() {
         _enrollments = enrollments
             .where(
-              (e) =>
-                  (e.extra['status'] ?? 'ACTIVE').toUpperCase() == 'ACTIVE',
+              (e) => (e.extra['status'] ?? 'ACTIVE').toUpperCase() == 'ACTIVE',
             )
             .toList(growable: false);
         _existingIdByEnrollment
@@ -119,18 +139,19 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
                 entry.key: '${entry.value['id']}',
           });
         for (final enrollment in _enrollments) {
-          final existingStatus =
-              existingByEnrollment[enrollment.id]?['status']?.toString();
+          final existingStatus = existingByEnrollment[enrollment.id]?['status']
+              ?.toString();
           _statusByEnrollment[enrollment.id] =
               (existingStatus != null &&
-                      AttendanceStatus.values.contains(existingStatus))
-                  ? existingStatus
-                  : AttendanceStatus.present;
+                  AttendanceStatus.values.contains(existingStatus))
+              ? existingStatus
+              : AttendanceStatus.present;
         }
       });
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -180,88 +201,238 @@ class _CircleRosterPageState extends State<CircleRosterPage> {
       }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).createAttendanceSuccess)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).createAttendanceSuccess),
+        ),
       );
       if (context.canPop()) context.pop();
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
   }
 
+  int get _presentCount {
+    var present = 0;
+    for (final enrollment in _enrollments) {
+      if ((_statusByEnrollment[enrollment.id] ?? AttendanceStatus.present) ==
+          AttendanceStatus.present) {
+        present++;
+      }
+    }
+    return present;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final showSave = !_loading && _loadError == null && _enrollments.isNotEmpty;
     return LanternPage(
       title: l10n.circleRosterTitle,
+      bottomBar: showSave
+          ? LanternSubmitButton(
+              label: l10n.createAttendanceSubmit,
+              busy: _saving,
+              onPressed: _save,
+            )
+          : null,
       child: _loading
-          ? const Center(child: NuqtaLoader())
-          : ListView(
-              padding: const EdgeInsets.all(16),
+          ? const Padding(
+              padding: EdgeInsets.all(DarbSpace.pageGutter),
+              child: DarbSkeletonList(rows: 6),
+            )
+          : _loadError != null
+          ? DarbMessagePane(
+              icon: Icons.error_outline,
+              title: _loadError!,
+              actionLabel: l10n.retry,
+              onAction: () {
+                setState(() {
+                  _loading = true;
+                  _loadError = null;
+                });
+                _loadCircles(mosqueId: _mosqueId);
+              },
+            )
+          : _circles.isEmpty
+          ? DarbMessagePane(
+              icon: Icons.groups_outlined,
+              title: l10n.rosterNoCircleTitle,
+              body: l10n.rosterNoCircleHint,
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (needsMosquePicker(context)) ...[
-                  MosqueScopePicker(
-                    options: _mosques,
-                    value: _mosqueId,
-                    onChanged: (o) {
-                      setState(() => _mosqueId = o?.id);
-                      _loadCircles(mosqueId: o?.id);
-                    },
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    DarbSpace.pageGutter,
+                    DarbSpace.xs,
+                    DarbSpace.pageGutter,
+                    DarbSpace.xs,
                   ),
-                  const SizedBox(height: 12),
-                ],
-                EntityPickerField(
-                  label: l10n.fieldCircle,
-                  options: _circles,
-                  value: _circleId,
-                  onChanged: (o) {
-                    setState(() => _circleId = o?.id);
-                    if (o != null) _loadRoster(o.id);
-                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (needsMosquePicker(context)) ...[
+                        MosqueScopePicker(
+                          options: _mosques,
+                          value: _mosqueId,
+                          onChanged: (o) {
+                            setState(() => _mosqueId = o?.id);
+                            _loadCircles(mosqueId: o?.id);
+                          },
+                        ),
+                        const SizedBox(height: DarbSpace.xs),
+                      ],
+                      RosterCirclePicker(
+                        options: _circles,
+                        value: _circleId,
+                        onChanged: (o) {
+                          setState(() => _circleId = o?.id);
+                          if (o != null) _loadRoster(o.id);
+                        },
+                      ),
+                      const SizedBox(height: DarbSpace.xs),
+                      DarbDateField(
+                        controller: _sessionDateController,
+                        label: l10n.fieldSessionDate,
+                        onChanged: (value) {
+                          final next = value.trim();
+                          if (next.length == 10) {
+                            setState(() => _sessionDate = next);
+                            final circleId = _circleId;
+                            if (circleId != null) _loadRoster(circleId);
+                          }
+                        },
+                      ),
+                      if (_enrollments.isNotEmpty) ...[
+                        const SizedBox(height: DarbSpace.sm),
+                        Text(
+                          l10n.rosterPresentCount(
+                            _presentCount,
+                            _enrollments.length,
+                          ),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  initialValue: _sessionDate,
-                  decoration: InputDecoration(labelText: l10n.fieldSessionDate),
-                  onChanged: (value) {
-                    final next = value.trim();
-                    if (next.length == 10) {
-                      setState(() => _sessionDate = next);
-                      final circleId = _circleId;
-                      if (circleId != null) _loadRoster(circleId);
-                    }
-                  },
-                ),
-                const SizedBox(height: 12),
-                for (final enrollment in _enrollments)
-                  ListTile(
-                    title: Text(enrollment.label),
-                    trailing: DropdownButton<String>(
-                      value: _statusByEnrollment[enrollment.id],
-                      items: AttendanceStatus.values
-                          .map(
-                            (s) => DropdownMenuItem(
-                              value: s,
-                              child: Text(attendanceStatusLabel(l10n, s)),
+                Expanded(
+                  child: _enrollments.isEmpty
+                      ? DarbMessagePane(
+                          icon: Icons.groups_outlined,
+                          title: l10n.rosterEmptyTitle,
+                          body: l10n.rosterEmptyHint,
+                        )
+                      : ListView(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            DarbSpace.pageGutter,
+                            DarbSpace.xs,
+                            DarbSpace.pageGutter,
+                            DarbSpace.md,
+                          ),
+                          children: [
+                            DarbGroup(
+                              children: [
+                                for (final enrollment in _enrollments)
+                                  _RosterStudentRow(
+                                    enrollment: enrollment,
+                                    status:
+                                        _statusByEnrollment[enrollment.id] ??
+                                        AttendanceStatus.present,
+                                    onChanged: (status) {
+                                      setState(
+                                        () =>
+                                            _statusByEnrollment[enrollment.id] =
+                                                status,
+                                      );
+                                    },
+                                  ),
+                              ],
                             ),
-                          )
-                          .toList(),
-                      onChanged: (v) {
-                        if (v == null) return;
-                        setState(() => _statusByEnrollment[enrollment.id] = v);
-                      },
-                    ),
-                  ),
-                const SizedBox(height: 16),
-                LanternSubmitButton(
-                  label: l10n.createAttendanceSubmit,
-                  busy: _saving,
-                  onPressed: _save,
+                          ],
+                        ),
                 ),
               ],
             ),
+    );
+  }
+}
+
+class _RosterStudentRow extends StatelessWidget {
+  const _RosterStudentRow({
+    required this.enrollment,
+    required this.status,
+    required this.onChanged,
+  });
+
+  final LookupOption enrollment;
+  final String status;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    final name = rosterStudentName(enrollment);
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        DarbSpace.sm,
+        DarbSpace.xs,
+        DarbSpace.sm,
+        DarbSpace.xs,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              DarbAvatar(name: name, size: 32),
+              const SizedBox(width: DarbSpace.sm),
+              Expanded(
+                child: ExcludeSemantics(
+                  child: Text(
+                    name,
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(color: tokens.ink),
+                  ),
+                ),
+              ),
+              const SizedBox(width: DarbSpace.xs),
+              Flexible(
+                flex: 0,
+                fit: FlexFit.loose,
+                child: ExcludeSemantics(
+                  child: Text(
+                    attendanceStatusLabel(l10n, status),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: toneColors(
+                        tokens,
+                        attendanceStatusTone(status),
+                      ).foreground,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: DarbSpace.xs),
+          RosterStatusBar(
+            enrollmentId: enrollment.id,
+            studentName: name,
+            selected: status,
+            onChanged: onChanged,
+          ),
+        ],
+      ),
     );
   }
 }

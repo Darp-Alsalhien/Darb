@@ -1037,6 +1037,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerSubtitle => 'Start your path with Darb';
 
   @override
+  String get pasteInviteCode => 'Paste code';
+
+  @override
+  String get changePasswordLead => 'Choose a new password for this account.';
+
+  @override
+  String get onboardingHaveCode => 'I have a code';
+
+  @override
+  String get onboardingFindMosque => 'Find a mosque';
+
+  @override
+  String get onboardingPendingNext =>
+      'A mosque admin will review your request. You can cancel it while you wait.';
+
+  @override
+  String get onboardingPendingStatus => 'Waiting';
+
+  @override
+  String get onboardingSearchEmpty => 'Try another name, city, or country.';
+
+  @override
   String get haveAccountCta => 'Already have an account? Sign in';
 
   @override
@@ -1068,6 +1090,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sectionActions => 'Actions';
+
+  @override
+  String get sectionIdentity => 'Identity';
+
+  @override
+  String get sectionPlace => 'Place and limits';
+
+  @override
+  String get sectionLocation => 'Place';
+
+  @override
+  String get sectionWhen => 'When';
+
+  @override
+  String get sectionHow => 'How';
+
+  @override
+  String get sectionMessage => 'Message';
+
+  @override
+  String get sectionReportKind => 'Report type';
+
+  @override
+  String get searchUsersEmpty => 'No matching users';
+
+  @override
+  String get daySunShort => 'Sun';
+
+  @override
+  String get dayMonShort => 'Mon';
+
+  @override
+  String get dayTueShort => 'Tue';
+
+  @override
+  String get dayWedShort => 'Wed';
+
+  @override
+  String get dayThuShort => 'Thu';
+
+  @override
+  String get dayFriShort => 'Fri';
+
+  @override
+  String get daySatShort => 'Sat';
 
   @override
   String get moreGroupLearning => 'Learning';
@@ -1139,6 +1206,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String rosterPresentCount(int present, int total) {
     return '$present of $total present';
   }
+
+  @override
+  String get rosterEmptyTitle => 'No students in this circle';
+
+  @override
+  String get rosterEmptyHint =>
+      'When students are enrolled, you can mark attendance here.';
+
+  @override
+  String get rosterNoCircleTitle => 'No circle to take attendance';
+
+  @override
+  String get rosterNoCircleHint =>
+      'Create a circle first, or choose another mosque.';
+
+  @override
+  String rosterStatusSemantics(String name, String status) {
+    return '$name, $status';
+  }
+
+  @override
+  String get sectionWho => 'Who';
+
+  @override
+  String get sectionPassage => 'Passage';
+
+  @override
+  String get excuseSubtitle => 'Tell us why this session was missed.';
 
   @override
   String stepOf(int current, int total) {

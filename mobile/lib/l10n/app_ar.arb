@@ -365,6 +365,13 @@
   "showPassword": "إظهار كلمة المرور",
   "hidePassword": "إخفاء كلمة المرور",
   "registerSubtitle": "ابدأ طريقك مع درب",
+  "pasteInviteCode": "لصق الرمز",
+  "changePasswordLead": "اختر كلمة مرور جديدة لهذا الحساب.",
+  "onboardingHaveCode": "لدي رمز",
+  "onboardingFindMosque": "البحث عن مسجد",
+  "onboardingPendingNext": "سيراجع مسؤول المسجد طلبك. يمكنك إلغاؤه أثناء الانتظار.",
+  "onboardingPendingStatus": "قيد الانتظار",
+  "onboardingSearchEmpty": "جرّب اسمًا أو مدينة أو دولة أخرى.",
   "haveAccountCta": "لديك حساب؟ سجّل الدخول",
   "clearAction": "مسح",
   "chooseDate": "اختر تاريخًا",
@@ -376,6 +383,22 @@
   "sectionSchedule": "الجدول",
   "sectionOptional": "تفاصيل اختيارية",
   "sectionActions": "الإجراءات",
+  "sectionIdentity": "الهوية",
+  "sectionPlace": "المكان والحدود",
+  "sectionLocation": "المكان",
+  "sectionWho": "المعنيون",
+  "sectionWhen": "الموعد",
+  "sectionHow": "الطريقة",
+  "sectionMessage": "الرسالة",
+  "sectionReportKind": "نوع التقرير",
+  "searchUsersEmpty": "لا مستخدمين مطابقين",
+  "daySunShort": "أحد",
+  "dayMonShort": "إثن",
+  "dayTueShort": "ثلا",
+  "dayWedShort": "أرب",
+  "dayThuShort": "خمي",
+  "dayFriShort": "جمع",
+  "daySatShort": "سبت",
   "moreGroupLearning": "التعلّم",
   "moreGroupPeople": "الأشخاص",
   "moreGroupManagement": "الإدارة",
@@ -415,6 +438,23 @@
       }
     }
   },
+  "rosterEmptyTitle": "لا طلاب في هذه الحلقة",
+  "rosterEmptyHint": "عندما يُسجَّل الطلاب في الحلقة، يمكنك تعليم الحضور هنا.",
+  "rosterNoCircleTitle": "لا حلقة لتسجيل الحضور",
+  "rosterNoCircleHint": "أنشئ حلقة أولًا أو اختر مسجدًا آخر.",
+  "rosterStatusSemantics": "{name}، {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionPassage": "المقطع",
+  "excuseSubtitle": "أخبرنا بسبب غياب هذه الجلسة.",
   "stepOf": "{current} من {total}",
   "@stepOf": {
     "placeholders": {
