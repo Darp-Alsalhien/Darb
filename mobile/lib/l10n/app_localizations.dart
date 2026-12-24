@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// No description provided for @homePathHint.
   ///
   /// In en, this message translates to:
-  /// **'Your evening path starts here.'**
+  /// **'Your path starts here.'**
   String get homePathHint;
 
   /// No description provided for @homeShortcuts.
@@ -2346,6 +2346,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything else'**
   String get homeAllAreas;
+
+  /// No description provided for @homeGreetingLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu alaikum'**
+  String get homeGreetingLead;
+
+  /// No description provided for @homeOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open profile'**
+  String get homeOpenProfile;
+
+  /// No description provided for @homeTakeAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Take attendance'**
+  String get homeTakeAttendance;
+
+  /// No description provided for @homeGoalsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals for {name}'**
+  String homeGoalsFor(String name);
+
+  /// No description provided for @languageNameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageNameEnglish;
+
+  /// No description provided for @languageNameArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageNameArabic;
+
+  /// No description provided for @languageNameGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'Deutsch'**
+  String get languageNameGerman;
+
+  /// No description provided for @languageSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get languageSelected;
+
+  /// No description provided for @adminEmptyJoinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No join requests waiting'**
+  String get adminEmptyJoinRequests;
+
+  /// No description provided for @adminStuckPendingEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment waiting'**
+  String get adminStuckPendingEnrollment;
 
   /// No description provided for @chatEmpty.
   ///

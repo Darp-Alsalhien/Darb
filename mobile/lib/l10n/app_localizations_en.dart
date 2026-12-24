@@ -39,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeStub => 'Your evening path starts here.';
 
   @override
-  String get homePathHint => 'Your evening path starts here.';
+  String get homePathHint => 'Your path starts here.';
 
   @override
   String get homeShortcuts => 'Your workspace';
@@ -1150,6 +1150,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeAllAreas => 'Everything else';
+
+  @override
+  String get homeGreetingLead => 'Assalamu alaikum';
+
+  @override
+  String get homeOpenProfile => 'Open profile';
+
+  @override
+  String get homeTakeAttendance => 'Take attendance';
+
+  @override
+  String homeGoalsFor(String name) {
+    return 'Goals for $name';
+  }
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
+  String get languageNameArabic => 'العربية';
+
+  @override
+  String get languageNameGerman => 'Deutsch';
+
+  @override
+  String get languageSelected => 'Selected';
+
+  @override
+  String get adminEmptyJoinRequests => 'No join requests waiting';
+
+  @override
+  String get adminStuckPendingEnrollment => 'Enrollment waiting';
 
   @override
   String get chatEmpty => 'No messages yet';

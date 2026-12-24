@@ -39,7 +39,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeStub => 'يبدأ طريقك المسائي من هنا.';
 
   @override
-  String get homePathHint => 'يبدأ طريقك المسائي من هنا.';
+  String get homePathHint => 'يبدأ طريقك من هنا.';
 
   @override
   String get homeShortcuts => 'مساحة عملك';
@@ -1144,6 +1144,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeAllAreas => 'كل الأقسام الأخرى';
+
+  @override
+  String get homeGreetingLead => 'السلام عليكم';
+
+  @override
+  String get homeOpenProfile => 'فتح الملف';
+
+  @override
+  String get homeTakeAttendance => 'تسجيل الحضور';
+
+  @override
+  String homeGoalsFor(String name) {
+    return 'أهداف $name';
+  }
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
+  String get languageNameArabic => 'العربية';
+
+  @override
+  String get languageNameGerman => 'Deutsch';
+
+  @override
+  String get languageSelected => 'محدد';
+
+  @override
+  String get adminEmptyJoinRequests => 'لا طلبات انضمام معلّقة';
+
+  @override
+  String get adminStuckPendingEnrollment => 'تسجيل بانتظار المراجعة';
 
   @override
   String get chatEmpty => 'لا رسائل بعد';
