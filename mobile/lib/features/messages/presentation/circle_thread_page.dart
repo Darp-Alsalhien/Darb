@@ -443,8 +443,7 @@ class _ChatBubble extends StatelessWidget {
         : '${message['senderName'] ?? message['senderId'] ?? ''}';
     final time = created == null
         ? null
-        : DateFormat.Hm(Localizations.localeOf(context).toString())
-              .format(created.toLocal());
+        : '${created.toLocal().hour.toString().padLeft(2, '0')}:${created.toLocal().minute.toString().padLeft(2, '0')}';
     final textDirection = _directionFor(content, Directionality.of(context));
 
     return Column(
@@ -527,6 +526,7 @@ class _ChatBubble extends StatelessWidget {
                               alignment: AlignmentDirectional.centerEnd,
                               child: Text(
                                 time,
+                                textDirection: TextDirection.ltr,
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(
                                       color: mine

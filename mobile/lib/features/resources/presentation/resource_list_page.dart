@@ -208,7 +208,7 @@ class _ResourceListView extends StatelessWidget {
                           DarbSpace.pageGutter,
                           DarbSpace.sm,
                           DarbSpace.pageGutter,
-                          128 + MediaQuery.paddingOf(context).bottom,
+                          220 + MediaQuery.paddingOf(context).bottom,
                         ),
                         children: [
                           DarbEntrance(

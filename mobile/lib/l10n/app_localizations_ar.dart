@@ -1158,8 +1158,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatYou => 'أنت';
 
   @override
-  String ayahRange(String from, String to) {
-    return 'الآيات $from–$to';
+  String ayahRange(String range) {
+    return 'الآيات $range';
   }
 
   @override
@@ -1260,6 +1260,144 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldActive => 'نشط';
+
+  @override
+  String get fieldLastLogin => 'آخر دخول';
+
+  @override
+  String get fieldYearsExperience => 'سنوات الخبرة';
+
+  @override
+  String get fieldIjazahChain => 'سلسلة الإجازة';
+
+  @override
+  String get fieldJoinedAt => 'تاريخ الانضمام';
+
+  @override
+  String get fieldTotalAbsences => 'مجموع الغياب';
+
+  @override
+  String get fieldTotalLateArrivals => 'مجموع التأخر';
+
+  @override
+  String get fieldEnrolledAt => 'تاريخ التسجيل';
+
+  @override
+  String get fieldDiscount => 'الخصم';
+
+  @override
+  String get fieldPaidDate => 'تاريخ الدفع';
+
+  @override
+  String get fieldReceiptUrl => 'الإيصال';
+
+  @override
+  String get fieldGeneratedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldFileUrl => 'الملف';
+
+  @override
+  String get fieldReceivesNotifications => 'يستلم الإشعارات';
+
+  @override
+  String get fieldSentAt => 'تاريخ الإرسال';
+
+  @override
+  String get fieldDeliveredAt => 'تاريخ التسليم';
+
+  @override
+  String get fieldMetadata => 'تفاصيل إضافية';
+
+  @override
+  String get fieldPrimaryAdmin => 'المسؤول الرئيسي';
+
+  @override
+  String get fieldAssignedAt => 'تاريخ التعيين';
+
+  @override
+  String get fieldPostalCode => 'الرمز البريدي';
+
+  @override
+  String get fieldStreet => 'الشارع';
+
+  @override
+  String get fieldHouseNumber => 'رقم المنزل';
+
+  @override
+  String get fieldLogoUrl => 'الشعار';
+
+  @override
+  String get fieldSettings => 'الإعدادات';
+
+  @override
+  String get fieldReviewedAt => 'تاريخ المراجعة';
+
+  @override
+  String get fieldLateThreshold => 'حد التأخر (دقائق)';
+
+  @override
+  String get fieldMonthlyFee => 'الرسوم الشهرية';
+
+  @override
+  String get fieldParentNotified => 'أُبلغ ولي الأمر';
+
+  @override
+  String get fieldExcuseDocumentUrl => 'مستند العذر';
+
+  @override
+  String get fieldBadgeUrl => 'الشارة';
+
+  @override
+  String get fieldAwardedDate => 'تاريخ المنح';
+
+  @override
+  String get fieldCompletedDate => 'تاريخ الإكمال';
+
+  @override
+  String get fieldEnrolledDate => 'تاريخ التسجيل';
+
+  @override
+  String get fieldWithdrawnDate => 'تاريخ الانسحاب';
+
+  @override
+  String get fieldTargetSurahDetail => 'السورة المستهدفة';
+
+  @override
+  String get fieldTargetJuzDetail => 'الجزء المستهدف';
+
+  @override
+  String get fieldAvatarUrl => 'الصورة';
+
+  @override
+  String get fieldSummary => 'الملخص';
+
+  @override
+  String get fieldKind => 'النوع';
+
+  @override
+  String get fieldReadAt => 'وقت القراءة';
+
+  @override
+  String get fieldDensityScore => 'درجة الكثافة';
+
+  @override
+  String get fieldRecordedBy => 'سجّله';
+
+  @override
+  String get fieldAwardedBy => 'منحه';
+
+  @override
+  String get fieldAssignedBy => 'عيّنه';
+
+  @override
+  String get fieldApprovedBy => 'وافق عليه';
+
+  @override
+  String get fieldGeneratedBy => 'أصدره';
+
+  @override
+  String get fieldSetBy => 'حدّده';
 
   @override
   String get valueYes => 'نعم';

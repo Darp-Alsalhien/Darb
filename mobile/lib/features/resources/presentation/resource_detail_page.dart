@@ -459,11 +459,13 @@ class _DetailReady extends StatelessWidget {
       title: _detailTitle(destination, l10n),
       bottomBar: primary,
       child: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           DarbSpace.pageGutter,
           DarbSpace.md,
           DarbSpace.pageGutter,
-          DarbSpace.xl,
+          primary == null
+              ? 160 + MediaQuery.paddingOf(context).bottom
+              : 260 + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
           CatalogDetailIdentity(destination: destination, item: item),

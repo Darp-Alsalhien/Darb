@@ -2374,8 +2374,8 @@ abstract class AppLocalizations {
   /// No description provided for @ayahRange.
   ///
   /// In en, this message translates to:
-  /// **'Ayah {from}–{to}'**
-  String ayahRange(String from, String to);
+  /// **'Ayah {range}'**
+  String ayahRange(String range);
 
   /// No description provided for @fieldName.
   ///
@@ -2574,6 +2574,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active'**
   String get fieldActive;
+
+  /// No description provided for @fieldLastLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Last login'**
+  String get fieldLastLogin;
+
+  /// No description provided for @fieldYearsExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience'**
+  String get fieldYearsExperience;
+
+  /// No description provided for @fieldIjazahChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ijazah chain'**
+  String get fieldIjazahChain;
+
+  /// No description provided for @fieldJoinedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get fieldJoinedAt;
+
+  /// No description provided for @fieldTotalAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'Total absences'**
+  String get fieldTotalAbsences;
+
+  /// No description provided for @fieldTotalLateArrivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Total late arrivals'**
+  String get fieldTotalLateArrivals;
+
+  /// No description provided for @fieldEnrolledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get fieldEnrolledAt;
+
+  /// No description provided for @fieldDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get fieldDiscount;
+
+  /// No description provided for @fieldPaidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get fieldPaidDate;
+
+  /// No description provided for @fieldReceiptUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get fieldReceiptUrl;
+
+  /// No description provided for @fieldGeneratedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get fieldGeneratedAt;
+
+  /// No description provided for @fieldFileUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get fieldFileUrl;
+
+  /// No description provided for @fieldReceivesNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Receives notifications'**
+  String get fieldReceivesNotifications;
+
+  /// No description provided for @fieldSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get fieldSentAt;
+
+  /// No description provided for @fieldDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get fieldDeliveredAt;
+
+  /// No description provided for @fieldMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra details'**
+  String get fieldMetadata;
+
+  /// No description provided for @fieldPrimaryAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary admin'**
+  String get fieldPrimaryAdmin;
+
+  /// No description provided for @fieldAssignedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get fieldAssignedAt;
+
+  /// No description provided for @fieldPostalCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code'**
+  String get fieldPostalCode;
+
+  /// No description provided for @fieldStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street'**
+  String get fieldStreet;
+
+  /// No description provided for @fieldHouseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'House number'**
+  String get fieldHouseNumber;
+
+  /// No description provided for @fieldLogoUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get fieldLogoUrl;
+
+  /// No description provided for @fieldSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get fieldSettings;
+
+  /// No description provided for @fieldReviewedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get fieldReviewedAt;
+
+  /// No description provided for @fieldLateThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Late threshold (minutes)'**
+  String get fieldLateThreshold;
+
+  /// No description provided for @fieldMonthlyFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly fee'**
+  String get fieldMonthlyFee;
+
+  /// No description provided for @fieldParentNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent notified'**
+  String get fieldParentNotified;
+
+  /// No description provided for @fieldExcuseDocumentUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse document'**
+  String get fieldExcuseDocumentUrl;
+
+  /// No description provided for @fieldBadgeUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get fieldBadgeUrl;
+
+  /// No description provided for @fieldAwardedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Awarded'**
+  String get fieldAwardedDate;
+
+  /// No description provided for @fieldCompletedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get fieldCompletedDate;
+
+  /// No description provided for @fieldEnrolledDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get fieldEnrolledDate;
+
+  /// No description provided for @fieldWithdrawnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get fieldWithdrawnDate;
+
+  /// No description provided for @fieldTargetSurahDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Target surah'**
+  String get fieldTargetSurahDetail;
+
+  /// No description provided for @fieldTargetJuzDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Target juz'**
+  String get fieldTargetJuzDetail;
+
+  /// No description provided for @fieldAvatarUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get fieldAvatarUrl;
+
+  /// No description provided for @fieldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get fieldSummary;
+
+  /// No description provided for @fieldKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get fieldKind;
+
+  /// No description provided for @fieldReadAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get fieldReadAt;
+
+  /// No description provided for @fieldDensityScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Density score'**
+  String get fieldDensityScore;
+
+  /// No description provided for @fieldRecordedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by'**
+  String get fieldRecordedBy;
+
+  /// No description provided for @fieldAwardedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Awarded by'**
+  String get fieldAwardedBy;
+
+  /// No description provided for @fieldAssignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned by'**
+  String get fieldAssignedBy;
+
+  /// No description provided for @fieldApprovedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by'**
+  String get fieldApprovedBy;
+
+  /// No description provided for @fieldGeneratedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated by'**
+  String get fieldGeneratedBy;
+
+  /// No description provided for @fieldSetBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by'**
+  String get fieldSetBy;
 
   /// No description provided for @valueYes.
   ///

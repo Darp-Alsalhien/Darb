@@ -49,6 +49,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                   if (identity.amount != null) ...[
                     Text(
                       identity.amount!,
+                      textDirection: TextDirection.ltr,
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
@@ -58,6 +59,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                       header: true,
                       child: Text(
                         identity.title,
+                        textDirection: _titleDirection(context, identity.title),
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
@@ -66,6 +68,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                       header: true,
                       child: Text(
                         identity.title,
+                        textDirection: _titleDirection(context, identity.title),
                         style: theme.textTheme.headlineSmall,
                       ),
                     ),
@@ -80,8 +83,11 @@ class CatalogDetailIdentity extends StatelessWidget {
                     const SizedBox(height: DarbSpace.xxs),
                     Text(
                       identity.subtitle!,
-                      maxLines: 2,
+                      maxLines: identity.subtitle!.contains('@') ? 1 : 3,
                       overflow: TextOverflow.ellipsis,
+                      textDirection: identity.subtitle!.contains('@')
+                          ? TextDirection.ltr
+                          : null,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: tokens.muted,
                       ),
@@ -164,18 +170,22 @@ CatalogIdentity catalogIdentity(
     final amount = item.fields['amount'] ?? item.fields['amountPaid'];
     final title =
         item.fields['studentName'] ?? localizeCatalogText(l10n, item.title);
+    final due = formatCatalogField(context, 'dueDate', item.fields['dueDate']);
     return CatalogIdentity(
       title: title,
       amount: amount,
+      subtitle: due,
       pillRaw: pillRaw,
       shownKeys: {
         if (amount != null) 'amount',
         'studentName',
+        if (due != null) 'dueDate',
         if (pillRaw != null) 'status',
       },
       shownValues: {
         title,
         ?amount,
+        ?due,
         ?pillRaw,
         if (pillRaw != null) enumLabel(l10n, pillRaw),
       },
@@ -265,7 +275,10 @@ CatalogIdentity catalogIdentity(
       ?subtitle,
       ?pillRaw,
       if (pillRaw != null) enumLabel(l10n, pillRaw),
-      ...?subtitle?.split(' · ').map((part) => part.trim()),
+      ...?subtitle
+          ?.split(RegExp(r' · |\n'))
+          .map((part) => part.trim())
+          .where((part) => part.isNotEmpty),
     },
   );
 }
@@ -288,6 +301,9 @@ class CatalogFactGroup extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     final identity = catalogIdentity(context, l10n, destination, item);
+    final stackFacts =
+        MediaQuery.sizeOf(context).width < 360 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.15;
     final rows = item.fields.entries.where((entry) {
       if (hideCatalogDetailField(entry.key, entry.value)) return false;
       if (identity.shownKeys.contains(entry.key)) return false;
@@ -314,27 +330,44 @@ class CatalogFactGroup extends StatelessWidget {
               DarbSpace.md,
               DarbSpace.sm,
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: Text(
-                    catalogFieldLabel(l10n, entry.key),
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: tokens.muted),
+            child: stackFacts
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        catalogFieldLabel(l10n, entry.key),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: tokens.muted),
+                      ),
+                      const SizedBox(height: 2),
+                      _FactValue(
+                        fieldKey: entry.key,
+                        value: valueOf(context, l10n, entry.key, entry.value),
+                        alignEnd: false,
+                      ),
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          catalogFieldLabel(l10n, entry.key),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: tokens.muted),
+                        ),
+                      ),
+                      const SizedBox(width: DarbSpace.sm),
+                      Expanded(
+                        flex: 3,
+                        child: _FactValue(
+                          fieldKey: entry.key,
+                          value: valueOf(context, l10n, entry.key, entry.value),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(width: DarbSpace.sm),
-                Expanded(
-                  flex: 3,
-                  child: _FactValue(
-                    fieldKey: entry.key,
-                    value: valueOf(context, l10n, entry.key, entry.value),
-                  ),
-                ),
-              ],
-            ),
           ),
       ],
     );
@@ -403,15 +436,72 @@ String catalogFieldLabel(AppLocalizations l10n, String key) {
     'body' => l10n.fieldBody,
     'senderName' => l10n.fieldSenderName,
     'receiverName' => l10n.fieldReceiverName,
-    'active' => l10n.fieldActive,
-    'primary' => l10n.fieldPrimary,
+    'active' || 'isActive' => l10n.fieldActive,
+    'primary' || 'isPrimary' => l10n.fieldPrimary,
     'audioUrl' => l10n.fieldAudioUrl,
     'mosque' => l10n.fieldMosque,
     'circle' => l10n.fieldCircle,
+    'lastLogin' => l10n.fieldLastLogin,
+    'yearsExperience' => l10n.fieldYearsExperience,
+    'ijazahChain' => l10n.fieldIjazahChain,
+    'joinedAt' => l10n.fieldJoinedAt,
+    'totalAbsences' => l10n.fieldTotalAbsences,
+    'totalLateArrivals' => l10n.fieldTotalLateArrivals,
+    'enrolledAt' => l10n.fieldEnrolledAt,
+    'discount' => l10n.fieldDiscount,
+    'paidDate' => l10n.fieldPaidDate,
+    'receiptUrl' => l10n.fieldReceiptUrl,
+    'generatedAt' => l10n.fieldGeneratedAt,
+    'fileUrl' => l10n.fieldFileUrl,
+    'receivesNotifications' => l10n.fieldReceivesNotifications,
+    'sentAt' => l10n.fieldSentAt,
+    'deliveredAt' => l10n.fieldDeliveredAt,
+    'metadata' => l10n.fieldMetadata,
+    'isPrimaryAdmin' => l10n.fieldPrimaryAdmin,
+    'assignedAt' => l10n.fieldAssignedAt,
+    'addressPostalCode' => l10n.fieldPostalCode,
+    'addressStreet' => l10n.fieldStreet,
+    'addressHouseNumber' => l10n.fieldHouseNumber,
+    'logoUrl' => l10n.fieldLogoUrl,
+    'settings' => l10n.fieldSettings,
+    'requestedRole' => l10n.fieldRole,
+    'reviewedAt' => l10n.fieldReviewedAt,
+    'lateThresholdMinutes' => l10n.fieldLateThreshold,
+    'monthlyFee' => l10n.fieldMonthlyFee,
+    'parentNotified' => l10n.fieldParentNotified,
+    'excuseDocumentUrl' => l10n.fieldExcuseDocumentUrl,
+    'badgeUrl' => l10n.fieldBadgeUrl,
+    'awardedDate' => l10n.fieldAwardedDate,
+    'completedDate' => l10n.fieldCompletedDate,
+    'enrolledDate' => l10n.fieldEnrolledDate,
+    'withdrawnDate' => l10n.fieldWithdrawnDate,
+    'targetSurah' => l10n.fieldTargetSurahDetail,
+    'targetJuz' => l10n.fieldTargetJuzDetail,
+    'avatarUrl' => l10n.fieldAvatarUrl,
+    'userEmail' => l10n.emailLabel,
+    'subject' => l10n.fieldTitle,
+    'summary' => l10n.fieldSummary,
+    'kind' => l10n.fieldKind,
+    'readAt' => l10n.fieldReadAt,
+    'densityScore' => l10n.fieldDensityScore,
+    'inviteCode' => l10n.joinMosqueInviteCode,
+    'adminInviteCode' => l10n.inviteCodeAdmin,
+    'teacherInviteCode' => l10n.inviteCodeTeacher,
+    'studentInviteCode' => l10n.inviteCodeStudent,
+    'recordedBy' => l10n.fieldRecordedBy,
+    'awardedBy' => l10n.fieldAwardedBy,
+    'assignedBy' => l10n.fieldAssignedBy,
+    'approvedBy' => l10n.fieldApprovedBy,
+    'generatedBy' => l10n.fieldGeneratedBy,
+    'setBy' => l10n.fieldSetBy,
     _ => null,
   };
   if (mapped != null) return mapped;
-  return fieldLabel(l10n, key);
+  final fallback = fieldLabel(l10n, key);
+  return fallback.replaceAll(
+    RegExp(r'\s*\((optional|اختياري)\)\s*$', caseSensitive: false),
+    '',
+  );
 }
 
 String catalogFieldValue(
@@ -442,6 +532,13 @@ String catalogFieldValue(
       'MOTHER' => l10n.relationshipMother,
       'GUARDIAN' => l10n.relationshipGuardian,
       'OTHER' => l10n.relationshipOther,
+      _ => enumLabel(l10n, value),
+    };
+  }
+  if (key == 'role' || key == 'requestedRole') {
+    return switch (value.toUpperCase()) {
+      'MOSQUE_ADMIN' => l10n.roleMosqueAdmin,
+      'SUPER_ADMIN' => l10n.roleSuperAdmin,
       _ => enumLabel(l10n, value),
     };
   }
@@ -501,43 +598,45 @@ class CatalogPrimaryBar extends StatelessWidget {
       child: Text(secondary, textAlign: TextAlign.center),
     );
     final scale = MediaQuery.textScalerOf(context).scale(1);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final stack = constraints.maxWidth < 340 || scale > 1.15;
-        if (stack) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              reject,
-              const SizedBox(height: DarbSpace.sm),
-              primary,
-            ],
-          );
-        }
-        return Row(
-          children: [
-            Expanded(child: reject),
-            const SizedBox(width: DarbSpace.sm),
-            Expanded(child: primary),
-          ],
-        );
-      },
+    final stack = MediaQuery.sizeOf(context).width < 360 || scale > 1.15;
+    if (stack) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          reject,
+          const SizedBox(height: DarbSpace.sm),
+          primary,
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: reject),
+        const SizedBox(width: DarbSpace.sm),
+        Expanded(child: primary),
+      ],
     );
   }
 }
 
 class _FactValue extends StatelessWidget {
-  const _FactValue({required this.fieldKey, required this.value});
+  const _FactValue({
+    required this.fieldKey,
+    required this.value,
+    this.alignEnd = true,
+  });
 
   final String fieldKey;
   final String value;
+  final bool alignEnd;
 
   @override
   Widget build(BuildContext context) {
     final ltr = _keepLtr(fieldKey);
     final text = Text(
       value,
-      textAlign: TextAlign.end,
+      textAlign: alignEnd ? TextAlign.end : TextAlign.start,
       maxLines: _keepLtr(fieldKey) ? 1 : 4,
       overflow: _keepLtr(fieldKey) ? TextOverflow.ellipsis : TextOverflow.fade,
       style: Theme.of(context).textTheme.bodyMedium,
@@ -547,6 +646,22 @@ class _FactValue extends StatelessWidget {
   }
 }
 
+TextDirection _titleDirection(BuildContext context, String text) {
+  for (final rune in text.runes) {
+    if ((rune >= 0x0590 && rune <= 0x08FF) ||
+        (rune >= 0xFB1D && rune <= 0xFDFF) ||
+        (rune >= 0xFE70 && rune <= 0xFEFF)) {
+      return TextDirection.rtl;
+    }
+    if ((rune >= 0x0041 && rune <= 0x005A) ||
+        (rune >= 0x0061 && rune <= 0x007A) ||
+        (rune >= 0x00C0 && rune <= 0x024F)) {
+      return TextDirection.ltr;
+    }
+  }
+  return Directionality.of(context);
+}
+
 bool _keepLtr(String key) {
   final lower = key.toLowerCase();
   return lower.contains('email') ||
@@ -554,6 +669,9 @@ bool _keepLtr(String key) {
       lower.contains('code') ||
       lower.contains('timezone') ||
       lower.contains('ayah') ||
+      lower.contains('time') ||
+      lower.contains('start') ||
+      lower.contains('checkin') ||
       lower == 'nationalid' ||
       lower.contains('url');
 }
@@ -634,5 +752,5 @@ String? _identitySubtitle(
       )
       .toList();
   if (parts.isEmpty) return null;
-  return parts.join(' · ');
+  return parts.join('\n');
 }

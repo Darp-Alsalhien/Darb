@@ -1170,8 +1170,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatYou => 'Du';
 
   @override
-  String ayahRange(String from, String to) {
-    return 'Ayah $from–$to';
+  String ayahRange(String range) {
+    return 'Aya $range';
   }
 
   @override
@@ -1272,6 +1272,144 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fieldActive => 'Aktiv';
+
+  @override
+  String get fieldLastLogin => 'Letzte Anmeldung';
+
+  @override
+  String get fieldYearsExperience => 'Jahre Erfahrung';
+
+  @override
+  String get fieldIjazahChain => 'Ijazah-Kette';
+
+  @override
+  String get fieldJoinedAt => 'Beigetreten';
+
+  @override
+  String get fieldTotalAbsences => 'Fehlzeiten insgesamt';
+
+  @override
+  String get fieldTotalLateArrivals => 'Verspätungen insgesamt';
+
+  @override
+  String get fieldEnrolledAt => 'Eingeschrieben';
+
+  @override
+  String get fieldDiscount => 'Rabatt';
+
+  @override
+  String get fieldPaidDate => 'Bezahlt am';
+
+  @override
+  String get fieldReceiptUrl => 'Beleg';
+
+  @override
+  String get fieldGeneratedAt => 'Erstellt';
+
+  @override
+  String get fieldFileUrl => 'Datei';
+
+  @override
+  String get fieldReceivesNotifications => 'Erhält Mitteilungen';
+
+  @override
+  String get fieldSentAt => 'Gesendet';
+
+  @override
+  String get fieldDeliveredAt => 'Zugestellt';
+
+  @override
+  String get fieldMetadata => 'Weitere Angaben';
+
+  @override
+  String get fieldPrimaryAdmin => 'Hauptverwaltung';
+
+  @override
+  String get fieldAssignedAt => 'Zugewiesen';
+
+  @override
+  String get fieldPostalCode => 'Postleitzahl';
+
+  @override
+  String get fieldStreet => 'Straße';
+
+  @override
+  String get fieldHouseNumber => 'Hausnummer';
+
+  @override
+  String get fieldLogoUrl => 'Logo';
+
+  @override
+  String get fieldSettings => 'Einstellungen';
+
+  @override
+  String get fieldReviewedAt => 'Geprüft';
+
+  @override
+  String get fieldLateThreshold => 'Verspätungsschwelle (Minuten)';
+
+  @override
+  String get fieldMonthlyFee => 'Monatsgebühr';
+
+  @override
+  String get fieldParentNotified => 'Eltern benachrichtigt';
+
+  @override
+  String get fieldExcuseDocumentUrl => 'Entschuldigungsdokument';
+
+  @override
+  String get fieldBadgeUrl => 'Abzeichen';
+
+  @override
+  String get fieldAwardedDate => 'Verliehen';
+
+  @override
+  String get fieldCompletedDate => 'Abgeschlossen';
+
+  @override
+  String get fieldEnrolledDate => 'Eingeschrieben';
+
+  @override
+  String get fieldWithdrawnDate => 'Ausgetreten';
+
+  @override
+  String get fieldTargetSurahDetail => 'Ziel-Sure';
+
+  @override
+  String get fieldTargetJuzDetail => 'Ziel-Dschuz';
+
+  @override
+  String get fieldAvatarUrl => 'Foto';
+
+  @override
+  String get fieldSummary => 'Zusammenfassung';
+
+  @override
+  String get fieldKind => 'Art';
+
+  @override
+  String get fieldReadAt => 'Gelesen';
+
+  @override
+  String get fieldDensityScore => 'Dichtewert';
+
+  @override
+  String get fieldRecordedBy => 'Erfasst von';
+
+  @override
+  String get fieldAwardedBy => 'Verliehen von';
+
+  @override
+  String get fieldAssignedBy => 'Zugewiesen von';
+
+  @override
+  String get fieldApprovedBy => 'Freigegeben von';
+
+  @override
+  String get fieldGeneratedBy => 'Erstellt von';
+
+  @override
+  String get fieldSetBy => 'Gesetzt von';
 
   @override
   String get valueYes => 'Ja';
