@@ -16,7 +16,7 @@
     }
   },
   "homeStub": "Dein Abendweg beginnt hier.",
-  "homePathHint": "Dein Abendweg beginnt hier.",
+  "homePathHint": "Dein Weg beginnt hier.",
   "homeShortcuts": "Dein Arbeitsbereich",
   "loginFailed": "Anmeldung fehlgeschlagen. E-Mail und Passwort prüfen.",
   "fieldRequired": "Pflichtfeld",
@@ -381,6 +381,23 @@
   "moreGroupManagement": "Verwaltung",
   "moreGroupAccount": "Konto",
   "homeAllAreas": "Alles Weitere",
+  "homeGreetingLead": "Assalamu alaikum",
+  "homeOpenProfile": "Profil öffnen",
+  "homeTakeAttendance": "Anwesenheit aufnehmen",
+  "homeGoalsFor": "Ziele von {name}",
+  "@homeGoalsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "languageNameEnglish": "English",
+  "languageNameArabic": "العربية",
+  "languageNameGerman": "Deutsch",
+  "languageSelected": "Ausgewählt",
+  "adminEmptyJoinRequests": "Keine offenen Beitrittsanfragen",
+  "adminStuckPendingEnrollment": "Einschreibung wartet",
   "chatEmpty": "Noch keine Nachrichten",
   "chatEmptyHint": "Schreib die erste Nachricht für diesen Kreis.",
   "chatComposerHint": "Nachricht schreiben",

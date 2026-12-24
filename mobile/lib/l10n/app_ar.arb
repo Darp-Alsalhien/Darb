@@ -16,7 +16,7 @@
     }
   },
   "homeStub": "يبدأ طريقك المسائي من هنا.",
-  "homePathHint": "يبدأ طريقك المسائي من هنا.",
+  "homePathHint": "يبدأ طريقك من هنا.",
   "homeShortcuts": "مساحة عملك",
   "loginFailed": "تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.",
   "fieldRequired": "مطلوب",
@@ -381,6 +381,23 @@
   "moreGroupManagement": "الإدارة",
   "moreGroupAccount": "الحساب",
   "homeAllAreas": "كل الأقسام الأخرى",
+  "homeGreetingLead": "السلام عليكم",
+  "homeOpenProfile": "فتح الملف",
+  "homeTakeAttendance": "تسجيل الحضور",
+  "homeGoalsFor": "أهداف {name}",
+  "@homeGoalsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "languageNameEnglish": "English",
+  "languageNameArabic": "العربية",
+  "languageNameGerman": "Deutsch",
+  "languageSelected": "محدد",
+  "adminEmptyJoinRequests": "لا طلبات انضمام معلّقة",
+  "adminStuckPendingEnrollment": "تسجيل بانتظار المراجعة",
   "chatEmpty": "لا رسائل بعد",
   "chatEmptyHint": "اكتب أول ملاحظة لهذه الحلقة.",
   "chatComposerHint": "اكتب رسالة",

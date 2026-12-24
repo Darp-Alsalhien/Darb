@@ -16,7 +16,7 @@
     }
   },
   "homeStub": "Your evening path starts here.",
-  "homePathHint": "Your evening path starts here.",
+  "homePathHint": "Your path starts here.",
   "homeShortcuts": "Your workspace",
   "loginFailed": "Could not sign in. Check your email and password.",
   "fieldRequired": "Required",
@@ -381,6 +381,23 @@
   "moreGroupManagement": "Management",
   "moreGroupAccount": "Account",
   "homeAllAreas": "Everything else",
+  "homeGreetingLead": "Assalamu alaikum",
+  "homeOpenProfile": "Open profile",
+  "homeTakeAttendance": "Take attendance",
+  "homeGoalsFor": "Goals for {name}",
+  "@homeGoalsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "languageNameEnglish": "English",
+  "languageNameArabic": "العربية",
+  "languageNameGerman": "Deutsch",
+  "languageSelected": "Selected",
+  "adminEmptyJoinRequests": "No join requests waiting",
+  "adminStuckPendingEnrollment": "Enrollment waiting",
   "chatEmpty": "No messages yet",
   "chatEmptyHint": "Write the first note for this circle.",
   "chatComposerHint": "Write a message",
