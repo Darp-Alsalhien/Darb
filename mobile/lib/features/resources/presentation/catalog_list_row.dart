@@ -34,12 +34,13 @@ class CatalogListRow extends StatelessWidget {
       l10n: l10n,
       currentUserId: currentUserId,
     );
-    return DarbTile(
+    return _CatalogInkRow(
       leading: spec.leading,
       title: spec.title,
       subtitle: spec.subtitle,
       trailing: spec.trailing,
       onTap: onTap,
+      emphasized: spec.emphasized,
       chevron: onTap != null,
     );
   }
@@ -51,12 +52,14 @@ class CatalogRowSpec {
     this.subtitle,
     this.leading,
     this.trailing,
+    this.emphasized = false,
   });
 
   final String title;
   final String? subtitle;
   final Widget? leading;
   final Widget? trailing;
+  final bool emphasized;
 }
 
 CatalogRowSpec catalogRowSpec({
@@ -130,9 +133,8 @@ CatalogRowSpec catalogRowSpec({
         subtitle: _join([
           _field(item, 'teacherName'),
           _timeRange(item),
-          _localizedField(l10n, item, 'level'),
         ]),
-        trailing: pill,
+        trailing: _activeQuietPill(pill, status),
       );
     case AppDestination.notifications:
       return CatalogRowSpec(
@@ -153,6 +155,7 @@ CatalogRowSpec catalogRowSpec({
                 tone: StatusTone.warning,
               )
             : null,
+        emphasized: unread,
       );
     case AppDestination.messages:
       final counterpart = _counterpartName(item, currentUserId) ?? title;
@@ -185,7 +188,7 @@ CatalogRowSpec catalogRowSpec({
         leading: const DarbIconBadge(icon: Icons.account_balance_outlined),
         title: title,
         subtitle: _join([_field(item, 'city'), _field(item, 'country')]),
-        trailing: pill,
+        trailing: _activeQuietPill(pill, status),
       );
     case AppDestination.reports:
       return CatalogRowSpec(
@@ -215,10 +218,15 @@ Widget? _peopleTrailing(
   if (pill == null) return null;
   if (destination == AppDestination.students ||
       destination == AppDestination.mosqueAdmins) {
-    final raw = (status ?? '').toUpperCase();
-    if (raw == 'ACTIVE' || raw.isEmpty) return null;
-    return pill;
+    return _activeQuietPill(pill, status);
   }
+  return pill;
+}
+
+Widget? _activeQuietPill(Widget? pill, String? status) {
+  if (pill == null) return null;
+  final raw = (status ?? '').toUpperCase();
+  if (raw == 'ACTIVE' || raw.isEmpty) return null;
   return pill;
 }
 
@@ -309,6 +317,110 @@ String? _join(List<String?> parts) {
       .toList();
   if (kept.isEmpty) return null;
   return kept.join(' · ');
+}
+
+class _CatalogInkRow extends StatelessWidget {
+  const _CatalogInkRow({
+    required this.title,
+    this.leading,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+    this.chevron = false,
+    this.emphasized = false,
+  });
+
+  final Widget? leading;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool chevron;
+  final bool emphasized;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final theme = Theme.of(context);
+    final row = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.md,
+          DarbSpace.sm,
+          DarbSpace.md,
+          DarbSpace.sm,
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final trailingCap = constraints.maxWidth * 0.42;
+            return Row(
+              children: [
+                if (leading != null) ...[
+                  leading!,
+                  const SizedBox(width: DarbSpace.sm),
+                ],
+                Expanded(
+                  child: MergeSemantics(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          style: (emphasized
+                                  ? theme.textTheme.titleMedium
+                                  : theme.textTheme.titleSmall)
+                              ?.copyWith(
+                                color: tokens.ink,
+                                fontWeight: emphasized
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
+                              ),
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitle!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: tokens.muted,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                if (trailing != null) ...[
+                  const SizedBox(width: DarbSpace.xs),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: trailingCap),
+                    child: trailing!,
+                  ),
+                ],
+                if (chevron)
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.chevron_right,
+                      color: tokens.muted,
+                      size: 22,
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+
+    if (onTap == null) return row;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(onTap: onTap, child: row),
+    );
+  }
 }
 
 /// Compact filter control under a list title.

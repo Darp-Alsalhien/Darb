@@ -82,40 +82,44 @@ class _ResourceDetailView extends StatelessWidget {
             destination == AppDestination.progress);
     final canAdmin = kCircleMutateRoles.contains(normalizeRole(role));
 
-    return LanternPage(
-      title: l10n.detailsTitle,
-      child: BlocBuilder<ResourceDetailCubit, ResourceDetailState>(
-        builder: (context, state) {
-          return state.when(
-            loading: () =>
-                Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel)),
-            error: (message) => DarbMessagePane(
+    return BlocBuilder<ResourceDetailCubit, ResourceDetailState>(
+      builder: (context, state) {
+        return state.when(
+          loading: () => LanternPage(
+            title: l10n.detailsTitle,
+            child: Center(
+              child: NuqtaLoader(semanticsLabel: l10n.loadingLabel),
+            ),
+          ),
+          error: (message) => LanternPage(
+            title: l10n.detailsTitle,
+            child: DarbMessagePane(
               icon: Icons.error_outline,
               title: l10n.loadFailed,
               body: message,
               actionLabel: l10n.retry,
               onAction: () => context.read<ResourceDetailCubit>().load(),
             ),
-            ready: (item) {
-              if (_markedInboxIds.add('$destination-$id')) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  _markInboxRead(context, destination, id);
-                });
-              }
-              return _DetailReady(
-                destination: destination,
-                id: id,
-                item: item,
-                role: role,
-                showExcuse: showExcuse,
-                showEdit: showEdit,
-                canAdmin: canAdmin,
-                host: this,
-              );
-            },
-          );
-        },
-      ),
+          ),
+          ready: (item) {
+            if (_markedInboxIds.add('$destination-$id')) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                _markInboxRead(context, destination, id);
+              });
+            }
+            return _DetailReady(
+              destination: destination,
+              id: id,
+              item: item,
+              role: role,
+              showExcuse: showExcuse,
+              showEdit: showEdit,
+              canAdmin: canAdmin,
+              host: this,
+            );
+          },
+        );
+      },
     );
   }
 
@@ -240,8 +244,11 @@ class _ResourceDetailView extends StatelessWidget {
               MaterialLocalizations.of(dialogContext).cancelButtonLabel,
             ),
           ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: tokens.danger),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: tokens.danger,
+              foregroundColor: tokens.onLantern,
+            ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               destination == AppDestination.mosques
@@ -359,10 +366,28 @@ class _DetailReady extends StatelessWidget {
         primaryLabel: l10n.submitExcuseLink,
         onPrimary: () => host._openAndReload(context, '/attendance/$id/excuse'),
       );
+    } else if (showEdit) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.editLink,
+        onPrimary: () {
+          final path = destination == AppDestination.progress
+              ? '/dashboard/$id/edit'
+              : '/attendance/$id/edit';
+          host._openAndReload(context, path);
+        },
+      );
+    } else if (host._canEditPeople(destination, role)) {
+      primary = CatalogPrimaryBar(
+        primaryLabel: l10n.editLink,
+        onPrimary: () => host._openAndReload(
+          context,
+          '${kNavDestinations.firstWhere((d) => d.id == destination).path}/$id/edit',
+        ),
+      );
     }
 
     final actions = <CatalogActionTile>[
-      if (showEdit)
+      if (showEdit && primary == null)
         CatalogActionTile(
           icon: Icons.edit_outlined,
           label: l10n.editLink,
@@ -373,14 +398,16 @@ class _DetailReady extends StatelessWidget {
             host._openAndReload(context, path);
           },
         ),
-      if (showExcuse && primary == null)
+      if (showExcuse &&
+          !(showExcuse &&
+              destination == AppDestination.attendance &&
+              primary != null))
         CatalogActionTile(
           icon: Icons.note_alt_outlined,
           label: l10n.submitExcuseLink,
           onTap: () => host._openAndReload(context, '/attendance/$id/excuse'),
         ),
-      if (destination == AppDestination.circles &&
-          !(destination == AppDestination.circles && !circleStaff))
+      if (destination == AppDestination.circles && circleStaff)
         CatalogActionTile(
           icon: Icons.chat_bubble_outline,
           label: l10n.openCircleChat,
@@ -392,28 +419,16 @@ class _DetailReady extends StatelessWidget {
           label: l10n.viewAttendance,
           onTap: () => host._openAndReload(context, '/attendance/circle/$id'),
         ),
-      if (destination == AppDestination.circles &&
-          roleCanMutateStaff(role) &&
-          !circleStaff)
-        CatalogActionTile(
-          icon: Icons.how_to_reg_outlined,
-          label: l10n.takeCircleRoster,
-          onTap: () =>
-              host._openAndReload(context, '/attendance/roster?circleId=$id'),
-        ),
       if (destination == AppDestination.circles && roleCanMutateCircles(role))
         CatalogActionTile(
           icon: Icons.edit_outlined,
           label: l10n.editLink,
           onTap: () => host._openAndReload(context, '/circles/$id/edit'),
         ),
-      if (destination == AppDestination.payments && canAdmin && primary == null)
-        CatalogActionTile(
-          icon: Icons.edit_outlined,
-          label: l10n.editLink,
-          onTap: () => host._openAndReload(context, '/payments/$id/edit'),
-        ),
-      if (host._canEditPeople(destination, role))
+      if (host._canEditPeople(destination, role) &&
+          !(host._canEditPeople(destination, role) &&
+              primary != null &&
+              destination != AppDestination.circles))
         CatalogActionTile(
           icon: Icons.edit_outlined,
           label: l10n.editLink,
@@ -467,65 +482,59 @@ class _DetailReady extends StatelessWidget {
         ),
     ];
 
-    // Chat is primary for non-staff circles; don't repeat it.
-    final visibleActions = [
-      for (final action in actions)
-        if (!(destination == AppDestination.circles &&
-            !circleStaff &&
-            action.label == l10n.openCircleChat))
-          action,
-    ];
-
-    return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        DarbSpace.pageGutter,
-        DarbSpace.md,
-        DarbSpace.pageGutter,
-        DarbSpace.xl,
-      ),
-      children: [
-        CatalogDetailIdentity(destination: destination, item: item),
-        if (primary != null) ...[const SizedBox(height: DarbSpace.lg), primary],
-        if (visibleActions.isNotEmpty) ...[
-          const SizedBox(height: DarbSpace.lg),
-          DarbGroup(
-            title: l10n.sectionActions,
-            children: [
-              for (final action in visibleActions)
-                DarbTile(
-                  leading: Icon(action.icon),
-                  title: action.label,
-                  onTap: action.onTap,
-                  chevron: true,
-                ),
-            ],
-          ),
-        ],
-        if (destination == AppDestination.mosques) ...[
-          const SizedBox(height: DarbSpace.lg),
-          MosqueDeskActions(mosqueId: id),
-        ],
-        const SizedBox(height: DarbSpace.lg),
-        CatalogFactGroup(
-          item: item,
-          valueOf: host._fieldValue,
+    return LanternPage(
+      title: l10n.detailsTitle,
+      bottomBar: primary,
+      child: ListView(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.pageGutter,
+          DarbSpace.md,
+          DarbSpace.pageGutter,
+          DarbSpace.xl,
         ),
-        if (host._canDelete(destination, role)) ...[
+        children: [
+          CatalogDetailIdentity(destination: destination, item: item),
+          if (actions.isNotEmpty) ...[
+            const SizedBox(height: DarbSpace.lg),
+            DarbGroup(
+              title: l10n.sectionActions,
+              children: [
+                for (final action in actions)
+                  DarbTile(
+                    leading: DarbIconBadge(icon: action.icon),
+                    title: action.label,
+                    onTap: action.onTap,
+                    chevron: true,
+                  ),
+              ],
+            ),
+          ],
+          if (destination == AppDestination.mosques) ...[
+            const SizedBox(height: DarbSpace.lg),
+            MosqueDeskActions(mosqueId: id),
+          ],
           const SizedBox(height: DarbSpace.lg),
-          DarbGroup(
-            children: [
-              DarbTile(
-                leading: const Icon(Icons.delete_outline),
-                title: destination == AppDestination.mosques
-                    ? l10n.deactivateMosque
-                    : l10n.deleteAction,
-                destructive: true,
-                onTap: () => host._deleteRecord(context, destination, id),
-              ),
-            ],
+          CatalogFactGroup(
+            item: item,
+            valueOf: host._fieldValue,
           ),
+          if (host._canDelete(destination, role)) ...[
+            const SizedBox(height: DarbSpace.lg),
+            DarbGroup(
+              children: [
+                DarbTile(
+                  leading: const Icon(Icons.delete_outline),
+                  title: destination == AppDestination.mosques
+                      ? l10n.deactivateMosque
+                      : l10n.deleteAction,
+                  destructive: true,
+                  onTap: () => host._deleteRecord(context, destination, id),
+                ),
+              ],
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

@@ -164,13 +164,11 @@ class CatalogActionTile {
     required this.icon,
     required this.label,
     required this.onTap,
-    this.destructive = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final bool destructive;
 }
 
 class CatalogPrimaryBar extends StatelessWidget {
@@ -191,30 +189,31 @@ class CatalogPrimaryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final secondary = secondaryLabel;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final primary = FilledButton(
+      style: FilledButton.styleFrom(
+        backgroundColor: tokens.lantern,
+        foregroundColor: tokens.onLantern,
+        minimumSize: const Size.fromHeight(52),
+      ),
+      onPressed: onPrimary,
+      child: Text(primaryLabel, textAlign: TextAlign.center),
+    );
+    if (secondary == null || onSecondary == null) return primary;
+    return Row(
       children: [
-        FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: tokens.lantern,
-            foregroundColor: tokens.onLantern,
-            minimumSize: const Size.fromHeight(52),
-          ),
-          onPressed: onPrimary,
-          child: Text(primaryLabel),
-        ),
-        if (secondary != null && onSecondary != null) ...[
-          const SizedBox(height: DarbSpace.sm),
-          OutlinedButton(
+        Expanded(
+          child: OutlinedButton(
             style: OutlinedButton.styleFrom(
               foregroundColor: tokens.danger,
               side: BorderSide(color: tokens.danger),
               minimumSize: const Size.fromHeight(52),
             ),
             onPressed: onSecondary,
-            child: Text(secondary),
+            child: Text(secondary, textAlign: TextAlign.center),
           ),
-        ],
+        ),
+        const SizedBox(width: DarbSpace.sm),
+        Expanded(child: primary),
       ],
     );
   }
@@ -260,21 +259,44 @@ Widget _identityLeading(AppDestination destination, String title) {
     case AppDestination.messages:
       return DarbAvatar(name: title, size: 56);
     case AppDestination.circles:
-      return const DarbIconBadge(icon: Icons.groups_outlined);
+      return const _IdentityBadge(icon: Icons.groups_outlined);
     case AppDestination.progress:
-      return const DarbIconBadge(icon: Icons.menu_book_outlined);
+      return const _IdentityBadge(icon: Icons.menu_book_outlined);
     case AppDestination.achievements:
-      return const DarbIconBadge(icon: Icons.workspace_premium_outlined);
+      return const _IdentityBadge(icon: Icons.workspace_premium_outlined);
     case AppDestination.notifications:
-      return const DarbIconBadge(icon: Icons.notifications_outlined);
+      return const _IdentityBadge(icon: Icons.notifications_outlined);
     case AppDestination.mosques:
-      return const DarbIconBadge(icon: Icons.account_balance_outlined);
+      return const _IdentityBadge(icon: Icons.account_balance_outlined);
     case AppDestination.reports:
-      return const DarbIconBadge(icon: Icons.assessment_outlined);
+      return const _IdentityBadge(icon: Icons.assessment_outlined);
     case AppDestination.admin:
     case AppDestination.profile:
     case AppDestination.home:
-      return const DarbIconBadge(icon: Icons.article_outlined);
+      return const _IdentityBadge(icon: Icons.article_outlined);
+  }
+}
+
+class _IdentityBadge extends StatelessWidget {
+  const _IdentityBadge({required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    return ExcludeSemantics(
+      child: Container(
+        width: 56,
+        height: 56,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: tokens.sunken,
+          borderRadius: BorderRadius.circular(DarbRadius.control),
+        ),
+        child: Icon(icon, size: 28, color: tokens.lantern),
+      ),
+    );
   }
 }
 

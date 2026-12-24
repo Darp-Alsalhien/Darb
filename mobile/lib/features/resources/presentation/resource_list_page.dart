@@ -175,12 +175,14 @@ class _ResourceListView extends StatelessWidget {
                   error: (message) => RefreshIndicator(
                     color: tokens.lantern,
                     onRefresh: () => _reload(context),
-                    child: DarbMessagePane(
-                      icon: Icons.error_outline,
-                      title: l10n.loadFailed,
-                      body: message,
-                      actionLabel: l10n.retry,
-                      onAction: () => _reload(context),
+                    child: _AlwaysScroll(
+                      child: DarbMessagePane(
+                        icon: Icons.error_outline,
+                        title: l10n.loadFailed,
+                        body: message,
+                        actionLabel: l10n.retry,
+                        onAction: () => _reload(context),
+                      ),
                     ),
                   ),
                   ready: (items) {
@@ -188,10 +190,12 @@ class _ResourceListView extends StatelessWidget {
                       return RefreshIndicator(
                         color: tokens.lantern,
                         onRefresh: () => _reload(context),
-                        child: DarbMessagePane(
-                          icon: Icons.inbox_outlined,
-                          title: l10n.emptyList,
-                          body: l10n.emptyListHint,
+                        child: _AlwaysScroll(
+                          child: DarbMessagePane(
+                            icon: Icons.inbox_outlined,
+                            title: l10n.emptyList,
+                            body: l10n.emptyListHint,
+                          ),
                         ),
                       );
                     }
@@ -471,6 +475,22 @@ class _ListContextBarState extends State<_ListContextBar> {
             valueLabel: mosqueLabel.isEmpty ? l10n.fieldMosque : mosqueLabel,
             onTap: _pickMosque,
           ),
+      ],
+    );
+  }
+}
+
+class _AlwaysScroll extends StatelessWidget {
+  const _AlwaysScroll({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: [
+        SliverFillRemaining(hasScrollBody: true, child: child),
       ],
     );
   }
