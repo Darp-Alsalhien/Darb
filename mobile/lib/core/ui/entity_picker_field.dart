@@ -9,9 +9,9 @@ import 'darb_chrome.dart';
 import 'darb_mark.dart';
 import 'darb_metrics.dart';
 
-String? _localizedSubtitle(AppLocalizations l10n, String? subtitle) {
-  if (subtitle == null || subtitle.isEmpty) return null;
-  return enumLabel(l10n, subtitle);
+String? _localizedSubtitle(AppLocalizations l10n, LookupOption? option) {
+  if (option == null) return null;
+  return optionSubtitleLabel(l10n, option);
 }
 
 /// Searchable picker that stores an entity id while showing a human label.
@@ -46,7 +46,7 @@ class EntityPickerField extends StatelessWidget {
         break;
       }
     }
-    final subtitle = _localizedSubtitle(l10n, selected?.subtitle);
+    final subtitle = _localizedSubtitle(l10n, selected);
     final displayLabel = selected?.label ?? l10n.pickerHint;
 
     return FormField<String>(
@@ -206,7 +206,7 @@ class _EntityPickerSheetState extends State<_EntityPickerSheet> {
               itemBuilder: (context, index) {
                 final option = filtered[index];
                 final selected = option.id == widget.selectedId;
-                final subtitle = _localizedSubtitle(l10n, option.subtitle);
+                final subtitle = _localizedSubtitle(l10n, option);
                 return Semantics(
                   button: true,
                   selected: selected,

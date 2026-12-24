@@ -10,6 +10,7 @@ import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
+import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/reading_edge_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/entities/catalog_item.dart';
@@ -564,6 +565,9 @@ String catalogFieldValue(
   }
   if (key == 'status' || key == 'membershipStatus') {
     return statusLabel(l10n, value);
+  }
+  if (key == 'addressCountry' || key == 'country') {
+    return countryLabel(l10n, value);
   }
   if (key == 'daysOfWeek') return formatDaysOfWeek(l10n, value);
   if (key == 'gender') {
