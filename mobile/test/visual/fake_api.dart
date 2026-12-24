@@ -77,10 +77,10 @@ final class FakeApi implements HttpClientAdapter {
         !const {'mine', 'my-children', 'join-requests', 'stuck-work', 'search'}
             .contains(parts[1]);
     if (isRecord) {
-      return rows.firstWhere(
-        (row) => row['id'] == parts[1],
-        orElse: () => rows.first,
-      );
+      for (final row in rows) {
+        if (row['id'] == parts[1]) return row;
+      }
+      return rows.first;
     }
     if (empty) return const <Object>[];
     if (parts.first == 'memorization' && parts.length > 2 &&

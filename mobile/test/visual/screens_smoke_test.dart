@@ -18,7 +18,7 @@ import 'fake_api.dart';
 /// and fails on any layout overflow or build error.
 ///
 /// Env, all optional:
-///   DARB_SHOTS=/abs/dir     also write PNGs there (loads real fonts)
+///   DARB_SHOTS=/abs/dir     also write PNGs there (uses the macOS system font)
 ///   DARB_ONLY=login,home    run only screens whose name contains one of these
 ///   DARB_LOCALES=en,ar,de   default: en,de,ar (PNG runs: one locale at a time)
 ///   DARB_SIZES=se,max       default: se,max   (se 320x568, pro 402x874, max 440x956)
@@ -129,7 +129,7 @@ void main() {
   final scale = double.parse(_env('DARB_TEXT_SCALE', '1.0').first);
 
   setUpAll(() async {
-    if (_shots != null) await _loadFonts(locales.first);
+    await _loadFonts(locales.first);
   });
 
   for (final screen in _screens) {
@@ -260,11 +260,21 @@ Future<void> _loadFonts(String locale) async {
   ]);
   await load('Cormorant', ['assets/fonts/Cormorant-wght.ttf']);
   await load('NotoNaskhArabic', ['assets/fonts/NotoNaskhArabic-wght.ttf']);
-  // The host has no iOS text stack in tests: stand in for the system font.
+  // There is no iOS text stack in tests: stand in for the system font. Roboto
+  // ships with the SDK, so layout checks see real widths on any host.
+  final roboto = [
+    for (final w in ['Regular', 'Medium', 'Bold'])
+      '$flutterRoot/bin/cache/artifacts/material_fonts/Roboto-$w.ttf',
+  ];
   final fonts = Platform.environment['DARB_FONTS'] ?? '';
-  final body = locale == 'ar'
-      ? [for (final w in ['Regular', 'SemiBold', 'Bold']) '$fonts/PlexAr-$w.ttf']
-      : ['/System/Library/Fonts/SFNS.ttf'];
+  final body = _shots == null
+      ? roboto
+      : locale == 'ar'
+          ? [
+              for (final w in ['Regular', 'SemiBold', 'Bold'])
+                '$fonts/PlexAr-$w.ttf',
+            ]
+          : ['/System/Library/Fonts/SFNS.ttf'];
   for (final family in const [
     'CupertinoSystemText',
     'CupertinoSystemDisplay',
