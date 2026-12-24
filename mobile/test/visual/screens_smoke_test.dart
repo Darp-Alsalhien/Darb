@@ -136,6 +136,8 @@ void main() {
     if (only.isNotEmpty && !only.any(screen.name.contains)) continue;
     testWidgets('screen ${screen.name}', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      debugDisableShadows = false;
+      WidgetsApp.debugAllowBannerOverride = false;
       final problems = <String>[];
       for (final locale in locales) {
         for (final size in sizes) {
@@ -153,6 +155,8 @@ void main() {
         }
       }
       debugDefaultTargetPlatformOverride = null;
+      debugDisableShadows = true;
+      WidgetsApp.debugAllowBannerOverride = true;
       expect(problems, isEmpty, reason: problems.join('\n'));
     });
   }
