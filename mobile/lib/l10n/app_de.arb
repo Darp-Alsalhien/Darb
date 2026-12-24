@@ -439,7 +439,6 @@
       }
     }
   },
-  "sectionWho": "Wer",
   "sectionPassage": "Abschnitt",
   "excuseSubtitle": "Sag uns, warum dieser Termin gefehlt hat.",
   "stepOf": "{current} von {total}",

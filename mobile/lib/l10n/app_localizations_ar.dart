@@ -1095,9 +1095,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sectionLocation => 'المكان';
 
   @override
-  String get sectionWho => 'المعنيون';
-
-  @override
   String get sectionWhen => 'الموعد';
 
   @override
@@ -1199,7 +1196,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sectionWho => 'من';
+  String get sectionWho => 'المعنيون';
 
   @override
   String get sectionPassage => 'المقطع';

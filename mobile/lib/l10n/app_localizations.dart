@@ -2245,12 +2245,6 @@ abstract class AppLocalizations {
   /// **'Place'**
   String get sectionLocation;
 
-  /// No description provided for @sectionWho.
-  ///
-  /// In en, this message translates to:
-  /// **'Who'**
-  String get sectionWho;
-
   /// No description provided for @sectionWhen.
   ///
   /// In en, this message translates to:

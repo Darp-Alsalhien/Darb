@@ -1101,9 +1101,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionLocation => 'Place';
 
   @override
-  String get sectionWho => 'Who';
-
-  @override
   String get sectionWhen => 'When';
 
   @override

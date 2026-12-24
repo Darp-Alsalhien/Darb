@@ -1107,9 +1107,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sectionLocation => 'Ort';
 
   @override
-  String get sectionWho => 'Personen';
-
-  @override
   String get sectionWhen => 'Zeitpunkt';
 
   @override
@@ -1212,7 +1209,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get sectionWho => 'Wer';
+  String get sectionWho => 'Personen';
 
   @override
   String get sectionPassage => 'Abschnitt';

@@ -439,7 +439,6 @@
       }
     }
   },
-  "sectionWho": "من",
   "sectionPassage": "المقطع",
   "excuseSubtitle": "أخبرنا بسبب غياب هذه الجلسة.",
   "stepOf": "{current} من {total}",
