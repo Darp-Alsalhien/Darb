@@ -410,7 +410,7 @@ class _StatusList extends StatelessWidget {
               icon: Icons.payments_outlined,
               tone: toneForStatus(status),
             ),
-            title: enumLabel(l10n, status),
+            title: statusLabel(l10n, status),
             trailing: status == selected
                 ? Nuqta(size: 8, color: tokens.gold)
                 : null,

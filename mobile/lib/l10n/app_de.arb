@@ -429,6 +429,8 @@
   "statusDelivered": "Zugestellt",
   "statusFailed": "Fehlgeschlagen",
   "statusWithdrawn": "Ausgetreten",
+  "statusApproved": "Genehmigt",
+  "statusUnknown": "Unbekannter Status",
   "fieldOther": "Sonstiges",
   "ayahRange": "Aya {range}",
   "@ayahRange": {

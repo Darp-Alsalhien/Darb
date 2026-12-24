@@ -1110,25 +1110,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchUsersEmpty => 'لا مستخدمين مطابقين';
 
   @override
-  String get daySunShort => 'أحد';
+  String get daySunShort => 'ح';
 
   @override
-  String get dayMonShort => 'إثن';
+  String get dayMonShort => 'ن';
 
   @override
-  String get dayTueShort => 'ثلا';
+  String get dayTueShort => 'ث';
 
   @override
-  String get dayWedShort => 'أرب';
+  String get dayWedShort => 'ر';
 
   @override
-  String get dayThuShort => 'خمي';
+  String get dayThuShort => 'خ';
 
   @override
-  String get dayFriShort => 'جمع';
+  String get dayFriShort => 'ج';
 
   @override
-  String get daySatShort => 'سبت';
+  String get daySatShort => 'س';
 
   @override
   String get moreGroupLearning => 'التعلّم';
@@ -1200,6 +1200,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statusWithdrawn => 'منسحب';
+
+  @override
+  String get statusApproved => 'مقبول';
+
+  @override
+  String get statusUnknown => 'حالة غير معروفة';
 
   @override
   String get fieldOther => 'أخرى';

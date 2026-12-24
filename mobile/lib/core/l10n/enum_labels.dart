@@ -1,6 +1,6 @@
 import '../../l10n/app_localizations.dart';
 
-String enumLabel(AppLocalizations l10n, String value) {
+String? _statusLabelOrNull(AppLocalizations l10n, String value) {
   return switch (value) {
     'PRESENT' => l10n.statusPresent,
     'LATE' => l10n.statusLate,
@@ -10,6 +10,7 @@ String enumLabel(AppLocalizations l10n, String value) {
     'ACTIVE' => l10n.statusActive,
     'PENDING' => l10n.statusPending,
     'REJECTED' => l10n.statusRejected,
+    'APPROVED' => l10n.statusApproved,
     'COMPLETED' => l10n.statusCompleted,
     'IN_PROGRESS' => l10n.statusInProgress,
     'PLANNING' => l10n.statusPlanning,
@@ -23,6 +24,24 @@ String enumLabel(AppLocalizations l10n, String value) {
     'WAIVED' => l10n.statusWaived,
     'REFUNDED' => l10n.statusRefunded,
     'SENT' => l10n.statusSent,
+    'READ' => l10n.statusRead,
+    'DELIVERED' => l10n.statusDelivered,
+    'FAILED' => l10n.statusFailed,
+    'WITHDRAWN' => l10n.statusWithdrawn,
+    _ => null,
+  };
+}
+
+/// Localizes a value known to be a status, or "Unknown status" if unrecognized.
+String statusLabel(AppLocalizations l10n, String raw) {
+  final value = raw.trim().toUpperCase();
+  return _statusLabelOrNull(l10n, value) ?? l10n.statusUnknown;
+}
+
+String enumLabel(AppLocalizations l10n, String value) {
+  final status = _statusLabelOrNull(l10n, value);
+  if (status != null) return status;
+  return switch (value) {
     'SICK' => l10n.reasonSick,
     'FAMILY' => l10n.reasonFamily,
     'TRAVEL' => l10n.reasonTravel,

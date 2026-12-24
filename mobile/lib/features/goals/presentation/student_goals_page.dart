@@ -357,7 +357,7 @@ class _GoalTile extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               StatusPill(
-                label: enumLabel(l10n, status),
+                label: statusLabel(l10n, status),
                 tone: toneForStatus(status),
               ),
               if (due.isNotEmpty)

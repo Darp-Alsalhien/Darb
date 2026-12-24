@@ -97,7 +97,7 @@ CatalogRowSpec catalogRowSpec({
   final status = _statusOf(item);
   final pill = status == null
       ? null
-      : StatusPill(label: enumLabel(l10n, status), tone: toneForStatus(status));
+      : StatusPill(label: statusLabel(l10n, status), tone: toneForStatus(status));
   final unread =
       destination == AppDestination.notifications &&
       (status ?? '').toUpperCase() != 'READ';
@@ -295,7 +295,7 @@ String? _rowStatusLabel(
   }
   final status = _statusOf(item);
   if (status == null) return null;
-  return enumLabel(l10n, status);
+  return statusLabel(l10n, status);
 }
 
 String? _statusOf(CatalogItem item) {
@@ -326,6 +326,7 @@ String? _quietSubtitle(
   final localized = formatCatalogLooseText(context, l10n, subtitle);
   if (hide == null || hide.isEmpty) return localized;
   final hideLabel = enumLabel(l10n, hide);
+  final hideStatus = statusLabel(l10n, hide);
   final parts = localized
       .split(RegExp(r'\s*·\s*'))
       .map((part) => part.trim())
@@ -335,6 +336,7 @@ String? _quietSubtitle(
             part != '·' &&
             part != hide &&
             part != hideLabel &&
+            part != hideStatus &&
             part.toUpperCase() != hide.toUpperCase(),
       )
       .toList();
@@ -563,20 +565,26 @@ String formatDaysOfWeek(AppLocalizations l10n, String raw) {
       .where((part) => part.isNotEmpty)
       .toList();
   if (codes.isEmpty) return raw;
+  const dayOffsets = <String, int>{
+    'SUN': 0,
+    'MON': 1,
+    'TUE': 2,
+    'WED': 3,
+    'THU': 4,
+    'FRI': 5,
+    'SAT': 6,
+  };
+  final locale = l10n.localeName;
+  final formatter = DateFormat('ccc', locale);
+  final separator = locale.startsWith('ar') ? '، ' : ', ';
   return codes
-      .map(
-        (code) => switch (code) {
-          'SUN' => l10n.daySunShort,
-          'MON' => l10n.dayMonShort,
-          'TUE' => l10n.dayTueShort,
-          'WED' => l10n.dayWedShort,
-          'THU' => l10n.dayThuShort,
-          'FRI' => l10n.dayFriShort,
-          'SAT' => l10n.daySatShort,
-          _ => code,
-        },
-      )
-      .join(', ');
+      .map((code) {
+        final offset = dayOffsets[code];
+        if (offset == null) return code;
+        // 2026-12-20 is a Sunday.
+        return formatter.format(DateTime(2026, 12, 20 + offset));
+      })
+      .join(separator);
 }
 
 class _CatalogInkRow extends StatelessWidget {

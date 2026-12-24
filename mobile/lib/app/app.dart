@@ -11,6 +11,7 @@ import '../features/workspace/presentation/selected_child_cubit.dart';
 import '../features/workspace/presentation/workspace_cubit.dart';
 import '../features/workspace/presentation/workspace_state.dart';
 import '../core/l10n/app_l10n.dart';
+import '../core/l10n/western_digits.dart';
 import '../core/network/audit_reason.dart';
 import '../l10n/app_localizations.dart';
 import 'di.dart';
@@ -36,6 +37,7 @@ class _DarbAppState extends State<DarbApp> with WidgetsBindingObserver {
 
   @override
   void initState() {
+    useWesternDigitsInArabic();
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     unawaited(_localeCubit.restore());
