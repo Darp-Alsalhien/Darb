@@ -7,8 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/di.dart';
 import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/l10n/enum_labels.dart';
-import '../../../../core/ui/darb_mark.dart';
+import '../../../../core/ui/darb_card.dart';
+import '../../../../core/ui/darb_fields.dart';
+import '../../../../core/ui/darb_list.dart';
+import '../../../../core/ui/darb_metrics.dart';
+import '../../../../core/ui/darb_status.dart';
 import '../../../../core/ui/entity_picker_field.dart';
+import '../../../../core/ui/lantern_form.dart';
 import '../../../../core/ui/lookup_scope.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
@@ -17,6 +22,7 @@ import '../../../workspace/presentation/mosque_context_cubit.dart';
 import '../../../workspace/presentation/workspace_cubit.dart';
 import '../../../workspace/presentation/workspace_state.dart';
 import '../../domain/entities/circle_create_input.dart';
+import '../circle_days_field.dart';
 import 'create_circle_cubit.dart';
 import 'create_circle_state.dart';
 
@@ -78,8 +84,8 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
       final mosques = await getIt<LookupRepository>().mosques();
       if (!mounted) return;
       final profile = context.read<WorkspaceCubit>().state.mapOrNull(
-        ready: (s) => s.profile,
-      );
+            ready: (s) => s.profile,
+          );
       final selectedMosque = context.read<MosqueContextCubit>().state;
       final mosqueId = selectedMosque ??
           profile?.mosqueId ??
@@ -120,262 +126,165 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
-    final theme = Theme.of(context);
 
-    return Scaffold(
-      backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(l10n.createCircleTitle),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
-      ),
-      body: BlocConsumer<CreateCircleCubit, CreateCircleState>(
-        listenWhen: (prev, next) =>
-            (!prev.success && next.success) ||
-            (prev.errorMessage != next.errorMessage &&
-                next.errorMessage != null),
-        listener: (context, state) {
-          if (state.success) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.createCircleSuccess)),
-            );
-            if (context.canPop()) context.pop();
-          }
-        },
-        builder: (context, state) {
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (state.errorMessage != null) ...[
-                    _ErrorBanner(
-                      message: state.errorMessage!,
-                      tokens: tokens,
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  EntityPickerField(
-                    label: l10n.fieldMosque,
-                    options: _mosques,
-                    value: _mosqueId,
-                    onChanged: (o) {
-                      final mosqueId = o?.id;
-                      setState(() {
-                        _mosqueId = mosqueId;
-                        _teacherId = null;
-                        _teachers = const [];
-                      });
-                      unawaited(_reloadTeachers(mosqueId));
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  EntityPickerField(
-                    label: l10n.fieldTeacher,
-                    options: _teachers,
-                    value: _teacherId,
-                    onChanged: (o) => setState(() => _teacherId = o?.id),
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _name,
-                    label: l10n.fieldCircleName,
-                    tokens: tokens,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<CircleLevel>(
-                    initialValue: _level,
-                    decoration: InputDecoration(
-                      labelText: l10n.fieldCircleLevel,
-                      filled: true,
-                      fillColor: tokens.fieldFill,
-                    ),
-                    dropdownColor: tokens.surface,
-                    items: CircleLevel.values
-                        .map(
-                          (l) => DropdownMenuItem(
-                            value: l,
-                            child: Text(enumLabel(l10n, l.apiValue)),
-                          ),
-                        )
-                        .toList(growable: false),
-                    onChanged: state.submitting
-                        ? null
-                        : (value) {
-                            if (value == null) return;
-                            setState(() => _level = value);
-                          },
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<CircleType>(
-                    initialValue: _type,
-                    decoration: InputDecoration(
-                      labelText: l10n.fieldCircleType,
-                      filled: true,
-                      fillColor: tokens.fieldFill,
-                    ),
-                    dropdownColor: tokens.surface,
-                    items: CircleType.values
-                        .map(
-                          (t) => DropdownMenuItem(
-                            value: t,
-                            child: Text(enumLabel(l10n, t.apiValue)),
-                          ),
-                        )
-                        .toList(growable: false),
-                    onChanged: state.submitting
-                        ? null
-                        : (value) {
-                            if (value == null) return;
-                            setState(() => _type = value);
-                          },
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<CircleStatus?>(
-                    initialValue: _status,
-                    decoration: InputDecoration(
-                      labelText: l10n.fieldCircleStatusOptional,
-                      filled: true,
-                      fillColor: tokens.fieldFill,
-                    ),
-                    dropdownColor: tokens.surface,
-                    items: [
-                      DropdownMenuItem<CircleStatus?>(
-                        value: null,
-                        child: Text(l10n.fieldNone),
-                      ),
-                      ...CircleStatus.values.map(
-                        (s) => DropdownMenuItem<CircleStatus?>(
-                          value: s,
-                          child: Text(enumLabel(l10n, s.apiValue)),
-                        ),
-                      ),
-                    ],
-                    onChanged: state.submitting
-                        ? null
-                        : (value) => setState(() => _status = value),
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _capacity,
-                    label: l10n.fieldCapacityOptional,
-                    tokens: tokens,
-                    keyboardType: TextInputType.number,
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _startTime,
-                    label: l10n.fieldStartTimeOptional,
-                    tokens: tokens,
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _endTime,
-                    label: l10n.fieldEndTimeOptional,
-                    tokens: tokens,
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _daysOfWeek,
-                    label: l10n.fieldDaysOfWeekOptional,
-                    tokens: tokens,
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _roomOrLink,
-                    label: l10n.fieldRoomOrLinkOptional,
-                    tokens: tokens,
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _lateThreshold,
-                    label: l10n.fieldLateThresholdOptional,
-                    tokens: tokens,
-                    keyboardType: TextInputType.number,
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 12),
-                  _field(
-                    controller: _monthlyFee,
-                    label: l10n.fieldMonthlyFeeOptional,
-                    tokens: tokens,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    required: false,
-                    requiredMessage: l10n.fieldRequired,
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: tokens.lantern,
-                      foregroundColor: tokens.ink,
-                    ),
-                    onPressed: state.submitting || _teachersLoading
-                        ? null
-                        : () => _submit(context),
-                    child: state.submitting
-                        ? SizedBox(
-                            height: 22,
-                            width: 22,
-                            child: NuqtaLoader(
-                              size: 8,
-                              color: tokens.onLantern,
-                            ),
-                          )
-                        : Text(
-                            l10n.createCircleSubmit,
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: tokens.ink,
-                            ),
-                          ),
-                  ),
-                ],
-              ),
-            ),
+    return BlocConsumer<CreateCircleCubit, CreateCircleState>(
+      listenWhen: (prev, next) =>
+          (!prev.success && next.success) ||
+          (prev.errorMessage != next.errorMessage && next.errorMessage != null),
+      listener: (context, state) {
+        if (state.success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.createCircleSuccess)),
           );
-        },
-      ),
-    );
-  }
-
-  Widget _field({
-    required TextEditingController controller,
-    required String label,
-    required AppThemeTokens tokens,
-    required String requiredMessage,
-    TextInputType? keyboardType,
-    bool required = true,
-  }) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      style: TextStyle(color: tokens.ink),
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: tokens.fieldFill,
-      ),
-      validator: (value) {
-        if (!required) return null;
-        if (value == null || value.trim().isEmpty) {
-          return requiredMessage;
+          if (context.canPop()) context.pop();
         }
-        return null;
+      },
+      builder: (context, state) {
+        return LanternPage(
+          title: l10n.createCircleTitle,
+          bottomBar: LanternSubmitButton(
+            label: l10n.createCircleSubmit,
+            busy: state.submitting,
+            onPressed: state.submitting || _teachersLoading
+                ? null
+                : () => _submit(context),
+          ),
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
+              children: [
+                if (state.errorMessage != null) ...[
+                  DarbCard(
+                    tone: DarbCardTone.sunken,
+                    child: Text(
+                      state.errorMessage!,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: tokens.danger),
+                    ),
+                  ),
+                  const SizedBox(height: DarbSpace.lg),
+                ],
+                _Section(
+                  title: l10n.sectionIdentity,
+                  children: [
+                    EntityPickerField(
+                      label: l10n.fieldMosque,
+                      options: _mosques,
+                      value: _mosqueId,
+                      onChanged: (o) {
+                        final mosqueId = o?.id;
+                        setState(() {
+                          _mosqueId = mosqueId;
+                          _teacherId = null;
+                          _teachers = const [];
+                        });
+                        unawaited(_reloadTeachers(mosqueId));
+                      },
+                    ),
+                    EntityPickerField(
+                      label: l10n.fieldTeacher,
+                      options: _teachers,
+                      value: _teacherId,
+                      onChanged: (o) => setState(() => _teacherId = o?.id),
+                    ),
+                    LanternField(
+                      controller: _name,
+                      label: l10n.fieldCircleName,
+                    ),
+                    DarbChoiceField<CircleLevel>(
+                      label: l10n.fieldCircleLevel,
+                      values: CircleLevel.values,
+                      selected: _level,
+                      enabled: !state.submitting,
+                      labelOf: (level) => enumLabel(l10n, level.apiValue),
+                      onChanged: (value) => setState(() => _level = value),
+                    ),
+                    DarbChoiceField<CircleType>(
+                      label: l10n.fieldCircleType,
+                      values: CircleType.values,
+                      selected: _type,
+                      enabled: !state.submitting,
+                      labelOf: (type) => enumLabel(l10n, type.apiValue),
+                      onChanged: (value) => setState(() => _type = value),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                _Section(
+                  title: l10n.sectionSchedule,
+                  children: [
+                    CircleDaysField(controller: _daysOfWeek),
+                    _TimePair(
+                      start: _startTime,
+                      end: _endTime,
+                      startLabel: l10n.fieldStartTimeOptional,
+                      endLabel: l10n.fieldEndTimeOptional,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                _Section(
+                  title: l10n.sectionPlace,
+                  children: [
+                    LanternField(
+                      controller: _roomOrLink,
+                      label: l10n.fieldRoomOrLinkOptional,
+                      requiredField: false,
+                    ),
+                    LanternField(
+                      controller: _capacity,
+                      label: l10n.fieldCapacityOptional,
+                      requiredField: false,
+                      keyboardType: TextInputType.number,
+                    ),
+                    LanternField(
+                      controller: _lateThreshold,
+                      label: l10n.fieldLateThresholdOptional,
+                      requiredField: false,
+                      keyboardType: TextInputType.number,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                _Section(
+                  title: l10n.sectionOptional,
+                  children: [
+                    DarbChoiceField<CircleStatus?>(
+                      label: l10n.fieldCircleStatusOptional,
+                      values: [null, ...CircleStatus.values],
+                      selected: _status,
+                      requiredField: false,
+                      enabled: !state.submitting,
+                      labelOf: (status) => status == null
+                          ? l10n.fieldNone
+                          : enumLabel(l10n, status.apiValue),
+                      toneOf: (status) => status == null
+                          ? null
+                          : toneForStatus(status.apiValue),
+                      onChanged: (value) => setState(() => _status = value),
+                    ),
+                    LanternField(
+                      controller: _monthlyFee,
+                      label: l10n.fieldMonthlyFeeOptional,
+                      requiredField: false,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }
@@ -390,8 +299,7 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
       final filtered = teachersForMosque(teachers, mosqueId);
       setState(() {
         _teachers = filtered;
-        if (_teacherId == null ||
-            filtered.every((t) => t.id != _teacherId)) {
+        if (_teacherId == null || filtered.every((t) => t.id != _teacherId)) {
           _teacherId = filtered.isEmpty ? null : filtered.first.id;
         }
       });
@@ -411,11 +319,9 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     final capacityText = _capacity.text.trim();
-    final capacity =
-        capacityText.isEmpty ? null : int.tryParse(capacityText);
+    final capacity = capacityText.isEmpty ? null : int.tryParse(capacityText);
     final lateText = _lateThreshold.text.trim();
-    final late =
-        lateText.isEmpty ? null : int.tryParse(lateText);
+    final late = lateText.isEmpty ? null : int.tryParse(lateText);
 
     if (_mosqueId == null || _teacherId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -441,38 +347,72 @@ class _CreateCircleViewState extends State<_CreateCircleView> {
   }
 }
 
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({
-    required this.message,
-    required this.tokens,
-  });
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.children});
 
-  final String message;
-  final AppThemeTokens tokens;
+  final String title;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: BorderRadius.circular(tokens.radius),
-        border: Border.all(color: tokens.surfaceBorder),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DarbSectionHeader(title: title),
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) const SizedBox(height: DarbSpace.sm),
+          children[i],
+        ],
+      ],
+    );
+  }
+}
+
+class _TimePair extends StatelessWidget {
+  const _TimePair({
+    required this.start,
+    required this.end,
+    required this.startLabel,
+    required this.endLabel,
+  });
+
+  final TextEditingController start;
+  final TextEditingController end;
+  final String startLabel;
+  final String endLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        final stacked = constraints.maxWidth < 340 || scale > 1.15;
+        final startField = DarbTimeField(
+          controller: start,
+          label: startLabel,
+        );
+        final endField = DarbTimeField(
+          controller: end,
+          label: endLabel,
+        );
+        if (stacked) {
+          return Column(
+            children: [
+              startField,
+              const SizedBox(height: DarbSpace.sm),
+              endField,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.error_outline, color: tokens.lantern),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(color: tokens.ink),
-              ),
-            ),
+            Expanded(child: startField),
+            const SizedBox(width: DarbSpace.sm),
+            Expanded(child: endField),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 }

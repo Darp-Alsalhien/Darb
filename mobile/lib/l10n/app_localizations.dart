@@ -2185,6 +2185,102 @@ abstract class AppLocalizations {
   /// **'Actions'**
   String get sectionActions;
 
+  /// No description provided for @sectionIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get sectionIdentity;
+
+  /// No description provided for @sectionPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place and limits'**
+  String get sectionPlace;
+
+  /// No description provided for @sectionLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get sectionLocation;
+
+  /// No description provided for @sectionWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get sectionWho;
+
+  /// No description provided for @sectionWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get sectionWhen;
+
+  /// No description provided for @sectionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get sectionHow;
+
+  /// No description provided for @sectionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get sectionMessage;
+
+  /// No description provided for @sectionReportKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Report type'**
+  String get sectionReportKind;
+
+  /// No description provided for @searchUsersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching users'**
+  String get searchUsersEmpty;
+
+  /// No description provided for @daySunShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get daySunShort;
+
+  /// No description provided for @dayMonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get dayMonShort;
+
+  /// No description provided for @dayTueShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get dayTueShort;
+
+  /// No description provided for @dayWedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get dayWedShort;
+
+  /// No description provided for @dayThuShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get dayThuShort;
+
+  /// No description provided for @dayFriShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get dayFriShort;
+
+  /// No description provided for @daySatShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get daySatShort;
+
   /// No description provided for @moreGroupLearning.
   ///
   /// In en, this message translates to:

@@ -6,12 +6,15 @@ import '../../../core/error/failure.dart';
 import '../../../core/network/audit_reason.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../lookups/domain/entities/lookup_option.dart';
 import '../../lookups/domain/repositories/lookup_repository.dart';
+import 'user_search_block.dart';
 
 enum PersonFormKind { student, teacher, parentStudent, mosqueAdmin }
 
@@ -24,6 +27,15 @@ class PersonFormPage extends StatefulWidget {
   State<PersonFormPage> createState() => _PersonFormPageState();
 }
 
+const _permissions = [
+  'FULL_ACCESS',
+  'MANAGE_STUDENTS',
+  'MANAGE_TEACHERS',
+  'MANAGE_CIRCLES',
+  'MANAGE_PAYMENTS',
+  'VIEW_REPORTS',
+];
+
 class _PersonFormPageState extends State<PersonFormPage> {
   final _query = TextEditingController();
   final _extra = TextEditingController();
@@ -35,6 +47,7 @@ class _PersonFormPageState extends State<PersonFormPage> {
   String? _mosqueId;
   String _permission = 'FULL_ACCESS';
   bool _saving = false;
+  bool _searched = false;
 
   @override
   void initState() {
@@ -56,8 +69,7 @@ class _PersonFormPageState extends State<PersonFormPage> {
       _mosqueId = currentMosqueId(context) ??
           (_mosques.isEmpty ? null : _mosques.first.id);
       if (widget.kind == PersonFormKind.parentStudent) {
-        _students = await getIt<LookupRepository>()
-            .students(mosqueId: _mosqueId);
+        _students = await getIt<LookupRepository>().students(mosqueId: _mosqueId);
         _studentId = _students.isEmpty ? null : _students.first.id;
       }
       if (mounted) setState(() {});
@@ -78,6 +90,7 @@ class _PersonFormPageState extends State<PersonFormPage> {
       setState(() {
         _users = users;
         _userId = users.isEmpty ? null : users.first.id;
+        _searched = true;
       });
     } on Failure catch (e) {
       if (!mounted) return;
@@ -147,25 +160,30 @@ class _PersonFormPageState extends State<PersonFormPage> {
     };
     return LanternPage(
       title: title,
+      bottomBar: LanternSubmitButton(
+        label: l10n.saveChanges,
+        busy: _saving,
+        onPressed: _save,
+      ),
       child: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.pageGutter,
+          DarbSpace.md,
+          DarbSpace.pageGutter,
+          DarbSpace.lg,
+        ),
         children: [
-          LanternField(
-            controller: _query,
-            label: l10n.fieldSearchUsers,
-            requiredField: false,
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(onPressed: _search, child: Text(l10n.searchAction)),
-          const SizedBox(height: 12),
-          EntityPickerField(
-            label: l10n.fieldUser,
-            options: _users,
-            value: _userId,
-            onChanged: (o) => setState(() => _userId = o?.id),
+          DarbSectionHeader(title: l10n.sectionWho),
+          UserSearchBlock(
+            query: _query,
+            users: _users,
+            selectedId: _userId,
+            searched: _searched,
+            onSearch: _search,
+            onSelected: (user) => setState(() => _userId = user.id),
           ),
           if (widget.kind == PersonFormKind.parentStudent) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: DarbSpace.lg),
             if (needsMosquePicker(context)) ...[
               MosqueScopePicker(
                 options: _mosques,
@@ -181,7 +199,7 @@ class _PersonFormPageState extends State<PersonFormPage> {
                   });
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: DarbSpace.sm),
             ],
             EntityPickerField(
               label: l10n.fieldStudent,
@@ -193,7 +211,7 @@ class _PersonFormPageState extends State<PersonFormPage> {
           if (widget.kind == PersonFormKind.mosqueAdmin ||
               widget.kind == PersonFormKind.student ||
               widget.kind == PersonFormKind.teacher) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: DarbSpace.lg),
             MosqueScopePicker(
               options: _mosques,
               value: _mosqueId,
@@ -202,7 +220,8 @@ class _PersonFormPageState extends State<PersonFormPage> {
           ],
           if (widget.kind == PersonFormKind.student ||
               widget.kind == PersonFormKind.teacher) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: DarbSpace.lg),
+            DarbSectionHeader(title: l10n.sectionOptional),
             LanternField(
               controller: _extra,
               label: widget.kind == PersonFormKind.student
@@ -212,34 +231,26 @@ class _PersonFormPageState extends State<PersonFormPage> {
             ),
           ],
           if (widget.kind == PersonFormKind.mosqueAdmin) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: DarbSpace.lg),
+            DarbSectionHeader(title: l10n.fieldPermission),
             DropdownButtonFormField<String>(
               initialValue: _permission,
+              isExpanded: true,
               decoration: InputDecoration(labelText: l10n.fieldPermission),
-              items: const [
-                'FULL_ACCESS',
-                'MANAGE_STUDENTS',
-                'MANAGE_TEACHERS',
-                'MANAGE_CIRCLES',
-                'MANAGE_PAYMENTS',
-                'VIEW_REPORTS',
-              ]
+              items: _permissions
                   .map(
                     (s) => DropdownMenuItem(
                       value: s,
-                      child: Text(enumLabel(l10n, s)),
+                      child: Text(
+                        enumLabel(l10n, s),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   )
                   .toList(),
               onChanged: (v) => setState(() => _permission = v ?? _permission),
             ),
           ],
-          const SizedBox(height: 20),
-          LanternSubmitButton(
-            label: l10n.saveChanges,
-            busy: _saving,
-            onPressed: _save,
-          ),
         ],
       ),
     );
