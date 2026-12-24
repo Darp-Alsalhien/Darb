@@ -208,7 +208,8 @@ class _ResourceListView extends StatelessWidget {
                           DarbSpace.pageGutter,
                           DarbSpace.sm,
                           DarbSpace.pageGutter,
-                          220 + MediaQuery.paddingOf(context).bottom,
+                          (showFab ? 128.0 : 72.0) +
+                              MediaQuery.paddingOf(context).bottom,
                         ),
                         children: [
                           DarbEntrance(
@@ -489,9 +490,7 @@ class _AlwaysScroll extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverFillRemaining(hasScrollBody: true, child: child),
-      ],
+      slivers: [SliverFillRemaining(hasScrollBody: true, child: child)],
     );
   }
 }
