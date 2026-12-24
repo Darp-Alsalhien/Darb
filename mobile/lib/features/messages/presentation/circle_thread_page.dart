@@ -219,6 +219,7 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
     final me = context.select<AuthSessionCubit, String?>(
       (c) => c.state.mapOrNull(authenticated: (s) => s.session.userId),
     );
+    final ordered = _orderedMessages();
     return LanternPage(
       title: l10n.circleChatTitle,
       child: _loading
@@ -248,9 +249,8 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
                             DarbSpace.pageGutter,
                             DarbSpace.md,
                           ),
-                          itemCount: _orderedMessages().length,
+                          itemCount: ordered.length,
                           itemBuilder: (context, index) {
-                            final ordered = _orderedMessages();
                             final message = ordered[index];
                             final previous = index == 0
                                 ? null
@@ -299,11 +299,11 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
                                     fillColor: tokens.sunken,
                                     contentPadding:
                                         const EdgeInsetsDirectional.fromSTEB(
-                                      DarbSpace.md,
-                                      DarbSpace.sm,
-                                      DarbSpace.md,
-                                      DarbSpace.sm,
-                                    ),
+                                          DarbSpace.md,
+                                          DarbSpace.sm,
+                                          DarbSpace.md,
+                                          DarbSpace.sm,
+                                        ),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(
                                         DarbRadius.card,
@@ -363,8 +363,8 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
   List<Map<String, dynamic>> _orderedMessages() {
     final copy = [..._messages];
     copy.sort((a, b) {
-      final da = DateTime.tryParse('${a['createdAt'] ?? ''}');
-      final db = DateTime.tryParse('${b['createdAt'] ?? ''}');
+      final da = DateTime.tryParse('${a['createdAt'] ?? a['sentAt'] ?? ''}');
+      final db = DateTime.tryParse('${b['createdAt'] ?? b['sentAt'] ?? ''}');
       if (da == null || db == null) return 0;
       return da.compareTo(db);
     });
@@ -395,10 +395,21 @@ class _ReceiverRow extends StatelessWidget {
       );
     }
     if (receivers.length == 1) {
-      return Text(
-        '${l10n.fieldReceiver}: ${receivers.first.label}',
-        style: Theme.of(context).textTheme.bodySmall
-            ?.copyWith(color: tokens.muted),
+      final style = Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: tokens.muted);
+      return Row(
+        children: [
+          Text('${l10n.fieldReceiver}:', style: style),
+          const SizedBox(width: DarbSpace.xs),
+          Expanded(
+            child: Text(
+              receivers.first.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style,
+            ),
+          ),
+        ],
       );
     }
     return EntityPickerField(
@@ -428,9 +439,11 @@ class _ChatBubble extends StatelessWidget {
     final senderId = message['senderId']?.toString();
     final mine = me != null && senderId == me;
     final content = '${message['content'] ?? ''}';
-    final created = DateTime.tryParse('${message['createdAt'] ?? ''}');
+    final created = DateTime.tryParse(
+      '${message['createdAt'] ?? message['sentAt'] ?? ''}',
+    );
     final previousCreated = DateTime.tryParse(
-      '${previous?['createdAt'] ?? ''}',
+      '${previous?['createdAt'] ?? previous?['sentAt'] ?? ''}',
     );
     final showDay =
         created != null &&
@@ -522,19 +535,22 @@ class _ChatBubble extends StatelessWidget {
                           ),
                           if (time != null) ...[
                             const SizedBox(height: 2),
-                            Align(
-                              alignment: AlignmentDirectional.centerEnd,
-                              child: Text(
-                                time,
-                                textDirection: TextDirection.ltr,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      color: mine
-                                          ? tokens.onLantern.withValues(
-                                              alpha: 0.72,
-                                            )
-                                          : tokens.muted,
-                                    ),
+                            SizedBox(
+                              width: double.infinity,
+                              child: Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text(
+                                  time,
+                                  textDirection: TextDirection.ltr,
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color: mine
+                                            ? tokens.onLantern.withValues(
+                                                alpha: 0.72,
+                                              )
+                                            : tokens.muted,
+                                      ),
+                                ),
                               ),
                             ),
                           ],
