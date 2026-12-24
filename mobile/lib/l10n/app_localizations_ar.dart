@@ -1031,6 +1031,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerSubtitle => 'ابدأ طريقك مع درب';
 
   @override
+  String get pasteInviteCode => 'لصق الرمز';
+
+  @override
+  String get changePasswordLead => 'اختر كلمة مرور جديدة لهذا الحساب.';
+
+  @override
+  String get onboardingHaveCode => 'لدي رمز';
+
+  @override
+  String get onboardingFindMosque => 'البحث عن مسجد';
+
+  @override
+  String get onboardingPendingNext =>
+      'سيراجع مسؤول المسجد طلبك. يمكنك إلغاؤه أثناء الانتظار.';
+
+  @override
+  String get onboardingPendingStatus => 'قيد الانتظار';
+
+  @override
+  String get onboardingSearchEmpty => 'جرّب اسمًا أو مدينة أو دولة أخرى.';
+
+  @override
   String get haveAccountCta => 'لديك حساب؟ سجّل الدخول';
 
   @override

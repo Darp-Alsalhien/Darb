@@ -1037,6 +1037,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerSubtitle => 'Start your path with Darb';
 
   @override
+  String get pasteInviteCode => 'Paste code';
+
+  @override
+  String get changePasswordLead => 'Choose a new password for this account.';
+
+  @override
+  String get onboardingHaveCode => 'I have a code';
+
+  @override
+  String get onboardingFindMosque => 'Find a mosque';
+
+  @override
+  String get onboardingPendingNext =>
+      'A mosque admin will review your request. You can cancel it while you wait.';
+
+  @override
+  String get onboardingPendingStatus => 'Waiting';
+
+  @override
+  String get onboardingSearchEmpty => 'Try another name, city, or country.';
+
+  @override
   String get haveAccountCta => 'Already have an account? Sign in';
 
   @override

@@ -2119,6 +2119,48 @@ abstract class AppLocalizations {
   /// **'Start your path with Darb'**
   String get registerSubtitle;
 
+  /// No description provided for @pasteInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get pasteInviteCode;
+
+  /// No description provided for @changePasswordLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password for this account.'**
+  String get changePasswordLead;
+
+  /// No description provided for @onboardingHaveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a code'**
+  String get onboardingHaveCode;
+
+  /// No description provided for @onboardingFindMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a mosque'**
+  String get onboardingFindMosque;
+
+  /// No description provided for @onboardingPendingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'A mosque admin will review your request. You can cancel it while you wait.'**
+  String get onboardingPendingNext;
+
+  /// No description provided for @onboardingPendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get onboardingPendingStatus;
+
+  /// No description provided for @onboardingSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name, city, or country.'**
+  String get onboardingSearchEmpty;
+
   /// No description provided for @haveAccountCta.
   ///
   /// In en, this message translates to:
