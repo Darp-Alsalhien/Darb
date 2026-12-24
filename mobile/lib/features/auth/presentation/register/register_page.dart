@@ -68,6 +68,7 @@ class _RegisterViewState extends State<_RegisterView> {
     return Scaffold(
       body: LanternSkyBackground(
         child: SafeArea(
+          bottom: false,
           child: BlocConsumer<RegisterCubit, RegisterState>(
             listener: (context, state) {
               if (state.success) {
@@ -161,27 +162,19 @@ class _RegisterViewState extends State<_RegisterView> {
                                                 TextInputAction.next,
                                           ),
                                           const SizedBox(height: DarbSpace.sm),
-                                          TextFormField(
+                                          LanternField(
                                             controller: _email,
+                                            label: l10n.emailLabel,
                                             keyboardType:
                                                 TextInputType.emailAddress,
-                                            textDirection: TextDirection.ltr,
                                             autofillHints: const [
                                               AutofillHints.email,
                                             ],
                                             textInputAction:
                                                 TextInputAction.next,
-                                            style: theme.textTheme.bodyLarge
-                                                ?.copyWith(color: tokens.ink),
-                                            decoration: InputDecoration(
-                                              labelText: l10n.emailLabel,
-                                            ),
                                             validator: (value) {
                                               final email = (value ?? '')
                                                   .trim();
-                                              if (email.isEmpty) {
-                                                return l10n.fieldRequired;
-                                              }
                                               final ok = RegExp(
                                                 r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
                                               ).hasMatch(email);
@@ -240,21 +233,17 @@ class _RegisterViewState extends State<_RegisterView> {
                                           DarbSectionHeader(
                                             title: l10n.sectionOptional,
                                           ),
-                                          TextFormField(
+                                          LanternField(
                                             controller: _phone,
+                                            label:
+                                                l10n.fieldPhoneOptional,
+                                            requiredField: false,
                                             keyboardType: TextInputType.phone,
-                                            textDirection: TextDirection.ltr,
                                             autofillHints: const [
                                               AutofillHints.telephoneNumber,
                                             ],
                                             textInputAction:
                                                 TextInputAction.next,
-                                            style: theme.textTheme.bodyLarge
-                                                ?.copyWith(color: tokens.ink),
-                                            decoration: InputDecoration(
-                                              labelText:
-                                                  l10n.fieldPhoneOptional,
-                                            ),
                                           ),
                                           const SizedBox(height: DarbSpace.sm),
                                           DarbChoiceField<String?>(

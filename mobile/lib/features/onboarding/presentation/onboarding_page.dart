@@ -187,15 +187,17 @@ class _OnboardingViewState extends State<_OnboardingView> {
         onChanged: (value) => setState(() => _timezone = value),
       ),
       const SizedBox(height: DarbSpace.sm),
-      _LtrField(
+      LanternField(
         controller: _phone,
         label: l10n.fieldPhoneOptional,
+        requiredField: false,
         keyboardType: TextInputType.phone,
       ),
       const SizedBox(height: DarbSpace.sm),
-      _LtrField(
+      LanternField(
         controller: _email,
         label: l10n.emailLabel,
+        requiredField: false,
         keyboardType: TextInputType.emailAddress,
       ),
       const SizedBox(height: DarbSpace.md),
@@ -479,27 +481,27 @@ class _PendingPane extends StatelessWidget {
   }
 }
 
-/// Email, phone and invite codes stay LTR; the label keeps the page direction.
+/// Invite codes stay LTR; the label keeps the page direction.
 class _LtrField extends StatelessWidget {
   const _LtrField({
     required this.controller,
     required this.label,
-    this.keyboardType,
   });
 
   final TextEditingController controller;
   final String label;
-  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     return TextFormField(
       controller: controller,
-      keyboardType: keyboardType,
       textDirection: TextDirection.ltr,
       style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: tokens.ink),
-      decoration: InputDecoration(labelText: label),
+      decoration: InputDecoration(
+        labelText: label,
+        floatingLabelBehavior: lanternLabelBehavior(context),
+      ),
     );
   }
 }

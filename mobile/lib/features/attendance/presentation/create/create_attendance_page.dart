@@ -201,7 +201,6 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
                 ],
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionWho),
-                const SizedBox(height: DarbSpace.xs),
                 if (needsMosquePicker(context)) ...[
                   MosqueScopePicker(
                     options: _mosques,
@@ -250,7 +249,6 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
                 ),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionSchedule),
-                const SizedBox(height: DarbSpace.xs),
                 DarbDateField(
                   controller: _sessionDate,
                   label: l10n.fieldSessionDate,
@@ -267,7 +265,6 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
                 ),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionOptional),
-                const SizedBox(height: DarbSpace.xs),
                 DarbTimeField(
                   controller: _scheduledStart,
                   label: l10n.fieldScheduledStartOptional,

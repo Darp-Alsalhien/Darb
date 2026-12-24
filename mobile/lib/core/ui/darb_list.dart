@@ -29,7 +29,11 @@ class DarbGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (title != null)
-          DarbSectionHeader(title: title!, trailing: trailing),
+          DarbSectionHeader(
+            title: title!,
+            trailing: trailing,
+            dense: true,
+          ),
         DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: radius,
@@ -76,12 +80,14 @@ class DarbSectionHeader extends StatelessWidget {
     required this.title,
     this.caption,
     this.trailing,
+    this.dense = false,
     super.key,
   });
 
   final String title;
   final String? caption;
   final Widget? trailing;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -90,10 +96,8 @@ class DarbSectionHeader extends StatelessWidget {
     return Semantics(
       header: true,
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(
-          start: DarbSpace.xxs,
-          end: DarbSpace.xxs,
-          bottom: DarbSpace.xs,
+        padding: EdgeInsetsDirectional.only(
+          bottom: dense ? DarbSpace.xs : DarbSpace.md,
           top: DarbSpace.xs,
         ),
         child: Row(

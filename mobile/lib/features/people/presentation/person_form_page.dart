@@ -232,7 +232,6 @@ class _PersonFormPageState extends State<PersonFormPage> {
           ],
           if (widget.kind == PersonFormKind.mosqueAdmin) ...[
             const SizedBox(height: DarbSpace.lg),
-            DarbSectionHeader(title: l10n.fieldPermission),
             EntityPickerField(
               label: l10n.fieldPermission,
               options: [

@@ -149,7 +149,6 @@ class _EditMemorizationViewState extends State<_EditMemorizationView> {
                     ),
                     const SizedBox(height: DarbSpace.lg),
                     DarbSectionHeader(title: l10n.sectionOptional),
-                    const SizedBox(height: DarbSpace.xs),
                     LanternField(
                       controller: _tajweedScore,
                       label: l10n.fieldTajweedOptional,

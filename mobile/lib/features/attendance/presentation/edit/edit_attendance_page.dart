@@ -152,7 +152,6 @@ class _EditAttendanceViewState extends State<_EditAttendanceView> {
                     ),
                     const SizedBox(height: DarbSpace.lg),
                     DarbSectionHeader(title: l10n.sectionOptional),
-                    const SizedBox(height: DarbSpace.xs),
                     DarbTimeField(
                       controller: _actualCheckIn,
                       label: l10n.fieldActualCheckInOptional,

@@ -174,7 +174,6 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
                 LanternField(controller: _title, label: l10n.fieldTitle),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionOptional),
-                const SizedBox(height: DarbSpace.xs),
                 LanternField(
                   controller: _description,
                   label: l10n.fieldDescriptionOptional,

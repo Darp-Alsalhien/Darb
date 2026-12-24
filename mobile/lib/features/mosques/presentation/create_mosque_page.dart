@@ -102,24 +102,18 @@ class _CreateMosquePageState extends State<CreateMosquePage> {
             ),
             const SizedBox(height: DarbSpace.lg),
             DarbSectionHeader(title: l10n.sectionOptional),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: LanternField(
-                controller: _phone,
-                label: l10n.fieldPhoneOptional,
-                requiredField: false,
-                keyboardType: TextInputType.phone,
-              ),
+            LanternField(
+              controller: _phone,
+              label: l10n.fieldPhoneOptional,
+              requiredField: false,
+              keyboardType: TextInputType.phone,
             ),
             const SizedBox(height: DarbSpace.sm),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: LanternField(
-                controller: _email,
-                label: l10n.emailLabel,
-                requiredField: false,
-                keyboardType: TextInputType.emailAddress,
-              ),
+            LanternField(
+              controller: _email,
+              label: l10n.emailLabel,
+              requiredField: false,
+              keyboardType: TextInputType.emailAddress,
             ),
           ],
         ),
