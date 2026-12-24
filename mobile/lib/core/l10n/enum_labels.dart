@@ -1,3 +1,4 @@
+import '../../features/lookups/domain/entities/lookup_option.dart';
 import '../../l10n/app_localizations.dart';
 
 String? _statusLabelOrNull(AppLocalizations l10n, String value) {
@@ -30,6 +31,15 @@ String? _statusLabelOrNull(AppLocalizations l10n, String value) {
     'WITHDRAWN' => l10n.statusWithdrawn,
     _ => null,
   };
+}
+
+/// Localizes a picker option's subtitle: when the subtitle is the raw status
+/// it goes through [statusLabel], otherwise free text stays unchanged.
+String? optionSubtitleLabel(AppLocalizations l10n, LookupOption option) {
+  final subtitle = option.subtitle;
+  if (subtitle == null || subtitle.isEmpty) return null;
+  if (option.extra['status'] == subtitle) return statusLabel(l10n, subtitle);
+  return enumLabel(l10n, subtitle);
 }
 
 /// Localizes a value known to be a status, or "Unknown status" if unrecognized.

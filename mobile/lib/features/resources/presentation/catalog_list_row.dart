@@ -10,6 +10,7 @@ import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
+import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/reading_edge_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/entities/catalog_item.dart';
@@ -233,9 +234,9 @@ CatalogRowSpec catalogRowSpec({
       return CatalogRowSpec(
         leading: const DarbIconBadge(icon: Icons.account_balance_outlined),
         title: title,
-        subtitle: _join([_field(item, 'city'), _countryLabel(item)]),
+        subtitle: _join([_field(item, 'city'), _countryLabel(l10n, item)]),
         pill: _activeQuietPill(pill, status),
-        subtitleMaxLines: 1,
+        subtitleMaxLines: 2,
       );
     case AppDestination.reports:
       return CatalogRowSpec(
@@ -383,8 +384,9 @@ String? _timeRange(BuildContext context, CatalogItem item) {
   return start ?? end;
 }
 
-String? _countryLabel(CatalogItem item) {
-  return _field(item, 'country') ?? _field(item, 'addressCountry');
+String? _countryLabel(AppLocalizations l10n, CatalogItem item) {
+  final raw = _field(item, 'country') ?? _field(item, 'addressCountry');
+  return raw == null ? null : countryLabel(l10n, raw);
 }
 
 String? _achievementType(AppLocalizations l10n, CatalogItem item) {

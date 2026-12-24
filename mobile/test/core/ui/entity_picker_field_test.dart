@@ -39,6 +39,45 @@ void main() {
     expect(changed?.label, 'Yusuf');
   });
 
+  testWidgets('EntityPickerField shows unknown status and keeps free text', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        theme: AppTheme.build(AppThemeId.sanctuaryDay),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: EntityPickerField(
+            label: 'Student',
+            options: const [
+              LookupOption(
+                id: 's1',
+                label: 'Amina',
+                subtitle: 'MYSTERY',
+                extra: {'status': 'MYSTERY'},
+              ),
+              LookupOption(id: 's2', label: 'Yusuf', subtitle: 'Hifz'),
+            ],
+            value: 's1',
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Unknown status'), findsOneWidget);
+    expect(find.text('MYSTERY'), findsNothing);
+
+    await tester.tap(find.byType(EntityPickerField));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Unknown status'), findsWidgets);
+    expect(find.text('Hifz'), findsOneWidget);
+    expect(find.text('MYSTERY'), findsNothing);
+  });
+
   testWidgets('EntityPickerField required validation reports empty',
       (tester) async {
     final formKey = GlobalKey<FormState>();

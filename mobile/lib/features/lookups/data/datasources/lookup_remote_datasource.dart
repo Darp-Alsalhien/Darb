@@ -37,6 +37,7 @@ final class LookupRemoteDatasourceImpl implements LookupRemoteDatasource {
           extra: {
             if (raw['userId'] != null) 'userId': '${raw['userId']}',
             if (raw['mosqueId'] != null) 'mosqueId': '${raw['mosqueId']}',
+            if (raw['status'] != null) 'status': '${raw['status']}',
           },
         ),
         mosqueId: mosqueId,
@@ -78,6 +79,7 @@ final class LookupRemoteDatasourceImpl implements LookupRemoteDatasource {
             if (raw['teacherId'] != null) 'teacherId': '${raw['teacherId']}',
             if (raw['mosqueId'] != null) 'mosqueId': '${raw['mosqueId']}',
             if (raw['startTime'] != null) 'startTime': '${raw['startTime']}',
+            if (raw['status'] != null) 'status': '${raw['status']}',
           },
         ),
         mosqueId: mosqueId,

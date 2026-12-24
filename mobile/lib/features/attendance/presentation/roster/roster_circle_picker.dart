@@ -93,10 +93,7 @@ class _RosterCircleSheet extends StatelessWidget {
           Builder(
             builder: (context) {
               final selected = option.id == selectedId;
-              final subtitle =
-                  option.subtitle == null || option.subtitle!.isEmpty
-                  ? null
-                  : enumLabel(l10n, option.subtitle!);
+              final subtitle = optionSubtitleLabel(l10n, option);
               return Semantics(
                 button: true,
                 selected: selected,

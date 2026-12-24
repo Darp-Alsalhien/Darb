@@ -13,6 +13,7 @@ import '../../../core/ui/darb_fields.dart';
 import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
+import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
@@ -356,11 +357,15 @@ class _PreviewPlace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     final theme = Theme.of(context);
     final parts = label.split(' · ');
     final name = parts.first;
-    final rest = parts.length > 1 ? parts.sublist(1).join(' · ') : null;
+    final rawRest = parts.length > 1 ? parts.sublist(1).join(' · ') : null;
+    final rest = rawRest == null
+        ? null
+        : _localizeCountryCode(l10n, rawRest);
     return DarbCard(
       child: Column(
         children: [
@@ -383,6 +388,17 @@ class _PreviewPlace extends StatelessWidget {
       ),
     );
   }
+}
+
+String _localizeCountryCode(AppLocalizations l10n, String address) {
+  final parts = address.split(', ');
+  if (parts.isEmpty) return address;
+  final last = parts.last.trim();
+  if (!isIsoCountryCode(last)) return address;
+  return [
+    ...parts.sublist(0, parts.length - 1),
+    countryLabel(l10n, last),
+  ].join(', ');
 }
 
 class _ToneBanner extends StatelessWidget {
