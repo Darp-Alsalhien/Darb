@@ -1133,6 +1133,33 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get rosterEmptyTitle => 'لا طلاب في هذه الحلقة';
+
+  @override
+  String get rosterEmptyHint =>
+      'عندما يُسجَّل الطلاب في الحلقة، يمكنك تعليم الحضور هنا.';
+
+  @override
+  String get rosterNoCircleTitle => 'لا حلقة لتسجيل الحضور';
+
+  @override
+  String get rosterNoCircleHint => 'أنشئ حلقة أولًا أو اختر مسجدًا آخر.';
+
+  @override
+  String rosterStatusSemantics(String name, String status) {
+    return '$name، $status';
+  }
+
+  @override
+  String get sectionWho => 'من';
+
+  @override
+  String get sectionPassage => 'المقطع';
+
+  @override
+  String get excuseSubtitle => 'أخبرنا بسبب غياب هذه الجلسة.';
+
+  @override
   String stepOf(int current, int total) {
     return '$current من $total';
   }

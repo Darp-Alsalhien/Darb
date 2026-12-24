@@ -7,12 +7,14 @@ import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/network/audit_reason.dart';
 import '../../../../core/network/mutation_client.dart';
-import '../../../../core/ui/darb_mark.dart';
+import '../../../../core/ui/darb_fields.dart';
+import '../../../../core/ui/darb_list.dart';
+import '../../../../core/ui/darb_metrics.dart';
 import '../../../../core/ui/entity_picker_field.dart';
 import '../../../../core/ui/form_guards.dart';
+import '../../../../core/ui/lantern_form.dart';
 import '../../../../core/ui/lookup_scope.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../auth/presentation/widgets/lantern_sky_background.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
 import '../../../lookups/domain/repositories/lookup_repository.dart';
 import '../../../workspace/presentation/mosque_context_cubit.dart';
@@ -73,10 +75,12 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
 
   Future<void> _loadLookups({String? mosqueId}) async {
     try {
-      final mosques =
-          needsMosquePicker(context) ? await loadMosqueOptions() : const <LookupOption>[];
+      final mosques = needsMosquePicker(context)
+          ? await loadMosqueOptions()
+          : const <LookupOption>[];
       if (!mounted) return;
-      final scopedMosque = mosqueId ??
+      final scopedMosque =
+          mosqueId ??
           currentMosqueId(context) ??
           (needsMosquePicker(context) && mosques.isNotEmpty
               ? mosques.first.id
@@ -84,17 +88,21 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
       if (scopedMosque != null && scopedMosque.isNotEmpty) {
         context.read<MosqueContextCubit>().select(scopedMosque);
       }
-      final circles =
-          await getIt<LookupRepository>().circles(mosqueId: scopedMosque);
-      final enrollments = await getIt<LookupRepository>()
-          .enrollments(mosqueId: scopedMosque);
+      final circles = await getIt<LookupRepository>().circles(
+        mosqueId: scopedMosque,
+      );
+      final enrollments = await getIt<LookupRepository>().enrollments(
+        mosqueId: scopedMosque,
+      );
       if (!mounted) return;
       final circleIds = circles.map((circle) => circle.id).toSet();
       final active = enrollments
-          .where((item) =>
-              (item.extra['status'] ?? item.subtitle ?? 'ACTIVE')
-                  .toUpperCase() ==
-              'ACTIVE')
+          .where(
+            (item) =>
+                (item.extra['status'] ?? item.subtitle ?? 'ACTIVE')
+                    .toUpperCase() ==
+                'ACTIVE',
+          )
           .where((item) {
             final circleId = item.extra['circleId'];
             return circleId != null &&
@@ -110,23 +118,21 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
         _circles = circles;
         if (selected != null) {
           _enrollmentId = selected.id;
-          _circleId = selected.extra['circleId'] ??
+          _circleId =
+              selected.extra['circleId'] ??
               (circles.isEmpty ? null : circles.first.id);
           _enrollments = enrollmentsForCircle(active, _circleId);
           _applyCircleStart(_circleId);
         } else {
           _circleId = circles.isEmpty ? null : circles.first.id;
           _enrollments = enrollmentsForCircle(active, _circleId);
-          _enrollmentId =
-              _enrollments.isEmpty ? null : _enrollments.first.id;
+          _enrollmentId = _enrollments.isEmpty ? null : _enrollments.first.id;
           _applyCircleStart(_circleId);
         }
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$e')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
     }
   }
 
@@ -145,235 +151,155 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
     final tokens = AppThemeTokens.of(context);
     final theme = Theme.of(context);
 
-    return Scaffold(
-      body: LanternSkyBackground(
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 480),
-                child: BlocConsumer<CreateAttendanceCubit, CreateAttendanceState>(
-                  listenWhen: (p, c) =>
-                      (p.errorMessage != c.errorMessage &&
-                          c.errorMessage != null) ||
-                      (p.success != c.success && c.success),
-                  listener: (context, state) {
-                    if (state.errorMessage != null) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.errorMessage!)),
-                      );
-                    } else if (state.success) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.createAttendanceSuccess)),
-                      );
-                      if (context.canPop()) context.pop();
-                    }
-                  },
-                  builder: (context, state) {
-                    return Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: tokens.surface,
-                        borderRadius: BorderRadius.circular(tokens.radius),
-                        border: Border.all(color: tokens.surfaceBorder),
-                      ),
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              l10n.createAttendanceTitle,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                color: tokens.ink,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              l10n.createAttendanceSubtitle,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: tokens.muted,
-                              ),
-                            ),
-                            if (state.errorMessage != null) ...[
-                              const SizedBox(height: 12),
-                              Text(
-                                state.errorMessage!,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.error,
-                                ),
-                              ),
-                            ],
-                            const SizedBox(height: 20),
-                            if (needsMosquePicker(context)) ...[
-                              MosqueScopePicker(
-                                options: _mosques,
-                                value: _mosqueId,
-                                onChanged: (o) {
-                                  setState(() => _mosqueId = o?.id);
-                                  _loadLookups(mosqueId: o?.id);
-                                },
-                              ),
-                              const SizedBox(height: 12),
-                            ],
-                            EntityPickerField(
-                              label: l10n.fieldEnrollment,
-                              options: _enrollments,
-                              value: _enrollmentId,
-                              onChanged: (o) => setState(() {
-                                _enrollmentId = o?.id;
-                                final circleId = o?.extra['circleId'];
-                                if (circleId != null && circleId.isNotEmpty) {
-                                  _circleId = circleId;
-                                  _applyCircleStart(circleId);
-                                }
-                              }),
-                            ),
-                            const SizedBox(height: 12),
-                            EntityPickerField(
-                              label: l10n.fieldCircle,
-                              options: _circles,
-                              value: _circleId,
-                              onChanged: (o) => setState(() {
-                                _circleId = o?.id;
-                                _enrollments = enrollmentsForCircle(
-                                  _allEnrollments,
-                                  _circleId,
-                                );
-                                if (_enrollmentId == null ||
-                                    _enrollments.every(
-                                      (item) => item.id != _enrollmentId,
-                                    )) {
-                                  _enrollmentId = _enrollments.isEmpty
-                                      ? null
-                                      : _enrollments.first.id;
-                                }
-                                _applyCircleStart(o?.id);
-                              }),
-                            ),
-                            const SizedBox(height: 12),
-                            TextFormField(
-                              controller: _sessionDate,
-                              decoration: InputDecoration(
-                                labelText: l10n.fieldSessionDate,
-                                fillColor: tokens.fieldFill,
-                                filled: true,
-                              ),
-                              validator: (v) {
-                                final err = _required(v, l10n.fieldRequired);
-                                if (err != null) return err;
-                                return isIsoLocalDate(v!.trim())
-                                    ? null
-                                    : l10n.fieldSessionDateInvalid;
-                              },
-                            ),
-                            const SizedBox(height: 12),
-                            DropdownButtonFormField<String>(
-                              initialValue: _status,
-                              decoration: InputDecoration(
-                                labelText: l10n.fieldStatus,
-                                fillColor: tokens.fieldFill,
-                                filled: true,
-                              ),
-                              items: AttendanceStatus.values
-                                  .map(
-                                    (s) => DropdownMenuItem(
-                                      value: s,
-                                      child: Text(attendanceStatusLabel(l10n, s)),
-                                    ),
-                                  )
-                                  .toList(growable: false),
-                              onChanged: state.submitting
-                                  ? null
-                                  : (v) {
-                                      if (v == null) return;
-                                      setState(() => _status = v);
-                                    },
-                            ),
-                            const SizedBox(height: 12),
-                            TextFormField(
-                              controller: _scheduledStart,
-                              decoration: InputDecoration(
-                                labelText: l10n.fieldScheduledStartOptional,
-                                fillColor: tokens.fieldFill,
-                                filled: true,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            TextFormField(
-                              controller: _actualCheckIn,
-                              decoration: InputDecoration(
-                                labelText: l10n.fieldActualCheckInOptional,
-                                fillColor: tokens.fieldFill,
-                                filled: true,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            TextFormField(
-                              controller: _minutesLate,
-                              keyboardType: TextInputType.number,
-                              decoration: InputDecoration(
-                                labelText: l10n.fieldMinutesLateOptional,
-                                fillColor: tokens.fieldFill,
-                                filled: true,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            DropdownButtonFormField<String?>(
-                              initialValue: _absenceReason,
-                              decoration: InputDecoration(
-                                labelText: l10n.fieldAbsenceReasonOptional,
-                                fillColor: tokens.fieldFill,
-                                filled: true,
-                              ),
-                              items: [
-                                DropdownMenuItem<String?>(
-                                  value: null,
-                                  child: Text(l10n.fieldNone),
-                                ),
-                                ...AbsenceReason.values.map(
-                                  (r) => DropdownMenuItem(
-                                    value: r,
-                                    child: Text(absenceReasonLabel(l10n, r)),
-                                  ),
-                                ),
-                              ],
-                              onChanged: state.submitting
-                                  ? null
-                                  : (v) => setState(() => _absenceReason = v),
-                            ),
-                            const SizedBox(height: 24),
-                            FilledButton(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: tokens.lantern,
-                                foregroundColor: tokens.ink,
-                              ),
-                              onPressed: state.submitting
-                                  ? null
-                                  : () => _submit(context),
-                              child: state.submitting
-                                  ? SizedBox(
-                                      height: 22,
-                                      width: 22,
-                                      child: NuqtaLoader(
-                                        size: 8,
-                                        color: tokens.onLantern,
-                                      ),
-                                    )
-                                  : Text(l10n.createAttendanceSubmit),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
+    return BlocConsumer<CreateAttendanceCubit, CreateAttendanceState>(
+      listenWhen: (p, c) =>
+          (p.errorMessage != c.errorMessage && c.errorMessage != null) ||
+          (p.success != c.success && c.success),
+      listener: (context, state) {
+        if (state.errorMessage != null) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+        } else if (state.success) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.createAttendanceSuccess)));
+          if (context.canPop()) context.pop();
+        }
+      },
+      builder: (context, state) {
+        return LanternPage(
+          title: l10n.createAttendanceTitle,
+          bottomBar: LanternSubmitButton(
+            label: l10n.createAttendanceSubmit,
+            busy: state.submitting,
+            onPressed: state.submitting ? null : () => _submit(context),
+          ),
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
               ),
+              children: [
+                Text(
+                  l10n.createAttendanceSubtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: tokens.muted,
+                  ),
+                ),
+                if (state.errorMessage != null) ...[
+                  const SizedBox(height: DarbSpace.sm),
+                  Text(
+                    state.errorMessage!,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: tokens.danger,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionWho),
+                const SizedBox(height: DarbSpace.xs),
+                if (needsMosquePicker(context)) ...[
+                  MosqueScopePicker(
+                    options: _mosques,
+                    value: _mosqueId,
+                    onChanged: (o) {
+                      setState(() => _mosqueId = o?.id);
+                      _loadLookups(mosqueId: o?.id);
+                    },
+                  ),
+                  const SizedBox(height: DarbSpace.sm),
+                ],
+                EntityPickerField(
+                  label: l10n.fieldEnrollment,
+                  options: _enrollments,
+                  value: _enrollmentId,
+                  onChanged: (o) => setState(() {
+                    _enrollmentId = o?.id;
+                    final circleId = o?.extra['circleId'];
+                    if (circleId != null && circleId.isNotEmpty) {
+                      _circleId = circleId;
+                      _applyCircleStart(circleId);
+                    }
+                  }),
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                EntityPickerField(
+                  label: l10n.fieldCircle,
+                  options: _circles,
+                  value: _circleId,
+                  onChanged: (o) => setState(() {
+                    _circleId = o?.id;
+                    _enrollments = enrollmentsForCircle(
+                      _allEnrollments,
+                      _circleId,
+                    );
+                    if (_enrollmentId == null ||
+                        _enrollments.every(
+                          (item) => item.id != _enrollmentId,
+                        )) {
+                      _enrollmentId = _enrollments.isEmpty
+                          ? null
+                          : _enrollments.first.id;
+                    }
+                    _applyCircleStart(o?.id);
+                  }),
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionSchedule),
+                const SizedBox(height: DarbSpace.xs),
+                DarbDateField(
+                  controller: _sessionDate,
+                  label: l10n.fieldSessionDate,
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbChoiceField<String>(
+                  label: l10n.fieldStatus,
+                  values: AttendanceStatus.values,
+                  labelOf: (s) => attendanceStatusLabel(l10n, s),
+                  selected: _status,
+                  enabled: !state.submitting,
+                  toneOf: attendanceStatusTone,
+                  onChanged: (v) => setState(() => _status = v),
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionOptional),
+                const SizedBox(height: DarbSpace.xs),
+                DarbTimeField(
+                  controller: _scheduledStart,
+                  label: l10n.fieldScheduledStartOptional,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                DarbTimeField(
+                  controller: _actualCheckIn,
+                  label: l10n.fieldActualCheckInOptional,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                LanternField(
+                  controller: _minutesLate,
+                  label: l10n.fieldMinutesLateOptional,
+                  requiredField: false,
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                DarbChoiceField<String?>(
+                  label: l10n.fieldAbsenceReasonOptional,
+                  values: [null, ...AbsenceReason.values],
+                  labelOf: (r) =>
+                      r == null ? l10n.fieldNone : absenceReasonLabel(l10n, r),
+                  selected: _absenceReason,
+                  requiredField: false,
+                  enabled: !state.submitting,
+                  onChanged: (v) => setState(() => _absenceReason = v),
+                ),
+              ],
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -383,16 +309,13 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
       if (circle.id == circleId) {
         final start = circle.extra['startTime'];
         if (start != null && start.isNotEmpty && _scheduledStart.text.isEmpty) {
-          _scheduledStart.text = start.length >= 5 ? start.substring(0, 5) : start;
+          _scheduledStart.text = start.length >= 5
+              ? start.substring(0, 5)
+              : start;
         }
         return;
       }
     }
-  }
-
-  String? _required(String? value, String message) {
-    if (value == null || value.trim().isEmpty) return message;
-    return null;
   }
 
   Future<void> _submit(BuildContext context) async {
@@ -440,19 +363,20 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
       }
     } on Failure catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
       return;
     }
     if (!context.mounted) return;
     context.read<CreateAttendanceCubit>().submit(
-          enrollmentId: _enrollmentId!,
-          circleId: _circleId!,
-          sessionDate: _sessionDate.text,
-          status: _status,
-          scheduledStart: _scheduledStart.text,
-          actualCheckIn: _actualCheckIn.text,
-          minutesLate: lateText.isEmpty ? null : int.tryParse(lateText),
-          absenceReason: _absenceReason,
-        );
+      enrollmentId: _enrollmentId!,
+      circleId: _circleId!,
+      sessionDate: _sessionDate.text,
+      status: _status,
+      scheduledStart: _scheduledStart.text,
+      actualCheckIn: _actualCheckIn.text,
+      minutesLate: lateText.isEmpty ? null : int.tryParse(lateText),
+      absenceReason: _absenceReason,
+    );
   }
 }

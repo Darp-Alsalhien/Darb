@@ -1145,6 +1145,34 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get rosterEmptyTitle => 'Keine Schüler in diesem Kreis';
+
+  @override
+  String get rosterEmptyHint =>
+      'Sobald Schüler eingeschrieben sind, kannst du hier die Anwesenheit setzen.';
+
+  @override
+  String get rosterNoCircleTitle => 'Kein Kreis für die Anwesenheit';
+
+  @override
+  String get rosterNoCircleHint =>
+      'Lege zuerst einen Kreis an oder wähle eine andere Moschee.';
+
+  @override
+  String rosterStatusSemantics(String name, String status) {
+    return '$name, $status';
+  }
+
+  @override
+  String get sectionWho => 'Wer';
+
+  @override
+  String get sectionPassage => 'Abschnitt';
+
+  @override
+  String get excuseSubtitle => 'Sag uns, warum dieser Termin gefehlt hat.';
+
+  @override
   String stepOf(int current, int total) {
     return '$current von $total';
   }

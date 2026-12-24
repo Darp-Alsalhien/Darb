@@ -408,6 +408,24 @@
       }
     }
   },
+  "rosterEmptyTitle": "لا طلاب في هذه الحلقة",
+  "rosterEmptyHint": "عندما يُسجَّل الطلاب في الحلقة، يمكنك تعليم الحضور هنا.",
+  "rosterNoCircleTitle": "لا حلقة لتسجيل الحضور",
+  "rosterNoCircleHint": "أنشئ حلقة أولًا أو اختر مسجدًا آخر.",
+  "rosterStatusSemantics": "{name}، {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionWho": "من",
+  "sectionPassage": "المقطع",
+  "excuseSubtitle": "أخبرنا بسبب غياب هذه الجلسة.",
   "stepOf": "{current} من {total}",
   "@stepOf": {
     "placeholders": {

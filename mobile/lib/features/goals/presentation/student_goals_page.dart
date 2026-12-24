@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/di.dart';
@@ -7,7 +8,12 @@ import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/network/mutation_client.dart';
-import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_chrome.dart';
+import '../../../core/ui/darb_feedback.dart';
+import '../../../core/ui/darb_fields.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/darb_status.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -64,7 +70,8 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
           ? await loadMosqueOptions()
           : const <LookupOption>[];
       if (!mounted) return;
-      final scopedMosque = mosqueId ??
+      final scopedMosque =
+          mosqueId ??
           currentMosqueId(context) ??
           (needsMosquePicker(context) && mosques.isNotEmpty
               ? mosques.first.id
@@ -72,8 +79,9 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
       final goals = await getIt<MutationClient>().getListAll(
         '/api/v1/goals/student/${widget.studentId}',
       );
-      final enrollments = await getIt<LookupRepository>()
-          .enrollments(studentId: widget.studentId);
+      final enrollments = await getIt<LookupRepository>().enrollments(
+        studentId: widget.studentId,
+      );
       final enrolledCircleIds = enrollments
           .map((item) => item.extra['circleId'])
           .whereType<String>()
@@ -85,8 +93,8 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
       final scoped = enrolledCircleIds.isEmpty
           ? circles
           : circles
-              .where((circle) => enrolledCircleIds.contains(circle.id))
-              .toList(growable: false);
+                .where((circle) => enrolledCircleIds.contains(circle.id))
+                .toList(growable: false);
       if (!mounted) return;
       setState(() {
         _mosques = mosques;
@@ -132,7 +140,8 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
       await _load();
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -144,113 +153,242 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
       await _load();
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
+  }
+
+  Future<void> _openCreateSheet() async {
+    final l10n = AppLocalizations.of(context);
+    await showDarbSheet<void>(
+      context: context,
+      title: l10n.createGoal,
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (needsMosquePicker(context)) ...[
+                  MosqueScopePicker(
+                    options: _mosques,
+                    value: _mosqueId,
+                    onChanged: (o) {
+                      setState(() => _mosqueId = o?.id);
+                      setSheetState(() {});
+                      _load(mosqueId: o?.id);
+                    },
+                  ),
+                  const SizedBox(height: DarbSpace.sm),
+                ],
+                EntityPickerField(
+                  label: l10n.fieldCircle,
+                  options: _circles,
+                  value: _circleId,
+                  onChanged: (o) {
+                    setState(() => _circleId = o?.id);
+                    setSheetState(() {});
+                  },
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                LanternField(controller: _title, label: l10n.fieldGoalTitle),
+                const SizedBox(height: DarbSpace.sm),
+                LanternField(
+                  controller: _targetSurah,
+                  label: l10n.fieldTargetSurah,
+                  requiredField: false,
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                LanternField(
+                  controller: _targetJuz,
+                  label: l10n.fieldTargetJuz,
+                  requiredField: false,
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                DarbDateField(
+                  controller: _dueDate,
+                  label: l10n.fieldDueDate,
+                  requiredField: false,
+                  allowClear: true,
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                LanternSubmitButton(
+                  label: l10n.createGoal,
+                  onPressed: () async {
+                    await _create();
+                    if (sheetContext.mounted && _title.text.isEmpty) {
+                      Navigator.of(sheetContext).pop();
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = AppThemeTokens.of(context);
     final role = context.select<AuthSessionCubit, String>(
       (c) => c.state.mapOrNull(authenticated: (s) => s.session.role) ?? '',
     );
     final canMutate = roleCanMutateStaff(role);
+    final inProgress = [
+      for (final goal in _goals)
+        if ('${goal['status'] ?? ''}' != 'COMPLETED') goal,
+    ];
+    final completed = [
+      for (final goal in _goals)
+        if ('${goal['status'] ?? ''}' == 'COMPLETED') goal,
+    ];
     return LanternPage(
       title: l10n.goalsTitle,
+      bottomBar: canMutate && !_loading && _error == null
+          ? LanternSubmitButton(
+              label: l10n.createGoal,
+              onPressed: _openCreateSheet,
+            )
+          : null,
       child: _loading
-          ? const Center(child: NuqtaLoader())
+          ? const Padding(
+              padding: EdgeInsets.all(DarbSpace.pageGutter),
+              child: DarbSkeletonList(rows: 4),
+            )
           : _error != null
-              ? Center(child: Text(_error!))
-              : ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    if (canMutate) ...[
-                      if (needsMosquePicker(context)) ...[
-                        MosqueScopePicker(
-                          options: _mosques,
-                          value: _mosqueId,
-                          onChanged: (o) {
-                            setState(() => _mosqueId = o?.id);
-                            _load(mosqueId: o?.id);
-                          },
+          ? DarbMessagePane(
+              icon: Icons.error_outline,
+              title: _error!,
+              actionLabel: l10n.retry,
+              onAction: () => _load(mosqueId: _mosqueId),
+            )
+          : _goals.isEmpty
+          ? DarbMessagePane(
+              icon: Icons.flag_outlined,
+              title: l10n.goalsEmpty,
+              body: l10n.goalsEmptyHint,
+            )
+          : ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
+              children: [
+                if (inProgress.isNotEmpty)
+                  DarbGroup(
+                    title: l10n.statusInProgress,
+                    children: [
+                      for (final goal in inProgress)
+                        _GoalTile(
+                          goal: goal,
+                          canComplete: canMutate,
+                          onComplete: () => _complete('${goal['id']}'),
                         ),
-                        const SizedBox(height: 8),
-                      ],
-                      EntityPickerField(
-                        label: l10n.fieldCircle,
-                        options: _circles,
-                        value: _circleId,
-                        onChanged: (o) => setState(() => _circleId = o?.id),
-                      ),
-                      const SizedBox(height: 8),
-                      LanternField(controller: _title, label: l10n.fieldGoalTitle),
-                      const SizedBox(height: 8),
-                      LanternField(
-                        controller: _targetSurah,
-                        label: l10n.fieldTargetSurah,
-                        requiredField: false,
-                      ),
-                      const SizedBox(height: 8),
-                      LanternField(
-                        controller: _targetJuz,
-                        label: l10n.fieldTargetJuz,
-                        requiredField: false,
-                      ),
-                      const SizedBox(height: 8),
-                      LanternField(
-                        controller: _dueDate,
-                        label: l10n.fieldDueDate,
-                        requiredField: false,
-                      ),
-                      const SizedBox(height: 8),
-                      LanternSubmitButton(
-                        label: l10n.createGoal,
-                        onPressed: _create,
-                      ),
-                      const SizedBox(height: 16),
                     ],
-                    for (final goal in _goals)
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: tokens.surface,
-                          borderRadius: BorderRadius.circular(tokens.radius),
-                          border: Border.all(color: tokens.surfaceBorder),
+                  ),
+                if (inProgress.isNotEmpty && completed.isNotEmpty)
+                  const SizedBox(height: DarbSpace.lg),
+                if (completed.isNotEmpty)
+                  DarbGroup(
+                    title: l10n.statusCompleted,
+                    children: [
+                      for (final goal in completed)
+                        _GoalTile(
+                          goal: goal,
+                          canComplete: false,
+                          onComplete: () {},
                         ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('${goal['title'] ?? ''}'),
-                                  Text(
-                                    [
-                                      enumLabel(l10n, '${goal['status'] ?? ''}'),
-                                      if (goal['targetSurah'] != null)
-                                        l10n.surahTitle('${goal['targetSurah']}'),
-                                      if (goal['targetJuz'] != null)
-                                        l10n.juzTitle('${goal['targetJuz']}'),
-                                      if ('${goal['dueDate'] ?? ''}'.isNotEmpty)
-                                        '${goal['dueDate']}',
-                                    ].join(' · '),
-                                    style: TextStyle(color: tokens.muted),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (canMutate && goal['status'] != 'COMPLETED')
-                              TextButton(
-                                onPressed: () => _complete('${goal['id']}'),
-                                child: Text(l10n.markComplete),
-                              ),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
+                    ],
+                  ),
+              ],
+            ),
     );
   }
+}
+
+class _GoalTile extends StatelessWidget {
+  const _GoalTile({
+    required this.goal,
+    required this.canComplete,
+    required this.onComplete,
+  });
+
+  final Map<String, dynamic> goal;
+  final bool canComplete;
+  final VoidCallback onComplete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
+    final theme = Theme.of(context);
+    final status = '${goal['status'] ?? ''}';
+    final target = [
+      if (goal['targetSurah'] != null)
+        l10n.surahTitle('${goal['targetSurah']}'),
+      if (goal['targetJuz'] != null) l10n.juzTitle('${goal['targetJuz']}'),
+    ].join(' · ');
+    final due = '${goal['dueDate'] ?? ''}'.split('T').first;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        DarbSpace.md,
+        DarbSpace.md,
+        DarbSpace.md,
+        DarbSpace.md,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('${goal['title'] ?? ''}', style: theme.textTheme.titleMedium),
+          if (target.isNotEmpty) ...[
+            const SizedBox(height: DarbSpace.xs),
+            Text(target, style: theme.textTheme.headlineSmall),
+          ],
+          const SizedBox(height: DarbSpace.sm),
+          Wrap(
+            spacing: DarbSpace.xs,
+            runSpacing: DarbSpace.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              StatusPill(
+                label: enumLabel(l10n, status),
+                tone: toneForStatus(status),
+              ),
+              if (due.isNotEmpty)
+                Text(
+                  _displayDue(context, due),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: tokens.muted,
+                  ),
+                ),
+            ],
+          ),
+          if (canComplete && status != 'COMPLETED') ...[
+            const SizedBox(height: DarbSpace.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton(
+                onPressed: onComplete,
+                style: FilledButton.styleFrom(minimumSize: const Size(44, 44)),
+                child: Text(l10n.markComplete),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+String _displayDue(BuildContext context, String raw) {
+  final parsed = parseIsoDate(raw);
+  if (parsed == null) return raw;
+  return DateFormat.yMMMd(Localizations.localeOf(context).toString())
+      .format(parsed);
 }

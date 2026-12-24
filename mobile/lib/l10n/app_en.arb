@@ -408,6 +408,24 @@
       }
     }
   },
+  "rosterEmptyTitle": "No students in this circle",
+  "rosterEmptyHint": "When students are enrolled, you can mark attendance here.",
+  "rosterNoCircleTitle": "No circle to take attendance",
+  "rosterNoCircleHint": "Create a circle first, or choose another mosque.",
+  "rosterStatusSemantics": "{name}, {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionWho": "Who",
+  "sectionPassage": "Passage",
+  "excuseSubtitle": "Tell us why this session was missed.",
   "stepOf": "{current} of {total}",
   "@stepOf": {
     "placeholders": {
