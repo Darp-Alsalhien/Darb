@@ -7,7 +7,6 @@ import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/audit_reason.dart';
-import '../../../core/l10n/enum_labels.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/ui/darb_feedback.dart';
 import '../../../core/ui/darb_list.dart';
@@ -86,13 +85,13 @@ class _ResourceDetailView extends StatelessWidget {
       builder: (context, state) {
         return state.when(
           loading: () => LanternPage(
-            title: l10n.detailsTitle,
+            title: _detailTitle(destination, l10n),
             child: Center(
               child: NuqtaLoader(semanticsLabel: l10n.loadingLabel),
             ),
           ),
           error: (message) => LanternPage(
-            title: l10n.detailsTitle,
+            title: _detailTitle(destination, l10n),
             child: DarbMessagePane(
               icon: Icons.error_outline,
               title: l10n.loadFailed,
@@ -149,15 +148,13 @@ class _ResourceDetailView extends StatelessWidget {
     }
   }
 
-  String _fieldValue(AppLocalizations l10n, String key, String value) {
-    if (key == 'method' || key == 'paymentMethod') {
-      return paymentMethodLabel(l10n, value);
-    }
-    if (destination == AppDestination.achievements &&
-        (key == 'type' || key == 'achievementType')) {
-      return achievementTypeLabel(l10n, value);
-    }
-    return enumLabel(l10n, value);
+  String _fieldValue(
+    BuildContext context,
+    AppLocalizations l10n,
+    String key,
+    String value,
+  ) {
+    return catalogFieldValue(context, l10n, key, value);
   }
 
   Future<void> _openAndReload(BuildContext context, String path) async {
@@ -366,28 +363,10 @@ class _DetailReady extends StatelessWidget {
         primaryLabel: l10n.submitExcuseLink,
         onPrimary: () => host._openAndReload(context, '/attendance/$id/excuse'),
       );
-    } else if (showEdit) {
-      primary = CatalogPrimaryBar(
-        primaryLabel: l10n.editLink,
-        onPrimary: () {
-          final path = destination == AppDestination.progress
-              ? '/dashboard/$id/edit'
-              : '/attendance/$id/edit';
-          host._openAndReload(context, path);
-        },
-      );
-    } else if (host._canEditPeople(destination, role)) {
-      primary = CatalogPrimaryBar(
-        primaryLabel: l10n.editLink,
-        onPrimary: () => host._openAndReload(
-          context,
-          '${kNavDestinations.firstWhere((d) => d.id == destination).path}/$id/edit',
-        ),
-      );
     }
 
     final actions = <CatalogActionTile>[
-      if (showEdit && primary == null)
+      if (showEdit)
         CatalogActionTile(
           icon: Icons.edit_outlined,
           label: l10n.editLink,
@@ -398,10 +377,7 @@ class _DetailReady extends StatelessWidget {
             host._openAndReload(context, path);
           },
         ),
-      if (showExcuse &&
-          !(showExcuse &&
-              destination == AppDestination.attendance &&
-              primary != null))
+      if (showExcuse && primary == null)
         CatalogActionTile(
           icon: Icons.note_alt_outlined,
           label: l10n.submitExcuseLink,
@@ -425,10 +401,7 @@ class _DetailReady extends StatelessWidget {
           label: l10n.editLink,
           onTap: () => host._openAndReload(context, '/circles/$id/edit'),
         ),
-      if (host._canEditPeople(destination, role) &&
-          !(host._canEditPeople(destination, role) &&
-              primary != null &&
-              destination != AppDestination.circles))
+      if (host._canEditPeople(destination, role))
         CatalogActionTile(
           icon: Icons.edit_outlined,
           label: l10n.editLink,
@@ -483,7 +456,7 @@ class _DetailReady extends StatelessWidget {
     ];
 
     return LanternPage(
-      title: l10n.detailsTitle,
+      title: _detailTitle(destination, l10n),
       bottomBar: primary,
       child: ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(
@@ -515,6 +488,7 @@ class _DetailReady extends StatelessWidget {
           ],
           const SizedBox(height: DarbSpace.lg),
           CatalogFactGroup(
+            destination: destination,
             item: item,
             valueOf: host._fieldValue,
           ),
@@ -537,4 +511,26 @@ class _DetailReady extends StatelessWidget {
       ),
     );
   }
+}
+
+String _detailTitle(AppDestination destination, AppLocalizations l10n) {
+  return switch (destination) {
+    AppDestination.admin => l10n.navAdmin,
+    AppDestination.mosques => l10n.navMosques,
+    AppDestination.mosqueAdmins => l10n.navMosqueAdmins,
+    AppDestination.teachers => l10n.navTeachers,
+    AppDestination.students => l10n.navStudents,
+    AppDestination.parentStudents => l10n.navParentStudents,
+    AppDestination.circles => l10n.navCircles,
+    AppDestination.enrollments => l10n.navEnrollments,
+    AppDestination.attendance => l10n.navAttendance,
+    AppDestination.achievements => l10n.navAchievements,
+    AppDestination.messages => l10n.navMessages,
+    AppDestination.notifications => l10n.navNotifications,
+    AppDestination.payments => l10n.navPayments,
+    AppDestination.reports => l10n.navReports,
+    AppDestination.progress => l10n.navProgress,
+    AppDestination.profile => l10n.navProfile,
+    AppDestination.home => l10n.detailsTitle,
+  };
 }

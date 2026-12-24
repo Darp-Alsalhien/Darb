@@ -1164,6 +1164,128 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatYou => 'You';
 
   @override
+  String ayahRange(String from, String to) {
+    return 'Ayah $from–$to';
+  }
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldGrade => 'Grade';
+
+  @override
+  String get fieldTajweedScore => 'Tajweed score';
+
+  @override
+  String get fieldTeacherNotes => 'Teacher notes';
+
+  @override
+  String get fieldScheduledStart => 'Scheduled start';
+
+  @override
+  String get fieldActualCheckIn => 'Actual check-in';
+
+  @override
+  String get fieldMinutesLate => 'Minutes late';
+
+  @override
+  String get fieldCapacity => 'Capacity';
+
+  @override
+  String get fieldStartTime => 'Start time';
+
+  @override
+  String get fieldEndTime => 'End time';
+
+  @override
+  String get fieldDaysOfWeek => 'Days of week';
+
+  @override
+  String get fieldRoomOrLink => 'Room or link';
+
+  @override
+  String get fieldPhone => 'Phone';
+
+  @override
+  String get fieldNationalId => 'National ID';
+
+  @override
+  String get fieldSpecialization => 'Specialization';
+
+  @override
+  String get fieldMedicalNotes => 'Medical notes';
+
+  @override
+  String get fieldMemorizedJuz => 'Memorized juz';
+
+  @override
+  String get fieldTimezone => 'Timezone';
+
+  @override
+  String get fieldBio => 'Bio';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get fieldAudioUrl => 'Audio URL';
+
+  @override
+  String get fieldGender => 'Gender';
+
+  @override
+  String get fieldDateOfBirth => 'Date of birth';
+
+  @override
+  String get fieldChannel => 'Channel';
+
+  @override
+  String get fieldContent => 'Message';
+
+  @override
+  String get fieldCreatedAt => 'Created';
+
+  @override
+  String get fieldUserName => 'Username';
+
+  @override
+  String get fieldParentName => 'Parent';
+
+  @override
+  String get fieldBody => 'Message';
+
+  @override
+  String get fieldSenderName => 'From';
+
+  @override
+  String get fieldReceiverName => 'To';
+
+  @override
+  String get fieldActive => 'Active';
+
+  @override
+  String get valueYes => 'Yes';
+
+  @override
+  String get valueNo => 'No';
+
+  @override
+  String get relationshipFather => 'Father';
+
+  @override
+  String get relationshipMother => 'Mother';
+
+  @override
+  String get relationshipGuardian => 'Guardian';
+
+  @override
+  String get relationshipOther => 'Other';
+
+  @override
   String get chatToday => 'Today';
 
   @override

@@ -159,28 +159,29 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         DarbGroup(
+          title: l10n.sectionActions,
           children: [
             DarbTile(
-              leading: const Icon(Icons.edit_outlined),
+              leading: const DarbIconBadge(icon: Icons.edit_outlined),
               title: l10n.editMosque,
               onTap: _startEdit,
               chevron: true,
             ),
             DarbTile(
-              leading: const Icon(Icons.vpn_key_outlined),
+              leading: const DarbIconBadge(icon: Icons.vpn_key_outlined),
               title: l10n.showInviteCodes,
               onTap: _loadCodes,
               chevron: true,
             ),
             DarbTile(
-              leading: const Icon(Icons.autorenew),
+              leading: const DarbIconBadge(icon: Icons.autorenew),
               title: l10n.rotateInviteCodes,
               onTap: _rotate,
               chevron: true,
             ),
             if (normalizeRole(role) == 'SUPER_ADMIN')
               DarbTile(
-                leading: const Icon(Icons.restart_alt),
+                leading: const DarbIconBadge(icon: Icons.restart_alt),
                 title: l10n.reactivateMosque,
                 onTap: _reactivate,
                 chevron: true,

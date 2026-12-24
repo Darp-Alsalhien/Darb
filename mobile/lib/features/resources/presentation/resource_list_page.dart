@@ -204,11 +204,11 @@ class _ResourceListView extends StatelessWidget {
                       onRefresh: () => _reload(context),
                       child: ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsetsDirectional.fromSTEB(
+                        padding: EdgeInsetsDirectional.fromSTEB(
                           DarbSpace.pageGutter,
                           DarbSpace.sm,
                           DarbSpace.pageGutter,
-                          96,
+                          128 + MediaQuery.paddingOf(context).bottom,
                         ),
                         children: [
                           DarbEntrance(

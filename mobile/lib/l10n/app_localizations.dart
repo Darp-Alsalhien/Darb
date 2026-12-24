@@ -2371,6 +2371,246 @@ abstract class AppLocalizations {
   /// **'You'**
   String get chatYou;
 
+  /// No description provided for @ayahRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {from}–{to}'**
+  String ayahRange(String from, String to);
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get fieldGrade;
+
+  /// No description provided for @fieldTajweedScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed score'**
+  String get fieldTajweedScore;
+
+  /// No description provided for @fieldTeacherNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher notes'**
+  String get fieldTeacherNotes;
+
+  /// No description provided for @fieldScheduledStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled start'**
+  String get fieldScheduledStart;
+
+  /// No description provided for @fieldActualCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual check-in'**
+  String get fieldActualCheckIn;
+
+  /// No description provided for @fieldMinutesLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes late'**
+  String get fieldMinutesLate;
+
+  /// No description provided for @fieldCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get fieldCapacity;
+
+  /// No description provided for @fieldStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get fieldStartTime;
+
+  /// No description provided for @fieldEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get fieldEndTime;
+
+  /// No description provided for @fieldDaysOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of week'**
+  String get fieldDaysOfWeek;
+
+  /// No description provided for @fieldRoomOrLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Room or link'**
+  String get fieldRoomOrLink;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get fieldPhone;
+
+  /// No description provided for @fieldNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get fieldNationalId;
+
+  /// No description provided for @fieldSpecialization.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization'**
+  String get fieldSpecialization;
+
+  /// No description provided for @fieldMedicalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical notes'**
+  String get fieldMedicalNotes;
+
+  /// No description provided for @fieldMemorizedJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized juz'**
+  String get fieldMemorizedJuz;
+
+  /// No description provided for @fieldTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Timezone'**
+  String get fieldTimezone;
+
+  /// No description provided for @fieldBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get fieldBio;
+
+  /// No description provided for @fieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// No description provided for @fieldAudioUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio URL'**
+  String get fieldAudioUrl;
+
+  /// No description provided for @fieldGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get fieldGender;
+
+  /// No description provided for @fieldDateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get fieldDateOfBirth;
+
+  /// No description provided for @fieldChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get fieldChannel;
+
+  /// No description provided for @fieldContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get fieldContent;
+
+  /// No description provided for @fieldCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get fieldCreatedAt;
+
+  /// No description provided for @fieldUserName.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get fieldUserName;
+
+  /// No description provided for @fieldParentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get fieldParentName;
+
+  /// No description provided for @fieldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get fieldBody;
+
+  /// No description provided for @fieldSenderName.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fieldSenderName;
+
+  /// No description provided for @fieldReceiverName.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get fieldReceiverName;
+
+  /// No description provided for @fieldActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get fieldActive;
+
+  /// No description provided for @valueYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get valueYes;
+
+  /// No description provided for @valueNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get valueNo;
+
+  /// No description provided for @relationshipFather.
+  ///
+  /// In en, this message translates to:
+  /// **'Father'**
+  String get relationshipFather;
+
+  /// No description provided for @relationshipMother.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother'**
+  String get relationshipMother;
+
+  /// No description provided for @relationshipGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get relationshipGuardian;
+
+  /// No description provided for @relationshipOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get relationshipOther;
+
   /// No description provided for @chatToday.
   ///
   /// In en, this message translates to:

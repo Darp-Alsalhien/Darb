@@ -1158,6 +1158,128 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatYou => 'أنت';
 
   @override
+  String ayahRange(String from, String to) {
+    return 'الآيات $from–$to';
+  }
+
+  @override
+  String get fieldName => 'الاسم';
+
+  @override
+  String get fieldGrade => 'التقدير';
+
+  @override
+  String get fieldTajweedScore => 'درجة التجويد';
+
+  @override
+  String get fieldTeacherNotes => 'ملاحظات المعلم';
+
+  @override
+  String get fieldScheduledStart => 'البدء المجدول';
+
+  @override
+  String get fieldActualCheckIn => 'وقت الحضور الفعلي';
+
+  @override
+  String get fieldMinutesLate => 'دقائق التأخر';
+
+  @override
+  String get fieldCapacity => 'السعة';
+
+  @override
+  String get fieldStartTime => 'وقت البدء';
+
+  @override
+  String get fieldEndTime => 'وقت الانتهاء';
+
+  @override
+  String get fieldDaysOfWeek => 'أيام الأسبوع';
+
+  @override
+  String get fieldRoomOrLink => 'القاعة أو الرابط';
+
+  @override
+  String get fieldPhone => 'الهاتف';
+
+  @override
+  String get fieldNationalId => 'رقم الهوية';
+
+  @override
+  String get fieldSpecialization => 'التخصص';
+
+  @override
+  String get fieldMedicalNotes => 'ملاحظات طبية';
+
+  @override
+  String get fieldMemorizedJuz => 'الأجزاء المحفوظة';
+
+  @override
+  String get fieldTimezone => 'المنطقة الزمنية';
+
+  @override
+  String get fieldBio => 'نبذة';
+
+  @override
+  String get fieldDescription => 'الوصف';
+
+  @override
+  String get fieldNotes => 'ملاحظات';
+
+  @override
+  String get fieldAudioUrl => 'رابط الصوت';
+
+  @override
+  String get fieldGender => 'الجنس';
+
+  @override
+  String get fieldDateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get fieldChannel => 'القناة';
+
+  @override
+  String get fieldContent => 'الرسالة';
+
+  @override
+  String get fieldCreatedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldUserName => 'اسم المستخدم';
+
+  @override
+  String get fieldParentName => 'ولي الأمر';
+
+  @override
+  String get fieldBody => 'الرسالة';
+
+  @override
+  String get fieldSenderName => 'من';
+
+  @override
+  String get fieldReceiverName => 'إلى';
+
+  @override
+  String get fieldActive => 'نشط';
+
+  @override
+  String get valueYes => 'نعم';
+
+  @override
+  String get valueNo => 'لا';
+
+  @override
+  String get relationshipFather => 'الأب';
+
+  @override
+  String get relationshipMother => 'الأم';
+
+  @override
+  String get relationshipGuardian => 'ولي الأمر';
+
+  @override
+  String get relationshipOther => 'آخر';
+
+  @override
   String get chatToday => 'اليوم';
 
   @override

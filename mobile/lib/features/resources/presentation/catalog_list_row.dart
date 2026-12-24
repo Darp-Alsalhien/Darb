@@ -1,10 +1,13 @@
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/l10n/enum_labels.dart';
 import '../../../core/ui/darb_avatar.dart';
+import '../../../core/ui/darb_fields.dart';
 import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
 import '../../../l10n/app_localizations.dart';
@@ -29,6 +32,7 @@ class CatalogListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final spec = catalogRowSpec(
+      context: context,
       destination: destination,
       item: item,
       l10n: l10n,
@@ -39,9 +43,15 @@ class CatalogListRow extends StatelessWidget {
       title: spec.title,
       subtitle: spec.subtitle,
       trailing: spec.trailing,
+      pill: spec.pill,
+      amount: spec.amount,
       onTap: onTap,
       emphasized: spec.emphasized,
+      unread: spec.unread,
       chevron: onTap != null,
+      subtitleMaxLines: spec.subtitleMaxLines,
+      semanticsLabel: spec.semanticsLabel,
+      statusLabel: spec.statusLabel ?? _rowStatusLabel(l10n, destination, item),
     );
   }
 }
@@ -52,17 +62,30 @@ class CatalogRowSpec {
     this.subtitle,
     this.leading,
     this.trailing,
+    this.pill,
+    this.amount,
     this.emphasized = false,
+    this.unread = false,
+    this.subtitleMaxLines = 2,
+    this.semanticsLabel,
+    this.statusLabel,
   });
 
   final String title;
   final String? subtitle;
   final Widget? leading;
   final Widget? trailing;
+  final Widget? pill;
+  final String? amount;
   final bool emphasized;
+  final bool unread;
+  final int subtitleMaxLines;
+  final String? semanticsLabel;
+  final String? statusLabel;
 }
 
 CatalogRowSpec catalogRowSpec({
+  required BuildContext context,
   required AppDestination destination,
   required CatalogItem item,
   required AppLocalizations l10n,
@@ -82,31 +105,37 @@ CatalogRowSpec catalogRowSpec({
     case AppDestination.teachers:
     case AppDestination.mosqueAdmins:
     case AppDestination.parentStudents:
+      final subtitle = _peopleSubtitle(context, l10n, item, hide: status);
       return CatalogRowSpec(
         leading: DarbAvatar(name: title),
         title: title,
-        subtitle: _quietSubtitle(l10n, item, hide: status),
-        trailing: _peopleTrailing(destination, pill, status),
+        subtitle: subtitle,
+        pill: _peoplePill(destination, pill, status),
+        subtitleMaxLines: _looksLikeEmail(subtitle) ? 1 : 2,
       );
     case AppDestination.attendance:
       return CatalogRowSpec(
         leading: DarbAvatar(name: _field(item, 'studentName') ?? title),
         title: _field(item, 'studentName') ?? title,
         subtitle: _join([
-          _localizedField(l10n, item, 'sessionDate'),
-          _localizedField(l10n, item, 'circleName'),
+          formatCatalogField(context, 'sessionDate', _field(item, 'sessionDate')),
+          _field(item, 'circleName'),
         ]),
-        trailing: pill,
+        pill: pill,
+        subtitleMaxLines: 1,
       );
     case AppDestination.payments:
       return CatalogRowSpec(
         leading: DarbAvatar(name: _field(item, 'studentName') ?? title),
         title: _field(item, 'studentName') ?? title,
-        subtitle: _join([
-          _amountLabel(item),
-          _localizedField(l10n, item, 'dueDate'),
-        ]),
-        trailing: pill,
+        subtitle: formatCatalogField(
+          context,
+          'dueDate',
+          _field(item, 'dueDate'),
+        ),
+        amount: _amountLabel(item),
+        pill: pill,
+        subtitleMaxLines: 1,
       );
     case AppDestination.progress:
       final surah = _field(item, 'surahNumber');
@@ -115,16 +144,17 @@ CatalogRowSpec catalogRowSpec({
         leading: const DarbIconBadge(icon: Icons.menu_book_outlined),
         title: surah == null ? title : l10n.surahTitle(surah),
         subtitle: _join([
-          _ayahRange(item),
-          _localizedField(l10n, item, 'studentName'),
-          _localizedField(l10n, item, 'sessionDate'),
+          formatAyahRange(l10n, item),
+          _field(item, 'studentName'),
+          formatCatalogField(context, 'sessionDate', _field(item, 'sessionDate')),
         ]),
-        trailing: grade == null
+        pill: grade == null
             ? null
             : StatusPill(
                 label: enumLabel(l10n, grade),
                 tone: toneForStatus(grade),
               ),
+        statusLabel: grade == null ? null : enumLabel(l10n, grade),
       );
     case AppDestination.circles:
       return CatalogRowSpec(
@@ -132,30 +162,21 @@ CatalogRowSpec catalogRowSpec({
         title: title,
         subtitle: _join([
           _field(item, 'teacherName'),
-          _timeRange(item),
+          _timeRange(context, item),
         ]),
-        trailing: _activeQuietPill(pill, status),
+        pill: _activeQuietPill(pill, status),
+        subtitleMaxLines: 1,
       );
     case AppDestination.notifications:
       return CatalogRowSpec(
-        leading: DarbIconBadge(
-          icon: unread
-              ? Icons.notifications_active_outlined
-              : Icons.notifications_outlined,
-          tone: unread ? StatusTone.warning : StatusTone.neutral,
-        ),
+        leading: const DarbIconBadge(icon: Icons.notifications_outlined),
         title: title,
         subtitle: _join([
           _field(item, 'body'),
-          _localizedField(l10n, item, 'createdAt'),
+          formatCatalogField(context, 'createdAt', _field(item, 'createdAt')),
         ]),
-        trailing: unread
-            ? StatusPill(
-                label: l10n.notificationUnread,
-                tone: StatusTone.warning,
-              )
-            : null,
-        emphasized: unread,
+        unread: unread,
+        emphasized: false,
       );
     case AppDestination.messages:
       final counterpart = _counterpartName(item, currentUserId) ?? title;
@@ -164,20 +185,22 @@ CatalogRowSpec catalogRowSpec({
         title: counterpart,
         subtitle: _join([
           _field(item, 'content') ?? (counterpart == title ? null : title),
-          _localizedField(l10n, item, 'circleName'),
+          _field(item, 'circleName'),
         ]),
       );
     case AppDestination.enrollments:
       return CatalogRowSpec(
         leading: DarbAvatar(name: _field(item, 'studentName') ?? title),
         title: _field(item, 'studentName') ?? title,
-        subtitle: _localizedField(l10n, item, 'circleName'),
-        trailing: pill,
+        subtitle: _field(item, 'circleName'),
+        pill: pill,
       );
     case AppDestination.achievements:
+      final achieved =
+          _field(item, 'title') ?? _achievementType(l10n, item) ?? title;
       return CatalogRowSpec(
         leading: const DarbIconBadge(icon: Icons.workspace_premium_outlined),
-        title: title,
+        title: achieved,
         subtitle: _join([
           _achievementType(l10n, item),
           _field(item, 'studentName'),
@@ -188,7 +211,8 @@ CatalogRowSpec catalogRowSpec({
         leading: const DarbIconBadge(icon: Icons.account_balance_outlined),
         title: title,
         subtitle: _join([_field(item, 'city'), _field(item, 'country')]),
-        trailing: _activeQuietPill(pill, status),
+        pill: _activeQuietPill(pill, status),
+        subtitleMaxLines: 1,
       );
     case AppDestination.reports:
       return CatalogRowSpec(
@@ -196,21 +220,22 @@ CatalogRowSpec catalogRowSpec({
         title: title,
         subtitle: _join([
           _localizedField(l10n, item, 'type'),
-          _localizedField(l10n, item, 'createdAt'),
+          formatCatalogField(context, 'createdAt', _field(item, 'createdAt')),
         ]),
+        subtitleMaxLines: 1,
       );
     case AppDestination.admin:
     case AppDestination.profile:
     case AppDestination.home:
       return CatalogRowSpec(
         title: title,
-        subtitle: _quietSubtitle(l10n, item, hide: status),
-        trailing: pill,
+        subtitle: _quietSubtitle(context, l10n, item, hide: status),
+        pill: pill,
       );
   }
 }
 
-Widget? _peopleTrailing(
+Widget? _peoplePill(
   AppDestination destination,
   Widget? pill,
   String? status,
@@ -230,20 +255,51 @@ Widget? _activeQuietPill(Widget? pill, String? status) {
   return pill;
 }
 
+String? _rowStatusLabel(
+  AppLocalizations l10n,
+  AppDestination destination,
+  CatalogItem item,
+) {
+  if (destination == AppDestination.notifications) {
+    final status = (_statusOf(item) ?? '').toUpperCase();
+    if (status != 'READ') return l10n.notificationUnread;
+    return null;
+  }
+  if (destination == AppDestination.progress) {
+    final grade = _field(item, 'grade');
+    return grade == null ? null : enumLabel(l10n, grade);
+  }
+  final status = _statusOf(item);
+  if (status == null) return null;
+  return enumLabel(l10n, status);
+}
+
 String? _statusOf(CatalogItem item) {
   final status = _field(item, 'status') ?? _field(item, 'membershipStatus');
   if (status == null || status.isEmpty) return null;
   return status;
 }
 
+String? _peopleSubtitle(
+  BuildContext context,
+  AppLocalizations l10n,
+  CatalogItem item, {
+  String? hide,
+}) {
+  final email = _field(item, 'email');
+  if (email != null) return email;
+  return _quietSubtitle(context, l10n, item, hide: hide);
+}
+
 String? _quietSubtitle(
+  BuildContext context,
   AppLocalizations l10n,
   CatalogItem item, {
   String? hide,
 }) {
   final subtitle = item.subtitle;
   if (subtitle == null || subtitle.isEmpty) return null;
-  final localized = localizeCatalogText(l10n, subtitle);
+  final localized = formatCatalogLooseText(context, l10n, subtitle);
   if (hide == null || hide.isEmpty) return localized;
   final hideLabel = enumLabel(l10n, hide);
   final parts = localized
@@ -277,19 +333,20 @@ String? _amountLabel(CatalogItem item) {
   return _field(item, 'amount') ?? _field(item, 'amountPaid');
 }
 
-String? _ayahRange(CatalogItem item) {
+String? formatAyahRange(AppLocalizations l10n, CatalogItem item) {
   final from = _field(item, 'ayahFrom');
   final to = _field(item, 'ayahTo');
   if (from == null && to == null) return null;
-  if (from != null && to != null) return '$from–$to';
-  return from ?? to;
+  final start = from ?? to!;
+  final end = to ?? from!;
+  return l10n.ayahRange('\u2066$start\u2069', '\u2066$end\u2069');
 }
 
-String? _timeRange(CatalogItem item) {
-  final start = _field(item, 'startTime');
-  final end = _field(item, 'endTime');
+String? _timeRange(BuildContext context, CatalogItem item) {
+  final start = formatCatalogField(context, 'startTime', _field(item, 'startTime'));
+  final end = formatCatalogField(context, 'endTime', _field(item, 'endTime'));
   if (start == null && end == null) return null;
-  if (start != null && end != null) return '$start–$end';
+  if (start != null && end != null) return '\u2066$start–$end\u2069';
   return start ?? end;
 }
 
@@ -319,29 +376,153 @@ String? _join(List<String?> parts) {
   return kept.join(' · ');
 }
 
+bool _looksLikeEmail(String? value) =>
+    value != null && value.contains('@') && !value.contains(' ');
+
+/// Locale date, datetime, or HH:mm. Falls back to [raw] when parsing fails.
+String? formatCatalogField(BuildContext context, String key, String? raw) {
+  if (raw == null || raw.trim().isEmpty) return null;
+  return formatCatalogLoose(context, raw, key: key);
+}
+
+String formatCatalogLoose(
+  BuildContext context,
+  String raw, {
+  String? key,
+}) {
+  final text = raw.trim();
+  if (text.isEmpty) return raw;
+  final locale = Localizations.localeOf(context).toString();
+  final lower = (key ?? '').toLowerCase();
+
+  final timeOnly = parseIsoTime(text);
+  if (timeOnly != null &&
+      (lower.contains('time') ||
+          RegExp(r'^\d{2}:\d{2}(?::\d{2})?$').hasMatch(text))) {
+    final dt = DateTime(2020, 1, 1, timeOnly.hour, timeOnly.minute);
+    return DateFormat.Hm(locale).format(dt);
+  }
+
+  final dateOnly = parseIsoDate(text);
+  if (dateOnly != null) {
+    return DateFormat.yMMMd(locale).format(dateOnly);
+  }
+
+  final parsed = DateTime.tryParse(text);
+  if (parsed != null &&
+      (text.contains('T') ||
+          text.contains(' ') ||
+          lower.endsWith('at') ||
+          lower.contains('date'))) {
+    final local = parsed.toLocal();
+    final date = DateFormat.yMMMd(locale).format(local);
+    if (text.contains('T') ||
+        RegExp(r'\d{2}:\d{2}').hasMatch(text) ||
+        lower.endsWith('at')) {
+      return '$date ${DateFormat.Hm(locale).format(local)}';
+    }
+    return date;
+  }
+
+  final mapperStamp = RegExp(
+    r'^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2})(?::\d{2})?)?$',
+  ).firstMatch(text);
+  if (mapperStamp != null) {
+    final date = parseIsoDate(mapperStamp.group(1)!);
+    if (date != null) {
+      final formatted = DateFormat.yMMMd(locale).format(date);
+      final time = mapperStamp.group(2);
+      if (time == null) return formatted;
+      final parsedTime = parseIsoTime(time);
+      if (parsedTime == null) return '$formatted $time';
+      final dt = DateTime(2020, 1, 1, parsedTime.hour, parsedTime.minute);
+      return '$formatted ${DateFormat.Hm(locale).format(dt)}';
+    }
+  }
+
+  return raw;
+}
+
+String formatCatalogLooseText(
+  BuildContext context,
+  AppLocalizations l10n,
+  String text,
+) {
+  if (text.contains(' · ')) {
+    return text
+        .split(' · ')
+        .map((part) => formatCatalogLooseText(context, l10n, part.trim()))
+        .where((part) => part.isNotEmpty)
+        .join(' · ');
+  }
+  final formatted = formatCatalogLoose(context, text);
+  if (formatted != text) return formatted;
+  return localizeCatalogText(l10n, text);
+}
+
+String formatDaysOfWeek(AppLocalizations l10n, String raw) {
+  final codes = raw
+      .split(RegExp(r'[, ]+'))
+      .map((part) => part.trim().toUpperCase())
+      .where((part) => part.isNotEmpty)
+      .toList();
+  if (codes.isEmpty) return raw;
+  return codes
+      .map(
+        (code) => switch (code) {
+          'SUN' => l10n.daySunShort,
+          'MON' => l10n.dayMonShort,
+          'TUE' => l10n.dayTueShort,
+          'WED' => l10n.dayWedShort,
+          'THU' => l10n.dayThuShort,
+          'FRI' => l10n.dayFriShort,
+          'SAT' => l10n.daySatShort,
+          _ => code,
+        },
+      )
+      .join(', ');
+}
+
 class _CatalogInkRow extends StatelessWidget {
   const _CatalogInkRow({
     required this.title,
     this.leading,
     this.subtitle,
     this.trailing,
+    this.pill,
+    this.amount,
     this.onTap,
     this.chevron = false,
     this.emphasized = false,
+    this.unread = false,
+    this.subtitleMaxLines = 2,
+    this.semanticsLabel,
+    this.statusLabel,
   });
 
   final Widget? leading;
   final String title;
   final String? subtitle;
   final Widget? trailing;
+  final Widget? pill;
+  final String? amount;
   final VoidCallback? onTap;
   final bool chevron;
   final bool emphasized;
+  final bool unread;
+  final int subtitleMaxLines;
+  final String? semanticsLabel;
+  final String? statusLabel;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final theme = Theme.of(context);
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final titleWeight = unread
+        ? FontWeight.w600
+        : (emphasized ? FontWeight.w700 : FontWeight.w600);
+
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
@@ -353,59 +534,97 @@ class _CatalogInkRow extends StatelessWidget {
         ),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final trailingCap = constraints.maxWidth * 0.42;
+            final tight =
+                constraints.maxWidth < 340 || scale > 1.05 || amount != null;
+            final showChevron = chevron && !tight;
+            final stackPill = pill != null && (tight || amount != null);
+            final inlinePill = pill != null && !stackPill;
             return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (leading != null) ...[
-                  leading!,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: leading!,
+                  ),
                   const SizedBox(width: DarbSpace.sm),
                 ],
                 Expanded(
-                  child: MergeSemantics(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          title,
-                          style: (emphasized
-                                  ? theme.textTheme.titleMedium
-                                  : theme.textTheme.titleSmall)
-                              ?.copyWith(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (unread) ...[
+                            const Padding(
+                              padding: EdgeInsetsDirectional.only(top: 6),
+                              child: Nuqta(size: 8),
+                            ),
+                            const SizedBox(width: DarbSpace.xs),
+                          ],
+                          Expanded(
+                            child: Text(
+                              title,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(
                                 color: tokens.ink,
-                                fontWeight: emphasized
-                                    ? FontWeight.w700
-                                    : FontWeight.w600,
+                                fontWeight: titleWeight,
                               ),
-                        ),
-                        if (subtitle != null) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            subtitle!,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: tokens.muted,
                             ),
                           ),
                         ],
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle!,
+                          maxLines: subtitleMaxLines,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: tokens.muted,
+                          ),
+                        ),
                       ],
-                    ),
+                      if (stackPill) ...[
+                        const SizedBox(height: DarbSpace.xs),
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: pill,
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(width: DarbSpace.xs),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: trailingCap),
-                    child: trailing!,
+                if (amount != null) ...[
+                  const SizedBox(width: DarbSpace.sm),
+                  Text(
+                    amount!,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: tokens.ink,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ],
-                if (chevron)
+                if (inlinePill) ...[
+                  const SizedBox(width: DarbSpace.xs),
+                  pill!,
+                ],
+                if (trailing != null) ...[
+                  const SizedBox(width: DarbSpace.xs),
+                  trailing!,
+                ],
+                if (showChevron)
                   ExcludeSemantics(
-                    child: Icon(
-                      Icons.chevron_right,
-                      color: tokens.muted,
-                      size: 22,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Icon(
+                        Icons.chevron_right,
+                        color: tokens.muted,
+                        size: 22,
+                      ),
                     ),
                   ),
               ],
@@ -415,10 +634,23 @@ class _CatalogInkRow extends StatelessWidget {
       ),
     );
 
-    if (onTap == null) return row;
+    final announced = [
+      title,
+      if (subtitle != null && subtitle!.isNotEmpty) subtitle,
+      if (amount != null) amount,
+      if (statusLabel != null && statusLabel!.isNotEmpty) statusLabel,
+    ].whereType<String>().join(', ');
+
+    final labelled = Semantics(
+      button: onTap != null,
+      label: semanticsLabel ?? announced,
+      child: ExcludeSemantics(child: row),
+    );
+
+    if (onTap == null) return labelled;
     return Material(
       color: Colors.transparent,
-      child: InkWell(onTap: onTap, child: row),
+      child: InkWell(onTap: onTap, child: labelled),
     );
   }
 }

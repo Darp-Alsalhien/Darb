@@ -294,8 +294,34 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
                                   textInputAction: TextInputAction.newline,
                                   decoration: InputDecoration(
                                     hintText: l10n.chatComposerHint,
+                                    hintMaxLines: 1,
                                     filled: true,
                                     fillColor: tokens.sunken,
+                                    contentPadding:
+                                        const EdgeInsetsDirectional.fromSTEB(
+                                      DarbSpace.md,
+                                      DarbSpace.sm,
+                                      DarbSpace.md,
+                                      DarbSpace.sm,
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        DarbRadius.card,
+                                      ),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        DarbRadius.card,
+                                      ),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        DarbRadius.card,
+                                      ),
+                                      borderSide: BorderSide.none,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -305,7 +331,9 @@ class _CircleThreadPageState extends State<CircleThreadPage> {
                                 height: 48,
                                 child: IconButton.filled(
                                   tooltip: l10n.sendMessage,
-                                  onPressed: _sending ? null : _send,
+                                  onPressed: (_sending || _receiverId == null)
+                                      ? null
+                                      : _send,
                                   style: IconButton.styleFrom(
                                     backgroundColor: tokens.lantern,
                                     foregroundColor: tokens.onLantern,
@@ -481,7 +509,7 @@ class _ChatBubble extends StatelessWidget {
                         DarbSpace.xs,
                       ),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Directionality(
                             textDirection: textDirection,
@@ -495,16 +523,19 @@ class _ChatBubble extends StatelessWidget {
                           ),
                           if (time != null) ...[
                             const SizedBox(height: 2),
-                            Text(
-                              time,
-                              style: Theme.of(context).textTheme.labelMedium
-                                  ?.copyWith(
-                                    color: mine
-                                        ? tokens.onLantern.withValues(
-                                            alpha: 0.8,
-                                          )
-                                        : tokens.muted,
-                                  ),
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: Text(
+                                time,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: mine
+                                          ? tokens.onLantern.withValues(
+                                              alpha: 0.72,
+                                            )
+                                          : tokens.muted,
+                                    ),
+                              ),
                             ),
                           ],
                         ],
