@@ -14,7 +14,7 @@ const sanctuaryNightTokens = AppThemeTokens(
   fieldFill: Color(0xFF0F2629),
   heroGlow: Color(0x59EDB24C),
   radius: 20,
-  sunken: Color(0xFF061315),
+  sunken: Color(0xFF19363A),
   outline: Color(0xFF5F8380),
   onLantern: Color(0xFF1D1404),
   gold: Color(0xFFD9B45A),

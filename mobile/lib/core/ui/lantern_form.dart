@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_theme_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import 'darb_app_bar.dart';
 import 'darb_chrome.dart';
 import 'darb_mark.dart';
 
@@ -29,8 +30,8 @@ class LanternPage extends StatelessWidget {
     final tokens = AppThemeTokens.of(context);
     return Scaffold(
       backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(title),
+      appBar: DarbAppBar(
+        title: title,
         actions: actions,
       ),
       floatingActionButton: fab,
