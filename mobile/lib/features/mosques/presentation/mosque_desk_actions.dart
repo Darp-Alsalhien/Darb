@@ -191,7 +191,6 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
         if (_editing) ...[
           const SizedBox(height: DarbSpace.lg),
           DarbSectionHeader(title: l10n.editMosque),
-          const SizedBox(height: DarbSpace.sm),
           LanternField(controller: _name, label: l10n.fieldMosqueName),
           const SizedBox(height: DarbSpace.sm),
           LanternField(controller: _city, label: l10n.fieldCity),
@@ -211,7 +210,6 @@ class _MosqueDeskActionsState extends State<MosqueDeskActions> {
           ),
           const SizedBox(height: DarbSpace.lg),
           DarbSectionHeader(title: l10n.sectionOptional),
-          const SizedBox(height: DarbSpace.sm),
           LanternField(
             controller: _phone,
             label: l10n.fieldPhoneOptional,
