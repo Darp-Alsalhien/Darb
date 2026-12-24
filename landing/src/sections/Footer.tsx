@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { DarbLogoMark } from "@/components/icons/DarbLogoMark.tsx";
 import { ExternalLink } from "@/components/ui/ExternalLink.tsx";
-import { siteConfig } from "@/config/site.ts";
+import { isDirectDownloadHref, siteConfig } from "@/config/site.ts";
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/index.ts";
 
 const LOCALE_NATIVE_NAMES: Record<Locale, string> = {
@@ -49,13 +49,23 @@ export function Footer() {
               </ExternalLink>
             </li>
             <li>
-              {siteConfig.playStoreUrl ? (
-                <ExternalLink
-                  href={siteConfig.playStoreUrl}
-                  className="text-muted-foreground no-underline hover:text-foreground"
-                >
-                  {t("footer.android")}
-                </ExternalLink>
+              {siteConfig.androidHref ? (
+                isDirectDownloadHref(siteConfig.androidHref) ? (
+                  <a
+                    href={siteConfig.androidHref}
+                    download="darb-android.apk"
+                    className="text-muted-foreground no-underline hover:text-foreground"
+                  >
+                    {t("footer.android")}
+                  </a>
+                ) : (
+                  <ExternalLink
+                    href={siteConfig.androidHref}
+                    className="text-muted-foreground no-underline hover:text-foreground"
+                  >
+                    {t("footer.android")}
+                  </ExternalLink>
+                )
               ) : (
                 <span className="text-muted-foreground/70">
                   {t("footer.android")} · {t("apps.comingSoon")}
@@ -63,13 +73,23 @@ export function Footer() {
               )}
             </li>
             <li>
-              {siteConfig.appStoreUrl ? (
-                <ExternalLink
-                  href={siteConfig.appStoreUrl}
-                  className="text-muted-foreground no-underline hover:text-foreground"
-                >
-                  {t("footer.ios")}
-                </ExternalLink>
+              {siteConfig.iosHref ? (
+                isDirectDownloadHref(siteConfig.iosHref) ? (
+                  <a
+                    href={siteConfig.iosHref}
+                    download="darb-ios.mobileconfig"
+                    className="text-muted-foreground no-underline hover:text-foreground"
+                  >
+                    {t("footer.ios")}
+                  </a>
+                ) : (
+                  <ExternalLink
+                    href={siteConfig.iosHref}
+                    className="text-muted-foreground no-underline hover:text-foreground"
+                  >
+                    {t("footer.ios")}
+                  </ExternalLink>
+                )
               ) : (
                 <span className="text-muted-foreground/70">
                   {t("footer.ios")} · {t("apps.comingSoon")}

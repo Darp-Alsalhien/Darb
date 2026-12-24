@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Darb — Quran learning circles for every mosque",
-    "description": "Darb helps mosques run Quran circles with clarity: schedules, attendance, memorization progress, and family updates — on the web today, with Android and iOS apps on the way."
+    "description": "Darb helps mosques run Quran circles with clarity: schedules, attendance, memorization progress, and family updates — on the web, Android, and iOS."
   },
   "nav": {
     "features": "Features",
@@ -15,7 +15,7 @@
   "hero": {
     "brand": "Darb",
     "headline": "Quran circles that stay on path — together.",
-    "subhead": "Darb is the calm home for mosque learning: plan halqat, track attendance and memorization, and keep parents close — on the web now, with native apps for Android and iOS coming soon.",
+    "subhead": "Darb is the calm home for mosque learning: plan halqat, track attendance and memorization, and keep parents close — on the web and in the Android and iOS apps.",
     "primaryCta": "Start on the web",
     "secondaryCta": "See mobile apps",
     "trust": "Built for mosques, teachers, students, and families"
@@ -57,7 +57,7 @@
       },
       "three": {
         "title": "Keep everyone aligned",
-        "body": "Students, teachers, and parents share one source of truth across web and soon mobile."
+        "body": "Students, teachers, and parents share one source of truth across web and mobile."
       }
     }
   },
@@ -87,16 +87,19 @@
   "apps": {
     "eyebrow": "Mobile",
     "title": "Darb in your pocket — Android & iOS.",
-    "subtitle": "We’re building native apps so teachers and families can check in from anywhere. The web app is ready today; mobile is on the way.",
+    "subtitle": "Teachers and families can check in from anywhere. Download the Android and iOS apps here until the store listings are published.",
     "android": "Google Play",
     "ios": "App Store",
+    "androidDownload": "Download Android",
+    "iosDownload": "Download iOS",
     "comingSoon": "Coming soon",
-    "notify": "Use the web app now — mobile listings will appear here when published.",
+    "notify": "Tap a download button and the app file starts immediately. Store listings will replace these links later.",
+    "installHint": "Android: open the APK and allow install from this browser. iPhone: open the downloaded profile in Settings to add Darb to the Home Screen.",
     "webHint": "Prefer desktop for admin work? The full web experience is ready."
   },
   "cta": {
     "title": "Begin the path with Darb.",
-    "subtitle": "Open the web app to create your mosque space, or explore how mobile will meet you on the go.",
+    "subtitle": "Open the web app to create your mosque space, or download Darb for Android and iOS.",
     "primary": "Open web app",
     "secondary": "View mobile apps"
   },

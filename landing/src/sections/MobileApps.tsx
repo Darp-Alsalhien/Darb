@@ -6,22 +6,30 @@ import { Reveal } from "@/components/motion/Reveal.tsx";
 import { PhoneMock3D } from "@/components/svg/PhoneMock3D.tsx";
 import { ButtonLink } from "@/components/ui/Button.tsx";
 import { Section } from "@/components/ui/Section.tsx";
-import { siteConfig } from "@/config/site.ts";
+import { isDirectDownloadHref, siteConfig } from "@/config/site.ts";
 
 function StoreBadge({
   label,
   href,
   comingSoonLabel,
+  download,
   icon,
 }: {
   label: string;
   href?: string;
   comingSoonLabel: string;
+  download?: boolean | string;
   icon: ReactNode;
 }) {
   if (href) {
     return (
-      <ButtonLink href={href} external variant="secondary" className="min-w-[12rem]">
+      <ButtonLink
+        href={href}
+        external={!download}
+        download={download}
+        variant="secondary"
+        className="min-w-[12rem]"
+      >
         {icon}
         {label}
       </ButtonLink>
@@ -44,6 +52,8 @@ function StoreBadge({
 export function MobileApps() {
   const { t } = useTranslation();
   const reduce = useReducedMotion();
+  const androidDownload = isDirectDownloadHref(siteConfig.androidHref);
+  const iosDownload = isDirectDownloadHref(siteConfig.iosHref);
 
   return (
     <Section
@@ -95,9 +105,10 @@ export function MobileApps() {
                 {t("nav.openApp")}
               </ButtonLink>
               <StoreBadge
-                label={t("apps.android")}
-                href={siteConfig.playStoreUrl}
+                label={androidDownload ? t("apps.androidDownload") : t("apps.android")}
+                href={siteConfig.androidHref}
                 comingSoonLabel={t("apps.comingSoon")}
+                download={androidDownload ? "darb-android.apk" : undefined}
                 icon={
                   <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
                     <path
@@ -108,9 +119,10 @@ export function MobileApps() {
                 }
               />
               <StoreBadge
-                label={t("apps.ios")}
-                href={siteConfig.appStoreUrl}
+                label={iosDownload ? t("apps.iosDownload") : t("apps.ios")}
+                href={siteConfig.iosHref}
                 comingSoonLabel={t("apps.comingSoon")}
+                download={iosDownload ? "darb-ios.mobileconfig" : undefined}
                 icon={
                   <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
                     <path
@@ -121,19 +133,24 @@ export function MobileApps() {
                 }
               />
             </div>
+            {androidDownload || iosDownload ? (
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                {t("apps.installHint")}
+              </p>
+            ) : null}
           </Reveal>
 
           <div className="relative flex flex-wrap items-end justify-center gap-6 sm:gap-10">
             <PhoneMock3D
               variant="android"
               label={t("hero.brand")}
-              subtitle={t("apps.android")}
+              subtitle={androidDownload ? t("apps.androidDownload") : t("apps.android")}
             />
             <div className="hidden sm:block">
               <PhoneMock3D
                 variant="ios"
                 label={t("hero.brand")}
-                subtitle={t("apps.ios")}
+                subtitle={iosDownload ? t("apps.iosDownload") : t("apps.ios")}
               />
             </div>
           </div>

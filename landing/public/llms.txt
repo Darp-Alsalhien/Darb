@@ -4,7 +4,7 @@
 
 ## Product
 - Web application for mosque admins, teachers, students, and parents
-- Native Android and iOS apps in progress
+- Android and iOS apps available as direct downloads until store listings are published
 - Languages: English, Arabic (RTL), German
 
 ## Key pages
@@ -14,3 +14,5 @@
 
 ## Optional
 - Web app: https://app.darb.app
+- Android download: https://darb.app/downloads/darb-android.apk
+- iOS download: https://darb.app/downloads/darb-ios.mobileconfig

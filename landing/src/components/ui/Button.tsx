@@ -45,6 +45,7 @@ export function Button({
 type ButtonLinkProps = {
   href: string;
   external?: boolean;
+  download?: boolean | string;
   variant?: Variant;
   className?: string;
   children: ReactNode;
@@ -53,6 +54,7 @@ type ButtonLinkProps = {
 export function ButtonLink({
   href,
   external = false,
+  download,
   variant = "primary",
   className,
   children,
@@ -64,7 +66,7 @@ export function ButtonLink({
     className,
   );
 
-  if (external) {
+  if (external && !download) {
     return (
       <a
         href={href}
@@ -78,7 +80,7 @@ export function ButtonLink({
   }
 
   return (
-    <a href={href} className={classes}>
+    <a href={href} className={classes} download={download || undefined}>
       {children}
     </a>
   );

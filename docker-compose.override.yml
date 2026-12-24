@@ -8,3 +8,6 @@ services:
   frontend:
     build:
       network: host
+  landing:
+    build:
+      network: host

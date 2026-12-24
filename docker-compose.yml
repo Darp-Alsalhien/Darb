@@ -5,8 +5,9 @@ services:
       POSTGRES_DB: ${DB_NAME:-darb}
       POSTGRES_USER: ${DB_USER:-darb}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-darb}
+    # Localhost-only for ops; not published on the public interface.
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "${DB_PORT:-127.0.0.1:15432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
@@ -14,6 +15,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
 
   backend:
     build:
@@ -25,24 +27,44 @@ services:
       DB_NAME: ${DB_NAME:-darb}
       DB_USER: ${DB_USER:-darb}
       DB_PASSWORD: ${DB_PASSWORD:-darb}
-      # Required — copy from .env.example
       JWT_SECRET: ${JWT_SECRET}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://darb.bebpop.com,https://darb-app.bebpop.com}
+    # Optional localhost debug bind; public traffic goes via frontend:80.
     ports:
-      - "${APP_PORT:-8089}:8089"
+      - "${APP_PORT:-127.0.0.1:8089}:8089"
     depends_on:
       postgres:
         condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+    ports:
+      - "${FRONTEND_PORT:-127.0.0.1:8090}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
 
   landing:
     build:
       context: ./landing
       args:
-        VITE_SITE_URL: ${VITE_SITE_URL:-https://darb.app}
-        VITE_WEB_APP_URL: ${VITE_WEB_APP_URL:-https://app.darb.app}
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://darb.bebpop.com}
+        VITE_WEB_APP_URL: ${VITE_WEB_APP_URL:-https://darb-app.bebpop.com}
         VITE_PLAY_STORE_URL: ${VITE_PLAY_STORE_URL:-}
         VITE_APP_STORE_URL: ${VITE_APP_STORE_URL:-}
+        VITE_ANDROID_DOWNLOAD_URL: ${VITE_ANDROID_DOWNLOAD_URL:-/downloads/darb-android.apk}
+        VITE_IOS_DOWNLOAD_URL: ${VITE_IOS_DOWNLOAD_URL:-/downloads/darb-ios.mobileconfig}
     ports:
-      - "${LANDING_PORT:-3080}:80"
+      - "${LANDING_PORT:-127.0.0.1:8091}:80"
+    volumes:
+      - ./dist/downloads:/usr/share/nginx/html/downloads:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
 
 volumes:
   pgdata:

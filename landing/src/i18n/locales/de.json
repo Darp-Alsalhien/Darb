@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Darb — Koran-Lernkreise für jede Moschee",
-    "description": "Darb hilft Moscheen, Koran-Kreise klar zu führen: Stundenpläne, Anwesenheit, Memorierungsfortschritt und Familien-Updates — heute im Web, Android- und iOS-Apps folgen."
+    "description": "Darb hilft Moscheen, Koran-Kreise klar zu führen: Stundenpläne, Anwesenheit, Memorierungsfortschritt und Familien-Updates — im Web, auf Android und iOS."
   },
   "nav": {
     "features": "Funktionen",
@@ -15,7 +15,7 @@
   "hero": {
     "brand": "Darb",
     "headline": "Koran-Kreise, die gemeinsam auf dem Weg bleiben.",
-    "subhead": "Darb ist die ruhige Heimat für Lernen in der Moschee: Halqat planen, Anwesenheit und Memorierung verfolgen, Familien nah halten — jetzt im Web, native Apps für Android und iOS folgen bald.",
+    "subhead": "Darb ist die ruhige Heimat für Lernen in der Moschee: Halqat planen, Anwesenheit und Memorierung verfolgen, Familien nah halten — im Web und in den Apps für Android und iOS.",
     "primaryCta": "Im Web starten",
     "secondaryCta": "Mobile Apps ansehen",
     "trust": "Für Moscheen, Lehrkräfte, Schülerinnen und Schüler sowie Familien"
@@ -57,7 +57,7 @@
       },
       "three": {
         "title": "Alle ausrichten",
-        "body": "Schülerinnen und Schüler, Lehrkräfte und Eltern teilen eine Wahrheitsquelle — im Web und bald mobil."
+        "body": "Schülerinnen und Schüler, Lehrkräfte und Eltern teilen eine Wahrheitsquelle — im Web und mobil."
       }
     }
   },
@@ -87,16 +87,19 @@
   "apps": {
     "eyebrow": "Mobil",
     "title": "Darb in der Tasche — Android & iOS.",
-    "subtitle": "Wir bauen native Apps, damit Lehrkräfte und Familien unterwegs nachsehen können. Die Web-App ist heute bereit; Mobil folgt.",
+    "subtitle": "Lehrkräfte und Familien können von überall nachsehen. Laden Sie die Android- und iOS-Apps hier herunter, bis die Store-Einträge veröffentlicht sind.",
     "android": "Google Play",
     "ios": "App Store",
+    "androidDownload": "Android herunterladen",
+    "iosDownload": "iOS herunterladen",
     "comingSoon": "Demnächst",
-    "notify": "Nutzen Sie jetzt die Web-App — Store-Links erscheinen hier nach der Veröffentlichung.",
+    "notify": "Tippen Sie auf eine Download-Schaltfläche — die App-Datei startet sofort. Store-Links ersetzen diese Dateien später.",
+    "installHint": "Android: APK öffnen und Installation aus diesem Browser erlauben. iPhone: geladenes Profil in den Einstellungen öffnen, um Darb zum Home-Bildschirm hinzuzufügen.",
     "webHint": "Admin-Arbeit lieber am Desktop? Das volle Web-Erlebnis ist bereit."
   },
   "cta": {
     "title": "Beginnen Sie den Weg mit Darb.",
-    "subtitle": "Öffnen Sie die Web-App, um Ihren Moschee-Raum zu erstellen — oder entdecken Sie, wie Mobil Sie unterwegs begleitet.",
+    "subtitle": "Öffnen Sie die Web-App, um Ihren Moschee-Raum zu erstellen — oder laden Sie Darb für Android und iOS herunter.",
     "primary": "Web-App öffnen",
     "secondary": "Mobile Apps ansehen"
   },
