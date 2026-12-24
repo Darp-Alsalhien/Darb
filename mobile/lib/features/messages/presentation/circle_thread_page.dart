@@ -12,6 +12,7 @@ import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/lantern_form.dart';
+import '../../../core/ui/reading_edge_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -397,17 +398,26 @@ class _ReceiverRow extends StatelessWidget {
     if (receivers.length == 1) {
       final style = Theme.of(context).textTheme.bodySmall
           ?.copyWith(color: tokens.muted);
+      final label = receivers.first.label;
+      final email = label.contains('@') && !label.contains(' ');
       return Row(
         children: [
           Text('${l10n.fieldReceiver}:', style: style),
           const SizedBox(width: DarbSpace.xs),
           Expanded(
-            child: Text(
-              receivers.first.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: style,
-            ),
+            child: email
+                ? ReadingEdgeText(
+                    label,
+                    maxLines: 4,
+                    forceLtr: true,
+                    style: style,
+                  )
+                : Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: style,
+                  ),
           ),
         ],
       );

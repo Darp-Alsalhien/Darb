@@ -18,17 +18,22 @@ class ReadingEdgeText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final direction = Directionality.of(context);
+    final email = text.contains('@') && !text.contains(' ');
     final latin =
         forceLtr ||
-        (text.contains('@') && !text.contains(' ')) ||
+        email ||
         looksLatinOnly(text) ||
         looksNumericToken(text);
     final ltr = latin || forceLtr;
     final rtl = direction == TextDirection.rtl;
+    final display = email
+        ? text.replaceAll('@', '\u200B@').replaceAll('.', '\u200B.')
+        : text;
     return SizedBox(
       width: double.infinity,
       child: Text(
-        text,
+        display,
+        semanticsLabel: email ? text : null,
         maxLines: maxLines,
         overflow: TextOverflow.ellipsis,
         softWrap: maxLines > 1,

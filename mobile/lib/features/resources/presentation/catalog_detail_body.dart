@@ -77,7 +77,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                     const SizedBox(height: DarbSpace.xxs),
                     ReadingEdgeText(
                       identity.subtitle!,
-                      maxLines: identity.subtitle!.contains('@') ? 1 : 3,
+                      maxLines: identity.subtitle!.contains('@') ? 4 : 3,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: tokens.muted,
                       ),
@@ -736,9 +736,10 @@ class _FactValue extends StatelessWidget {
     final ltr = _keepLtr(fieldKey);
     final lines = value.split('\n');
     if (lines.length == 1) {
+      final email = value.contains('@') && !value.contains(' ');
       return ReadingEdgeText(
         value,
-        maxLines: ltr ? 1 : 4,
+        maxLines: email ? 4 : (ltr ? 1 : 4),
         forceLtr: ltr,
         style: Theme.of(context).textTheme.bodyMedium,
       );
@@ -749,7 +750,7 @@ class _FactValue extends StatelessWidget {
         for (final line in lines)
           ReadingEdgeText(
             line,
-            maxLines: 1,
+            maxLines: line.contains('@') && !line.contains(' ') ? 4 : 1,
             forceLtr: ltr || looksNumericToken(line),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
