@@ -139,6 +139,14 @@ void main() {
       debugDisableShadows = false;
       WidgetsApp.debugAllowBannerOverride = false;
       final problems = <String>[];
+      final record = FlutterError.onError;
+      // DARB_VERBOSE=1 prints which widget failed and where it is.
+      if (Platform.environment['DARB_VERBOSE'] != null) {
+        FlutterError.onError = (details) {
+          stdout.writeln(details.toString());
+          record?.call(details);
+        };
+      }
       for (final locale in locales) {
         for (final size in sizes) {
           for (final theme in themes) {
@@ -157,6 +165,7 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
       debugDisableShadows = true;
       WidgetsApp.debugAllowBannerOverride = true;
+      FlutterError.onError = record;
       expect(problems, isEmpty, reason: problems.join('\n'));
     });
   }
