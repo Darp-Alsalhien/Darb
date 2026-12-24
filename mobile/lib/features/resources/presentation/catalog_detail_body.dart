@@ -10,6 +10,7 @@ import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
+import '../../../core/ui/reading_edge_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/entities/catalog_item.dart';
 import 'catalog_list_row.dart';
@@ -47,7 +48,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (identity.amount != null) ...[
-                    _ReadingEdgeText(
+                    ReadingEdgeText(
                       identity.amount!,
                       forceLtr: true,
                       maxLines: 1,
@@ -58,7 +59,7 @@ class CatalogDetailIdentity extends StatelessWidget {
                     const SizedBox(height: DarbSpace.xxs),
                     Semantics(
                       header: true,
-                      child: _ReadingEdgeText(
+                      child: ReadingEdgeText(
                         identity.title,
                         style: theme.textTheme.titleMedium,
                       ),
@@ -66,14 +67,14 @@ class CatalogDetailIdentity extends StatelessWidget {
                   ] else
                     Semantics(
                       header: true,
-                      child: _ReadingEdgeText(
+                      child: ReadingEdgeText(
                         identity.title,
                         style: theme.textTheme.headlineSmall,
                       ),
                     ),
                   if (identity.subtitle != null) ...[
                     const SizedBox(height: DarbSpace.xxs),
-                    _ReadingEdgeText(
+                    ReadingEdgeText(
                       identity.subtitle!,
                       maxLines: identity.subtitle!.contains('@') ? 1 : 3,
                       style: theme.textTheme.bodyMedium?.copyWith(
@@ -729,7 +730,7 @@ class _FactValue extends StatelessWidget {
     final ltr = _keepLtr(fieldKey);
     final lines = value.split('\n');
     if (lines.length == 1) {
-      return _ReadingEdgeText(
+      return ReadingEdgeText(
         value,
         maxLines: ltr ? 1 : 4,
         forceLtr: ltr,
@@ -740,80 +741,15 @@ class _FactValue extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final line in lines)
-          _ReadingEdgeText(
+          ReadingEdgeText(
             line,
             maxLines: 1,
-            forceLtr: ltr || _looksNumericToken(line),
+            forceLtr: ltr || looksNumericToken(line),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
       ],
     );
   }
-}
-
-class _ReadingEdgeText extends StatelessWidget {
-  const _ReadingEdgeText(
-    this.text, {
-    this.style,
-    this.maxLines = 4,
-    this.forceLtr = false,
-  });
-
-  final String text;
-  final TextStyle? style;
-  final int maxLines;
-  final bool forceLtr;
-
-  @override
-  Widget build(BuildContext context) {
-    final direction = Directionality.of(context);
-    final latin =
-        forceLtr ||
-        (text.contains('@') && !text.contains(' ')) ||
-        _looksLatinOnly(text) ||
-        _looksNumericToken(text);
-    final ltr = latin || forceLtr;
-    final rtl = direction == TextDirection.rtl;
-    return SizedBox(
-      width: double.infinity,
-      child: Text(
-        text,
-        maxLines: maxLines,
-        overflow: TextOverflow.ellipsis,
-        softWrap: maxLines > 1,
-        textAlign: rtl ? TextAlign.right : TextAlign.left,
-        textDirection: ltr ? TextDirection.ltr : direction,
-        style: style,
-      ),
-    );
-  }
-}
-
-bool _looksLatinOnly(String line) {
-  var latin = false;
-  for (final rune in line.runes) {
-    if ((rune >= 0x0590 && rune <= 0x08FF) ||
-        (rune >= 0xFB1D && rune <= 0xFDFF) ||
-        (rune >= 0xFE70 && rune <= 0xFEFF)) {
-      return false;
-    }
-    if ((rune >= 0x0041 && rune <= 0x005A) ||
-        (rune >= 0x0061 && rune <= 0x007A) ||
-        (rune >= 0x00C0 && rune <= 0x024F)) {
-      latin = true;
-    }
-  }
-  return latin;
-}
-
-bool _looksNumericToken(String line) {
-  final text = line
-      .replaceAll(RegExp(r'[\u2066-\u2069\u200E\u200F\u00A0]'), '')
-      .trim();
-  if (text.isEmpty) return false;
-  return RegExp(
-    r'^[0-9\u0660-\u0669\u06F0-\u06F9]+([.:/\-][0-9\u0660-\u0669\u06F0-\u06F9]+)*$',
-  ).hasMatch(text);
 }
 
 bool _keepLtr(String key) {
