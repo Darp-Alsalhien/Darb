@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/lookups/domain/entities/lookup_option.dart';
+import '../../l10n/app_localizations.dart';
+import 'entity_picker_field.dart';
+
 const kDefaultTimeZone = 'Asia/Riyadh';
 
 const kIsoCountryCodes = <String>[
@@ -709,18 +713,21 @@ class IsoCountryDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final selected = normalizeIsoCountryCode(value ?? '');
-    return DropdownButtonFormField<String>(
-      key: ValueKey('country_${selected ?? ''}'),
-      initialValue: selected ?? '',
-      decoration: InputDecoration(labelText: label),
-      items: [
-        const DropdownMenuItem(value: '', child: Text('')),
-        ...kIsoCountryCodes.map(
-          (code) => DropdownMenuItem(value: code, child: Text(code)),
-        ),
+    return EntityPickerField(
+      label: label,
+      requiredField: false,
+      value: selected,
+      options: [
+        if (selected != null) LookupOption(id: '', label: l10n.clearAction),
+        for (final code in kIsoCountryCodes)
+          LookupOption(id: code, label: code),
       ],
-      onChanged: (next) => onChanged(next == null || next.isEmpty ? null : next),
+      onChanged: (option) {
+        if (option == null) return;
+        onChanged(option.id.isEmpty ? null : option.id);
+      },
     );
   }
 }
@@ -739,24 +746,26 @@ class CanonicalTimeZoneDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final raw = (value ?? '').trim();
-    final selected = raw.isEmpty ? '' : raw;
+    final selected = raw.isEmpty ? null : raw;
     final zones = [
-      if (selected.isNotEmpty && !kCanonicalTimeZones.contains(selected))
+      if (selected != null && !kCanonicalTimeZones.contains(selected))
         selected,
       ...kCanonicalTimeZones,
     ];
-    return DropdownButtonFormField<String>(
-      key: ValueKey('tz_$selected'),
-      initialValue: selected,
-      decoration: InputDecoration(labelText: label),
-      items: [
-        const DropdownMenuItem(value: '', child: Text('')),
-        ...zones.map(
-          (zone) => DropdownMenuItem(value: zone, child: Text(zone)),
-        ),
+    return EntityPickerField(
+      label: label,
+      requiredField: false,
+      value: selected,
+      options: [
+        if (selected != null) LookupOption(id: '', label: l10n.clearAction),
+        for (final zone in zones) LookupOption(id: zone, label: zone),
       ],
-      onChanged: (next) => onChanged(next == null || next.isEmpty ? null : next),
+      onChanged: (option) {
+        if (option == null) return;
+        onChanged(option.id.isEmpty ? null : option.id);
+      },
     );
   }
 }

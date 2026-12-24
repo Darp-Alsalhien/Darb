@@ -9,8 +9,10 @@ import '../../../core/l10n/enum_labels.dart';
 import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../lookups/domain/entities/lookup_option.dart';
 import 'person_form_page.dart';
 
 class PersonEditPage extends StatefulWidget {
@@ -177,24 +179,19 @@ class _PersonEditPageState extends State<PersonEditPage> {
                 children: [
                   DarbSectionHeader(title: l10n.sectionDetails),
                   if (widget.kind == PersonFormKind.mosqueAdmin)
-                    DropdownButtonFormField<String>(
-                      initialValue: _permission,
-                      isExpanded: true,
-                      decoration:
-                          InputDecoration(labelText: l10n.fieldPermission),
-                      items: _permissions
-                          .map(
-                            (s) => DropdownMenuItem(
-                              value: s,
-                              child: Text(
-                                enumLabel(l10n, s),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (v) =>
-                          setState(() => _permission = v ?? _permission),
+                    EntityPickerField(
+                      label: l10n.fieldPermission,
+                      options: [
+                        for (final permission in _permissions)
+                          LookupOption(
+                            id: permission,
+                            label: enumLabel(l10n, permission),
+                          ),
+                      ],
+                      value: _permission,
+                      onChanged: (o) => setState(
+                        () => _permission = o?.id ?? _permission,
+                      ),
                     )
                   else
                     LanternField(

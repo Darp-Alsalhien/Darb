@@ -155,20 +155,19 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
                   onChanged: (o) => setState(() => _studentId = o?.id),
                 ),
                 const SizedBox(height: DarbSpace.sm),
-                DropdownButtonFormField<String>(
-                  initialValue: _type,
-                  isExpanded: true,
-                  decoration: InputDecoration(labelText: l10n.fieldCircleType),
-                  items: [
+                EntityPickerField(
+                  label: l10n.fieldCircleType,
+                  options: [
                     for (final type in _types)
-                      DropdownMenuItem(
-                        value: type,
-                        child: Text(achievementTypeLabel(l10n, type)),
+                      LookupOption(
+                        id: type,
+                        label: achievementTypeLabel(l10n, type),
                       ),
                   ],
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _type = v);
+                  value: _type,
+                  onChanged: (option) {
+                    if (option == null) return;
+                    setState(() => _type = option.id);
                   },
                 ),
                 const SizedBox(height: DarbSpace.sm),

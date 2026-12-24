@@ -174,14 +174,14 @@ class _OnboardingViewState extends State<_OnboardingView> {
       const SizedBox(height: DarbSpace.sm),
       LanternField(controller: _state, label: l10n.fieldState),
       const SizedBox(height: DarbSpace.sm),
-      _ExpandedCountryDropdown(
+      IsoCountryDropdown(
         label: l10n.fieldCountry,
         value: _mosqueCountry,
         onChanged: (value) => setState(() => _mosqueCountry = value),
       ),
       const SizedBox(height: DarbSpace.lg),
       DarbSectionHeader(title: l10n.sectionOptional),
-      _ExpandedTimeZoneDropdown(
+      CanonicalTimeZoneDropdown(
         label: l10n.fieldTimezoneOptional,
         value: _timezone,
         onChanged: (value) => setState(() => _timezone = value),
@@ -333,7 +333,7 @@ class _OnboardingViewState extends State<_OnboardingView> {
           textInputAction: TextInputAction.search,
         ),
         const SizedBox(height: DarbSpace.sm),
-        _ExpandedCountryDropdown(
+        IsoCountryDropdown(
           label: l10n.fieldCountry,
           value: _searchCountry,
           onChanged: (value) => setState(() => _searchCountry = value),
@@ -474,96 +474,6 @@ class _PendingPane extends StatelessWidget {
                 : Text(l10n.onboardingCancelRequest),
           ),
         ],
-      ],
-    );
-  }
-}
-
-/// Same ISO codes as [IsoCountryDropdown], expanded so long labels cannot overflow.
-class _ExpandedCountryDropdown extends StatelessWidget {
-  const _ExpandedCountryDropdown({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final String? value;
-  final ValueChanged<String?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final selected = normalizeIsoCountryCode(value ?? '');
-    return DropdownButtonFormField<String>(
-      key: ValueKey('country_${selected ?? ''}'),
-      initialValue: selected ?? '',
-      isExpanded: true,
-      decoration: InputDecoration(
-        labelText: label,
-        floatingLabelBehavior: FloatingLabelBehavior.always,
-      ),
-      items: [
-        const DropdownMenuItem(value: '', child: Text('')),
-        ...kIsoCountryCodes.map(
-          (code) => DropdownMenuItem(
-            value: code,
-            child: Text(code, overflow: TextOverflow.ellipsis),
-          ),
-        ),
-      ],
-      onChanged: (next) =>
-          onChanged(next == null || next.isEmpty ? null : next),
-    );
-  }
-}
-
-class _ExpandedTimeZoneDropdown extends StatelessWidget {
-  const _ExpandedTimeZoneDropdown({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final String? value;
-  final ValueChanged<String?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final raw = (value ?? '').trim();
-    final selected = raw.isEmpty ? '' : raw;
-    final zones = [
-      if (selected.isNotEmpty && !kCanonicalTimeZones.contains(selected))
-        selected,
-      ...kCanonicalTimeZones,
-    ];
-    final tokens = AppThemeTokens.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: tokens.muted, fontWeight: FontWeight.w500),
-        ),
-        const SizedBox(height: DarbSpace.xs),
-        DropdownButtonFormField<String>(
-          key: ValueKey('tz_$selected'),
-          initialValue: selected,
-          isExpanded: true,
-          decoration: const InputDecoration(),
-          items: [
-            const DropdownMenuItem(value: '', child: Text('')),
-            ...zones.map(
-              (zone) => DropdownMenuItem(
-                value: zone,
-                child: Text(zone, overflow: TextOverflow.ellipsis),
-              ),
-            ),
-          ],
-          onChanged: (next) =>
-              onChanged(next == null || next.isEmpty ? null : next),
-        ),
       ],
     );
   }
