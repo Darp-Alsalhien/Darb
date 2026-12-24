@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant/400.css";
+@import "@fontsource/cormorant/500.css";
+@import "@fontsource/cormorant/600.css";
+@import "@fontsource/cormorant/700.css";
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/500.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/700.css";
+@import "@fontsource/noto-naskh-arabic/400.css";
+@import "@fontsource/noto-naskh-arabic/500.css";
+@import "@fontsource/noto-naskh-arabic/600.css";
+@import "@fontsource/noto-naskh-arabic/700.css";
+
+/* Match frontend sanctuary brand — warm parchment, deep teal, gold accent */
+@theme {
+  --font-sans: "Source Sans 3", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant", "Noto Naskh Arabic", ui-serif, Georgia, serif;
+  --font-arabic: "Noto Naskh Arabic", "Source Sans 3", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #f7f3eb;
+  --foreground: #1a1814;
+  --card: #fffdf8;
+  --card-foreground: #1a1814;
+  --primary: #0c4a4e;
+  --primary-foreground: #f7f3eb;
+  --secondary: #ede6d6;
+  --secondary-foreground: #0c4a4e;
+  --muted: #ede6d6;
+  --muted-foreground: #5c574f;
+  --accent: #b8952b;
+  --accent-foreground: #1a1814;
+  --border: #d9d2c4;
+  --ring: #0c4a4e;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: var(--background);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 40%, white);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .brand-panel-pattern {
+    background-image:
+      radial-gradient(
+        circle at 20% 80%,
+        color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 85% 15%,
+        color-mix(in srgb, var(--primary-foreground) 12%, transparent) 0%,
+        transparent 40%
+      );
+  }
+
+  .mesh-primary {
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(184, 149, 43, 0.22), transparent 40%),
+      radial-gradient(ellipse at 80% 0%, rgba(247, 243, 235, 0.12), transparent 35%),
+      linear-gradient(165deg, #0c4a4e 0%, #08383b 48%, #0a3f43 100%);
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    backdrop-filter: blur(16px) saturate(1.15);
+    border: 1px solid color-mix(in srgb, white 40%, var(--border));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

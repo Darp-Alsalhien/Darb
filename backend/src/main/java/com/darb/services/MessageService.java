@@ -7,6 +7,7 @@ import com.darb.entities.Circle;
 import com.darb.entities.Message;
 import com.darb.entities.User;
 import com.darb.entities.enums.MessageStatus;
+import com.darb.exceptions.ForbiddenException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.MessageRepository;
@@ -83,8 +84,11 @@ public class MessageService {
     }
 
     @Transactional
-    public MessageResponse markAsRead(UUID id) {
+    public MessageResponse markAsRead(UUID callerId, UUID id) {
         Message message = findEntityOrThrow(id);
+        if (!message.getReceiver().getId().equals(callerId)) {
+            throw new ForbiddenException("Access denied to this message");
+        }
         message.setStatus(MessageStatus.READ);
         message.setReadAt(Instant.now());
         return toResponse(messageRepository.save(message));

@@ -87,8 +87,10 @@ public class AttendanceService {
             throw new BadRequestException("Enrollment must be ACTIVE to record attendance");
         }
 
-        // Verify caller is assigned to this circle (or has elevated role)
         UserRole role = userRepository.findById(callerId).orElseThrow().getRole();
+        if (role != UserRole.SUPER_ADMIN) {
+            mosqueAccessService.assertCanAccessMosque(callerId, circle.getMosque().getId());
+        }
         if (role != UserRole.SUPER_ADMIN && role != UserRole.MOSQUE_ADMIN) {
             if (!circle.getTeacher().getUser().getId().equals(callerId)) {
                 throw new ForbiddenException("Not assigned to this circle");

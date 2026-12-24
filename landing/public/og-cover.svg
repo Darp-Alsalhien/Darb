@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#14261c"/>
+  <circle cx="980" cy="120" r="220" fill="#1e4d3a" opacity="0.55"/>
+  <circle cx="180" cy="520" r="260" fill="#a8842f" opacity="0.18"/>
+  <text x="96" y="250" font-family="Georgia, serif" font-size="120" font-weight="600" fill="#f7faf8">Darb</text>
+  <text x="96" y="340" font-family="Georgia, serif" font-size="42" fill="#d8e5dc">Quran learning circles for every mosque</text>
+  <text x="96" y="420" font-family="Arial, sans-serif" font-size="28" fill="#c4a45a">Web today · Android and iOS coming soon</text>
+</svg>

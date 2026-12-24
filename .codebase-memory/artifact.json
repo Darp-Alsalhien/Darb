@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "cdb80b52815b6aede2d6a6eba147f3874669061a",
+    "indexed_at": "2026-12-23T12:09:15Z",
+    "project": "root-Darb",
+    "nodes": 8839,
+    "edges": 33496,
+    "original_size": 23789568,
+    "compressed_size": 4371437,
+    "compression_level": 3
+}

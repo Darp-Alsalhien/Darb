@@ -54,6 +54,7 @@ public class JwtService {
     private String buildToken(UUID userId, String email, String role, String tokenType, long expiration) {
         Instant now = Instant.now();
         var builder = Jwts.builder()
+                .id(UUID.randomUUID().toString()) // unique even when issued in the same second
                 .subject(userId.toString())
                 .claim("email", email)
                 .claim("token_type", tokenType)

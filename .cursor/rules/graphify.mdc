@@ -1,0 +1,70 @@
+---
+description: Mandatory graphify + codebase-memory graphs before code exploration
+alwaysApply: true
+---
+
+# Darb knowledge graphs (mandatory)
+
+This repo has **two** structural knowledge graphs. For any task that explores,
+edits, refactors, or reasons about Darb code/architecture, orient with them
+**before** Read / Grep / Glob / broad shell search.
+
+This applies to YOU and to every subagent. Copy this rule into subagent prompts
+that explore or modify code. Do not skip because files feel "already known" or
+because you are executing a plan.
+
+## 1. codebase-memory (symbol / call graph)
+
+- **Project name:** `root-Darb`
+- **Root:** `/root/Darb`
+- Prefer MCP `codebase-memory-mcp` tools; CLI fallback:
+  `/root/.local/bin/codebase-memory-mcp cli <tool> [args]`
+
+Use first for structural questions:
+
+| Need | Tool |
+| --- | --- |
+| Find symbols | `search_graph` / `search_code` |
+| Callers / callees | `trace_path` |
+| Architecture | `get_architecture` |
+| Exact snippet | `get_code_snippet` |
+| Impact of local diff | `detect_changes` |
+| Multi-hop / Cypher | `query_graph` |
+| Before absence claims | `check_index_coverage` on cited paths |
+
+Session start on this repo: confirm `list_projects` includes `root-Darb`
+(re-`index_repository` on `/root/Darb` if missing or stale after large external
+updates).
+
+## 2. graphify (document / community graph)
+
+- **Graph dir:** `graphify-out/` (this repo root)
+- **Canonical file:** `graphify-out/graph.json`
+
+Before Read/Grep/Glob for exploration:
+
+- `graphify query "<question>"` — scoped subgraph
+- `graphify path "<A>" "<B>"` — dependency path between concepts
+- `graphify explain "<concept>"` — related nodes
+
+Also:
+
+- If `graphify-out/wiki/index.md` exists, navigate it instead of raw browsing
+- Use `graphify-out/GRAPH_REPORT.md` only for broad architecture review when
+  query/path/explain are not enough
+- After modifying code files: `graphify update .` (AST-only, no API cost)
+- After large deletes: `graphify update . --force`
+
+## How to combine them
+
+- **codebase-memory** → precise symbols, CALLS/IMPORTS, callers, impact
+- **graphify** → cross-file communities, docs/architecture orientation, inferred
+  links grep cannot see
+- Then Read/Grep only the specific lines those graphs pointed at
+
+Skip graphs only when:
+
+1. The graphs already oriented you and you need exact line edits/debug, or
+2. `graphify-out/graph.json` is missing / `root-Darb` is not indexed — then
+   rebuild (`graphify extract . --code-only` + `graphify cluster-only .`, and/or
+   `index_repository` on `/root/Darb`) before relying on absence claims

@@ -1,0 +1,13 @@
+# LOCAL deployment override — this server only, never committed.
+# The host resolves DNS via the systemd-resolved stub (127.0.0.53), which is
+# unreachable from the default build bridge network; build on the host network.
+services:
+  backend:
+    build:
+      network: host
+  frontend:
+    build:
+      network: host
+  landing:
+    build:
+      network: host

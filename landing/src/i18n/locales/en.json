@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "Darb — Quran learning circles for every mosque",
+    "description": "Darb helps mosques run Quran circles with clarity: schedules, attendance, memorization progress, and family updates — on the web, Android, and iOS."
+  },
+  "nav": {
+    "features": "Features",
+    "how": "How it works",
+    "audiences": "Who it's for",
+    "apps": "Mobile apps",
+    "openApp": "Open web app",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "brand": "Darb",
+    "headline": "Quran circles that stay on path — together.",
+    "subhead": "Darb is the calm home for mosque learning: plan halqat, track attendance and memorization, and keep parents close — on the web and in the Android and iOS apps.",
+    "primaryCta": "Start on the web",
+    "secondaryCta": "See mobile apps",
+    "trust": "Built for mosques, teachers, students, and families"
+  },
+  "features": {
+    "eyebrow": "Why Darb",
+    "title": "Everything a circle needs — without the noise.",
+    "subtitle": "One place for the rhythms of Quran education, designed to feel quiet, clear, and trustworthy.",
+    "items": {
+      "circles": {
+        "title": "Halqat that stay organized",
+        "body": "Schedules, groups, and session structure so every circle knows when and where to meet."
+      },
+      "progress": {
+        "title": "Memorization you can see",
+        "body": "Follow each student’s path with progress that teachers and parents can understand at a glance."
+      },
+      "attendance": {
+        "title": "Attendance without friction",
+        "body": "Mark presence quickly, spot gaps early, and keep the circle’s rhythm honest."
+      },
+      "families": {
+        "title": "Families stay informed",
+        "body": "Parents see what matters — progress and presence — without chasing updates across chats."
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Three steps from mosque to daily rhythm.",
+    "steps": {
+      "one": {
+        "title": "Set up your mosque",
+        "body": "Create your space, invite teachers, and define circles in minutes."
+      },
+      "two": {
+        "title": "Run sessions with clarity",
+        "body": "Track attendance and memorization as the circle learns — no spreadsheets required."
+      },
+      "three": {
+        "title": "Keep everyone aligned",
+        "body": "Students, teachers, and parents share one source of truth across web and mobile."
+      }
+    }
+  },
+  "audiences": {
+    "eyebrow": "Who it’s for",
+    "title": "One platform, four journeys.",
+    "subtitle": "Darb meets each role where they are — without forcing one workflow on everyone.",
+    "roles": {
+      "admin": {
+        "title": "Mosque admins",
+        "body": "Oversee circles, teachers, and the big picture with less operational drag."
+      },
+      "teacher": {
+        "title": "Teachers",
+        "body": "Focus on students: sessions, attendance, and memorization in a calm daily flow."
+      },
+      "student": {
+        "title": "Students",
+        "body": "See your path clearly — what you’ve memorized and what’s next."
+      },
+      "parent": {
+        "title": "Parents",
+        "body": "Stay close to your child’s learning without interrupting the circle."
+      }
+    }
+  },
+  "apps": {
+    "eyebrow": "Mobile",
+    "title": "Darb in your pocket — Android & iOS.",
+    "subtitle": "Teachers and families can check in from anywhere. Download the Android and iOS apps here until the store listings are published.",
+    "android": "Google Play",
+    "ios": "App Store",
+    "androidDownload": "Download Android",
+    "iosDownload": "Download iOS",
+    "comingSoon": "Coming soon",
+    "notify": "Tap a download button and the app file starts immediately. Store listings will replace these links later.",
+    "installHint": "Android: open the APK and allow install from this browser. iPhone: open the downloaded profile in Settings to add Darb to the Home Screen.",
+    "webHint": "Prefer desktop for admin work? The full web experience is ready."
+  },
+  "cta": {
+    "title": "Begin the path with Darb.",
+    "subtitle": "Open the web app to create your mosque space, or download Darb for Android and iOS.",
+    "primary": "Open web app",
+    "secondary": "View mobile apps"
+  },
+  "footer": {
+    "tagline": "Quran learning circles platform",
+    "product": "Product",
+    "webApp": "Web application",
+    "android": "Android app",
+    "ios": "iOS app",
+    "languages": "Languages",
+    "rights": "All rights reserved.",
+    "secureNote": "External links open safely in a new tab."
+  }
+}

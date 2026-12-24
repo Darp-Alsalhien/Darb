@@ -228,6 +228,9 @@ class MosqueOnboardIntegrationTest extends PostgresIntegrationTestBase {
         String mosqueId = com.jayway.jsonpath.JsonPath.read(
                 onboardResult.getResponse().getContentAsString(),
                 "$.data.mosque.id");
+        String studentInviteCode = com.jayway.jsonpath.JsonPath.read(
+                onboardResult.getResponse().getContentAsString(),
+                "$.data.studentInviteCode");
 
         String studentEmail = "student-leak@test.darb";
         mockMvc.perform(post("/api/v1/auth/register")
@@ -244,14 +247,14 @@ class MosqueOnboardIntegrationTest extends PostgresIntegrationTestBase {
 
         String studentToken = login(studentEmail);
 
-        mockMvc.perform(post("/api/v1/students/onboard")
+        mockMvc.perform(post("/api/v1/students/join")
                         .header("Authorization", "Bearer " + studentToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "mosqueId": "%s"
+                                  "inviteCode": "%s"
                                 }
-                                """.formatted(mosqueId)))
+                                """.formatted(studentInviteCode)))
                 .andExpect(status().isCreated());
 
         mockMvc.perform(get("/api/v1/mosques/" + mosqueId)

@@ -8,6 +8,7 @@ import com.darb.entities.Mosque;
 import com.darb.entities.Teacher;
 import com.darb.entities.enums.CircleStatus;
 import com.darb.entities.enums.UserRole;
+import com.darb.exceptions.BadRequestException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.MosqueRepository;
@@ -21,6 +22,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.data.domain.PageImpl;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -48,6 +53,21 @@ public class CircleService {
                     .map(this::toResponse);
         }
 
+        if (role == UserRole.PARENT) {
+            List<CircleResponse> circles = new ArrayList<>();
+            for (UUID mosqueId : mosqueAccessService.mosqueIdsForParent(callerId)) {
+                circleRepository.findByMosqueId(mosqueId).stream()
+                        .map(this::toResponse)
+                        .forEach(circles::add);
+            }
+            int start = (int) pageable.getOffset();
+            int end = Math.min(start + pageable.getPageSize(), circles.size());
+            List<CircleResponse> slice = start >= circles.size()
+                    ? List.of()
+                    : circles.subList(start, end);
+            return new PageImpl<>(slice, pageable, circles.size());
+        }
+
         return mosqueAccessService.pageForCaller(
                 callerId,
                 pageable,
@@ -70,6 +90,9 @@ public class CircleService {
         mosqueAccessService.assertCanAccessMosque(callerId, mosque.getId());
         Teacher teacher = teacherRepository.findById(request.getTeacherId())
                 .orElseThrow(() -> new ResourceNotFoundException("Teacher", "id", request.getTeacherId()));
+        if (!teacher.getMosque().getId().equals(mosque.getId())) {
+            throw new BadRequestException("Teacher must belong to the mosque");
+        }
 
         Circle circle = Circle.builder()
                 .mosque(mosque)

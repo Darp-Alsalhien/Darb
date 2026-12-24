@@ -60,8 +60,12 @@ public class ParentStudentService {
 
         User parent = userRepository.findById(request.getParentUserId())
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", request.getParentUserId()));
+        if (parent.getRole() != UserRole.PARENT) {
+            throw new BadRequestException("Linked user must have PARENT role");
+        }
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", request.getStudentId()));
+        mosqueAccessService.assertCanAccessStudent(callerId, student);
 
         ParentStudent parentStudent = ParentStudent.builder()
                 .parent(parent)

@@ -1,0 +1,18 @@
+# Darb
+
+> Darb is a Quran learning circles platform for mosques — schedules, attendance, memorization progress, and family updates in one place.
+
+## Product
+- Web application for mosque admins, teachers, students, and parents
+- Android and iOS apps available as direct downloads until store listings are published
+- Languages: English, Arabic (RTL), German
+
+## Key pages
+- https://darb.app/en — English landing
+- https://darb.app/ar — Arabic landing
+- https://darb.app/de — German landing
+
+## Optional
+- Web app: https://app.darb.app
+- Android download: https://darb.app/downloads/darb-android.apk
+- iOS download: https://darb.app/downloads/darb-ios.mobileconfig

@@ -25,6 +25,9 @@ opencode itself, see `.opencode/CHEATSHEET.md`.
    and `.opencode/docs/plans/` first. If a spec/plan covers the task, follow
    it and do NOT re-plan. Only plan when nothing exists, and save new plans
    under `.opencode/docs/`. The top-level `docs/` belongs to another dev.
+6. **Knowledge graphs first** — before exploring with Read/Grep/Glob, use
+   codebase-memory project `root-Darb` and local `graphify-out/` (see
+   `.cursor/rules/graphify.mdc`). Update graphs after code changes.
 
 ## Quick commands (Windows / PowerShell)
 

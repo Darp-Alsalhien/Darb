@@ -16,6 +16,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 
@@ -52,10 +54,28 @@ public class MosqueAccessService {
         if (role == UserRole.SUPER_ADMIN) {
             return;
         }
+        if (role == UserRole.PARENT) {
+            if (mosqueIdsForParent(callerId).contains(mosqueId)) {
+                return;
+            }
+            throw new ForbiddenException("Access denied to this mosque");
+        }
         UUID callerMosqueId = resolveCallerMosqueId(callerId, role);
         if (callerMosqueId == null || !callerMosqueId.equals(mosqueId)) {
             throw new ForbiddenException("Access denied to this mosque");
         }
+    }
+
+    public Set<UUID> mosqueIdsForParent(UUID parentUserId) {
+        Set<UUID> mosqueIds = new LinkedHashSet<>();
+        parentStudentRepository.findByParentId(parentUserId).forEach(link -> {
+            if (link.getMosque() != null) {
+                mosqueIds.add(link.getMosque().getId());
+            } else if (link.getStudent() != null && link.getStudent().getMosque() != null) {
+                mosqueIds.add(link.getStudent().getMosque().getId());
+            }
+        });
+        return mosqueIds;
     }
 
     public UUID requireMosqueIdForAdmin(UUID adminUserId) {
