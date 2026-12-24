@@ -169,6 +169,7 @@ final class FakeApi implements HttpClientAdapter {
         'teacherId': 't1',
         'teacherName': 'Ustadh Kareem Nasser',
         'startTime': '16:30:00',
+        'daysOfWeek': 'SUN,TUE,THU',
         'endTime': '18:00:00',
         'capacity': 20,
         'roomOrLink': 'Room 2',

@@ -1031,6 +1031,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerSubtitle => 'ابدأ طريقك مع درب';
 
   @override
+  String get pasteInviteCode => 'لصق الرمز';
+
+  @override
+  String get changePasswordLead => 'اختر كلمة مرور جديدة لهذا الحساب.';
+
+  @override
+  String get onboardingHaveCode => 'لدي رمز';
+
+  @override
+  String get onboardingFindMosque => 'البحث عن مسجد';
+
+  @override
+  String get onboardingPendingNext =>
+      'سيراجع مسؤول المسجد طلبك. يمكنك إلغاؤه أثناء الانتظار.';
+
+  @override
+  String get onboardingPendingStatus => 'قيد الانتظار';
+
+  @override
+  String get onboardingSearchEmpty => 'جرّب اسمًا أو مدينة أو دولة أخرى.';
+
+  @override
   String get haveAccountCta => 'لديك حساب؟ سجّل الدخول';
 
   @override
@@ -1062,6 +1084,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sectionActions => 'الإجراءات';
+
+  @override
+  String get sectionIdentity => 'الهوية';
+
+  @override
+  String get sectionPlace => 'المكان والحدود';
+
+  @override
+  String get sectionLocation => 'المكان';
+
+  @override
+  String get sectionWhen => 'الموعد';
+
+  @override
+  String get sectionHow => 'الطريقة';
+
+  @override
+  String get sectionMessage => 'الرسالة';
+
+  @override
+  String get sectionReportKind => 'نوع التقرير';
+
+  @override
+  String get searchUsersEmpty => 'لا مستخدمين مطابقين';
+
+  @override
+  String get daySunShort => 'أحد';
+
+  @override
+  String get dayMonShort => 'إثن';
+
+  @override
+  String get dayTueShort => 'ثلا';
+
+  @override
+  String get dayWedShort => 'أرب';
+
+  @override
+  String get dayThuShort => 'خمي';
+
+  @override
+  String get dayFriShort => 'جمع';
+
+  @override
+  String get daySatShort => 'سبت';
 
   @override
   String get moreGroupLearning => 'التعلّم';
@@ -1141,6 +1208,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String rosterPresentCount(int present, int total) {
     return '$present من $total حاضرون';
   }
+
+  @override
+  String get rosterEmptyTitle => 'لا طلاب في هذه الحلقة';
+
+  @override
+  String get rosterEmptyHint =>
+      'عندما يُسجَّل الطلاب في الحلقة، يمكنك تعليم الحضور هنا.';
+
+  @override
+  String get rosterNoCircleTitle => 'لا حلقة لتسجيل الحضور';
+
+  @override
+  String get rosterNoCircleHint => 'أنشئ حلقة أولًا أو اختر مسجدًا آخر.';
+
+  @override
+  String rosterStatusSemantics(String name, String status) {
+    return '$name، $status';
+  }
+
+  @override
+  String get sectionWho => 'المعنيون';
+
+  @override
+  String get sectionPassage => 'المقطع';
+
+  @override
+  String get excuseSubtitle => 'أخبرنا بسبب غياب هذه الجلسة.';
 
   @override
   String stepOf(int current, int total) {

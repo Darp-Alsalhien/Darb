@@ -365,6 +365,13 @@
   "showPassword": "Show password",
   "hidePassword": "Hide password",
   "registerSubtitle": "Start your path with Darb",
+  "pasteInviteCode": "Paste code",
+  "changePasswordLead": "Choose a new password for this account.",
+  "onboardingHaveCode": "I have a code",
+  "onboardingFindMosque": "Find a mosque",
+  "onboardingPendingNext": "A mosque admin will review your request. You can cancel it while you wait.",
+  "onboardingPendingStatus": "Waiting",
+  "onboardingSearchEmpty": "Try another name, city, or country.",
   "haveAccountCta": "Already have an account? Sign in",
   "clearAction": "Clear",
   "chooseDate": "Choose a date",
@@ -376,6 +383,21 @@
   "sectionSchedule": "Schedule",
   "sectionOptional": "Optional details",
   "sectionActions": "Actions",
+  "sectionIdentity": "Identity",
+  "sectionPlace": "Place and limits",
+  "sectionLocation": "Place",
+  "sectionWhen": "When",
+  "sectionHow": "How",
+  "sectionMessage": "Message",
+  "sectionReportKind": "Report type",
+  "searchUsersEmpty": "No matching users",
+  "daySunShort": "Sun",
+  "dayMonShort": "Mon",
+  "dayTueShort": "Tue",
+  "dayWedShort": "Wed",
+  "dayThuShort": "Thu",
+  "dayFriShort": "Fri",
+  "daySatShort": "Sat",
   "moreGroupLearning": "Learning",
   "moreGroupPeople": "People",
   "moreGroupManagement": "Management",
@@ -418,6 +440,24 @@
       }
     }
   },
+  "rosterEmptyTitle": "No students in this circle",
+  "rosterEmptyHint": "When students are enrolled, you can mark attendance here.",
+  "rosterNoCircleTitle": "No circle to take attendance",
+  "rosterNoCircleHint": "Create a circle first, or choose another mosque.",
+  "rosterStatusSemantics": "{name}, {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionWho": "Who",
+  "sectionPassage": "Passage",
+  "excuseSubtitle": "Tell us why this session was missed.",
   "stepOf": "{current} of {total}",
   "@stepOf": {
     "placeholders": {

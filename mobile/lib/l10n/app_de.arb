@@ -365,6 +365,13 @@
   "showPassword": "Passwort anzeigen",
   "hidePassword": "Passwort verbergen",
   "registerSubtitle": "Beginne deinen Weg mit Darb",
+  "pasteInviteCode": "Code einfügen",
+  "changePasswordLead": "Wähle ein neues Passwort für dieses Konto.",
+  "onboardingHaveCode": "Ich habe einen Code",
+  "onboardingFindMosque": "Moschee finden",
+  "onboardingPendingNext": "Eine Moscheeleitung prüft deine Anfrage. Du kannst sie währenddessen abbrechen.",
+  "onboardingPendingStatus": "Wartend",
+  "onboardingSearchEmpty": "Versuche einen anderen Namen, eine andere Stadt oder ein anderes Land.",
   "haveAccountCta": "Schon ein Konto? Anmelden",
   "clearAction": "Leeren",
   "chooseDate": "Datum wählen",
@@ -376,6 +383,22 @@
   "sectionSchedule": "Zeitplan",
   "sectionOptional": "Optionale Angaben",
   "sectionActions": "Aktionen",
+  "sectionIdentity": "Angaben",
+  "sectionPlace": "Ort und Grenzen",
+  "sectionLocation": "Ort",
+  "sectionWho": "Personen",
+  "sectionWhen": "Zeitpunkt",
+  "sectionHow": "Zahlungsweise",
+  "sectionMessage": "Nachricht",
+  "sectionReportKind": "Berichtsart",
+  "searchUsersEmpty": "Keine passenden Nutzer",
+  "daySunShort": "So",
+  "dayMonShort": "Mo",
+  "dayTueShort": "Di",
+  "dayWedShort": "Mi",
+  "dayThuShort": "Do",
+  "dayFriShort": "Fr",
+  "daySatShort": "Sa",
   "moreGroupLearning": "Lernen",
   "moreGroupPeople": "Personen",
   "moreGroupManagement": "Verwaltung",
@@ -418,6 +441,23 @@
       }
     }
   },
+  "rosterEmptyTitle": "Keine Schüler in diesem Kreis",
+  "rosterEmptyHint": "Sobald Schüler eingeschrieben sind, kannst du hier die Anwesenheit setzen.",
+  "rosterNoCircleTitle": "Kein Kreis für die Anwesenheit",
+  "rosterNoCircleHint": "Lege zuerst einen Kreis an oder wähle eine andere Moschee.",
+  "rosterStatusSemantics": "{name}, {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionPassage": "Abschnitt",
+  "excuseSubtitle": "Sag uns, warum dieser Termin gefehlt hat.",
   "stepOf": "{current} von {total}",
   "@stepOf": {
     "placeholders": {
