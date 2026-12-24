@@ -1453,7 +1453,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatEmptyHint => 'Schreib die erste Nachricht für diesen Kreis.';
 
   @override
-  String get chatComposerHint => 'Nachricht schreiben';
+  String get chatComposerHint => 'Nachricht';
 
   @override
   String get chatYou => 'Du';

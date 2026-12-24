@@ -431,7 +431,7 @@
   "adminStuckPendingEnrollment": "Einschreibung wartet",
   "chatEmpty": "Noch keine Nachrichten",
   "chatEmptyHint": "Schreib die erste Nachricht für diesen Kreis.",
-  "chatComposerHint": "Nachricht schreiben",
+  "chatComposerHint": "Nachricht",
   "chatYou": "Du",
   "statusRead": "Gelesen",
   "statusDelivered": "Zugestellt",

@@ -114,7 +114,7 @@ CatalogRowSpec catalogRowSpec({
         title: title,
         subtitle: subtitle,
         pill: _peoplePill(destination, pill, status),
-        subtitleMaxLines: _looksLikeEmail(subtitle) ? 1 : 2,
+        subtitleMaxLines: _looksLikeEmail(subtitle) ? 4 : 2,
       );
     case AppDestination.attendance:
       return CatalogRowSpec(
@@ -801,11 +801,11 @@ class _SubtitleLines extends StatelessWidget {
   Widget _line(String line, int maxLines) {
     final temporal = _looksTemporal(line);
     final date = _looksDate(line);
-    final email = line.contains('@') && !line.contains(' ');
+    final email = _looksLikeEmail(line);
     final cleaned = temporal
         ? line.replaceAll(RegExp(r'[\u2066-\u2069\u200E\u200F]'), '')
         : line;
-    final oneLine = email || temporal || date;
+    final oneLine = temporal || date;
     return ReadingEdgeText(
       cleaned,
       maxLines: oneLine ? 1 : maxLines,
