@@ -16,7 +16,7 @@
     }
   },
   "homeStub": "Your evening path starts here.",
-  "homePathHint": "Your evening path starts here.",
+  "homePathHint": "Your path starts here.",
   "homeShortcuts": "Your workspace",
   "loginFailed": "Could not sign in. Check your email and password.",
   "fieldRequired": "Required",
@@ -89,7 +89,7 @@
   "fieldCircleId": "Circle ID",
   "fieldEnrollmentId": "Enrollment",
   "fieldEnrollment": "Enrollment",
-  "fieldSessionDate": "Session date (YYYY-MM-DD)",
+  "fieldSessionDate": "Session date",
   "fieldSessionDateInvalid": "Use YYYY-MM-DD",
   "fieldSurahNumber": "Surah number",
   "fieldAyahFrom": "Ayah from",
@@ -108,8 +108,8 @@
   "fieldCircleType": "Type",
   "fieldCircleStatusOptional": "Status (optional)",
   "fieldCapacityOptional": "Capacity (optional)",
-  "fieldStartTimeOptional": "Start time HH:mm (optional)",
-  "fieldEndTimeOptional": "End time HH:mm (optional)",
+  "fieldStartTimeOptional": "Start time (optional)",
+  "fieldEndTimeOptional": "End time (optional)",
   "fieldDaysOfWeekOptional": "Days of week (optional)",
   "fieldRoomOrLinkOptional": "Room or link (optional)",
   "fieldLateThresholdOptional": "Late threshold minutes (optional)",
@@ -132,7 +132,7 @@
   "fieldCity": "City",
   "fieldState": "State / region",
   "fieldAmount": "Amount",
-  "fieldDueDate": "Due date (YYYY-MM-DD)",
+  "fieldDueDate": "Due date",
   "fieldAmountPaid": "Amount paid",
   "fieldNotesOptional": "Notes (optional)",
   "fieldTitle": "Title",
@@ -324,6 +324,7 @@
   "fieldTargetSurah": "Target surah (optional)",
   "fieldTargetJuz": "Target juz (optional)",
   "invalidDate": "Enter a date as YYYY-MM-DD",
+  "invalidTime": "Enter a time as HH:mm",
   "confirmPasswordLabel": "Confirm password",
   "passwordsDoNotMatch": "Passwords do not match",
   "fieldGenderOptional": "Gender (optional)",
@@ -348,6 +349,14 @@
     }
   },
   "fieldCountry": "Country",
+  "countryName": "{code, select, AD{Andorra} AE{United Arab Emirates} AF{Afghanistan} AG{Antigua & Barbuda} AI{Anguilla} AL{Albania} AM{Armenia} AO{Angola} AQ{Antarctica} AR{Argentina} AS{American Samoa} AT{Austria} AU{Australia} AW{Aruba} AX{Åland Islands} AZ{Azerbaijan} BA{Bosnia & Herzegovina} BB{Barbados} BD{Bangladesh} BE{Belgium} BF{Burkina Faso} BG{Bulgaria} BH{Bahrain} BI{Burundi} BJ{Benin} BL{St. Barthélemy} BM{Bermuda} BN{Brunei} BO{Bolivia} BQ{Caribbean Netherlands} BR{Brazil} BS{Bahamas} BT{Bhutan} BV{Bouvet Island} BW{Botswana} BY{Belarus} BZ{Belize} CA{Canada} CC{Cocos (Keeling) Islands} CD{Congo - Kinshasa} CF{Central African Republic} CG{Congo - Brazzaville} CH{Switzerland} CI{Côte d’Ivoire} CK{Cook Islands} CL{Chile} CM{Cameroon} CN{China} CO{Colombia} CR{Costa Rica} CU{Cuba} CV{Cape Verde} CW{Curaçao} CX{Christmas Island} CY{Cyprus} CZ{Czechia} DE{Germany} DJ{Djibouti} DK{Denmark} DM{Dominica} DO{Dominican Republic} DZ{Algeria} EC{Ecuador} EE{Estonia} EG{Egypt} EH{Western Sahara} ER{Eritrea} ES{Spain} ET{Ethiopia} FI{Finland} FJ{Fiji} FK{Falkland Islands} FM{Micronesia} FO{Faroe Islands} FR{France} GA{Gabon} GB{United Kingdom} GD{Grenada} GE{Georgia} GF{French Guiana} GG{Guernsey} GH{Ghana} GI{Gibraltar} GL{Greenland} GM{Gambia} GN{Guinea} GP{Guadeloupe} GQ{Equatorial Guinea} GR{Greece} GS{South Georgia & South Sandwich Islands} GT{Guatemala} GU{Guam} GW{Guinea-Bissau} GY{Guyana} HK{Hong Kong SAR China} HM{Heard & McDonald Islands} HN{Honduras} HR{Croatia} HT{Haiti} HU{Hungary} ID{Indonesia} IE{Ireland} IL{Israel} IM{Isle of Man} IN{India} IO{British Indian Ocean Territory} IQ{Iraq} IR{Iran} IS{Iceland} IT{Italy} JE{Jersey} JM{Jamaica} JO{Jordan} JP{Japan} KE{Kenya} KG{Kyrgyzstan} KH{Cambodia} KI{Kiribati} KM{Comoros} KN{St. Kitts & Nevis} KP{North Korea} KR{South Korea} KW{Kuwait} KY{Cayman Islands} KZ{Kazakhstan} LA{Laos} LB{Lebanon} LC{St. Lucia} LI{Liechtenstein} LK{Sri Lanka} LR{Liberia} LS{Lesotho} LT{Lithuania} LU{Luxembourg} LV{Latvia} LY{Libya} MA{Morocco} MC{Monaco} MD{Moldova} ME{Montenegro} MF{St. Martin} MG{Madagascar} MH{Marshall Islands} MK{North Macedonia} ML{Mali} MM{Myanmar (Burma)} MN{Mongolia} MO{Macao SAR China} MP{Northern Mariana Islands} MQ{Martinique} MR{Mauritania} MS{Montserrat} MT{Malta} MU{Mauritius} MV{Maldives} MW{Malawi} MX{Mexico} MY{Malaysia} MZ{Mozambique} NA{Namibia} NC{New Caledonia} NE{Niger} NF{Norfolk Island} NG{Nigeria} NI{Nicaragua} NL{Netherlands} NO{Norway} NP{Nepal} NR{Nauru} NU{Niue} NZ{New Zealand} OM{Oman} PA{Panama} PE{Peru} PF{French Polynesia} PG{Papua New Guinea} PH{Philippines} PK{Pakistan} PL{Poland} PM{St. Pierre & Miquelon} PN{Pitcairn Islands} PR{Puerto Rico} PS{Palestinian Territories} PT{Portugal} PW{Palau} PY{Paraguay} QA{Qatar} RE{Réunion} RO{Romania} RS{Serbia} RU{Russia} RW{Rwanda} SA{Saudi Arabia} SB{Solomon Islands} SC{Seychelles} SD{Sudan} SE{Sweden} SG{Singapore} SH{St. Helena} SI{Slovenia} SJ{Svalbard & Jan Mayen} SK{Slovakia} SL{Sierra Leone} SM{San Marino} SN{Senegal} SO{Somalia} SR{Suriname} SS{South Sudan} ST{São Tomé & Príncipe} SV{El Salvador} SX{Sint Maarten} SY{Syria} SZ{Eswatini} TC{Turks & Caicos Islands} TD{Chad} TF{French Southern Territories} TG{Togo} TH{Thailand} TJ{Tajikistan} TK{Tokelau} TL{Timor-Leste} TM{Turkmenistan} TN{Tunisia} TO{Tonga} TR{Türkiye} TT{Trinidad & Tobago} TV{Tuvalu} TW{Taiwan} TZ{Tanzania} UA{Ukraine} UG{Uganda} UM{U.S. Outlying Islands} US{United States} UY{Uruguay} UZ{Uzbekistan} VA{Vatican City} VC{St. Vincent & Grenadines} VE{Venezuela} VG{British Virgin Islands} VI{U.S. Virgin Islands} VN{Vietnam} VU{Vanuatu} WF{Wallis & Futuna} WS{Samoa} YE{Yemen} YT{Mayotte} ZA{South Africa} ZM{Zambia} ZW{Zimbabwe} other{{code}}}",
+  "@countryName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingInvitePrefill": "Invite code from your link",
   "adminStatStudents": "Students",
   "adminStatCircles": "Circles",
@@ -358,6 +367,228 @@
     "placeholders": {
       "number": {
         "type": "String"
+      }
+    }
+  },
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "registerSubtitle": "Start your path with Darb",
+  "pasteInviteCode": "Paste code",
+  "changePasswordLead": "Choose a new password for this account.",
+  "onboardingHaveCode": "I have a code",
+  "onboardingFindMosque": "Find a mosque",
+  "onboardingPendingNext": "A mosque admin will review your request. You can cancel it while you wait.",
+  "onboardingPendingStatus": "Waiting",
+  "onboardingSearchEmpty": "Try another name, city, or country.",
+  "haveAccountCta": "Already have an account? Sign in",
+  "clearAction": "Clear",
+  "chooseDate": "Choose a date",
+  "chooseTime": "Choose a time",
+  "noResults": "No matches",
+  "loadingLabel": "Loading",
+  "codeCopied": "Code copied",
+  "sectionDetails": "Details",
+  "sectionSchedule": "Schedule",
+  "sectionOptional": "Optional details",
+  "sectionActions": "Actions",
+  "sectionIdentity": "Identity",
+  "sectionPlace": "Place and limits",
+  "sectionLocation": "Place",
+  "sectionWhen": "When",
+  "sectionHow": "How",
+  "sectionMessage": "Message",
+  "sectionReportKind": "Report type",
+  "searchUsersEmpty": "No matching users",
+  "daySunShort": "Sun",
+  "dayMonShort": "Mon",
+  "dayTueShort": "Tue",
+  "dayWedShort": "Wed",
+  "dayThuShort": "Thu",
+  "dayFriShort": "Fri",
+  "daySatShort": "Sat",
+  "moreGroupLearning": "Learning",
+  "moreGroupPeople": "People",
+  "moreGroupManagement": "Management",
+  "moreGroupAccount": "Account",
+  "homeAllAreas": "Everything else",
+  "homeGreetingLead": "Assalamu alaikum",
+  "homeOpenProfile": "Open profile",
+  "homeTakeAttendance": "Take attendance",
+  "homeGoalsFor": "Goals for {name}",
+  "@homeGoalsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "languageNameEnglish": "English",
+  "languageNameArabic": "العربية",
+  "languageNameGerman": "Deutsch",
+  "languageSelected": "Selected",
+  "adminEmptyJoinRequests": "No join requests waiting",
+  "adminStuckPendingEnrollment": "Enrollment waiting",
+  "chatEmpty": "No messages yet",
+  "chatEmptyHint": "Write the first note for this circle.",
+  "chatComposerHint": "Write a message",
+  "chatYou": "You",
+  "statusRead": "Read",
+  "statusDelivered": "Delivered",
+  "statusFailed": "Failed",
+  "statusWithdrawn": "Withdrawn",
+  "statusApproved": "Approved",
+  "statusUnknown": "Unknown status",
+  "fieldOther": "Other",
+  "ayahRange": "Ayah {range}",
+  "@ayahRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldName": "Name",
+  "fieldGrade": "Grade",
+  "fieldTajweedScore": "Tajweed score",
+  "fieldTeacherNotes": "Teacher notes",
+  "fieldScheduledStart": "Scheduled start",
+  "fieldActualCheckIn": "Actual check-in",
+  "fieldMinutesLate": "Minutes late",
+  "fieldCapacity": "Capacity",
+  "fieldStartTime": "Start time",
+  "fieldEndTime": "End time",
+  "fieldDaysOfWeek": "Days of week",
+  "fieldRoomOrLink": "Room or link",
+  "fieldPhone": "Phone",
+  "fieldNationalId": "National ID",
+  "fieldSpecialization": "Specialization",
+  "fieldMedicalNotes": "Medical notes",
+  "fieldMemorizedJuz": "Memorized juz",
+  "fieldTimezone": "Timezone",
+  "fieldBio": "Bio",
+  "fieldDescription": "Description",
+  "fieldNotes": "Notes",
+  "fieldAudioUrl": "Audio URL",
+  "fieldGender": "Gender",
+  "fieldDateOfBirth": "Date of birth",
+  "fieldChannel": "Channel",
+  "fieldContent": "Message",
+  "fieldCreatedAt": "Created",
+  "fieldUpdatedAt": "Updated",
+  "fieldUserName": "Username",
+  "fieldParentName": "Parent",
+  "fieldBody": "Message",
+  "fieldSenderName": "From",
+  "fieldReceiverName": "To",
+  "fieldActive": "Active",
+  "fieldLastLogin": "Last login",
+  "fieldYearsExperience": "Years of experience",
+  "fieldIjazahChain": "Ijazah chain",
+  "fieldJoinedAt": "Joined",
+  "fieldTotalAbsences": "Total absences",
+  "fieldTotalLateArrivals": "Total late arrivals",
+  "fieldEnrolledAt": "Enrolled",
+  "fieldDiscount": "Discount",
+  "fieldPaidDate": "Paid on",
+  "fieldReceiptUrl": "Receipt",
+  "fieldGeneratedAt": "Generated",
+  "fieldFileUrl": "File",
+  "fieldReceivesNotifications": "Receives notifications",
+  "fieldSentAt": "Sent",
+  "fieldDeliveredAt": "Delivered",
+  "fieldMetadata": "Extra details",
+  "fieldPrimaryAdmin": "Primary admin",
+  "fieldAssignedAt": "Assigned",
+  "fieldPostalCode": "Postal code",
+  "fieldStreet": "Street",
+  "fieldHouseNumber": "House number",
+  "fieldLogoUrl": "Logo",
+  "fieldSettings": "Settings",
+  "fieldReviewedAt": "Reviewed",
+  "fieldLateThreshold": "Late threshold (minutes)",
+  "fieldMonthlyFee": "Monthly fee",
+  "fieldParentNotified": "Parent notified",
+  "fieldExcuseDocumentUrl": "Excuse document",
+  "fieldBadgeUrl": "Badge",
+  "fieldAwardedDate": "Awarded",
+  "fieldCompletedDate": "Completed",
+  "fieldEnrolledDate": "Enrolled",
+  "fieldWithdrawnDate": "Withdrawn",
+  "fieldTargetSurahDetail": "Target surah",
+  "fieldTargetJuzDetail": "Target juz",
+  "fieldAvatarUrl": "Photo",
+  "fieldSummary": "Summary",
+  "fieldKind": "Kind",
+  "fieldReadAt": "Read",
+  "fieldDensityScore": "Density score",
+  "fieldRecordedBy": "Recorded by",
+  "fieldAwardedBy": "Awarded by",
+  "fieldAssignedBy": "Assigned by",
+  "fieldApprovedBy": "Approved by",
+  "fieldGeneratedBy": "Generated by",
+  "fieldSetBy": "Set by",
+  "valueYes": "Yes",
+  "valueNo": "No",
+  "relationshipFather": "Father",
+  "relationshipMother": "Mother",
+  "relationshipGuardian": "Guardian",
+  "relationshipOther": "Other",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "chatChooseReceiver": "Choose who receives this message",
+  "notificationUnread": "Unread",
+  "juzPathLabel": "{count} of 30 juz",
+  "@juzPathLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "Delete this record?",
+  "deactivateMosqueTitle": "Deactivate this mosque?",
+  "goalsEmpty": "No goals yet",
+  "goalsEmptyHint": "Goals you set for this student will appear here.",
+  "adminOverview": "Overview",
+  "adminJoinRequests": "Join requests",
+  "adminNeedsAttention": "Needs attention",
+  "rosterPresentCount": "{present} of {total} present",
+  "@rosterPresentCount": {
+    "placeholders": {
+      "present": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rosterEmptyTitle": "No students in this circle",
+  "rosterEmptyHint": "When students are enrolled, you can mark attendance here.",
+  "rosterNoCircleTitle": "No circle to take attendance",
+  "rosterNoCircleHint": "Create a circle first, or choose another mosque.",
+  "rosterStatusSemantics": "{name}, {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionWho": "Who",
+  "sectionPassage": "Passage",
+  "excuseSubtitle": "Tell us why this session was missed.",
+  "stepOf": "{current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
     }
   }

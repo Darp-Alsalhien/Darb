@@ -5,12 +5,16 @@ import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../lookups/domain/entities/lookup_option.dart';
 import '../../lookups/domain/repositories/lookup_repository.dart';
+
 class AwardAchievementPage extends StatefulWidget {
   const AwardAchievementPage({super.key});
 
@@ -29,6 +33,14 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
   bool _loading = true;
   bool _saving = false;
 
+  static const _types = [
+    'MEMORIZATION',
+    'ATTENDANCE',
+    'RECITATION',
+    'COMPETITION',
+    'MILESTONE',
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -46,10 +58,12 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
     try {
       final mosques = await loadMosqueOptions();
       if (!mounted) return;
-      final mosqueId = currentMosqueId(context) ??
+      final mosqueId =
+          currentMosqueId(context) ??
           (mosques.isEmpty ? null : mosques.first.id);
-      final students =
-          await getIt<LookupRepository>().students(mosqueId: mosqueId);
+      final students = await getIt<LookupRepository>().students(
+        mosqueId: mosqueId,
+      );
       if (!mounted) return;
       setState(() {
         _students = students;
@@ -61,15 +75,14 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
     } on Failure catch (e) {
       if (!mounted) return;
       setState(() => _loading = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
   Future<void> _save() async {
     final mosqueId = _mosqueId ?? currentMosqueId(context);
-    if (_studentId == null ||
-        mosqueId == null ||
-        _title.text.trim().isEmpty) {
+    if (_studentId == null || mosqueId == null || _title.text.trim().isEmpty) {
       showRequiredSnack(context);
       return;
     }
@@ -87,7 +100,8 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
       if (context.canPop()) context.pop();
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -98,11 +112,24 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
     final l10n = AppLocalizations.of(context);
     return LanternPage(
       title: l10n.awardAchievementTitle,
+      bottomBar: _loading
+          ? null
+          : LanternSubmitButton(
+              label: l10n.awardAchievementSubmit,
+              busy: _saving,
+              onPressed: _save,
+            ),
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
               children: [
+                DarbSectionHeader(title: l10n.sectionWho),
                 MosqueScopePicker(
                   options: _mosques,
                   value: _mosqueId,
@@ -110,8 +137,9 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
                     final mosqueId = o?.id;
                     setState(() => _mosqueId = mosqueId);
                     if (mosqueId == null) return;
-                    final students = await getIt<LookupRepository>()
-                        .students(mosqueId: mosqueId);
+                    final students = await getIt<LookupRepository>().students(
+                      mosqueId: mosqueId,
+                    );
                     if (!mounted) return;
                     setState(() {
                       _students = students;
@@ -119,46 +147,38 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
                     });
                   },
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.sm),
                 EntityPickerField(
                   label: l10n.fieldStudent,
                   options: _students,
                   value: _studentId,
                   onChanged: (o) => setState(() => _studentId = o?.id),
                 ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _type,
-                  items: const [
-                    'MEMORIZATION',
-                    'ATTENDANCE',
-                    'RECITATION',
-                    'COMPETITION',
-                    'MILESTONE',
-                  ]
-                      .map(
-                        (s) => DropdownMenuItem(
-                          value: s,
-                          child: Text(achievementTypeLabel(l10n, s)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _type = v ?? _type),
+                const SizedBox(height: DarbSpace.sm),
+                EntityPickerField(
+                  label: l10n.fieldCircleType,
+                  options: [
+                    for (final type in _types)
+                      LookupOption(
+                        id: type,
+                        label: achievementTypeLabel(l10n, type),
+                      ),
+                  ],
+                  value: _type,
+                  onChanged: (option) {
+                    if (option == null) return;
+                    setState(() => _type = option.id);
+                  },
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.sm),
                 LanternField(controller: _title, label: l10n.fieldTitle),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionOptional),
                 LanternField(
                   controller: _description,
                   label: l10n.fieldDescriptionOptional,
                   requiredField: false,
                   maxLines: 3,
-                ),
-                const SizedBox(height: 20),
-                LanternSubmitButton(
-                  label: l10n.awardAchievementSubmit,
-                  busy: _saving,
-                  onPressed: _save,
                 ),
               ],
             ),

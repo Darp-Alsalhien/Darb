@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -88,11 +91,24 @@ class _EnrollmentFormPageState extends State<EnrollmentFormPage> {
     final l10n = AppLocalizations.of(context);
     return LanternPage(
       title: l10n.createEnrollmentTitle,
+      bottomBar: _loading
+          ? null
+          : LanternSubmitButton(
+              label: l10n.createEnrollmentSubmit,
+              busy: _saving,
+              onPressed: _save,
+            ),
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel))
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
               children: [
+                DarbSectionHeader(title: l10n.sectionWho),
                 if (needsMosquePicker(context)) ...[
                   MosqueScopePicker(
                     options: _mosques,
@@ -102,7 +118,7 @@ class _EnrollmentFormPageState extends State<EnrollmentFormPage> {
                       _load(mosqueId: o?.id);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: DarbSpace.sm),
                 ],
                 EntityPickerField(
                   label: l10n.fieldStudent,
@@ -110,18 +126,12 @@ class _EnrollmentFormPageState extends State<EnrollmentFormPage> {
                   value: _studentId,
                   onChanged: (o) => setState(() => _studentId = o?.id),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.sm),
                 EntityPickerField(
                   label: l10n.fieldCircle,
                   options: _circles,
                   value: _circleId,
                   onChanged: (o) => setState(() => _circleId = o?.id),
-                ),
-                const SizedBox(height: 20),
-                LanternSubmitButton(
-                  label: l10n.createEnrollmentSubmit,
-                  busy: _saving,
-                  onPressed: _save,
                 ),
               ],
             ),

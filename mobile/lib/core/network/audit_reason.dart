@@ -33,7 +33,10 @@ Future<bool> ensureAuditReason(BuildContext context) async {
           controller: controller,
           autofocus: true,
           maxLines: 3,
-          decoration: InputDecoration(hintText: l10n.auditReasonHint),
+          decoration: InputDecoration(
+            hintText: l10n.auditReasonHint,
+            filled: true,
+          ),
         ),
         actions: [
           TextButton(

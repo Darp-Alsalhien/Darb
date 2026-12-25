@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
-import '../../../core/ui/entity_picker_field.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
@@ -13,6 +14,7 @@ import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
 import '../../lookups/domain/entities/lookup_option.dart';
 import '../../lookups/domain/repositories/lookup_repository.dart';
+import '../../people/presentation/user_search_block.dart';
 
 class SendNotificationPage extends StatefulWidget {
   const SendNotificationPage({super.key});
@@ -30,6 +32,7 @@ class _SendNotificationPageState extends State<SendNotificationPage> {
   String? _recipientId;
   String? _mosqueId;
   bool _saving = false;
+  bool _searched = false;
 
   @override
   void initState() {
@@ -71,6 +74,7 @@ class _SendNotificationPageState extends State<SendNotificationPage> {
       setState(() {
         _users = users;
         _recipientId = users.isEmpty ? null : users.first.id;
+        _searched = true;
       });
     } on Failure catch (e) {
       if (!mounted) return;
@@ -118,42 +122,42 @@ class _SendNotificationPageState extends State<SendNotificationPage> {
     final l10n = AppLocalizations.of(context);
     return LanternPage(
       title: l10n.sendNotificationTitle,
+      bottomBar: LanternSubmitButton(
+        label: l10n.sendMessage,
+        busy: _saving,
+        onPressed: _send,
+      ),
       child: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.pageGutter,
+          DarbSpace.md,
+          DarbSpace.pageGutter,
+          DarbSpace.lg,
+        ),
         children: [
+          DarbSectionHeader(title: l10n.sectionWho),
           MosqueScopePicker(
             options: _mosques,
             value: _mosqueId,
             onChanged: (o) => setState(() => _mosqueId = o?.id),
           ),
-          const SizedBox(height: 12),
-          LanternField(
-            controller: _query,
-            label: l10n.fieldSearchUsers,
-            requiredField: false,
+          const SizedBox(height: DarbSpace.sm),
+          UserSearchBlock(
+            query: _query,
+            users: _users,
+            selectedId: _recipientId,
+            searched: _searched,
+            onSearch: _search,
+            onSelected: (user) => setState(() => _recipientId = user.id),
           ),
-          const SizedBox(height: 8),
-          OutlinedButton(onPressed: _search, child: Text(l10n.searchAction)),
-          const SizedBox(height: 12),
-          EntityPickerField(
-            label: l10n.fieldUser,
-            options: _users,
-            value: _recipientId,
-            onChanged: (o) => setState(() => _recipientId = o?.id),
-          ),
-          const SizedBox(height: 12),
+          const SizedBox(height: DarbSpace.lg),
+          DarbSectionHeader(title: l10n.sectionMessage),
           LanternField(controller: _title, label: l10n.notificationTitleLabel),
-          const SizedBox(height: 12),
+          const SizedBox(height: DarbSpace.md),
           LanternField(
             controller: _body,
             label: l10n.notificationBodyLabel,
-            maxLines: 4,
-          ),
-          const SizedBox(height: 20),
-          LanternSubmitButton(
-            label: l10n.sendMessage,
-            busy: _saving,
-            onPressed: _send,
+            maxLines: 6,
           ),
         ],
       ),

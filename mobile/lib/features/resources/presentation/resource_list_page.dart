@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
-import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_chrome.dart';
+import '../../../core/ui/darb_feedback.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -15,7 +20,9 @@ import '../../workspace/presentation/mosque_context_cubit.dart';
 import '../../workspace/presentation/selected_child_cubit.dart';
 import '../../workspace/presentation/workspace_cubit.dart';
 import '../../workspace/presentation/workspace_state.dart';
+import '../domain/entities/catalog_item.dart';
 import '../domain/repositories/resources_repository.dart';
+import 'catalog_list_row.dart';
 import 'resource_list_cubit.dart';
 import 'resource_list_state.dart';
 
@@ -43,8 +50,8 @@ class ResourceListPage extends StatelessWidget {
             final profile = workspaceState.mapOrNull(ready: (s) => s.profile);
             final selectedChild = context.watch<SelectedChildCubit>().state;
             final selectedMosque = context.watch<MosqueContextCubit>().state;
-            final studentFilter = (filterStudentId != null &&
-                    filterStudentId!.isNotEmpty)
+            final studentFilter =
+                (filterStudentId != null && filterStudentId!.isNotEmpty)
                 ? filterStudentId
                 : selectedChild;
             if (destinationRequiresMosqueScope(
@@ -52,16 +59,10 @@ class ResourceListPage extends StatelessWidget {
                   destination: destination,
                 ) &&
                 (selectedMosque == null || selectedMosque.isEmpty)) {
-              final tokens = AppThemeTokens.of(context);
               final l10n = AppLocalizations.of(context);
-              return Scaffold(
-                backgroundColor: tokens.sky,
-                appBar: AppBar(
-                  title: Text(_titleForDestination(destination, l10n)),
-                  backgroundColor: tokens.sky,
-                  foregroundColor: tokens.ink,
-                ),
-                body: Column(
+              return LanternPage(
+                title: _titleForDestination(destination, l10n),
+                child: Column(
                   children: [
                     _ListContextBar(destination: destination, role: role),
                     const Expanded(child: _MosqueWaitPane()),
@@ -92,9 +93,7 @@ class ResourceListPage extends StatelessWidget {
 }
 
 class _ResourceListView extends StatelessWidget {
-  const _ResourceListView({
-    required this.destination,
-  });
+  const _ResourceListView({required this.destination});
 
   final AppDestination destination;
 
@@ -102,6 +101,10 @@ class _ResourceListView extends StatelessWidget {
     await context.push(path);
     if (!context.mounted) return;
     await context.read<ResourceListCubit>().load();
+  }
+
+  Future<void> _reload(BuildContext context) {
+    return context.read<ResourceListCubit>().load();
   }
 
   @override
@@ -112,134 +115,122 @@ class _ResourceListView extends StatelessWidget {
     final role = context.select<AuthSessionCubit, String>(
       (c) => c.state.mapOrNull(authenticated: (s) => s.session.role) ?? '',
     );
+    final userId = context.select<AuthSessionCubit, String?>(
+      (c) => c.state.mapOrNull(authenticated: (s) => s.session.userId),
+    );
     final createPath = createPathForDestination(destination);
-    final showFab = createPath != null &&
+    final showFab =
+        createPath != null &&
         role.isNotEmpty &&
         roleCanMutateDestination(role, destination);
 
-    return Scaffold(
-      backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(title),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
-        actions: [
-          if (destination == AppDestination.attendance &&
-              roleCanMutateStaff(role))
-            IconButton(
-              tooltip: l10n.recordOneAttendance,
-              onPressed: () => _openAndReload(context, '/attendance/new'),
-              icon: const Icon(Icons.how_to_reg_outlined),
-            ),
-          if (destination == AppDestination.notifications &&
-              kCircleMutateRoles.contains(normalizeRole(role)))
-            IconButton(
-              tooltip: l10n.sendNotificationTitle,
-              onPressed: () => _openAndReload(context, '/notifications/new'),
-              icon: const Icon(Icons.send_outlined),
-            ),
+    return LanternPage(
+      title: title,
+      actions: [
+        if (destination == AppDestination.attendance &&
+            roleCanMutateStaff(role))
           IconButton(
-            tooltip: l10n.refresh,
-            onPressed: () => context.read<ResourceListCubit>().load(),
-            icon: const Icon(Icons.refresh),
+            tooltip: l10n.recordOneAttendance,
+            onPressed: () => _openAndReload(context, '/attendance/new'),
+            icon: const Icon(Icons.how_to_reg_outlined),
           ),
-        ],
-      ),
-      floatingActionButton: showFab
+        if (destination == AppDestination.notifications &&
+            kCircleMutateRoles.contains(normalizeRole(role)))
+          IconButton(
+            tooltip: l10n.sendNotificationTitle,
+            onPressed: () => _openAndReload(context, '/notifications/new'),
+            icon: const Icon(Icons.send_outlined),
+          ),
+        IconButton(
+          tooltip: l10n.refresh,
+          onPressed: () => _reload(context),
+          icon: const Icon(Icons.refresh),
+        ),
+      ],
+      fab: showFab
           ? FloatingActionButton(
               tooltip: l10n.fabCreateTooltip,
               backgroundColor: tokens.lantern,
-              foregroundColor: tokens.ink,
+              foregroundColor: tokens.onLantern,
               onPressed: () => _openAndReload(context, createPath),
               child: const Icon(Icons.add),
             )
           : null,
-      body: Column(
+      child: Column(
         children: [
           _ListContextBar(destination: destination, role: role),
           Expanded(
             child: BlocBuilder<ResourceListCubit, ResourceListState>(
-        builder: (context, state) {
-          return state.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (message) => _MessagePane(
-              icon: Icons.error_outline,
-              title: l10n.loadFailed,
-              body: message,
-              actionLabel: l10n.retry,
-              onAction: () => context.read<ResourceListCubit>().load(),
-            ),
-            ready: (items) {
-              if (items.isEmpty) {
-                return _MessagePane(
-                  icon: Icons.inbox_outlined,
-                  title: l10n.emptyList,
-                  body: l10n.emptyListHint,
-                );
-              }
-              return ListView.separated(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-                itemCount: items.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 10),
-                itemBuilder: (context, index) {
-                  final item = items[index];
-                  return Material(
-                    color: tokens.surface,
-                    borderRadius: BorderRadius.circular(tokens.radius),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(tokens.radius),
-                      onTap: () {
-                        if (destination == AppDestination.profile) {
-                          return;
-                        }
-                        if (destination == AppDestination.messages) {
-                          final circleId = item.fields['circleId'];
-                          if (circleId != null && circleId.isNotEmpty) {
-                            _openAndReload(
-                              context,
-                              '/messages/circle/$circleId',
-                            );
-                            return;
-                          }
-                        }
-                        final base = kNavDestinations
-                            .firstWhere((d) => d.id == destination)
-                            .path;
-                        _openAndReload(context, '$base/${item.id}');
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(tokens.radius),
-                          border: Border.all(color: tokens.surfaceBorder),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              localizeCatalogText(l10n, item.title),
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            if (item.subtitle != null) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                localizeCatalogText(l10n, item.subtitle!),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(color: tokens.muted),
-                              ),
-                            ],
-                          ],
-                        ),
+              builder: (context, state) {
+                return state.when(
+                  loading: () => const Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      DarbSpace.pageGutter,
+                      DarbSpace.md,
+                      DarbSpace.pageGutter,
+                      DarbSpace.md,
+                    ),
+                    child: DarbSkeletonList(rows: 6),
+                  ),
+                  error: (message) => RefreshIndicator(
+                    color: tokens.lantern,
+                    onRefresh: () => _reload(context),
+                    child: _AlwaysScroll(
+                      child: DarbMessagePane(
+                        icon: Icons.error_outline,
+                        title: l10n.loadFailed,
+                        body: message,
+                        actionLabel: l10n.retry,
+                        onAction: () => _reload(context),
                       ),
                     ),
-                  );
-                },
-              );
-            },
-          );
-        },
+                  ),
+                  ready: (items) {
+                    if (items.isEmpty) {
+                      return RefreshIndicator(
+                        color: tokens.lantern,
+                        onRefresh: () => _reload(context),
+                        child: _AlwaysScroll(
+                          child: DarbMessagePane(
+                            icon: Icons.inbox_outlined,
+                            title: l10n.emptyList,
+                            body: l10n.emptyListHint,
+                          ),
+                        ),
+                      );
+                    }
+                    return RefreshIndicator(
+                      color: tokens.lantern,
+                      onRefresh: () => _reload(context),
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          DarbSpace.pageGutter,
+                          DarbSpace.sm,
+                          DarbSpace.pageGutter,
+                          (showFab ? 128.0 : 72.0) +
+                              MediaQuery.paddingOf(context).bottom,
+                        ),
+                        children: [
+                          DarbEntrance(
+                            child: DarbGroup(
+                              children: [
+                                for (final item in items)
+                                  CatalogListRow(
+                                    destination: destination,
+                                    item: item,
+                                    currentUserId: userId,
+                                    onTap: _tapFor(context, item),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
             ),
           ),
         ],
@@ -247,30 +238,45 @@ class _ResourceListView extends StatelessWidget {
     );
   }
 
+  VoidCallback? _tapFor(BuildContext context, CatalogItem item) {
+    if (destination == AppDestination.profile) return null;
+    return () {
+      if (destination == AppDestination.messages) {
+        final circleId = item.fields['circleId'];
+        if (circleId != null && circleId.isNotEmpty) {
+          _openAndReload(context, '/messages/circle/$circleId');
+          return;
+        }
+      }
+      final base = kNavDestinations.firstWhere((d) => d.id == destination).path;
+      _openAndReload(context, '$base/${item.id}');
+    };
+  }
+
   String _titleFor(AppDestination destination, AppLocalizations l10n) =>
       _titleForDestination(destination, l10n);
 }
 
 String _titleForDestination(AppDestination destination, AppLocalizations l10n) {
-    return switch (destination) {
-      AppDestination.admin => l10n.navAdmin,
-      AppDestination.mosques => l10n.navMosques,
-      AppDestination.mosqueAdmins => l10n.navMosqueAdmins,
-      AppDestination.teachers => l10n.navTeachers,
-      AppDestination.students => l10n.navStudents,
-      AppDestination.parentStudents => l10n.navParentStudents,
-      AppDestination.circles => l10n.navCircles,
-      AppDestination.enrollments => l10n.navEnrollments,
-      AppDestination.attendance => l10n.navAttendance,
-      AppDestination.achievements => l10n.navAchievements,
-      AppDestination.messages => l10n.navMessages,
-      AppDestination.notifications => l10n.navNotifications,
-      AppDestination.payments => l10n.navPayments,
-      AppDestination.reports => l10n.navReports,
-      AppDestination.progress => l10n.navProgress,
-      AppDestination.profile => l10n.navProfile,
-      AppDestination.home => l10n.navHome,
-    };
+  return switch (destination) {
+    AppDestination.admin => l10n.navAdmin,
+    AppDestination.mosques => l10n.navMosques,
+    AppDestination.mosqueAdmins => l10n.navMosqueAdmins,
+    AppDestination.teachers => l10n.navTeachers,
+    AppDestination.students => l10n.navStudents,
+    AppDestination.parentStudents => l10n.navParentStudents,
+    AppDestination.circles => l10n.navCircles,
+    AppDestination.enrollments => l10n.navEnrollments,
+    AppDestination.attendance => l10n.navAttendance,
+    AppDestination.achievements => l10n.navAchievements,
+    AppDestination.messages => l10n.navMessages,
+    AppDestination.notifications => l10n.navNotifications,
+    AppDestination.payments => l10n.navPayments,
+    AppDestination.reports => l10n.navReports,
+    AppDestination.progress => l10n.navProgress,
+    AppDestination.profile => l10n.navProfile,
+    AppDestination.home => l10n.navHome,
+  };
 }
 
 class _ListContextBar extends StatefulWidget {
@@ -330,16 +336,89 @@ class _ListContextBarState extends State<_ListContextBar> {
     }
   }
 
+  Future<void> _pickChild() async {
+    final l10n = AppLocalizations.of(context);
+    final selected = context.read<SelectedChildCubit>().state ?? '';
+    final picked = await showDarbSheet<String>(
+      context: context,
+      title: l10n.fieldChild,
+      builder: (sheetContext) {
+        return DarbGroup(
+          children: [
+            DarbTile(
+              title: l10n.fieldAllChildren,
+              onTap: () => Navigator.of(sheetContext).pop(''),
+              trailing: selected.isEmpty
+                  ? Icon(
+                      Icons.check,
+                      color: AppThemeTokens.of(sheetContext).lantern,
+                    )
+                  : null,
+            ),
+            for (final child in _children)
+              DarbTile(
+                title: child.label,
+                onTap: () => Navigator.of(sheetContext).pop(child.id),
+                trailing: selected == child.id
+                    ? Icon(
+                        Icons.check,
+                        color: AppThemeTokens.of(sheetContext).lantern,
+                      )
+                    : null,
+              ),
+          ],
+        );
+      },
+    );
+    if (picked == null || !mounted) return;
+    if (picked.isEmpty) {
+      context.read<SelectedChildCubit>().selectAll();
+    } else {
+      context.read<SelectedChildCubit>().select(picked);
+    }
+  }
+
+  Future<void> _pickMosque() async {
+    final l10n = AppLocalizations.of(context);
+    final selected =
+        context.read<MosqueContextCubit>().state ?? _mosques.first.id;
+    final picked = await showDarbSheet<String>(
+      context: context,
+      title: l10n.fieldMosque,
+      builder: (sheetContext) {
+        return DarbGroup(
+          children: [
+            for (final mosque in _mosques)
+              DarbTile(
+                title: mosque.label,
+                onTap: () => Navigator.of(sheetContext).pop(mosque.id),
+                trailing: selected == mosque.id
+                    ? Icon(
+                        Icons.check,
+                        color: AppThemeTokens.of(sheetContext).lantern,
+                      )
+                    : null,
+              ),
+          ],
+        );
+      },
+    );
+    if (picked == null || !mounted) return;
+    context.read<MosqueContextCubit>().select(picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final needsChild = normalizeRole(widget.role) == 'PARENT' &&
+    final needsChild =
+        normalizeRole(widget.role) == 'PARENT' &&
         (widget.destination == AppDestination.attendance ||
             widget.destination == AppDestination.achievements ||
             widget.destination == AppDestination.progress ||
             widget.destination == AppDestination.circles ||
             widget.destination == AppDestination.students);
-    final needsMosque = normalizeRole(widget.role) == 'SUPER_ADMIN' &&
+    final needsMosque =
+        normalizeRole(widget.role) == 'SUPER_ADMIN' &&
         (widget.destination == AppDestination.payments ||
             widget.destination == AppDestination.reports ||
             widget.destination == AppDestination.achievements ||
@@ -352,95 +431,66 @@ class _ListContextBarState extends State<_ListContextBar> {
             widget.destination == AppDestination.parentStudents ||
             widget.destination == AppDestination.mosqueAdmins);
     if (!needsChild && !needsMosque) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Column(
-        children: [
-          if (needsChild && _children.isNotEmpty)
-            DropdownButtonFormField<String>(
-              key: ValueKey(context.watch<SelectedChildCubit>().state ?? ''),
-              initialValue: context.watch<SelectedChildCubit>().state ?? '',
-              decoration: InputDecoration(labelText: l10n.fieldChild),
-              items: [
-                DropdownMenuItem(value: '', child: Text(l10n.fieldAllChildren)),
-                for (final child in _children)
-                  DropdownMenuItem(value: child.id, child: Text(child.label)),
-              ],
-              onChanged: (id) {
-                if (id == null || id.isEmpty) {
-                  context.read<SelectedChildCubit>().selectAll();
-                } else {
-                  context.read<SelectedChildCubit>().select(id);
-                }
-              },
+    final selectedChild = context.watch<SelectedChildCubit>().state ?? '';
+    String childLabel = l10n.fieldAllChildren;
+    for (final child in _children) {
+      if (child.id == selectedChild) {
+        childLabel = child.label;
+        break;
+      }
+    }
+    final selectedMosque =
+        context.watch<MosqueContextCubit>().state ??
+        (_mosques.isEmpty ? '' : _mosques.first.id);
+    String mosqueLabel = '';
+    for (final mosque in _mosques) {
+      if (mosque.id == selectedMosque) {
+        mosqueLabel = mosque.label;
+        break;
+      }
+    }
+    return Column(
+      children: [
+        if (needsChild && _children.isNotEmpty)
+          CatalogFilterBar(
+            label: l10n.fieldChild,
+            valueLabel: childLabel,
+            onTap: _pickChild,
+          ),
+        if (needsMosque && _mosqueError != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              DarbSpace.pageGutter,
+              DarbSpace.xs,
+              DarbSpace.pageGutter,
+              0,
             ),
-          if (needsMosque && _mosqueError != null)
-            Text(_mosqueError!, style: TextStyle(color: AppThemeTokens.of(context).muted)),
-          if (needsMosque && _mosques.isNotEmpty)
-            DropdownButtonFormField<String>(
-              key: ValueKey(
-                context.watch<MosqueContextCubit>().state ?? _mosques.first.id,
-              ),
-              initialValue: context.watch<MosqueContextCubit>().state ??
-                  _mosques.first.id,
-              decoration: InputDecoration(labelText: l10n.fieldMosque),
-              items: [
-                for (final mosque in _mosques)
-                  DropdownMenuItem(value: mosque.id, child: Text(mosque.label)),
-              ],
-              onChanged: (id) {
-                if (id != null) context.read<MosqueContextCubit>().select(id);
-              },
+            child: Text(
+              _mosqueError!,
+              style: TextStyle(color: AppThemeTokens.of(context).muted),
             ),
-        ],
-      ),
+          ),
+        if (needsMosque && _mosques.isNotEmpty)
+          CatalogFilterBar(
+            label: l10n.fieldMosque,
+            valueLabel: mosqueLabel.isEmpty ? l10n.fieldMosque : mosqueLabel,
+            onTap: _pickMosque,
+          ),
+      ],
     );
   }
 }
 
-class _MessagePane extends StatelessWidget {
-  const _MessagePane({
-    required this.icon,
-    required this.title,
-    required this.body,
-    this.actionLabel,
-    this.onAction,
-  });
+class _AlwaysScroll extends StatelessWidget {
+  const _AlwaysScroll({required this.child});
 
-  final IconData icon;
-  final String title;
-  final String body;
-  final String? actionLabel;
-  final VoidCallback? onAction;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AppThemeTokens.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 40, color: tokens.lantern),
-            const SizedBox(height: 12),
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(
-              body,
-              textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: tokens.muted),
-            ),
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 16),
-              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
-            ],
-          ],
-        ),
-      ),
+    return CustomScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: [SliverFillRemaining(hasScrollBody: true, child: child)],
     );
   }
 }
@@ -494,10 +544,10 @@ class _MosqueWaitPaneState extends State<_MosqueWaitPane> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel));
     }
     if (_error != null) {
-      return _MessagePane(
+      return DarbMessagePane(
         icon: Icons.error_outline,
         title: l10n.loadFailed,
         body: _error!,
@@ -505,6 +555,6 @@ class _MosqueWaitPaneState extends State<_MosqueWaitPane> {
         onAction: _load,
       );
     }
-    return const Center(child: CircularProgressIndicator());
+    return Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel));
   }
 }

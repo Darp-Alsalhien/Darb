@@ -6,6 +6,12 @@ import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/post_auth_redirect.dart';
 import '../../../app/theme/app_theme_tokens.dart';
+import '../../../core/ui/darb_card.dart';
+import '../../../core/ui/darb_feedback.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/darb_status.dart';
 import '../../../core/ui/invite_codes_card.dart';
 import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -19,11 +25,7 @@ import '../domain/repositories/onboarding_repository.dart';
 import 'onboarding_cubit.dart';
 
 class OnboardingPage extends StatelessWidget {
-  const OnboardingPage({
-    super.key,
-    this.initialCode,
-    this.initialRole,
-  });
+  const OnboardingPage({super.key, this.initialCode, this.initialRole});
 
   final String? initialCode;
   final String? initialRole;
@@ -62,6 +64,7 @@ class _OnboardingViewState extends State<_OnboardingView> {
   final _search = TextEditingController();
   String? _searchCountry;
   final _searchCity = TextEditingController();
+  bool _searched = false;
 
   @override
   void initState() {
@@ -112,222 +115,392 @@ class _OnboardingViewState extends State<_OnboardingView> {
       child: BlocConsumer<OnboardingCubit, OnboardingState>(
         listener: (context, state) async {
           if (state.errorMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.errorMessage!)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           }
           if (state.success) {
             await context.read<WorkspaceCubit>().load();
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.onboardingSuccess)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(l10n.onboardingSuccess)));
             if (state.inviteCodes != null) return;
             final role = context.read<AuthSessionCubit>().state.mapOrNull(
-                  authenticated: (s) => s.session.role,
-                );
+              authenticated: (s) => s.session.role,
+            );
             if (role != null) {
               context.go(defaultLandingPath(role));
             }
           }
         },
         builder: (context, state) {
+          if (pending) {
+            return _PendingPane(
+              mosqueName: pendingMosque,
+              canCancel: role == 'TEACHER' || role == 'STUDENT',
+              busy: state.busy,
+              onCancel: () => context.read<OnboardingCubit>().cancelRequest(),
+            );
+          }
           return ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              DarbSpace.pageGutter,
+              DarbSpace.md,
+              DarbSpace.pageGutter,
+              DarbSpace.xl,
+            ),
             children: [
-              if (pending) ...[
-                Text(
-                  (pendingMosque != null && pendingMosque.isNotEmpty)
-                      ? l10n.onboardingPendingMosque(pendingMosque)
-                      : l10n.onboardingPending,
-                  style: TextStyle(color: tokens.muted),
-                ),
-                const SizedBox(height: 12),
-                if (role == 'TEACHER' || role == 'STUDENT')
-                  LanternSubmitButton(
-                    label: l10n.onboardingCancelRequest,
-                    busy: state.busy,
-                    onPressed: () =>
-                        context.read<OnboardingCubit>().cancelRequest(),
-                  ),
-                const SizedBox(height: 24),
-              ],
-              if (role == 'MOSQUE_ADMIN') ...[
-                Text(l10n.onboardingCreateMosque,
-                    style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 12),
-                LanternField(controller: _name, label: l10n.fieldMosqueName),
-                const SizedBox(height: 8),
-                LanternField(controller: _city, label: l10n.fieldCity),
-                const SizedBox(height: 8),
-                LanternField(controller: _state, label: l10n.fieldState),
-                const SizedBox(height: 8),
-                IsoCountryDropdown(
-                  label: l10n.fieldCountry,
-                  value: _mosqueCountry,
-                  onChanged: (value) => setState(() => _mosqueCountry = value),
-                ),
-                const SizedBox(height: 8),
-                CanonicalTimeZoneDropdown(
-                  label: l10n.fieldTimezoneOptional,
-                  value: _timezone,
-                  onChanged: (value) => setState(() => _timezone = value),
-                ),
-                const SizedBox(height: 8),
-                LanternField(
-                  controller: _phone,
-                  label: l10n.fieldPhoneOptional,
-                  requiredField: false,
-                ),
-                const SizedBox(height: 8),
-                LanternField(
-                  controller: _email,
-                  label: l10n.emailLabel,
-                  requiredField: false,
-                ),
-                const SizedBox(height: 12),
-                LanternSubmitButton(
-                  label: l10n.onboardingCreateMosque,
-                  busy: state.busy,
-                  onPressed: () => context.read<OnboardingCubit>().onboardMosque(
-                        name: _name.text,
-                        city: _city.text,
-                        addressState: _state.text,
-                        phone: _phone.text,
-                        email: _email.text,
-                        addressCountry: _mosqueCountry,
-                        timezone: _timezone,
-                      ),
-                ),
-                if (state.inviteCodes != null) ...[
-                  const SizedBox(height: 12),
-                  InviteCodesCard(codes: state.inviteCodes),
-                  const SizedBox(height: 8),
-                  LanternSubmitButton(
-                    label: l10n.onboardingContinue,
-                    onPressed: () {
-                      final role = context
-                          .read<AuthSessionCubit>()
-                          .state
-                          .mapOrNull(authenticated: (s) => s.session.role);
-                      if (role != null) {
-                        context.go(defaultLandingPath(role));
-                      }
-                    },
-                  ),
-                ],
-                const SizedBox(height: 24),
-                Text(l10n.onboardingJoinExisting,
-                    style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
-                LanternField(
-                  controller: _adminCode,
-                  label: l10n.joinMosqueInviteCode,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: state.busy
-                            ? null
-                            : () => context
-                                .read<OnboardingCubit>()
-                                .previewAdminJoin(_adminCode.text),
-                        child: Text(l10n.joinMosquePreview),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: LanternSubmitButton(
-                        label: l10n.joinMosqueSubmit,
-                        busy: state.busy,
-                        onPressed: () => context
-                            .read<OnboardingCubit>()
-                            .joinAsAdmin(_adminCode.text),
-                      ),
-                    ),
-                  ],
-                ),
-                if (state.previewName != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(state.previewName!),
-                  ),
-              ] else ...[
-                if (inviteCode != null && inviteCode.isNotEmpty) ...[
-                  Text(
-                    l10n.onboardingInvitePrefill,
-                    style: TextStyle(color: tokens.muted),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    inviteCode,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                if (JoinRole.tryFromAuthRole(role) != null)
-                  LanternSubmitButton(
-                    label: l10n.joinMosqueCta,
-                    onPressed: () => context.push(
-                      onboardingJoinPath(
-                        code: inviteCode,
-                        role: widget.initialRole ?? role,
-                      ),
-                    ),
-                  ),
-                if (role == 'TEACHER' || role == 'STUDENT') ...[
-                  const SizedBox(height: 24),
-                  Text(l10n.onboardingSearchMosque,
-                      style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  LanternField(
-                    controller: _search,
-                    label: l10n.fieldSearch,
-                    requiredField: false,
-                  ),
-                  const SizedBox(height: 8),
-                  IsoCountryDropdown(
-                    label: l10n.fieldCountry,
-                    value: _searchCountry,
-                    onChanged: (value) => setState(() => _searchCountry = value),
-                  ),
-                  const SizedBox(height: 8),
-                  LanternField(
-                    controller: _searchCity,
-                    label: l10n.fieldCity,
-                    requiredField: false,
-                  ),
-                  const SizedBox(height: 8),
-                  LanternSubmitButton(
-                    label: l10n.onboardingSearchMosque,
-                    busy: state.busy,
-                    onPressed: () => context.read<OnboardingCubit>().search(
-                          _search.text,
-                          country: _searchCountry,
-                          city: _searchCity.text,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  for (final mosque in state.searchResults)
-                    ListTile(
-                      title: Text('${mosque['name'] ?? mosque['id']}'),
-                      subtitle: Text('${mosque['city'] ?? ''}'),
-                      trailing: TextButton(
-                        onPressed: state.busy
-                            ? null
-                            : () => context
-                                .read<OnboardingCubit>()
-                                .requestJoin('${mosque['id']}'),
-                        child: Text(l10n.onboardingRequestJoin),
-                      ),
-                    ),
-                ],
-              ],
+              if (role == 'MOSQUE_ADMIN')
+                ..._adminBody(context, state, l10n, tokens)
+              else
+                ..._memberBody(context, state, l10n, tokens, role, inviteCode),
             ],
           );
         },
+      ),
+    );
+  }
+
+  List<Widget> _adminBody(
+    BuildContext context,
+    OnboardingState state,
+    AppLocalizations l10n,
+    AppThemeTokens tokens,
+  ) {
+    return [
+      DarbSectionHeader(title: l10n.onboardingCreateMosque),
+      LanternField(controller: _name, label: l10n.fieldMosqueName),
+      const SizedBox(height: DarbSpace.sm),
+      LanternField(controller: _city, label: l10n.fieldCity),
+      const SizedBox(height: DarbSpace.sm),
+      LanternField(controller: _state, label: l10n.fieldState),
+      const SizedBox(height: DarbSpace.sm),
+      IsoCountryDropdown(
+        label: l10n.fieldCountry,
+        value: _mosqueCountry,
+        onChanged: (value) => setState(() => _mosqueCountry = value),
+      ),
+      const SizedBox(height: DarbSpace.lg),
+      DarbSectionHeader(title: l10n.sectionOptional),
+      CanonicalTimeZoneDropdown(
+        label: l10n.fieldTimezoneOptional,
+        value: _timezone,
+        onChanged: (value) => setState(() => _timezone = value),
+      ),
+      const SizedBox(height: DarbSpace.sm),
+      LanternField(
+        controller: _phone,
+        label: l10n.fieldPhoneOptional,
+        requiredField: false,
+        keyboardType: TextInputType.phone,
+      ),
+      const SizedBox(height: DarbSpace.sm),
+      LanternField(
+        controller: _email,
+        label: l10n.emailLabel,
+        requiredField: false,
+        keyboardType: TextInputType.emailAddress,
+      ),
+      const SizedBox(height: DarbSpace.md),
+      LanternSubmitButton(
+        label: l10n.onboardingCreateMosque,
+        busy: state.busy,
+        onPressed: () => context.read<OnboardingCubit>().onboardMosque(
+          name: _name.text,
+          city: _city.text,
+          addressState: _state.text,
+          phone: _phone.text,
+          email: _email.text,
+          addressCountry: _mosqueCountry,
+          timezone: _timezone,
+        ),
+      ),
+      if (state.inviteCodes != null) ...[
+        const SizedBox(height: DarbSpace.md),
+        InviteCodesCard(codes: state.inviteCodes),
+        const SizedBox(height: DarbSpace.sm),
+        LanternSubmitButton(
+          label: l10n.onboardingContinue,
+          onPressed: () {
+            final role = context.read<AuthSessionCubit>().state.mapOrNull(
+              authenticated: (s) => s.session.role,
+            );
+            if (role != null) {
+              context.go(defaultLandingPath(role));
+            }
+          },
+        ),
+      ],
+      const SizedBox(height: DarbSpace.xl),
+      DarbSectionHeader(title: l10n.onboardingHaveCode),
+      Text(
+        l10n.onboardingJoinExisting,
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: tokens.muted),
+      ),
+      const SizedBox(height: DarbSpace.sm),
+      _LtrField(controller: _adminCode, label: l10n.joinMosqueInviteCode),
+      const SizedBox(height: DarbSpace.sm),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        onPressed: state.busy
+            ? null
+            : () => context.read<OnboardingCubit>().previewAdminJoin(
+                _adminCode.text,
+              ),
+        child: Text(l10n.joinMosquePreview),
+      ),
+      const SizedBox(height: DarbSpace.sm),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        onPressed: state.busy
+            ? null
+            : () =>
+                  context.read<OnboardingCubit>().joinAsAdmin(_adminCode.text),
+        child: Text(l10n.joinMosqueSubmit),
+      ),
+      if (state.previewName != null) ...[
+        const SizedBox(height: DarbSpace.md),
+        DarbCard(
+          child: Column(
+            children: [
+              const Nuqta(size: 8),
+              const SizedBox(height: DarbSpace.xs),
+              Text(
+                state.previewName!,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ],
+          ),
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _memberBody(
+    BuildContext context,
+    OnboardingState state,
+    AppLocalizations l10n,
+    AppThemeTokens tokens,
+    String role,
+    String? inviteCode,
+  ) {
+    final canJoin = JoinRole.tryFromAuthRole(role) != null;
+    final canSearch = role == 'TEACHER' || role == 'STUDENT';
+    return [
+      if (inviteCode != null && inviteCode.isNotEmpty) ...[
+        Text(
+          l10n.onboardingInvitePrefill,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: tokens.muted),
+        ),
+        const SizedBox(height: DarbSpace.xs),
+        Text(
+          inviteCode,
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            letterSpacing: Directionality.of(context) == TextDirection.rtl
+                ? 0
+                : 2.4,
+          ),
+        ),
+        const SizedBox(height: DarbSpace.lg),
+      ],
+      if (canJoin) ...[
+        DarbSectionHeader(title: l10n.onboardingHaveCode),
+        Text(
+          l10n.joinMosqueCtaHint,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: tokens.muted),
+        ),
+        const SizedBox(height: DarbSpace.sm),
+        LanternSubmitButton(
+          label: l10n.joinMosqueCta,
+          onPressed: () => context.push(
+            onboardingJoinPath(
+              code: inviteCode,
+              role: widget.initialRole ?? role,
+            ),
+          ),
+        ),
+      ],
+      if (canSearch) ...[
+        const SizedBox(height: DarbSpace.xl),
+        DarbSectionHeader(title: l10n.onboardingFindMosque),
+        LanternField(
+          controller: _search,
+          label: l10n.fieldSearch,
+          requiredField: false,
+          textInputAction: TextInputAction.search,
+        ),
+        const SizedBox(height: DarbSpace.sm),
+        IsoCountryDropdown(
+          label: l10n.fieldCountry,
+          value: _searchCountry,
+          onChanged: (value) => setState(() => _searchCountry = value),
+        ),
+        const SizedBox(height: DarbSpace.sm),
+        LanternField(
+          controller: _searchCity,
+          label: l10n.fieldCity,
+          requiredField: false,
+        ),
+        const SizedBox(height: DarbSpace.md),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(48),
+          ),
+          onPressed: state.busy
+              ? null
+              : () {
+                  setState(() => _searched = true);
+                  context.read<OnboardingCubit>().search(
+                    _search.text,
+                    country: _searchCountry,
+                    city: _searchCity.text,
+                  );
+                },
+          child: state.busy
+              ? NuqtaLoader(
+                  size: 8,
+                  color: tokens.lantern,
+                  semanticsLabel: l10n.loadingLabel,
+                )
+              : Text(l10n.onboardingSearchMosque),
+        ),
+        const SizedBox(height: DarbSpace.md),
+        if (state.busy && state.searchResults.isEmpty)
+          const Center(child: NuqtaLoader(size: 8))
+        else if (_searched && state.searchResults.isEmpty && !state.busy)
+          DarbMessagePane(
+            icon: Icons.search_off_outlined,
+            title: l10n.noResults,
+            body: l10n.onboardingSearchEmpty,
+          )
+        else
+          for (final mosque in state.searchResults) ...[
+            DarbCard(
+              padding: EdgeInsets.zero,
+              child: DarbTile(
+                title: '${mosque['name'] ?? mosque['id']}',
+                subtitle: '${mosque['city'] ?? ''}',
+                trailing: TextButton(
+                  onPressed: state.busy
+                      ? null
+                      : () => context.read<OnboardingCubit>().requestJoin(
+                          '${mosque['id']}',
+                        ),
+                  child: Text(l10n.onboardingRequestJoin),
+                ),
+              ),
+            ),
+            const SizedBox(height: DarbSpace.sm),
+          ],
+      ],
+    ];
+  }
+}
+
+class _PendingPane extends StatelessWidget {
+  const _PendingPane({
+    required this.mosqueName,
+    required this.canCancel,
+    required this.busy,
+    required this.onCancel,
+  });
+
+  final String? mosqueName;
+  final bool canCancel;
+  final bool busy;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
+    final named = mosqueName != null && mosqueName!.isNotEmpty;
+    return ListView(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        DarbSpace.pageGutter,
+        DarbSpace.xl,
+        DarbSpace.pageGutter,
+        DarbSpace.xl,
+      ),
+      children: [
+        const Center(child: Nuqta(size: 10)),
+        const SizedBox(height: DarbSpace.md),
+        Center(
+          child: StatusPill(
+            label: l10n.onboardingPendingStatus,
+            tone: StatusTone.warning,
+          ),
+        ),
+        const SizedBox(height: DarbSpace.md),
+        if (named)
+          Text(
+            mosqueName!,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+        const SizedBox(height: DarbSpace.sm),
+        Text(
+          named
+              ? l10n.onboardingPendingMosque(mosqueName!)
+              : l10n.onboardingPending,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: tokens.ink),
+        ),
+        const SizedBox(height: DarbSpace.sm),
+        Text(
+          l10n.onboardingPendingNext,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: tokens.muted),
+        ),
+        if (canCancel) ...[
+          const SizedBox(height: DarbSpace.xl),
+          OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              foregroundColor: tokens.danger,
+            ),
+            onPressed: busy ? null : onCancel,
+            child: busy
+                ? NuqtaLoader(
+                    size: 8,
+                    color: tokens.danger,
+                    semanticsLabel: l10n.loadingLabel,
+                  )
+                : Text(l10n.onboardingCancelRequest),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Invite codes stay LTR; the label keeps the page direction.
+class _LtrField extends StatelessWidget {
+  const _LtrField({
+    required this.controller,
+    required this.label,
+  });
+
+  final TextEditingController controller;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    return TextFormField(
+      controller: controller,
+      textDirection: TextDirection.ltr,
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: tokens.ink),
+      decoration: InputDecoration(
+        labelText: label,
+        floatingLabelBehavior: lanternLabelBehavior(context),
       ),
     );
   }

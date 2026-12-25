@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// No description provided for @homePathHint.
   ///
   /// In en, this message translates to:
-  /// **'Your evening path starts here.'**
+  /// **'Your path starts here.'**
   String get homePathHint;
 
   /// No description provided for @homeShortcuts.
@@ -592,7 +592,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldSessionDate.
   ///
   /// In en, this message translates to:
-  /// **'Session date (YYYY-MM-DD)'**
+  /// **'Session date'**
   String get fieldSessionDate;
 
   /// No description provided for @fieldSessionDateInvalid.
@@ -706,13 +706,13 @@ abstract class AppLocalizations {
   /// No description provided for @fieldStartTimeOptional.
   ///
   /// In en, this message translates to:
-  /// **'Start time HH:mm (optional)'**
+  /// **'Start time (optional)'**
   String get fieldStartTimeOptional;
 
   /// No description provided for @fieldEndTimeOptional.
   ///
   /// In en, this message translates to:
-  /// **'End time HH:mm (optional)'**
+  /// **'End time (optional)'**
   String get fieldEndTimeOptional;
 
   /// No description provided for @fieldDaysOfWeekOptional.
@@ -850,7 +850,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldDueDate.
   ///
   /// In en, this message translates to:
-  /// **'Due date (YYYY-MM-DD)'**
+  /// **'Due date'**
   String get fieldDueDate;
 
   /// No description provided for @fieldAmountPaid.
@@ -1999,6 +1999,12 @@ abstract class AppLocalizations {
   /// **'Enter a date as YYYY-MM-DD'**
   String get invalidDate;
 
+  /// No description provided for @invalidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time as HH:mm'**
+  String get invalidTime;
+
   /// No description provided for @confirmPasswordLabel.
   ///
   /// In en, this message translates to:
@@ -2059,6 +2065,12 @@ abstract class AppLocalizations {
   /// **'Country'**
   String get fieldCountry;
 
+  /// No description provided for @countryName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, AD{Andorra} AE{United Arab Emirates} AF{Afghanistan} AG{Antigua & Barbuda} AI{Anguilla} AL{Albania} AM{Armenia} AO{Angola} AQ{Antarctica} AR{Argentina} AS{American Samoa} AT{Austria} AU{Australia} AW{Aruba} AX{Åland Islands} AZ{Azerbaijan} BA{Bosnia & Herzegovina} BB{Barbados} BD{Bangladesh} BE{Belgium} BF{Burkina Faso} BG{Bulgaria} BH{Bahrain} BI{Burundi} BJ{Benin} BL{St. Barthélemy} BM{Bermuda} BN{Brunei} BO{Bolivia} BQ{Caribbean Netherlands} BR{Brazil} BS{Bahamas} BT{Bhutan} BV{Bouvet Island} BW{Botswana} BY{Belarus} BZ{Belize} CA{Canada} CC{Cocos (Keeling) Islands} CD{Congo - Kinshasa} CF{Central African Republic} CG{Congo - Brazzaville} CH{Switzerland} CI{Côte d’Ivoire} CK{Cook Islands} CL{Chile} CM{Cameroon} CN{China} CO{Colombia} CR{Costa Rica} CU{Cuba} CV{Cape Verde} CW{Curaçao} CX{Christmas Island} CY{Cyprus} CZ{Czechia} DE{Germany} DJ{Djibouti} DK{Denmark} DM{Dominica} DO{Dominican Republic} DZ{Algeria} EC{Ecuador} EE{Estonia} EG{Egypt} EH{Western Sahara} ER{Eritrea} ES{Spain} ET{Ethiopia} FI{Finland} FJ{Fiji} FK{Falkland Islands} FM{Micronesia} FO{Faroe Islands} FR{France} GA{Gabon} GB{United Kingdom} GD{Grenada} GE{Georgia} GF{French Guiana} GG{Guernsey} GH{Ghana} GI{Gibraltar} GL{Greenland} GM{Gambia} GN{Guinea} GP{Guadeloupe} GQ{Equatorial Guinea} GR{Greece} GS{South Georgia & South Sandwich Islands} GT{Guatemala} GU{Guam} GW{Guinea-Bissau} GY{Guyana} HK{Hong Kong SAR China} HM{Heard & McDonald Islands} HN{Honduras} HR{Croatia} HT{Haiti} HU{Hungary} ID{Indonesia} IE{Ireland} IL{Israel} IM{Isle of Man} IN{India} IO{British Indian Ocean Territory} IQ{Iraq} IR{Iran} IS{Iceland} IT{Italy} JE{Jersey} JM{Jamaica} JO{Jordan} JP{Japan} KE{Kenya} KG{Kyrgyzstan} KH{Cambodia} KI{Kiribati} KM{Comoros} KN{St. Kitts & Nevis} KP{North Korea} KR{South Korea} KW{Kuwait} KY{Cayman Islands} KZ{Kazakhstan} LA{Laos} LB{Lebanon} LC{St. Lucia} LI{Liechtenstein} LK{Sri Lanka} LR{Liberia} LS{Lesotho} LT{Lithuania} LU{Luxembourg} LV{Latvia} LY{Libya} MA{Morocco} MC{Monaco} MD{Moldova} ME{Montenegro} MF{St. Martin} MG{Madagascar} MH{Marshall Islands} MK{North Macedonia} ML{Mali} MM{Myanmar (Burma)} MN{Mongolia} MO{Macao SAR China} MP{Northern Mariana Islands} MQ{Martinique} MR{Mauritania} MS{Montserrat} MT{Malta} MU{Mauritius} MV{Maldives} MW{Malawi} MX{Mexico} MY{Malaysia} MZ{Mozambique} NA{Namibia} NC{New Caledonia} NE{Niger} NF{Norfolk Island} NG{Nigeria} NI{Nicaragua} NL{Netherlands} NO{Norway} NP{Nepal} NR{Nauru} NU{Niue} NZ{New Zealand} OM{Oman} PA{Panama} PE{Peru} PF{French Polynesia} PG{Papua New Guinea} PH{Philippines} PK{Pakistan} PL{Poland} PM{St. Pierre & Miquelon} PN{Pitcairn Islands} PR{Puerto Rico} PS{Palestinian Territories} PT{Portugal} PW{Palau} PY{Paraguay} QA{Qatar} RE{Réunion} RO{Romania} RS{Serbia} RU{Russia} RW{Rwanda} SA{Saudi Arabia} SB{Solomon Islands} SC{Seychelles} SD{Sudan} SE{Sweden} SG{Singapore} SH{St. Helena} SI{Slovenia} SJ{Svalbard & Jan Mayen} SK{Slovakia} SL{Sierra Leone} SM{San Marino} SN{Senegal} SO{Somalia} SR{Suriname} SS{South Sudan} ST{São Tomé & Príncipe} SV{El Salvador} SX{Sint Maarten} SY{Syria} SZ{Eswatini} TC{Turks & Caicos Islands} TD{Chad} TF{French Southern Territories} TG{Togo} TH{Thailand} TJ{Tajikistan} TK{Tokelau} TL{Timor-Leste} TM{Turkmenistan} TN{Tunisia} TO{Tonga} TR{Türkiye} TT{Trinidad & Tobago} TV{Tuvalu} TW{Taiwan} TZ{Tanzania} UA{Ukraine} UG{Uganda} UM{U.S. Outlying Islands} US{United States} UY{Uruguay} UZ{Uzbekistan} VA{Vatican City} VC{St. Vincent & Grenadines} VE{Venezuela} VG{British Virgin Islands} VI{U.S. Virgin Islands} VN{Vietnam} VU{Vanuatu} WF{Wallis & Futuna} WS{Samoa} YE{Yemen} YT{Mayotte} ZA{South Africa} ZM{Zambia} ZW{Zimbabwe} other{{code}}}'**
+  String countryName(String code);
+
   /// No description provided for @onboardingInvitePrefill.
   ///
   /// In en, this message translates to:
@@ -2094,6 +2106,1032 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Surah {number}'**
   String surahTitle(String number);
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your path with Darb'**
+  String get registerSubtitle;
+
+  /// No description provided for @pasteInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get pasteInviteCode;
+
+  /// No description provided for @changePasswordLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password for this account.'**
+  String get changePasswordLead;
+
+  /// No description provided for @onboardingHaveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a code'**
+  String get onboardingHaveCode;
+
+  /// No description provided for @onboardingFindMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a mosque'**
+  String get onboardingFindMosque;
+
+  /// No description provided for @onboardingPendingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'A mosque admin will review your request. You can cancel it while you wait.'**
+  String get onboardingPendingNext;
+
+  /// No description provided for @onboardingPendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get onboardingPendingStatus;
+
+  /// No description provided for @onboardingSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name, city, or country.'**
+  String get onboardingSearchEmpty;
+
+  /// No description provided for @haveAccountCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get haveAccountCta;
+
+  /// No description provided for @clearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearAction;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get chooseDate;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get chooseTime;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get noResults;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingLabel;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @sectionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get sectionDetails;
+
+  /// No description provided for @sectionSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get sectionSchedule;
+
+  /// No description provided for @sectionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get sectionOptional;
+
+  /// No description provided for @sectionActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get sectionActions;
+
+  /// No description provided for @sectionIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get sectionIdentity;
+
+  /// No description provided for @sectionPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place and limits'**
+  String get sectionPlace;
+
+  /// No description provided for @sectionLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get sectionLocation;
+
+  /// No description provided for @sectionWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get sectionWhen;
+
+  /// No description provided for @sectionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get sectionHow;
+
+  /// No description provided for @sectionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get sectionMessage;
+
+  /// No description provided for @sectionReportKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Report type'**
+  String get sectionReportKind;
+
+  /// No description provided for @searchUsersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching users'**
+  String get searchUsersEmpty;
+
+  /// No description provided for @daySunShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get daySunShort;
+
+  /// No description provided for @dayMonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get dayMonShort;
+
+  /// No description provided for @dayTueShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get dayTueShort;
+
+  /// No description provided for @dayWedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get dayWedShort;
+
+  /// No description provided for @dayThuShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get dayThuShort;
+
+  /// No description provided for @dayFriShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get dayFriShort;
+
+  /// No description provided for @daySatShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get daySatShort;
+
+  /// No description provided for @moreGroupLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get moreGroupLearning;
+
+  /// No description provided for @moreGroupPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get moreGroupPeople;
+
+  /// No description provided for @moreGroupManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Management'**
+  String get moreGroupManagement;
+
+  /// No description provided for @moreGroupAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get moreGroupAccount;
+
+  /// No description provided for @homeAllAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else'**
+  String get homeAllAreas;
+
+  /// No description provided for @homeGreetingLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu alaikum'**
+  String get homeGreetingLead;
+
+  /// No description provided for @homeOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open profile'**
+  String get homeOpenProfile;
+
+  /// No description provided for @homeTakeAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Take attendance'**
+  String get homeTakeAttendance;
+
+  /// No description provided for @homeGoalsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals for {name}'**
+  String homeGoalsFor(String name);
+
+  /// No description provided for @languageNameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageNameEnglish;
+
+  /// No description provided for @languageNameArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageNameArabic;
+
+  /// No description provided for @languageNameGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'Deutsch'**
+  String get languageNameGerman;
+
+  /// No description provided for @languageSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get languageSelected;
+
+  /// No description provided for @adminEmptyJoinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No join requests waiting'**
+  String get adminEmptyJoinRequests;
+
+  /// No description provided for @adminStuckPendingEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment waiting'**
+  String get adminStuckPendingEnrollment;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatEmpty;
+
+  /// No description provided for @chatEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the first note for this circle.'**
+  String get chatEmptyHint;
+
+  /// No description provided for @chatComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get chatComposerHint;
+
+  /// No description provided for @chatYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// No description provided for @statusRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get statusRead;
+
+  /// No description provided for @statusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get statusDelivered;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get statusFailed;
+
+  /// No description provided for @statusWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get statusWithdrawn;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown status'**
+  String get statusUnknown;
+
+  /// No description provided for @fieldOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get fieldOther;
+
+  /// No description provided for @ayahRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {range}'**
+  String ayahRange(String range);
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get fieldGrade;
+
+  /// No description provided for @fieldTajweedScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed score'**
+  String get fieldTajweedScore;
+
+  /// No description provided for @fieldTeacherNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher notes'**
+  String get fieldTeacherNotes;
+
+  /// No description provided for @fieldScheduledStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled start'**
+  String get fieldScheduledStart;
+
+  /// No description provided for @fieldActualCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual check-in'**
+  String get fieldActualCheckIn;
+
+  /// No description provided for @fieldMinutesLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes late'**
+  String get fieldMinutesLate;
+
+  /// No description provided for @fieldCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get fieldCapacity;
+
+  /// No description provided for @fieldStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get fieldStartTime;
+
+  /// No description provided for @fieldEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get fieldEndTime;
+
+  /// No description provided for @fieldDaysOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of week'**
+  String get fieldDaysOfWeek;
+
+  /// No description provided for @fieldRoomOrLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Room or link'**
+  String get fieldRoomOrLink;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get fieldPhone;
+
+  /// No description provided for @fieldNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get fieldNationalId;
+
+  /// No description provided for @fieldSpecialization.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization'**
+  String get fieldSpecialization;
+
+  /// No description provided for @fieldMedicalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical notes'**
+  String get fieldMedicalNotes;
+
+  /// No description provided for @fieldMemorizedJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized juz'**
+  String get fieldMemorizedJuz;
+
+  /// No description provided for @fieldTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Timezone'**
+  String get fieldTimezone;
+
+  /// No description provided for @fieldBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get fieldBio;
+
+  /// No description provided for @fieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// No description provided for @fieldAudioUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio URL'**
+  String get fieldAudioUrl;
+
+  /// No description provided for @fieldGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get fieldGender;
+
+  /// No description provided for @fieldDateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get fieldDateOfBirth;
+
+  /// No description provided for @fieldChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get fieldChannel;
+
+  /// No description provided for @fieldContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get fieldContent;
+
+  /// No description provided for @fieldCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get fieldCreatedAt;
+
+  /// No description provided for @fieldUpdatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get fieldUpdatedAt;
+
+  /// No description provided for @fieldUserName.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get fieldUserName;
+
+  /// No description provided for @fieldParentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get fieldParentName;
+
+  /// No description provided for @fieldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get fieldBody;
+
+  /// No description provided for @fieldSenderName.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fieldSenderName;
+
+  /// No description provided for @fieldReceiverName.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get fieldReceiverName;
+
+  /// No description provided for @fieldActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get fieldActive;
+
+  /// No description provided for @fieldLastLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Last login'**
+  String get fieldLastLogin;
+
+  /// No description provided for @fieldYearsExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience'**
+  String get fieldYearsExperience;
+
+  /// No description provided for @fieldIjazahChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ijazah chain'**
+  String get fieldIjazahChain;
+
+  /// No description provided for @fieldJoinedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get fieldJoinedAt;
+
+  /// No description provided for @fieldTotalAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'Total absences'**
+  String get fieldTotalAbsences;
+
+  /// No description provided for @fieldTotalLateArrivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Total late arrivals'**
+  String get fieldTotalLateArrivals;
+
+  /// No description provided for @fieldEnrolledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get fieldEnrolledAt;
+
+  /// No description provided for @fieldDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get fieldDiscount;
+
+  /// No description provided for @fieldPaidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get fieldPaidDate;
+
+  /// No description provided for @fieldReceiptUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get fieldReceiptUrl;
+
+  /// No description provided for @fieldGeneratedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get fieldGeneratedAt;
+
+  /// No description provided for @fieldFileUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get fieldFileUrl;
+
+  /// No description provided for @fieldReceivesNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Receives notifications'**
+  String get fieldReceivesNotifications;
+
+  /// No description provided for @fieldSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get fieldSentAt;
+
+  /// No description provided for @fieldDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get fieldDeliveredAt;
+
+  /// No description provided for @fieldMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra details'**
+  String get fieldMetadata;
+
+  /// No description provided for @fieldPrimaryAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary admin'**
+  String get fieldPrimaryAdmin;
+
+  /// No description provided for @fieldAssignedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get fieldAssignedAt;
+
+  /// No description provided for @fieldPostalCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code'**
+  String get fieldPostalCode;
+
+  /// No description provided for @fieldStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street'**
+  String get fieldStreet;
+
+  /// No description provided for @fieldHouseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'House number'**
+  String get fieldHouseNumber;
+
+  /// No description provided for @fieldLogoUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get fieldLogoUrl;
+
+  /// No description provided for @fieldSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get fieldSettings;
+
+  /// No description provided for @fieldReviewedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get fieldReviewedAt;
+
+  /// No description provided for @fieldLateThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Late threshold (minutes)'**
+  String get fieldLateThreshold;
+
+  /// No description provided for @fieldMonthlyFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly fee'**
+  String get fieldMonthlyFee;
+
+  /// No description provided for @fieldParentNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent notified'**
+  String get fieldParentNotified;
+
+  /// No description provided for @fieldExcuseDocumentUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse document'**
+  String get fieldExcuseDocumentUrl;
+
+  /// No description provided for @fieldBadgeUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get fieldBadgeUrl;
+
+  /// No description provided for @fieldAwardedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Awarded'**
+  String get fieldAwardedDate;
+
+  /// No description provided for @fieldCompletedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get fieldCompletedDate;
+
+  /// No description provided for @fieldEnrolledDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get fieldEnrolledDate;
+
+  /// No description provided for @fieldWithdrawnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get fieldWithdrawnDate;
+
+  /// No description provided for @fieldTargetSurahDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Target surah'**
+  String get fieldTargetSurahDetail;
+
+  /// No description provided for @fieldTargetJuzDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Target juz'**
+  String get fieldTargetJuzDetail;
+
+  /// No description provided for @fieldAvatarUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get fieldAvatarUrl;
+
+  /// No description provided for @fieldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get fieldSummary;
+
+  /// No description provided for @fieldKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get fieldKind;
+
+  /// No description provided for @fieldReadAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get fieldReadAt;
+
+  /// No description provided for @fieldDensityScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Density score'**
+  String get fieldDensityScore;
+
+  /// No description provided for @fieldRecordedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by'**
+  String get fieldRecordedBy;
+
+  /// No description provided for @fieldAwardedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Awarded by'**
+  String get fieldAwardedBy;
+
+  /// No description provided for @fieldAssignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned by'**
+  String get fieldAssignedBy;
+
+  /// No description provided for @fieldApprovedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by'**
+  String get fieldApprovedBy;
+
+  /// No description provided for @fieldGeneratedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated by'**
+  String get fieldGeneratedBy;
+
+  /// No description provided for @fieldSetBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by'**
+  String get fieldSetBy;
+
+  /// No description provided for @valueYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get valueYes;
+
+  /// No description provided for @valueNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get valueNo;
+
+  /// No description provided for @relationshipFather.
+  ///
+  /// In en, this message translates to:
+  /// **'Father'**
+  String get relationshipFather;
+
+  /// No description provided for @relationshipMother.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother'**
+  String get relationshipMother;
+
+  /// No description provided for @relationshipGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get relationshipGuardian;
+
+  /// No description provided for @relationshipOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get relationshipOther;
+
+  /// No description provided for @chatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// No description provided for @chatYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatYesterday;
+
+  /// No description provided for @chatChooseReceiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who receives this message'**
+  String get chatChooseReceiver;
+
+  /// No description provided for @notificationUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// No description provided for @juzPathLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 30 juz'**
+  String juzPathLabel(int count);
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this record?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deactivateMosqueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate this mosque?'**
+  String get deactivateMosqueTitle;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals you set for this student will appear here.'**
+  String get goalsEmptyHint;
+
+  /// No description provided for @adminOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminOverview;
+
+  /// No description provided for @adminJoinRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get adminJoinRequests;
+
+  /// No description provided for @adminNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get adminNeedsAttention;
+
+  /// No description provided for @rosterPresentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{present} of {total} present'**
+  String rosterPresentCount(int present, int total);
+
+  /// No description provided for @rosterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No students in this circle'**
+  String get rosterEmptyTitle;
+
+  /// No description provided for @rosterEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When students are enrolled, you can mark attendance here.'**
+  String get rosterEmptyHint;
+
+  /// No description provided for @rosterNoCircleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No circle to take attendance'**
+  String get rosterNoCircleTitle;
+
+  /// No description provided for @rosterNoCircleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a circle first, or choose another mosque.'**
+  String get rosterNoCircleHint;
+
+  /// No description provided for @rosterStatusSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {status}'**
+  String rosterStatusSemantics(String name, String status);
+
+  /// No description provided for @sectionWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get sectionWho;
+
+  /// No description provided for @sectionPassage.
+  ///
+  /// In en, this message translates to:
+  /// **'Passage'**
+  String get sectionPassage;
+
+  /// No description provided for @excuseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us why this session was missed.'**
+  String get excuseSubtitle;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String stepOf(int current, int total);
 }
 
 class _AppLocalizationsDelegate

@@ -39,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeStub => 'Your evening path starts here.';
 
   @override
-  String get homePathHint => 'Your evening path starts here.';
+  String get homePathHint => 'Your path starts here.';
 
   @override
   String get homeShortcuts => 'Your workspace';
@@ -261,7 +261,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldEnrollment => 'Enrollment';
 
   @override
-  String get fieldSessionDate => 'Session date (YYYY-MM-DD)';
+  String get fieldSessionDate => 'Session date';
 
   @override
   String get fieldSessionDateInvalid => 'Use YYYY-MM-DD';
@@ -319,10 +319,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldCapacityOptional => 'Capacity (optional)';
 
   @override
-  String get fieldStartTimeOptional => 'Start time HH:mm (optional)';
+  String get fieldStartTimeOptional => 'Start time (optional)';
 
   @override
-  String get fieldEndTimeOptional => 'End time HH:mm (optional)';
+  String get fieldEndTimeOptional => 'End time (optional)';
 
   @override
   String get fieldDaysOfWeekOptional => 'Days of week (optional)';
@@ -391,7 +391,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldAmount => 'Amount';
 
   @override
-  String get fieldDueDate => 'Due date (YYYY-MM-DD)';
+  String get fieldDueDate => 'Due date';
 
   @override
   String get fieldAmountPaid => 'Amount paid';
@@ -971,6 +971,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidDate => 'Enter a date as YYYY-MM-DD';
 
   @override
+  String get invalidTime => 'Enter a time as HH:mm';
+
+  @override
   String get confirmPasswordLabel => 'Confirm password';
 
   @override
@@ -1005,6 +1008,263 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldCountry => 'Country';
 
   @override
+  String countryName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'AD': 'Andorra',
+      'AE': 'United Arab Emirates',
+      'AF': 'Afghanistan',
+      'AG': 'Antigua & Barbuda',
+      'AI': 'Anguilla',
+      'AL': 'Albania',
+      'AM': 'Armenia',
+      'AO': 'Angola',
+      'AQ': 'Antarctica',
+      'AR': 'Argentina',
+      'AS': 'American Samoa',
+      'AT': 'Austria',
+      'AU': 'Australia',
+      'AW': 'Aruba',
+      'AX': 'Åland Islands',
+      'AZ': 'Azerbaijan',
+      'BA': 'Bosnia & Herzegovina',
+      'BB': 'Barbados',
+      'BD': 'Bangladesh',
+      'BE': 'Belgium',
+      'BF': 'Burkina Faso',
+      'BG': 'Bulgaria',
+      'BH': 'Bahrain',
+      'BI': 'Burundi',
+      'BJ': 'Benin',
+      'BL': 'St. Barthélemy',
+      'BM': 'Bermuda',
+      'BN': 'Brunei',
+      'BO': 'Bolivia',
+      'BQ': 'Caribbean Netherlands',
+      'BR': 'Brazil',
+      'BS': 'Bahamas',
+      'BT': 'Bhutan',
+      'BV': 'Bouvet Island',
+      'BW': 'Botswana',
+      'BY': 'Belarus',
+      'BZ': 'Belize',
+      'CA': 'Canada',
+      'CC': 'Cocos (Keeling) Islands',
+      'CD': 'Congo - Kinshasa',
+      'CF': 'Central African Republic',
+      'CG': 'Congo - Brazzaville',
+      'CH': 'Switzerland',
+      'CI': 'Côte d’Ivoire',
+      'CK': 'Cook Islands',
+      'CL': 'Chile',
+      'CM': 'Cameroon',
+      'CN': 'China',
+      'CO': 'Colombia',
+      'CR': 'Costa Rica',
+      'CU': 'Cuba',
+      'CV': 'Cape Verde',
+      'CW': 'Curaçao',
+      'CX': 'Christmas Island',
+      'CY': 'Cyprus',
+      'CZ': 'Czechia',
+      'DE': 'Germany',
+      'DJ': 'Djibouti',
+      'DK': 'Denmark',
+      'DM': 'Dominica',
+      'DO': 'Dominican Republic',
+      'DZ': 'Algeria',
+      'EC': 'Ecuador',
+      'EE': 'Estonia',
+      'EG': 'Egypt',
+      'EH': 'Western Sahara',
+      'ER': 'Eritrea',
+      'ES': 'Spain',
+      'ET': 'Ethiopia',
+      'FI': 'Finland',
+      'FJ': 'Fiji',
+      'FK': 'Falkland Islands',
+      'FM': 'Micronesia',
+      'FO': 'Faroe Islands',
+      'FR': 'France',
+      'GA': 'Gabon',
+      'GB': 'United Kingdom',
+      'GD': 'Grenada',
+      'GE': 'Georgia',
+      'GF': 'French Guiana',
+      'GG': 'Guernsey',
+      'GH': 'Ghana',
+      'GI': 'Gibraltar',
+      'GL': 'Greenland',
+      'GM': 'Gambia',
+      'GN': 'Guinea',
+      'GP': 'Guadeloupe',
+      'GQ': 'Equatorial Guinea',
+      'GR': 'Greece',
+      'GS': 'South Georgia & South Sandwich Islands',
+      'GT': 'Guatemala',
+      'GU': 'Guam',
+      'GW': 'Guinea-Bissau',
+      'GY': 'Guyana',
+      'HK': 'Hong Kong SAR China',
+      'HM': 'Heard & McDonald Islands',
+      'HN': 'Honduras',
+      'HR': 'Croatia',
+      'HT': 'Haiti',
+      'HU': 'Hungary',
+      'ID': 'Indonesia',
+      'IE': 'Ireland',
+      'IL': 'Israel',
+      'IM': 'Isle of Man',
+      'IN': 'India',
+      'IO': 'British Indian Ocean Territory',
+      'IQ': 'Iraq',
+      'IR': 'Iran',
+      'IS': 'Iceland',
+      'IT': 'Italy',
+      'JE': 'Jersey',
+      'JM': 'Jamaica',
+      'JO': 'Jordan',
+      'JP': 'Japan',
+      'KE': 'Kenya',
+      'KG': 'Kyrgyzstan',
+      'KH': 'Cambodia',
+      'KI': 'Kiribati',
+      'KM': 'Comoros',
+      'KN': 'St. Kitts & Nevis',
+      'KP': 'North Korea',
+      'KR': 'South Korea',
+      'KW': 'Kuwait',
+      'KY': 'Cayman Islands',
+      'KZ': 'Kazakhstan',
+      'LA': 'Laos',
+      'LB': 'Lebanon',
+      'LC': 'St. Lucia',
+      'LI': 'Liechtenstein',
+      'LK': 'Sri Lanka',
+      'LR': 'Liberia',
+      'LS': 'Lesotho',
+      'LT': 'Lithuania',
+      'LU': 'Luxembourg',
+      'LV': 'Latvia',
+      'LY': 'Libya',
+      'MA': 'Morocco',
+      'MC': 'Monaco',
+      'MD': 'Moldova',
+      'ME': 'Montenegro',
+      'MF': 'St. Martin',
+      'MG': 'Madagascar',
+      'MH': 'Marshall Islands',
+      'MK': 'North Macedonia',
+      'ML': 'Mali',
+      'MM': 'Myanmar (Burma)',
+      'MN': 'Mongolia',
+      'MO': 'Macao SAR China',
+      'MP': 'Northern Mariana Islands',
+      'MQ': 'Martinique',
+      'MR': 'Mauritania',
+      'MS': 'Montserrat',
+      'MT': 'Malta',
+      'MU': 'Mauritius',
+      'MV': 'Maldives',
+      'MW': 'Malawi',
+      'MX': 'Mexico',
+      'MY': 'Malaysia',
+      'MZ': 'Mozambique',
+      'NA': 'Namibia',
+      'NC': 'New Caledonia',
+      'NE': 'Niger',
+      'NF': 'Norfolk Island',
+      'NG': 'Nigeria',
+      'NI': 'Nicaragua',
+      'NL': 'Netherlands',
+      'NO': 'Norway',
+      'NP': 'Nepal',
+      'NR': 'Nauru',
+      'NU': 'Niue',
+      'NZ': 'New Zealand',
+      'OM': 'Oman',
+      'PA': 'Panama',
+      'PE': 'Peru',
+      'PF': 'French Polynesia',
+      'PG': 'Papua New Guinea',
+      'PH': 'Philippines',
+      'PK': 'Pakistan',
+      'PL': 'Poland',
+      'PM': 'St. Pierre & Miquelon',
+      'PN': 'Pitcairn Islands',
+      'PR': 'Puerto Rico',
+      'PS': 'Palestinian Territories',
+      'PT': 'Portugal',
+      'PW': 'Palau',
+      'PY': 'Paraguay',
+      'QA': 'Qatar',
+      'RE': 'Réunion',
+      'RO': 'Romania',
+      'RS': 'Serbia',
+      'RU': 'Russia',
+      'RW': 'Rwanda',
+      'SA': 'Saudi Arabia',
+      'SB': 'Solomon Islands',
+      'SC': 'Seychelles',
+      'SD': 'Sudan',
+      'SE': 'Sweden',
+      'SG': 'Singapore',
+      'SH': 'St. Helena',
+      'SI': 'Slovenia',
+      'SJ': 'Svalbard & Jan Mayen',
+      'SK': 'Slovakia',
+      'SL': 'Sierra Leone',
+      'SM': 'San Marino',
+      'SN': 'Senegal',
+      'SO': 'Somalia',
+      'SR': 'Suriname',
+      'SS': 'South Sudan',
+      'ST': 'São Tomé & Príncipe',
+      'SV': 'El Salvador',
+      'SX': 'Sint Maarten',
+      'SY': 'Syria',
+      'SZ': 'Eswatini',
+      'TC': 'Turks & Caicos Islands',
+      'TD': 'Chad',
+      'TF': 'French Southern Territories',
+      'TG': 'Togo',
+      'TH': 'Thailand',
+      'TJ': 'Tajikistan',
+      'TK': 'Tokelau',
+      'TL': 'Timor-Leste',
+      'TM': 'Turkmenistan',
+      'TN': 'Tunisia',
+      'TO': 'Tonga',
+      'TR': 'Türkiye',
+      'TT': 'Trinidad & Tobago',
+      'TV': 'Tuvalu',
+      'TW': 'Taiwan',
+      'TZ': 'Tanzania',
+      'UA': 'Ukraine',
+      'UG': 'Uganda',
+      'UM': 'U.S. Outlying Islands',
+      'US': 'United States',
+      'UY': 'Uruguay',
+      'UZ': 'Uzbekistan',
+      'VA': 'Vatican City',
+      'VC': 'St. Vincent & Grenadines',
+      'VE': 'Venezuela',
+      'VG': 'British Virgin Islands',
+      'VI': 'U.S. Virgin Islands',
+      'VN': 'Vietnam',
+      'VU': 'Vanuatu',
+      'WF': 'Wallis & Futuna',
+      'WS': 'Samoa',
+      'YE': 'Yemen',
+      'YT': 'Mayotte',
+      'ZA': 'South Africa',
+      'ZM': 'Zambia',
+      'ZW': 'Zimbabwe',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get onboardingInvitePrefill => 'Invite code from your link';
 
   @override
@@ -1022,5 +1282,534 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String surahTitle(String number) {
     return 'Surah $number';
+  }
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get registerSubtitle => 'Start your path with Darb';
+
+  @override
+  String get pasteInviteCode => 'Paste code';
+
+  @override
+  String get changePasswordLead => 'Choose a new password for this account.';
+
+  @override
+  String get onboardingHaveCode => 'I have a code';
+
+  @override
+  String get onboardingFindMosque => 'Find a mosque';
+
+  @override
+  String get onboardingPendingNext =>
+      'A mosque admin will review your request. You can cancel it while you wait.';
+
+  @override
+  String get onboardingPendingStatus => 'Waiting';
+
+  @override
+  String get onboardingSearchEmpty => 'Try another name, city, or country.';
+
+  @override
+  String get haveAccountCta => 'Already have an account? Sign in';
+
+  @override
+  String get clearAction => 'Clear';
+
+  @override
+  String get chooseDate => 'Choose a date';
+
+  @override
+  String get chooseTime => 'Choose a time';
+
+  @override
+  String get noResults => 'No matches';
+
+  @override
+  String get loadingLabel => 'Loading';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get sectionDetails => 'Details';
+
+  @override
+  String get sectionSchedule => 'Schedule';
+
+  @override
+  String get sectionOptional => 'Optional details';
+
+  @override
+  String get sectionActions => 'Actions';
+
+  @override
+  String get sectionIdentity => 'Identity';
+
+  @override
+  String get sectionPlace => 'Place and limits';
+
+  @override
+  String get sectionLocation => 'Place';
+
+  @override
+  String get sectionWhen => 'When';
+
+  @override
+  String get sectionHow => 'How';
+
+  @override
+  String get sectionMessage => 'Message';
+
+  @override
+  String get sectionReportKind => 'Report type';
+
+  @override
+  String get searchUsersEmpty => 'No matching users';
+
+  @override
+  String get daySunShort => 'Sun';
+
+  @override
+  String get dayMonShort => 'Mon';
+
+  @override
+  String get dayTueShort => 'Tue';
+
+  @override
+  String get dayWedShort => 'Wed';
+
+  @override
+  String get dayThuShort => 'Thu';
+
+  @override
+  String get dayFriShort => 'Fri';
+
+  @override
+  String get daySatShort => 'Sat';
+
+  @override
+  String get moreGroupLearning => 'Learning';
+
+  @override
+  String get moreGroupPeople => 'People';
+
+  @override
+  String get moreGroupManagement => 'Management';
+
+  @override
+  String get moreGroupAccount => 'Account';
+
+  @override
+  String get homeAllAreas => 'Everything else';
+
+  @override
+  String get homeGreetingLead => 'Assalamu alaikum';
+
+  @override
+  String get homeOpenProfile => 'Open profile';
+
+  @override
+  String get homeTakeAttendance => 'Take attendance';
+
+  @override
+  String homeGoalsFor(String name) {
+    return 'Goals for $name';
+  }
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
+  String get languageNameArabic => 'العربية';
+
+  @override
+  String get languageNameGerman => 'Deutsch';
+
+  @override
+  String get languageSelected => 'Selected';
+
+  @override
+  String get adminEmptyJoinRequests => 'No join requests waiting';
+
+  @override
+  String get adminStuckPendingEnrollment => 'Enrollment waiting';
+
+  @override
+  String get chatEmpty => 'No messages yet';
+
+  @override
+  String get chatEmptyHint => 'Write the first note for this circle.';
+
+  @override
+  String get chatComposerHint => 'Write a message';
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String get statusRead => 'Read';
+
+  @override
+  String get statusDelivered => 'Delivered';
+
+  @override
+  String get statusFailed => 'Failed';
+
+  @override
+  String get statusWithdrawn => 'Withdrawn';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusUnknown => 'Unknown status';
+
+  @override
+  String get fieldOther => 'Other';
+
+  @override
+  String ayahRange(String range) {
+    return 'Ayah $range';
+  }
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldGrade => 'Grade';
+
+  @override
+  String get fieldTajweedScore => 'Tajweed score';
+
+  @override
+  String get fieldTeacherNotes => 'Teacher notes';
+
+  @override
+  String get fieldScheduledStart => 'Scheduled start';
+
+  @override
+  String get fieldActualCheckIn => 'Actual check-in';
+
+  @override
+  String get fieldMinutesLate => 'Minutes late';
+
+  @override
+  String get fieldCapacity => 'Capacity';
+
+  @override
+  String get fieldStartTime => 'Start time';
+
+  @override
+  String get fieldEndTime => 'End time';
+
+  @override
+  String get fieldDaysOfWeek => 'Days of week';
+
+  @override
+  String get fieldRoomOrLink => 'Room or link';
+
+  @override
+  String get fieldPhone => 'Phone';
+
+  @override
+  String get fieldNationalId => 'National ID';
+
+  @override
+  String get fieldSpecialization => 'Specialization';
+
+  @override
+  String get fieldMedicalNotes => 'Medical notes';
+
+  @override
+  String get fieldMemorizedJuz => 'Memorized juz';
+
+  @override
+  String get fieldTimezone => 'Timezone';
+
+  @override
+  String get fieldBio => 'Bio';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get fieldAudioUrl => 'Audio URL';
+
+  @override
+  String get fieldGender => 'Gender';
+
+  @override
+  String get fieldDateOfBirth => 'Date of birth';
+
+  @override
+  String get fieldChannel => 'Channel';
+
+  @override
+  String get fieldContent => 'Message';
+
+  @override
+  String get fieldCreatedAt => 'Created';
+
+  @override
+  String get fieldUpdatedAt => 'Updated';
+
+  @override
+  String get fieldUserName => 'Username';
+
+  @override
+  String get fieldParentName => 'Parent';
+
+  @override
+  String get fieldBody => 'Message';
+
+  @override
+  String get fieldSenderName => 'From';
+
+  @override
+  String get fieldReceiverName => 'To';
+
+  @override
+  String get fieldActive => 'Active';
+
+  @override
+  String get fieldLastLogin => 'Last login';
+
+  @override
+  String get fieldYearsExperience => 'Years of experience';
+
+  @override
+  String get fieldIjazahChain => 'Ijazah chain';
+
+  @override
+  String get fieldJoinedAt => 'Joined';
+
+  @override
+  String get fieldTotalAbsences => 'Total absences';
+
+  @override
+  String get fieldTotalLateArrivals => 'Total late arrivals';
+
+  @override
+  String get fieldEnrolledAt => 'Enrolled';
+
+  @override
+  String get fieldDiscount => 'Discount';
+
+  @override
+  String get fieldPaidDate => 'Paid on';
+
+  @override
+  String get fieldReceiptUrl => 'Receipt';
+
+  @override
+  String get fieldGeneratedAt => 'Generated';
+
+  @override
+  String get fieldFileUrl => 'File';
+
+  @override
+  String get fieldReceivesNotifications => 'Receives notifications';
+
+  @override
+  String get fieldSentAt => 'Sent';
+
+  @override
+  String get fieldDeliveredAt => 'Delivered';
+
+  @override
+  String get fieldMetadata => 'Extra details';
+
+  @override
+  String get fieldPrimaryAdmin => 'Primary admin';
+
+  @override
+  String get fieldAssignedAt => 'Assigned';
+
+  @override
+  String get fieldPostalCode => 'Postal code';
+
+  @override
+  String get fieldStreet => 'Street';
+
+  @override
+  String get fieldHouseNumber => 'House number';
+
+  @override
+  String get fieldLogoUrl => 'Logo';
+
+  @override
+  String get fieldSettings => 'Settings';
+
+  @override
+  String get fieldReviewedAt => 'Reviewed';
+
+  @override
+  String get fieldLateThreshold => 'Late threshold (minutes)';
+
+  @override
+  String get fieldMonthlyFee => 'Monthly fee';
+
+  @override
+  String get fieldParentNotified => 'Parent notified';
+
+  @override
+  String get fieldExcuseDocumentUrl => 'Excuse document';
+
+  @override
+  String get fieldBadgeUrl => 'Badge';
+
+  @override
+  String get fieldAwardedDate => 'Awarded';
+
+  @override
+  String get fieldCompletedDate => 'Completed';
+
+  @override
+  String get fieldEnrolledDate => 'Enrolled';
+
+  @override
+  String get fieldWithdrawnDate => 'Withdrawn';
+
+  @override
+  String get fieldTargetSurahDetail => 'Target surah';
+
+  @override
+  String get fieldTargetJuzDetail => 'Target juz';
+
+  @override
+  String get fieldAvatarUrl => 'Photo';
+
+  @override
+  String get fieldSummary => 'Summary';
+
+  @override
+  String get fieldKind => 'Kind';
+
+  @override
+  String get fieldReadAt => 'Read';
+
+  @override
+  String get fieldDensityScore => 'Density score';
+
+  @override
+  String get fieldRecordedBy => 'Recorded by';
+
+  @override
+  String get fieldAwardedBy => 'Awarded by';
+
+  @override
+  String get fieldAssignedBy => 'Assigned by';
+
+  @override
+  String get fieldApprovedBy => 'Approved by';
+
+  @override
+  String get fieldGeneratedBy => 'Generated by';
+
+  @override
+  String get fieldSetBy => 'Set by';
+
+  @override
+  String get valueYes => 'Yes';
+
+  @override
+  String get valueNo => 'No';
+
+  @override
+  String get relationshipFather => 'Father';
+
+  @override
+  String get relationshipMother => 'Mother';
+
+  @override
+  String get relationshipGuardian => 'Guardian';
+
+  @override
+  String get relationshipOther => 'Other';
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatChooseReceiver => 'Choose who receives this message';
+
+  @override
+  String get notificationUnread => 'Unread';
+
+  @override
+  String juzPathLabel(int count) {
+    return '$count of 30 juz';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'Delete this record?';
+
+  @override
+  String get deactivateMosqueTitle => 'Deactivate this mosque?';
+
+  @override
+  String get goalsEmpty => 'No goals yet';
+
+  @override
+  String get goalsEmptyHint =>
+      'Goals you set for this student will appear here.';
+
+  @override
+  String get adminOverview => 'Overview';
+
+  @override
+  String get adminJoinRequests => 'Join requests';
+
+  @override
+  String get adminNeedsAttention => 'Needs attention';
+
+  @override
+  String rosterPresentCount(int present, int total) {
+    return '$present of $total present';
+  }
+
+  @override
+  String get rosterEmptyTitle => 'No students in this circle';
+
+  @override
+  String get rosterEmptyHint =>
+      'When students are enrolled, you can mark attendance here.';
+
+  @override
+  String get rosterNoCircleTitle => 'No circle to take attendance';
+
+  @override
+  String get rosterNoCircleHint =>
+      'Create a circle first, or choose another mosque.';
+
+  @override
+  String rosterStatusSemantics(String name, String status) {
+    return '$name, $status';
+  }
+
+  @override
+  String get sectionWho => 'Who';
+
+  @override
+  String get sectionPassage => 'Passage';
+
+  @override
+  String get excuseSubtitle => 'Tell us why this session was missed.';
+
+  @override
+  String stepOf(int current, int total) {
+    return '$current of $total';
   }
 }

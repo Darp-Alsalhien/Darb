@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
+import '../../../core/ui/darb_app_bar.dart';
+import '../../../core/ui/darb_card.dart';
+import '../../../core/ui/darb_chrome.dart';
+import '../../../core/ui/darb_fields.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/darb_status.dart';
+import '../../../core/ui/iso_options.dart';
+import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -16,12 +26,7 @@ import 'join_state.dart';
 
 /// Invite-code join form. Provide [cubit] or wrap with [BlocProvider].
 class JoinPage extends StatelessWidget {
-  const JoinPage({
-    super.key,
-    this.cubit,
-    this.initialCode,
-    this.initialRole,
-  });
+  const JoinPage({super.key, this.cubit, this.initialCode, this.initialRole});
 
   final JoinCubit? cubit;
   final String? initialCode;
@@ -29,10 +34,7 @@ class JoinPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final child = _JoinView(
-      initialCode: initialCode,
-      initialRole: initialRole,
-    );
+    final child = _JoinView(initialCode: initialCode, initialRole: initialRole);
     return BlocProvider<JoinCubit>(
       create: (_) => cubit ?? getIt<JoinCubit>(),
       child: child,
@@ -81,8 +83,8 @@ class _JoinViewState extends State<_JoinView> {
   void _lockRoleFromSession() {
     if (!mounted) return;
     final authRole = context.read<AuthSessionCubit>().state.mapOrNull(
-          authenticated: (s) => s.session.role,
-        );
+      authenticated: (s) => s.session.role,
+    );
     final joinRole = authRole == null
         ? null
         : JoinRole.tryFromAuthRole(authRole);
@@ -105,240 +107,157 @@ class _JoinViewState extends State<_JoinView> {
 
     return Scaffold(
       backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(l10n.joinMosqueTitle),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
+      extendBodyBehindAppBar: true,
+      appBar: DarbAppBar(
+        title: l10n.joinMosqueTitle,
+        backgroundColor: Colors.transparent,
       ),
       body: LanternSkyBackground(
         child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: BlocConsumer<JoinCubit, JoinState>(
-                  listenWhen: (prev, next) => !prev.success && next.success,
-                  listener: (context, state) async {
-                    if (!state.success) return;
-                    await context.read<WorkspaceCubit>().load();
-                    if (!context.mounted) return;
-                    final role = context
-                        .read<AuthSessionCubit>()
-                        .state
-                        .mapOrNull(authenticated: (s) => s.session.role);
-                    if (role != null) {
-                      context.go(defaultLandingPath(role));
-                    }
-                  },
-                  builder: (context, state) {
-                    return Form(
-                      key: _formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.joinMosqueSubtitle,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              color: tokens.ink,
-                            ),
+          bottom: false,
+          child: BlocConsumer<JoinCubit, JoinState>(
+            listenWhen: (prev, next) => !prev.success && next.success,
+            listener: (context, state) async {
+              if (!state.success) return;
+              await context.read<WorkspaceCubit>().load();
+              if (!context.mounted) return;
+              final role = context.read<AuthSessionCubit>().state.mapOrNull(
+                authenticated: (s) => s.session.role,
+              );
+              if (role != null) {
+                context.go(defaultLandingPath(role));
+              }
+            },
+            builder: (context, state) {
+              return Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: Form(
+                        key: _formKey,
+                        child: ListView(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            DarbSpace.pageGutter,
+                            DarbSpace.sm,
+                            DarbSpace.pageGutter,
+                            DarbSpace.md,
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            l10n.joinMosqueHint,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: tokens.muted,
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          if (!_roleLocked)
-                            SegmentedButton<JoinRole>(
-                              segments: [
-                                ButtonSegment(
-                                  value: JoinRole.student,
-                                  label: Text(l10n.joinRoleStudent),
-                                  icon: const Icon(Icons.school_outlined),
-                                ),
-                                ButtonSegment(
-                                  value: JoinRole.teacher,
-                                  label: Text(l10n.joinRoleTeacher),
-                                  icon: const Icon(Icons.menu_book_outlined),
-                                ),
-                                ButtonSegment(
-                                  value: JoinRole.parent,
-                                  label: Text(l10n.joinRoleParent),
-                                  icon: const Icon(
-                                    Icons.family_restroom_outlined,
-                                  ),
-                                ),
-                              ],
-                              selected: {state.role},
-                              onSelectionChanged: state.submitting
-                                  ? null
-                                  : (roles) {
-                                      if (roles.isEmpty) return;
-                                      context
+                          children: [
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 420),
+                              child: DarbEntrance(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Semantics(
+                                      header: true,
+                                      child: Text(
+                                        l10n.joinMosqueSubtitle,
+                                        style: theme.textTheme.titleLarge,
+                                      ),
+                                    ),
+                                    const SizedBox(height: DarbSpace.xs),
+                                    Text(
+                                      l10n.joinMosqueHint,
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(color: tokens.muted),
+                                    ),
+                                    const SizedBox(height: DarbSpace.lg),
+                                    _InviteCodeField(
+                                      controller: _inviteCode,
+                                      enabled: !state.submitting,
+                                      onChanged: context
                                           .read<JoinCubit>()
-                                          .setRole(roles.first);
-                                    },
-                              style: ButtonStyle(
-                                backgroundColor:
-                                    WidgetStateProperty.resolveWith((states) {
-                                  if (states.contains(WidgetState.selected)) {
-                                    return tokens.lantern
-                                        .withValues(alpha: 0.25);
-                                  }
-                                  return tokens.fieldFill;
-                                }),
-                                foregroundColor:
-                                    WidgetStatePropertyAll(tokens.ink),
-                                side: WidgetStatePropertyAll(
-                                  BorderSide(color: tokens.surfaceBorder),
-                                ),
-                              ),
-                            )
-                          else
-                            Text(
-                              _roleLabel(state.role, l10n),
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                color: tokens.lantern,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          const SizedBox(height: 20),
-                          TextFormField(
-                            controller: _inviteCode,
-                            enabled: !state.submitting,
-                            textCapitalization: TextCapitalization.characters,
-                            textInputAction: TextInputAction.done,
-                            onChanged: context.read<JoinCubit>().setInviteCode,
-                            onFieldSubmitted: (_) => _submit(context),
-                            decoration: InputDecoration(
-                              labelText: l10n.joinMosqueInviteCode,
-                              filled: true,
-                              fillColor: tokens.fieldFill,
-                              border: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.circular(tokens.radius),
-                                borderSide:
-                                    BorderSide(color: tokens.surfaceBorder),
-                              ),
-                            ),
-                            style: TextStyle(color: tokens.ink),
-                            validator: (v) {
-                              if (v == null || v.trim().isEmpty) {
-                                return l10n.joinMosqueInviteRequired;
-                              }
-                              return null;
-                            },
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton(
-                            onPressed: state.submitting || state.previewing
-                                ? null
-                                : () {
-                                    context
-                                        .read<JoinCubit>()
-                                        .setInviteCode(_inviteCode.text);
-                                    context.read<JoinCubit>().preview();
-                                  },
-                            child: state.previewing
-                                ? SizedBox(
-                                    height: 18,
-                                    width: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: tokens.ink,
+                                          .setInviteCode,
+                                      onSubmitted: () => _submit(context),
+                                      onPaste: () => _paste(context),
                                     ),
-                                  )
-                                : Text(l10n.joinMosquePreview),
-                          ),
-                          if (state.previewLabel != null) ...[
-                            const SizedBox(height: 12),
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: tokens.surface,
-                                borderRadius:
-                                    BorderRadius.circular(tokens.radius),
-                                border: Border.all(color: tokens.lantern),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Text(
-                                  state.previewLabel!,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: tokens.ink,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                          if (state.errorMessage != null) ...[
-                            const SizedBox(height: 16),
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.errorContainer,
-                                borderRadius:
-                                    BorderRadius.circular(tokens.radius),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Text(
-                                  state.errorMessage!,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: theme.colorScheme.onErrorContainer,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                          if (state.success) ...[
-                            const SizedBox(height: 16),
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: tokens.lantern.withValues(alpha: 0.2),
-                                borderRadius:
-                                    BorderRadius.circular(tokens.radius),
-                                border: Border.all(color: tokens.lantern),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Text(
-                                  l10n.joinMosqueSuccess,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: tokens.ink,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            style: FilledButton.styleFrom(
-                              backgroundColor: tokens.lantern,
-                              foregroundColor: tokens.ink,
-                            ),
-                            onPressed: state.submitting
-                                ? null
-                                : () => _submit(context),
-                            child: state.submitting
-                                ? SizedBox(
-                                    height: 22,
-                                    width: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: tokens.ink,
+                                    const SizedBox(height: DarbSpace.md),
+                                    if (!_roleLocked)
+                                      DarbChoiceField<JoinRole>(
+                                        label: l10n.fieldRole,
+                                        values: JoinRole.values,
+                                        labelOf: (role) =>
+                                            _roleLabel(role, l10n),
+                                        selected: state.role,
+                                        enabled: !state.submitting,
+                                        onChanged: (role) => context
+                                            .read<JoinCubit>()
+                                            .setRole(role),
+                                      )
+                                    else
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional.centerStart,
+                                        child: StatusPill(
+                                          label: _roleLabel(state.role, l10n),
+                                          tone: StatusTone.neutral,
+                                        ),
+                                      ),
+                                    const SizedBox(height: DarbSpace.sm),
+                                    OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                        minimumSize: const Size.fromHeight(48),
+                                      ),
+                                      onPressed:
+                                          state.submitting || state.previewing
+                                          ? null
+                                          : () {
+                                              context
+                                                  .read<JoinCubit>()
+                                                  .setInviteCode(
+                                                    _inviteCode.text,
+                                                  );
+                                              context
+                                                  .read<JoinCubit>()
+                                                  .preview();
+                                            },
+                                      child: state.previewing
+                                          ? NuqtaLoader(
+                                              size: 8,
+                                              color: tokens.lantern,
+                                              semanticsLabel: l10n.loadingLabel,
+                                            )
+                                          : Text(l10n.joinMosquePreview),
                                     ),
-                                  )
-                                : Text(l10n.joinMosqueSubmit),
-                          ),
-                        ],
+                                    if (state.previewLabel != null) ...[
+                                      const SizedBox(height: DarbSpace.md),
+                                      _PreviewPlace(label: state.previewLabel!),
+                                    ],
+                                    if (state.errorMessage != null) ...[
+                                      const SizedBox(height: DarbSpace.md),
+                                      _ToneBanner(
+                                        tone: StatusTone.danger,
+                                        text: state.errorMessage!,
+                                      ),
+                                    ],
+                                    if (state.success) ...[
+                                      const SizedBox(height: DarbSpace.md),
+                                      _ToneBanner(
+                                        tone: StatusTone.success,
+                                        text: l10n.joinMosqueSuccess,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ),
+                    ),
+                  ),
+                  DarbBottomBar(
+                    child: LanternSubmitButton(
+                      label: l10n.joinMosqueSubmit,
+                      busy: state.submitting,
+                      onPressed: () => _submit(context),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -353,8 +272,161 @@ class _JoinViewState extends State<_JoinView> {
     };
   }
 
+  Future<void> _paste(BuildContext context) async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text?.trim();
+    if (text == null || text.isEmpty) return;
+    _inviteCode.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    if (!context.mounted) return;
+    context.read<JoinCubit>().setInviteCode(text);
+  }
+
   void _submit(BuildContext context) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     context.read<JoinCubit>().submit(inviteCode: _inviteCode.text);
+  }
+}
+
+class _InviteCodeField extends StatelessWidget {
+  const _InviteCodeField({
+    required this.controller,
+    required this.enabled,
+    required this.onChanged,
+    required this.onSubmitted,
+    required this.onPaste,
+  });
+
+  final TextEditingController controller;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onSubmitted;
+  final VoidCallback onPaste;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
+    final theme = Theme.of(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return TextFormField(
+      controller: controller,
+      enabled: enabled,
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+      textCapitalization: TextCapitalization.characters,
+      textInputAction: TextInputAction.done,
+      keyboardType: TextInputType.visiblePassword,
+      enableSuggestions: false,
+      autocorrect: false,
+      style: theme.textTheme.headlineSmall?.copyWith(
+        color: tokens.ink,
+        letterSpacing: rtl ? 0 : 3.2,
+      ),
+      onChanged: onChanged,
+      onFieldSubmitted: (_) => onSubmitted(),
+      decoration: InputDecoration(
+        labelText: l10n.joinMosqueInviteCode,
+        floatingLabelBehavior: lanternLabelBehavior(context),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: DarbSpace.md,
+          vertical: DarbSpace.lg,
+        ),
+        suffixIcon: IconButton(
+          tooltip: l10n.pasteInviteCode,
+          onPressed: enabled ? onPaste : null,
+          icon: const Icon(Icons.content_paste_outlined),
+        ),
+      ),
+      validator: (v) {
+        if (v == null || v.trim().isEmpty) {
+          return l10n.joinMosqueInviteRequired;
+        }
+        return null;
+      },
+    );
+  }
+}
+
+class _PreviewPlace extends StatelessWidget {
+  const _PreviewPlace({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
+    final theme = Theme.of(context);
+    final parts = label.split(' · ');
+    final name = parts.first;
+    final rawRest = parts.length > 1 ? parts.sublist(1).join(' · ') : null;
+    final rest = rawRest == null
+        ? null
+        : _localizeCountryCode(l10n, rawRest);
+    return DarbCard(
+      child: Column(
+        children: [
+          const Nuqta(size: 8),
+          const SizedBox(height: DarbSpace.xs),
+          Text(
+            name,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge,
+          ),
+          if (rest != null && rest.isNotEmpty) ...[
+            const SizedBox(height: DarbSpace.xxs),
+            Text(
+              rest,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: tokens.muted),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+String _localizeCountryCode(AppLocalizations l10n, String address) {
+  final parts = address.split(', ');
+  if (parts.isEmpty) return address;
+  final last = parts.last.trim();
+  if (!isIsoCountryCode(last)) return address;
+  return [
+    ...parts.sublist(0, parts.length - 1),
+    countryLabel(l10n, last),
+  ].join(', ');
+}
+
+class _ToneBanner extends StatelessWidget {
+  const _ToneBanner({required this.tone, required this.text});
+
+  final StatusTone tone;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final colors = toneColors(tokens, tone);
+    return Semantics(
+      liveRegion: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.background,
+          borderRadius: BorderRadius.circular(DarbRadius.control),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(DarbSpace.sm),
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: colors.foreground),
+          ),
+        ),
+      ),
+    );
   }
 }

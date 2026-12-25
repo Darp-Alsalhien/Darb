@@ -5,9 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
+import '../../../core/ui/darb_avatar.dart';
+import '../../../core/ui/darb_feedback.dart';
+import '../../../core/ui/darb_fields.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../app/theme/app_theme_tokens.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/session/auth_session_cubit.dart';
+import '../../auth/presentation/session/auth_session_state.dart';
 import 'locale_cubit.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -86,7 +95,8 @@ class _ProfilePageState extends State<ProfilePage> {
       );
     } on Failure catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -95,76 +105,162 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final tokens = Theme.of(context);
+    final role = context.select<AuthSessionCubit, String>(
+      (cubit) =>
+          cubit.state.mapOrNull(authenticated: (s) => s.session.role) ?? '',
+    );
+    final roleLabel = _roleLabel(l10n, role);
+    final compact =
+        MediaQuery.sizeOf(context).height < 640 ||
+        MediaQuery.textScalerOf(context).scale(15) / 15 > 1.15;
     return LanternPage(
       title: l10n.navProfile,
+      bottomBar: (!_loading && _error == null)
+          ? LanternSubmitButton(
+              label: l10n.saveChanges,
+              busy: _saving,
+              onPressed: _save,
+            )
+          : null,
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: NuqtaLoader())
           : _error != null
-              ? Center(child: Text(_error!))
-              : ListView(
-                  padding: const EdgeInsets.all(20),
+          ? DarbMessagePane(
+              icon: Icons.error_outline,
+              title: l10n.loadFailed,
+              body: _error,
+              actionLabel: l10n.retry,
+              onAction: () {
+                setState(() {
+                  _loading = true;
+                  _error = null;
+                });
+                _load();
+              },
+            )
+          : ListView(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                compact ? 220 : 180,
+              ),
+              children: [
+                Column(
                   children: [
-                    LanternField(controller: _name, label: l10n.fieldFullName),
-                    const SizedBox(height: 12),
-                    LanternField(
-                      controller: _phone,
-                      label: l10n.fieldPhoneOptional,
-                      requiredField: false,
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String?>(
-                      initialValue: _gender,
-                      decoration: InputDecoration(
-                        labelText: l10n.fieldGenderOptional,
+                    DarbAvatar(name: _name.text, size: compact ? 56 : 72),
+                    const SizedBox(height: DarbSpace.md),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        _name.text,
+                        textAlign: TextAlign.center,
+                        style: tokens.textTheme.headlineSmall,
                       ),
-                      items: [
-                        DropdownMenuItem<String?>(
-                          value: null,
-                          child: Text(l10n.fieldNone),
-                        ),
-                        DropdownMenuItem<String?>(
-                          value: 'MALE',
-                          child: Text(l10n.genderMale),
-                        ),
-                        DropdownMenuItem<String?>(
-                          value: 'FEMALE',
-                          child: Text(l10n.genderFemale),
-                        ),
-                      ],
-                      onChanged: (v) => setState(() => _gender = v),
                     ),
-                    const SizedBox(height: 12),
-                    LanternField(
-                      controller: _dateOfBirth,
-                      label: l10n.fieldDateOfBirthOptional,
-                      requiredField: false,
-                      validator: (value) {
-                        final text = (value ?? '').trim();
-                        if (text.isEmpty) return null;
-                        return isIsoLocalDate(text) ? null : l10n.invalidDate;
-                      },
+                    if (roleLabel.isNotEmpty) ...[
+                      const SizedBox(height: DarbSpace.xxs),
+                      Text(
+                        roleLabel,
+                        textAlign: TextAlign.center,
+                        style: tokens.textTheme.bodySmall?.copyWith(
+                          color: AppThemeTokens.of(context).muted,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionDetails),
+                LanternField(controller: _name, label: l10n.fieldFullName),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionOptional),
+                LanternField(
+                  controller: _phone,
+                  label: l10n.fieldPhoneOptional,
+                  requiredField: false,
+                  keyboardType: TextInputType.phone,
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                DarbChoiceField<String?>(
+                  label: l10n.fieldGenderOptional,
+                  requiredField: false,
+                  values: const [null, 'MALE', 'FEMALE'],
+                  selected: _gender,
+                  labelOf: (value) => switch (value) {
+                    'MALE' => l10n.genderMale,
+                    'FEMALE' => l10n.genderFemale,
+                    _ => l10n.fieldNone,
+                  },
+                  onChanged: (v) => setState(() => _gender = v),
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                DarbDateField(
+                  controller: _dateOfBirth,
+                  label: l10n.fieldDateOfBirthOptional,
+                  requiredField: false,
+                  allowClear: true,
+                  lastDate: DateTime.now(),
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbGroup(
+                  title: l10n.moreGroupAccount,
+                  children: [
+                    DarbTile(
+                      leading: const DarbIconBadge(
+                        icon: Icons.language_outlined,
+                      ),
+                      title: l10n.languageTitle,
+                      subtitle: _languageName(
+                        l10n,
+                        context.watch<LocaleCubit>().state?.languageCode ??
+                            Localizations.localeOf(context).languageCode,
+                      ),
+                      chevron: true,
+                      onTap: () => context.push('/settings/language'),
                     ),
-                    const SizedBox(height: 16),
-                    LanternSubmitButton(
-                      label: l10n.saveChanges,
-                      busy: _saving,
-                      onPressed: _save,
-                    ),
-                    const SizedBox(height: 24),
-                    ListTile(
-                      title: Text(l10n.changePasswordTitle),
-                      trailing: const Icon(Icons.chevron_right),
+                    DarbTile(
+                      leading: const DarbIconBadge(icon: Icons.lock_outline),
+                      title: l10n.changePasswordTitle,
+                      chevron: true,
                       onTap: () => context.push('/settings/password'),
                     ),
-                    ListTile(
-                      title: Text(l10n.languageTitle),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.push('/settings/language'),
+                    DarbTile(
+                      leading: Icon(
+                        Icons.logout,
+                        color: AppThemeTokens.of(context).danger,
+                      ),
+                      title: l10n.logoutButton,
+                      destructive: true,
+                      onTap: () => context.read<AuthSessionCubit>().logout(),
                     ),
                   ],
                 ),
+              ],
+            ),
     );
   }
+}
+
+String _languageName(AppLocalizations l10n, String code) {
+  return switch (code) {
+    'ar' => l10n.languageNameArabic,
+    'de' => l10n.languageNameGerman,
+    _ => l10n.languageNameEnglish,
+  };
+}
+
+String _roleLabel(AppLocalizations l10n, String role) {
+  if (role.isEmpty) return '';
+  return switch (role.toUpperCase().replaceAll('-', '_')) {
+    'STUDENT' => l10n.joinRoleStudent,
+    'TEACHER' => l10n.joinRoleTeacher,
+    'PARENT' => l10n.joinRoleParent,
+    'MOSQUE_ADMIN' => l10n.roleMosqueAdmin,
+    'SUPER_ADMIN' => l10n.roleSuperAdmin,
+    _ => role,
+  };
 }
 
 class LanguagePage extends StatelessWidget {
@@ -173,32 +269,70 @@ class LanguagePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final current =
+        context.watch<LocaleCubit>().state?.languageCode ??
+        Localizations.localeOf(context).languageCode;
     return LanternPage(
       title: l10n.languageTitle,
       child: ListView(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.pageGutter,
+          DarbSpace.md,
+          DarbSpace.pageGutter,
+          DarbSpace.xl,
+        ),
         children: [
-          ListTile(
-            title: const Text('English'),
-            onTap: () async {
-              await context.read<LocaleCubit>().setLocale(const Locale('en'));
-              if (context.mounted) context.pop();
-            },
-          ),
-          ListTile(
-            title: const Text('العربية'),
-            onTap: () async {
-              await context.read<LocaleCubit>().setLocale(const Locale('ar'));
-              if (context.mounted) context.pop();
-            },
-          ),
-          ListTile(
-            title: const Text('Deutsch'),
-            onTap: () async {
-              await context.read<LocaleCubit>().setLocale(const Locale('de'));
-              if (context.mounted) context.pop();
-            },
+          DarbGroup(
+            children: [
+              _LanguageRow(
+                code: 'en',
+                label: l10n.languageNameEnglish,
+                selected: current == 'en',
+              ),
+              _LanguageRow(
+                code: 'ar',
+                label: l10n.languageNameArabic,
+                selected: current == 'ar',
+              ),
+              _LanguageRow(
+                code: 'de',
+                label: l10n.languageNameGerman,
+                selected: current == 'de',
+              ),
+            ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _LanguageRow extends StatelessWidget {
+  const _LanguageRow({
+    required this.code,
+    required this.label,
+    required this.selected,
+  });
+
+  final String code;
+  final String label;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: selected ? '${l10n.languageSelected}, $label' : label,
+      excludeSemantics: true,
+      child: DarbTile(
+        title: label,
+        trailing: selected ? const Nuqta(size: 10) : null,
+        onTap: () async {
+          await context.read<LocaleCubit>().setLocale(Locale(code));
+          if (context.mounted) context.pop();
+        },
       ),
     );
   }

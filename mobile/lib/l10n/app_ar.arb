@@ -16,7 +16,7 @@
     }
   },
   "homeStub": "يبدأ طريقك المسائي من هنا.",
-  "homePathHint": "يبدأ طريقك المسائي من هنا.",
+  "homePathHint": "يبدأ طريقك من هنا.",
   "homeShortcuts": "مساحة عملك",
   "loginFailed": "تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.",
   "fieldRequired": "مطلوب",
@@ -89,7 +89,7 @@
   "fieldCircleId": "معرّف الحلقة",
   "fieldEnrollmentId": "التسجيل",
   "fieldEnrollment": "التسجيل",
-  "fieldSessionDate": "تاريخ الجلسة (YYYY-MM-DD)",
+  "fieldSessionDate": "تاريخ الجلسة",
   "fieldSessionDateInvalid": "استخدم YYYY-MM-DD",
   "fieldSurahNumber": "رقم السورة",
   "fieldAyahFrom": "من الآية",
@@ -108,8 +108,8 @@
   "fieldCircleType": "النوع",
   "fieldCircleStatusOptional": "الحالة (اختياري)",
   "fieldCapacityOptional": "السعة (اختياري)",
-  "fieldStartTimeOptional": "وقت البدء HH:mm (اختياري)",
-  "fieldEndTimeOptional": "وقت الانتهاء HH:mm (اختياري)",
+  "fieldStartTimeOptional": "وقت البدء (اختياري)",
+  "fieldEndTimeOptional": "وقت الانتهاء (اختياري)",
   "fieldDaysOfWeekOptional": "أيام الأسبوع (اختياري)",
   "fieldRoomOrLinkOptional": "القاعة أو الرابط (اختياري)",
   "fieldLateThresholdOptional": "حد التأخر بالدقائق (اختياري)",
@@ -132,7 +132,7 @@
   "fieldCity": "المدينة",
   "fieldState": "المنطقة",
   "fieldAmount": "المبلغ",
-  "fieldDueDate": "تاريخ الاستحقاق (YYYY-MM-DD)",
+  "fieldDueDate": "تاريخ الاستحقاق",
   "fieldAmountPaid": "المبلغ المدفوع",
   "fieldNotesOptional": "ملاحظات (اختياري)",
   "fieldTitle": "العنوان",
@@ -324,6 +324,7 @@
   "fieldTargetSurah": "السورة المستهدفة (اختياري)",
   "fieldTargetJuz": "الجزء المستهدف (اختياري)",
   "invalidDate": "أدخل التاريخ بصيغة YYYY-MM-DD",
+  "invalidTime": "أدخل الوقت بصيغة HH:mm",
   "confirmPasswordLabel": "تأكيد كلمة المرور",
   "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
   "fieldGenderOptional": "الجنس (اختياري)",
@@ -348,6 +349,14 @@
     }
   },
   "fieldCountry": "الدولة",
+  "countryName": "{code, select, AD{أندورا} AE{الإمارات العربية المتحدة} AF{أفغانستان} AG{أنتيغوا وبربودا} AI{أنغويلا} AL{ألبانيا} AM{أرمينيا} AO{أنغولا} AQ{أنتاركتيكا} AR{الأرجنتين} AS{ساموا الأمريكية} AT{النمسا} AU{أستراليا} AW{أروبا} AX{جزر آلاند} AZ{أذربيجان} BA{البوسنة والهرسك} BB{بربادوس} BD{بنغلاديش} BE{بلجيكا} BF{بوركينا فاسو} BG{بلغاريا} BH{البحرين} BI{بوروندي} BJ{بنين} BL{سان بارتليمي} BM{برمودا} BN{بروناي} BO{بوليفيا} BQ{هولندا الكاريبية} BR{البرازيل} BS{جزر البهاما} BT{بوتان} BV{جزيرة بوفيه} BW{بوتسوانا} BY{بيلاروس} BZ{بليز} CA{كندا} CC{جزر كوكوس (كيلينغ)} CD{الكونغو - كينشاسا} CF{جمهورية أفريقيا الوسطى} CG{الكونغو - برازافيل} CH{سويسرا} CI{ساحل العاج} CK{جزر كوك} CL{تشيلي} CM{الكاميرون} CN{الصين} CO{كولومبيا} CR{كوستاريكا} CU{كوبا} CV{الرأس الأخضر} CW{كوراساو} CX{جزيرة كريسماس} CY{قبرص} CZ{التشيك} DE{ألمانيا} DJ{جيبوتي} DK{الدانمرك} DM{دومينيكا} DO{جمهورية الدومينيكان} DZ{الجزائر} EC{الإكوادور} EE{إستونيا} EG{مصر} EH{الصحراء الغربية} ER{إريتريا} ES{إسبانيا} ET{إثيوبيا} FI{فنلندا} FJ{فيجي} FK{جزر فوكلاند} FM{ميكرونيزيا} FO{جزر فارو} FR{فرنسا} GA{الغابون} GB{المملكة المتحدة} GD{غرينادا} GE{جورجيا} GF{غويانا الفرنسية} GG{غيرنزي} GH{غانا} GI{جبل طارق} GL{غرينلاند} GM{غامبيا} GN{غينيا} GP{غوادلوب} GQ{غينيا الاستوائية} GR{اليونان} GS{جورجيا الجنوبية وجزر ساندويتش الجنوبية} GT{غواتيمالا} GU{غوام} GW{غينيا بيساو} GY{غيانا} HK{هونغ كونغ الصينية (منطقة إدارية خاصة)} HM{جزيرة هيرد وجزر ماكدونالد} HN{هندوراس} HR{كرواتيا} HT{هايتي} HU{هنغاريا} ID{إندونيسيا} IE{أيرلندا} IL{إسرائيل} IM{جزيرة مان} IN{الهند} IO{الإقليم البريطاني في المحيط الهندي} IQ{العراق} IR{إيران} IS{آيسلندا} IT{إيطاليا} JE{جيرسي} JM{جامايكا} JO{الأردن} JP{اليابان} KE{كينيا} KG{قيرغيزستان} KH{كمبوديا} KI{كيريباتي} KM{جزر القمر} KN{سانت كيتس ونيفيس} KP{كوريا الشمالية} KR{كوريا الجنوبية} KW{الكويت} KY{جزر كايمان} KZ{كازاخستان} LA{لاوس} LB{لبنان} LC{سانت لوسيا} LI{ليختنشتاين} LK{سريلانكا} LR{ليبيريا} LS{ليسوتو} LT{ليتوانيا} LU{لوكسمبورغ} LV{لاتفيا} LY{ليبيا} MA{المغرب} MC{موناكو} MD{مولدوفا} ME{الجبل الأسود} MF{سان مارتن} MG{مدغشقر} MH{جزر مارشال} MK{مقدونيا الشمالية} ML{مالي} MM{ميانمار (بورما)} MN{منغوليا} MO{منطقة ماكاو الإدارية الخاصة} MP{جزر ماريانا الشمالية} MQ{جزر المارتينيك} MR{موريتانيا} MS{مونتسرات} MT{مالطا} MU{موريشيوس} MV{جزر المالديف} MW{ملاوي} MX{المكسيك} MY{ماليزيا} MZ{موزمبيق} NA{ناميبيا} NC{كاليدونيا الجديدة} NE{النيجر} NF{جزيرة نورفولك} NG{نيجيريا} NI{نيكاراغوا} NL{هولندا} NO{النرويج} NP{نيبال} NR{ناورو} NU{نيوي} NZ{نيوزيلندا} OM{عُمان} PA{بنما} PE{بيرو} PF{بولينيزيا الفرنسية} PG{بابوا غينيا الجديدة} PH{الفلبين} PK{باكستان} PL{بولندا} PM{سان بيير ومكويلون} PN{جزر بيتكيرن} PR{بورتوريكو} PS{الأراضي الفلسطينية} PT{البرتغال} PW{بالاو} PY{باراغواي} QA{قطر} RE{روينيون} RO{رومانيا} RS{صربيا} RU{روسيا} RW{رواندا} SA{المملكة العربية السعودية} SB{جزر سليمان} SC{سيشل} SD{السودان} SE{السويد} SG{سنغافورة} SH{سانت هيلينا} SI{سلوفينيا} SJ{سفالبارد وجان ماين} SK{سلوفاكيا} SL{سيراليون} SM{سان مارينو} SN{السنغال} SO{الصومال} SR{سورينام} SS{جنوب السودان} ST{ساو تومي وبرينسيبي} SV{السلفادور} SX{سانت مارتن} SY{سوريا} SZ{إسواتيني} TC{جزر توركس وكايكوس} TD{تشاد} TF{الأقاليم الجنوبية الفرنسية} TG{توغو} TH{تايلاند} TJ{طاجيكستان} TK{توكيلاو} TL{تيمور - ليشتي} TM{تركمانستان} TN{تونس} TO{تونغا} TR{تركيا} TT{ترينيداد وتوباغو} TV{توفالو} TW{تايوان} TZ{تنزانيا} UA{أوكرانيا} UG{أوغندا} UM{جزر الولايات المتحدة النائية} US{الولايات المتحدة} UY{أورغواي} UZ{أوزبكستان} VA{الفاتيكان} VC{سانت فنسنت وجزر غرينادين} VE{فنزويلا} VG{جزر فيرجن البريطانية} VI{جزر فيرجن الأمريكية} VN{فيتنام} VU{فانواتو} WF{جزر والس وفوتونا} WS{ساموا} YE{اليمن} YT{مايوت} ZA{جنوب أفريقيا} ZM{زامبيا} ZW{زيمبابوي} other{{code}}}",
+  "@countryName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingInvitePrefill": "رمز الدعوة من الرابط",
   "adminStatStudents": "الطلاب",
   "adminStatCircles": "الحلقات",
@@ -358,6 +367,228 @@
     "placeholders": {
       "number": {
         "type": "String"
+      }
+    }
+  },
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "registerSubtitle": "ابدأ طريقك مع درب",
+  "pasteInviteCode": "لصق الرمز",
+  "changePasswordLead": "اختر كلمة مرور جديدة لهذا الحساب.",
+  "onboardingHaveCode": "لدي رمز",
+  "onboardingFindMosque": "البحث عن مسجد",
+  "onboardingPendingNext": "سيراجع مسؤول المسجد طلبك. يمكنك إلغاؤه أثناء الانتظار.",
+  "onboardingPendingStatus": "قيد الانتظار",
+  "onboardingSearchEmpty": "جرّب اسمًا أو مدينة أو دولة أخرى.",
+  "haveAccountCta": "لديك حساب؟ سجّل الدخول",
+  "clearAction": "مسح",
+  "chooseDate": "اختر تاريخًا",
+  "chooseTime": "اختر وقتًا",
+  "noResults": "لا توجد نتائج",
+  "loadingLabel": "جارٍ التحميل",
+  "codeCopied": "تم نسخ الرمز",
+  "sectionDetails": "التفاصيل",
+  "sectionSchedule": "الجدول",
+  "sectionOptional": "تفاصيل اختيارية",
+  "sectionActions": "الإجراءات",
+  "sectionIdentity": "الهوية",
+  "sectionPlace": "المكان والحدود",
+  "sectionLocation": "المكان",
+  "sectionWho": "المعنيون",
+  "sectionWhen": "الموعد",
+  "sectionHow": "الطريقة",
+  "sectionMessage": "الرسالة",
+  "sectionReportKind": "نوع التقرير",
+  "searchUsersEmpty": "لا مستخدمين مطابقين",
+  "daySunShort": "ح",
+  "dayMonShort": "ن",
+  "dayTueShort": "ث",
+  "dayWedShort": "ر",
+  "dayThuShort": "خ",
+  "dayFriShort": "ج",
+  "daySatShort": "س",
+  "moreGroupLearning": "التعلّم",
+  "moreGroupPeople": "الأشخاص",
+  "moreGroupManagement": "الإدارة",
+  "moreGroupAccount": "الحساب",
+  "homeAllAreas": "كل الأقسام الأخرى",
+  "homeGreetingLead": "السلام عليكم",
+  "homeOpenProfile": "فتح الملف",
+  "homeTakeAttendance": "تسجيل الحضور",
+  "homeGoalsFor": "أهداف {name}",
+  "@homeGoalsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "languageNameEnglish": "English",
+  "languageNameArabic": "العربية",
+  "languageNameGerman": "Deutsch",
+  "languageSelected": "محدد",
+  "adminEmptyJoinRequests": "لا طلبات انضمام معلّقة",
+  "adminStuckPendingEnrollment": "تسجيل بانتظار المراجعة",
+  "chatEmpty": "لا رسائل بعد",
+  "chatEmptyHint": "اكتب أول ملاحظة لهذه الحلقة.",
+  "chatComposerHint": "اكتب رسالة",
+  "chatYou": "أنت",
+  "statusRead": "مقروء",
+  "statusDelivered": "تم التسليم",
+  "statusFailed": "فشل الإرسال",
+  "statusWithdrawn": "منسحب",
+  "statusApproved": "مقبول",
+  "statusUnknown": "حالة غير معروفة",
+  "fieldOther": "أخرى",
+  "ayahRange": "الآيات {range}",
+  "@ayahRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldName": "الاسم",
+  "fieldGrade": "التقدير",
+  "fieldTajweedScore": "درجة التجويد",
+  "fieldTeacherNotes": "ملاحظات المعلم",
+  "fieldScheduledStart": "البدء المجدول",
+  "fieldActualCheckIn": "وقت الحضور الفعلي",
+  "fieldMinutesLate": "دقائق التأخر",
+  "fieldCapacity": "السعة",
+  "fieldStartTime": "وقت البدء",
+  "fieldEndTime": "وقت الانتهاء",
+  "fieldDaysOfWeek": "أيام الأسبوع",
+  "fieldRoomOrLink": "القاعة أو الرابط",
+  "fieldPhone": "الهاتف",
+  "fieldNationalId": "رقم الهوية",
+  "fieldSpecialization": "التخصص",
+  "fieldMedicalNotes": "ملاحظات طبية",
+  "fieldMemorizedJuz": "الأجزاء المحفوظة",
+  "fieldTimezone": "المنطقة الزمنية",
+  "fieldBio": "نبذة",
+  "fieldDescription": "الوصف",
+  "fieldNotes": "ملاحظات",
+  "fieldAudioUrl": "رابط الصوت",
+  "fieldGender": "الجنس",
+  "fieldDateOfBirth": "تاريخ الميلاد",
+  "fieldChannel": "القناة",
+  "fieldContent": "الرسالة",
+  "fieldCreatedAt": "تاريخ الإنشاء",
+  "fieldUpdatedAt": "آخر تحديث",
+  "fieldUserName": "اسم المستخدم",
+  "fieldParentName": "ولي الأمر",
+  "fieldBody": "الرسالة",
+  "fieldSenderName": "من",
+  "fieldReceiverName": "إلى",
+  "fieldActive": "نشط",
+  "fieldLastLogin": "آخر دخول",
+  "fieldYearsExperience": "سنوات الخبرة",
+  "fieldIjazahChain": "سلسلة الإجازة",
+  "fieldJoinedAt": "تاريخ الانضمام",
+  "fieldTotalAbsences": "مجموع الغياب",
+  "fieldTotalLateArrivals": "مجموع التأخر",
+  "fieldEnrolledAt": "تاريخ التسجيل",
+  "fieldDiscount": "الخصم",
+  "fieldPaidDate": "تاريخ الدفع",
+  "fieldReceiptUrl": "الإيصال",
+  "fieldGeneratedAt": "تاريخ الإنشاء",
+  "fieldFileUrl": "الملف",
+  "fieldReceivesNotifications": "يستلم الإشعارات",
+  "fieldSentAt": "تاريخ الإرسال",
+  "fieldDeliveredAt": "تاريخ التسليم",
+  "fieldMetadata": "تفاصيل إضافية",
+  "fieldPrimaryAdmin": "المسؤول الرئيسي",
+  "fieldAssignedAt": "تاريخ التعيين",
+  "fieldPostalCode": "الرمز البريدي",
+  "fieldStreet": "الشارع",
+  "fieldHouseNumber": "رقم المنزل",
+  "fieldLogoUrl": "الشعار",
+  "fieldSettings": "الإعدادات",
+  "fieldReviewedAt": "تاريخ المراجعة",
+  "fieldLateThreshold": "حد التأخر (دقائق)",
+  "fieldMonthlyFee": "الرسوم الشهرية",
+  "fieldParentNotified": "أُبلغ ولي الأمر",
+  "fieldExcuseDocumentUrl": "مستند العذر",
+  "fieldBadgeUrl": "الشارة",
+  "fieldAwardedDate": "تاريخ المنح",
+  "fieldCompletedDate": "تاريخ الإكمال",
+  "fieldEnrolledDate": "تاريخ التسجيل",
+  "fieldWithdrawnDate": "تاريخ الانسحاب",
+  "fieldTargetSurahDetail": "السورة المستهدفة",
+  "fieldTargetJuzDetail": "الجزء المستهدف",
+  "fieldAvatarUrl": "الصورة",
+  "fieldSummary": "الملخص",
+  "fieldKind": "النوع",
+  "fieldReadAt": "وقت القراءة",
+  "fieldDensityScore": "درجة الكثافة",
+  "fieldRecordedBy": "سجّله",
+  "fieldAwardedBy": "منحه",
+  "fieldAssignedBy": "عيّنه",
+  "fieldApprovedBy": "وافق عليه",
+  "fieldGeneratedBy": "أصدره",
+  "fieldSetBy": "حدّده",
+  "valueYes": "نعم",
+  "valueNo": "لا",
+  "relationshipFather": "الأب",
+  "relationshipMother": "الأم",
+  "relationshipGuardian": "ولي الأمر",
+  "relationshipOther": "آخر",
+  "chatToday": "اليوم",
+  "chatYesterday": "أمس",
+  "chatChooseReceiver": "اختر من يستلم هذه الرسالة",
+  "notificationUnread": "غير مقروء",
+  "juzPathLabel": "{count} من 30 جزءاً",
+  "@juzPathLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "حذف هذا السجل؟",
+  "deactivateMosqueTitle": "إلغاء تفعيل هذا المسجد؟",
+  "goalsEmpty": "لا أهداف بعد",
+  "goalsEmptyHint": "ستظهر هنا الأهداف التي تضعها لهذا الطالب.",
+  "adminOverview": "نظرة عامة",
+  "adminJoinRequests": "طلبات الانضمام",
+  "adminNeedsAttention": "يحتاج إلى متابعة",
+  "rosterPresentCount": "{present} من {total} حاضرون",
+  "@rosterPresentCount": {
+    "placeholders": {
+      "present": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rosterEmptyTitle": "لا طلاب في هذه الحلقة",
+  "rosterEmptyHint": "عندما يُسجَّل الطلاب في الحلقة، يمكنك تعليم الحضور هنا.",
+  "rosterNoCircleTitle": "لا حلقة لتسجيل الحضور",
+  "rosterNoCircleHint": "أنشئ حلقة أولًا أو اختر مسجدًا آخر.",
+  "rosterStatusSemantics": "{name}، {status}",
+  "@rosterStatusSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionPassage": "المقطع",
+  "excuseSubtitle": "أخبرنا بسبب غياب هذه الجلسة.",
+  "stepOf": "{current} من {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
     }
   }
