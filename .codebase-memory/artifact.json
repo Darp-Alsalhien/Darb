@@ -1,11 +1,12 @@
 {
     "schema_version": 2,
-    "commit": "cdb80b52815b6aede2d6a6eba147f3874669061a",
-    "indexed_at": "2026-12-23T12:09:15Z",
+    "commit": "072f63847c9a86ef7c03acf430eaf1ebf6554ecc",
+    "indexed_at": "2026-12-24T21:54:09Z",
     "project": "root-Darb",
-    "nodes": 8839,
-    "edges": 33496,
-    "original_size": 23789568,
-    "compressed_size": 4371437,
-    "compression_level": 3
+    "nodes": 9766,
+    "edges": 34497,
+    "original_size": 28311552,
+    "compressed_size": 5659184,
+    "compression_level": 3,
+    "reconcile_basis": "git-clean-head"
 }
