@@ -1,12 +1,17 @@
 import 'package:darb_mobile/app/theme/app_theme.dart';
 import 'package:darb_mobile/app/theme/app_theme_id.dart';
 import 'package:darb_mobile/core/ui/darb_list.dart';
+import 'package:darb_mobile/core/ui/darb_mark.dart';
 import 'package:darb_mobile/l10n/app_localizations.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> _pump(WidgetTester tester, {required Widget home}) async {
+Future<void> _pump(
+  WidgetTester tester, {
+  required Widget home,
+  Locale locale = const Locale('de'),
+}) async {
   tester.view
     ..devicePixelRatio = 1
     ..physicalSize = const Size(320, 900);
@@ -17,10 +22,10 @@ Future<void> _pump(WidgetTester tester, {required Widget home}) async {
   });
   await tester.pumpWidget(
     MaterialApp(
-      locale: const Locale('de'),
+      locale: locale,
       theme: AppTheme.build(
         AppThemeId.sanctuaryDay,
-        locale: const Locale('de'),
+        locale: locale,
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -121,15 +126,40 @@ void main() {
     expect(paragraph.didExceedMaxLines, isFalse);
   });
 
-  testWidgets('trailing is treated as its 45 percent cap when deciding', (
-    tester,
-  ) async {
+  testWidgets('a small trailing dot with a fitting word keeps the badge '
+      'inline and the chevron', (tester) async {
     await _pump(
       tester,
       home: const DarbTile(
         leading: DarbIconBadge(icon: Icons.notifications_outlined),
-        title: 'Worte',
-        trailing: SizedBox(width: 1),
+        title: 'Wortzahl',
+        trailing: Nuqta(size: 8),
+        chevron: true,
+        onTap: _noop,
+      ),
+    );
+
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+    final badgeRect = tester.getRect(find.byType(DarbIconBadge));
+    final titleRect = tester.getRect(find.text('Wortzahl'));
+    final dotRect = tester.getRect(find.byType(Nuqta));
+    expect(titleRect.left, moreOrLessEquals(badgeRect.right + 12));
+    expect(dotRect.left, greaterThan(titleRect.right));
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.text('Wortzahl'),
+    );
+    expect(_lineCount(paragraph), 1);
+    expect(paragraph.didExceedMaxLines, isFalse);
+  });
+
+  testWidgets('a wide trailing that takes the room still moves the badge above',
+      (tester) async {
+    await _pump(
+      tester,
+      home: const DarbTile(
+        leading: DarbIconBadge(icon: Icons.notifications_outlined),
+        title: 'Wortat',
+        trailing: SizedBox(width: 200, height: 10),
         chevron: true,
         onTap: _noop,
       ),
@@ -137,12 +167,139 @@ void main() {
 
     expect(find.byIcon(Icons.chevron_right), findsNothing);
     final badgeRect = tester.getRect(find.byType(DarbIconBadge));
-    final titleRect = tester.getRect(find.text('Worte'));
-    expect(titleRect.left, greaterThan(badgeRect.right));
-    expect(titleRect.top, moreOrLessEquals(badgeRect.top, epsilon: 8));
-    final paragraph = tester.renderObject<RenderParagraph>(find.text('Worte'));
+    final titleRect = tester.getRect(find.text('Wortat'));
+    final trailingRect = tester.getRect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is SizedBox && widget.width == 200 && widget.height == 10,
+      ),
+    );
+    expect(titleRect.top - badgeRect.bottom, moreOrLessEquals(8, epsilon: 0.5));
+    expect(titleRect.left, moreOrLessEquals(badgeRect.left));
+    expect(trailingRect.width, moreOrLessEquals(288 * 0.45, epsilon: 0.1));
+    expect(trailingRect.right, moreOrLessEquals(304, epsilon: 0.1));
+    expect(trailingRect.top, greaterThan(badgeRect.bottom));
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.text('Wortat'),
+    );
     expect(_lineCount(paragraph), 1);
     expect(paragraph.didExceedMaxLines, isFalse);
+  });
+
+  testWidgets('in RTL a fitting trailing dot keeps the badge on the right '
+      'and a long word lifts it above on the right', (tester) async {
+    await _pump(
+      tester,
+      locale: const Locale('ar'),
+      home: const Column(
+        children: [
+          DarbTile(
+            leading: DarbIconBadge(icon: Icons.notifications_outlined),
+            title: 'Wortzahl',
+            trailing: Nuqta(size: 8),
+            chevron: true,
+            onTap: _noop,
+          ),
+          DarbTile(
+            leading: DarbIconBadge(icon: Icons.notifications_outlined),
+            title: 'Langewortzahl',
+            chevron: true,
+            onTap: _noop,
+          ),
+        ],
+      ),
+    );
+
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+    final inlineBadge = tester.getRect(find.byType(DarbIconBadge).at(0));
+    final inlineTitle = tester.getRect(find.text('Wortzahl'));
+    expect(inlineBadge.right, moreOrLessEquals(304));
+    expect(inlineTitle.right, moreOrLessEquals(inlineBadge.left - 12));
+
+    final liftedBadge = tester.getRect(find.byType(DarbIconBadge).at(1));
+    final liftedTitle = tester.getRect(find.text('Langewortzahl'));
+    expect(liftedBadge.right, moreOrLessEquals(304));
+    expect(liftedTitle.right, moreOrLessEquals(liftedBadge.right));
+    expect(
+      liftedTitle.top - liftedBadge.bottom,
+      moreOrLessEquals(8, epsilon: 0.5),
+    );
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.text('Langewortzahl'),
+    );
+    expect(_lineCount(paragraph), 1);
+    expect(paragraph.didExceedMaxLines, isFalse);
+  });
+
+  testWidgets('renders inside intrinsic width and height', (tester) async {
+    await _pump(
+      tester,
+      home: const IntrinsicWidth(
+        child: IntrinsicHeight(
+          child: DarbTile(
+            leading: DarbIconBadge(icon: Icons.notifications_outlined),
+            title: 'Kurz',
+            subtitle: 'Untertitel',
+            trailing: Nuqta(size: 8),
+            chevron: true,
+            onTap: _noop,
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Kurz'), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+  });
+
+  testWidgets('a trailing TextButton tap works inline and with the badge above',
+      (tester) async {
+    var inlineTaps = 0;
+    var aboveTaps = 0;
+    await _pump(
+      tester,
+      home: Column(
+        children: [
+          DarbTile(
+            leading: const DarbIconBadge(
+              icon: Icons.notifications_outlined,
+            ),
+            title: 'Kurz',
+            trailing: TextButton(
+              onPressed: () => inlineTaps++,
+              child: const Text('Go'),
+            ),
+            onTap: _noop,
+          ),
+          DarbTile(
+            leading: const DarbIconBadge(
+              icon: Icons.notifications_outlined,
+            ),
+            title: 'Langewort',
+            trailing: TextButton(
+              onPressed: () => aboveTaps++,
+              child: const Text('Go'),
+            ),
+            onTap: _noop,
+          ),
+        ],
+      ),
+    );
+
+    final secondBadge = tester.getRect(find.byType(DarbIconBadge).at(1));
+    final secondTitle = tester.getRect(find.text('Langewort'));
+    expect(secondTitle.top, greaterThan(secondBadge.bottom));
+
+    await tester.tap(find.text('Go').at(0));
+    await tester.pump();
+    expect(inlineTaps, 1);
+    expect(aboveTaps, 0);
+
+    await tester.tap(find.text('Go').at(1));
+    await tester.pump();
+    expect(inlineTaps, 1);
+    expect(aboveTaps, 1);
   });
 }
 
