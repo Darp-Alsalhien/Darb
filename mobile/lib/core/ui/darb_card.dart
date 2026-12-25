@@ -135,13 +135,13 @@ class _HeroPathPainter extends CustomPainter {
     final band = bandHeight;
     final enterY = band == null
         ? size.height * 0.20
-        : math.min(size.height * 0.20, band * 0.72);
+        : math.min(size.height * 0.20, band * 0.80);
     final leaveY = band == null
         ? size.height * 0.16
-        : math.min(size.height * 0.16, band * 0.60);
+        : math.min(size.height * 0.16, band * 0.66);
     final crestY = band == null
         ? math.max(10.0, size.height * 0.08)
-        : math.max(10.0, math.min(size.height * 0.08, band * 0.32));
+        : math.max(10.0, math.min(size.height * 0.08, band * 0.36));
     final crestT = 0.74;
 
     final path = Path()
