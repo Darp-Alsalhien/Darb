@@ -1,5 +1,6 @@
 import 'package:darb_mobile/app/theme/app_theme.dart';
 import 'package:darb_mobile/app/theme/app_theme_id.dart';
+import 'package:darb_mobile/app/theme/app_theme_tokens.dart';
 import 'package:darb_mobile/core/ui/lantern_form.dart';
 import 'package:darb_mobile/l10n/app_localizations.dart';
 import 'package:flutter/rendering.dart';
@@ -101,13 +102,16 @@ void main() {
     expect(_lineCount(paragraph), greaterThan(1));
     expect(paragraph.text.style?.fontSize, isNotNull);
 
-    final theme = Theme.of(tester.element(find.byType(LanternField)));
+    final fieldElement = tester.element(find.byType(LanternField));
+    final theme = Theme.of(fieldElement);
+    final tokens = AppThemeTokens.of(fieldElement);
     final floatingEffective =
         (theme.textTheme.bodyMedium?.fontSize ?? 14) * 0.75;
-    expect(
-      paragraph.text.style!.fontSize!,
-      greaterThanOrEqualTo(floatingEffective),
-    );
+    final aboveStyle = paragraph.text.style!;
+    expect(aboveStyle.fontSize!, greaterThanOrEqualTo(floatingEffective));
+    expect(aboveStyle.fontSize, theme.textTheme.labelSmall?.fontSize);
+    expect(aboveStyle.fontWeight, FontWeight.w500);
+    expect(aboveStyle.color, tokens.muted);
 
     final labelRect = tester.getRect(labelFinder);
     final fieldRect = tester.getRect(find.byType(TextFormField));

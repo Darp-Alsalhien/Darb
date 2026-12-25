@@ -235,7 +235,11 @@ class _LanternFieldState extends State<LanternField> {
           },
         );
         if (!showAbove) return field;
-        final aboveStyle = theme.textTheme.labelSmall ?? const TextStyle();
+        final aboveStyle =
+            (theme.textTheme.labelSmall ?? const TextStyle()).copyWith(
+          color: resolvedFloatingStyle?.color ?? tokens.muted,
+          fontWeight: resolvedFloatingStyle?.fontWeight ?? FontWeight.w500,
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
