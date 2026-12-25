@@ -14,6 +14,7 @@ import '../../../core/ui/darb_feedback.dart';
 import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
+import '../../../core/ui/darb_text_metrics.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/invite_codes_card.dart';
 import '../../../core/ui/lantern_form.dart';
@@ -515,22 +516,87 @@ class _DecisionCard extends StatelessWidget {
           ],
           if (mosqueAdmin) ...[
             const SizedBox(height: DarbSpace.md),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton(
-                    onPressed: onApprove,
-                    child: Text(l10n.approve),
-                  ),
-                ),
-                const SizedBox(width: DarbSpace.sm),
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: onReject,
-                    child: Text(l10n.reject),
-                  ),
-                ),
-              ],
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final theme = Theme.of(context);
+                final filledTheme = theme.filledButtonTheme.style;
+                final outlinedTheme = theme.outlinedButtonTheme.style;
+                final filledDefaults = const _FilledButtonDefaults()
+                    .resolveDefault(context);
+                final outlinedDefaults = const _OutlinedButtonDefaults()
+                    .resolveDefault(context);
+                final approveStyle = _buttonTextStyle(
+                  theme,
+                  filledTheme,
+                  filledDefaults,
+                );
+                final rejectStyle = _buttonTextStyle(
+                  theme,
+                  outlinedTheme,
+                  outlinedDefaults,
+                );
+                final approvePadding = _buttonPadding(
+                  theme,
+                  filledTheme,
+                  filledDefaults,
+                  Directionality.of(context),
+                );
+                final rejectPadding = _buttonPadding(
+                  theme,
+                  outlinedTheme,
+                  outlinedDefaults,
+                  Directionality.of(context),
+                );
+                final scaler = MediaQuery.textScalerOf(context);
+                final direction = Directionality.of(context);
+                final locale = Localizations.maybeLocaleOf(context);
+                final half = (constraints.maxWidth - DarbSpace.sm) / 2;
+                final approveFits =
+                    darbLongestWordWidth(
+                          text: l10n.approve,
+                          style: approveStyle,
+                          direction: direction,
+                          textScaler: scaler,
+                          locale: locale,
+                        ) +
+                        approvePadding <=
+                    half + 1;
+                final rejectFits =
+                    darbLongestWordWidth(
+                          text: l10n.reject,
+                          style: rejectStyle,
+                          direction: direction,
+                          textScaler: scaler,
+                          locale: locale,
+                        ) +
+                        rejectPadding <=
+                    half + 1;
+                final approve = FilledButton(
+                  onPressed: onApprove,
+                  child: Text(l10n.approve),
+                );
+                final reject = OutlinedButton(
+                  onPressed: onReject,
+                  child: Text(l10n.reject),
+                );
+                if (approveFits && rejectFits) {
+                  return Row(
+                    children: [
+                      Expanded(child: approve),
+                      const SizedBox(width: DarbSpace.sm),
+                      Expanded(child: reject),
+                    ],
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    approve,
+                    const SizedBox(height: DarbSpace.sm),
+                    reject,
+                  ],
+                );
+              },
             ),
           ],
         ],
@@ -538,6 +604,50 @@ class _DecisionCard extends StatelessWidget {
     );
     return card;
   }
+}
+
+TextStyle _buttonTextStyle(
+  ThemeData theme,
+  ButtonStyle? themeStyle,
+  ButtonStyle defaultStyle,
+) {
+  final style = themeStyle?.textStyle ?? defaultStyle.textStyle;
+  return style?.resolve(const <WidgetState>{}) ??
+      theme.textTheme.labelLarge ??
+      const TextStyle();
+}
+
+double _buttonPadding(
+  ThemeData theme,
+  ButtonStyle? themeStyle,
+  ButtonStyle defaultStyle,
+  TextDirection direction,
+) {
+  final padding =
+      (themeStyle?.padding ?? defaultStyle.padding)
+          ?.resolve(const <WidgetState>{})
+          ?.resolve(direction) ??
+      EdgeInsets.zero;
+  final density =
+      themeStyle?.visualDensity ??
+      defaultStyle.visualDensity ??
+      theme.visualDensity;
+  final dx = density.baseSizeAdjustment.dx;
+  return padding.horizontal + (dx > 0 ? dx * 2 : 0);
+}
+
+class _FilledButtonDefaults extends FilledButton {
+  const _FilledButtonDefaults()
+    : super(onPressed: null, child: const SizedBox.shrink());
+
+  ButtonStyle resolveDefault(BuildContext context) => defaultStyleOf(context);
+}
+
+class _OutlinedButtonDefaults extends OutlinedButton {
+  const _OutlinedButtonDefaults()
+    : super(onPressed: null, child: const SizedBox.shrink());
+
+  ButtonStyle resolveDefault(BuildContext context) => defaultStyleOf(context);
 }
 
 String _localizeStatus(AppLocalizations l10n, String raw) {

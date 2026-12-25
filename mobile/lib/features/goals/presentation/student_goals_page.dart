@@ -335,6 +335,8 @@ class _GoalTile extends StatelessWidget {
       if (goal['targetJuz'] != null) l10n.juzTitle('${goal['targetJuz']}'),
     ].join(' · ');
     final due = '${goal['dueDate'] ?? ''}'.split('T').first;
+    final hasStatus = status.trim().isNotEmpty;
+    final hasMeta = hasStatus || due.isNotEmpty;
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         DarbSpace.md,
@@ -350,25 +352,28 @@ class _GoalTile extends StatelessWidget {
             const SizedBox(height: DarbSpace.xs),
             Text(target, style: theme.textTheme.headlineSmall),
           ],
-          const SizedBox(height: DarbSpace.sm),
-          Wrap(
-            spacing: DarbSpace.xs,
-            runSpacing: DarbSpace.xs,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              StatusPill(
-                label: statusLabel(l10n, status),
-                tone: toneForStatus(status),
-              ),
-              if (due.isNotEmpty)
-                Text(
-                  _displayDue(context, due),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: tokens.muted,
+          if (hasMeta) ...[
+            const SizedBox(height: DarbSpace.sm),
+            Wrap(
+              spacing: DarbSpace.xs,
+              runSpacing: DarbSpace.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (hasStatus)
+                  StatusPill(
+                    label: statusLabel(l10n, status),
+                    tone: toneForStatus(status),
                   ),
-                ),
-            ],
-          ),
+                if (due.isNotEmpty)
+                  Text(
+                    _displayDue(context, due),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: tokens.muted,
+                    ),
+                  ),
+              ],
+            ),
+          ],
           if (canComplete && status != 'COMPLETED') ...[
             const SizedBox(height: DarbSpace.sm),
             Align(

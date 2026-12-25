@@ -327,6 +327,8 @@ final class FakeApi implements HttpClientAdapter {
     for (final (i, row) in const [
       ('Finish Surah Ya-Sin', 36, 'IN_PROGRESS'),
       ('Revise Juz 30', null, 'COMPLETED'),
+      ('Review short surahs', null, null),
+      ('Prepare for recitation test', null, 'ON_HOLD'),
     ].indexed)
       {
         'id': 'g${i + 1}',
