@@ -7,6 +7,11 @@ import '../../../../app/theme/app_theme_tokens.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/network/audit_reason.dart';
 import '../../../../core/network/mutation_client.dart';
+import '../../../../core/ui/darb_fields.dart';
+import '../../../../core/ui/darb_list.dart';
+import '../../../../core/ui/darb_mark.dart';
+import '../../../../core/ui/darb_metrics.dart';
+import '../../../../core/ui/lantern_form.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/attendance_create_input.dart';
 import '../attendance_labels.dart';
@@ -19,10 +24,7 @@ class EditAttendancePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: cubit,
-      child: const _EditAttendanceView(),
-    );
+    return BlocProvider.value(value: cubit, child: const _EditAttendanceView());
   }
 }
 
@@ -49,18 +51,22 @@ class _EditAttendanceViewState extends State<_EditAttendanceView> {
   Future<void> _load() async {
     try {
       final attendanceId = context.read<EditAttendanceCubit>().attendanceId;
-      final record =
-          await getIt<MutationClient>().getMap('/api/v1/attendance/$attendanceId');
+      final record = await getIt<MutationClient>().getMap(
+        '/api/v1/attendance/$attendanceId',
+      );
       if (!mounted) return;
       setState(() {
         final status = '${record['status'] ?? AttendanceStatus.present}';
         _status = AttendanceStatus.values.contains(status)
             ? status
             : AttendanceStatus.present;
-        _actualCheckIn.text = '${record['actualCheckIn'] ?? ''}';
+        final checkIn = '${record['actualCheckIn'] ?? ''}';
+        final parsed = parseIsoTime(checkIn);
+        _actualCheckIn.text = parsed == null ? checkIn : formatIsoTime(parsed);
         _minutesLate.text = '${record['minutesLate'] ?? ''}';
         final reason = record['absenceReason']?.toString();
-        _absenceReason = (reason != null &&
+        _absenceReason =
+            (reason != null &&
                 reason.isNotEmpty &&
                 AbsenceReason.values.contains(reason))
             ? reason
@@ -70,7 +76,8 @@ class _EditAttendanceViewState extends State<_EditAttendanceView> {
     } on Failure catch (e) {
       if (!mounted) return;
       setState(() => _loading = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -86,135 +93,92 @@ class _EditAttendanceViewState extends State<_EditAttendanceView> {
     final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
 
-    return Scaffold(
-      backgroundColor: tokens.sky,
-      appBar: AppBar(
-        title: Text(l10n.editAttendanceTitle),
-        backgroundColor: tokens.sky,
-        foregroundColor: tokens.ink,
-      ),
-      body: BlocConsumer<EditAttendanceCubit, EditAttendanceState>(
-        listenWhen: (p, c) => !p.success && c.success,
-        listener: (context, state) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.editAttendanceSuccess)),
-          );
-          if (context.canPop()) context.pop();
-        },
-        builder: (context, state) {
-          if (_loading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              if (state.errorMessage != null) ...[
-                Text(
-                  state.errorMessage!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+    return BlocConsumer<EditAttendanceCubit, EditAttendanceState>(
+      listenWhen: (p, c) => !p.success && c.success,
+      listener: (context, state) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.editAttendanceSuccess)));
+        if (context.canPop()) context.pop();
+      },
+      builder: (context, state) {
+        return LanternPage(
+          title: l10n.editAttendanceTitle,
+          bottomBar: _loading
+              ? null
+              : LanternSubmitButton(
+                  label: l10n.editAttendanceSubmit,
+                  busy: state.submitting,
+                  onPressed: state.submitting
+                      ? null
+                      : () async {
+                          final ok = await ensureAuditReason(context);
+                          if (!ok || !context.mounted) return;
+                          final lateText = _minutesLate.text.trim();
+                          context.read<EditAttendanceCubit>().submit(
+                            status: _status,
+                            actualCheckIn: _actualCheckIn.text,
+                            minutesLate: lateText.isEmpty
+                                ? null
+                                : int.tryParse(lateText),
+                            absenceReason: _absenceReason,
+                          );
+                        },
                 ),
-                const SizedBox(height: 12),
-              ],
-              DropdownButtonFormField<String>(
-                key: ValueKey(_status),
-                initialValue: _status,
-                decoration: InputDecoration(
-                  labelText: l10n.fieldStatus,
-                  filled: true,
-                  fillColor: tokens.fieldFill,
-                ),
-                items: AttendanceStatus.values
-                    .map(
-                      (s) => DropdownMenuItem(
-                        value: s,
-                        child: Text(attendanceStatusLabel(l10n, s)),
-                      ),
-                    )
-                    .toList(growable: false),
-                onChanged: state.submitting
-                    ? null
-                    : (v) {
-                        if (v == null) return;
-                        setState(() => _status = v);
-                      },
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _actualCheckIn,
-                decoration: InputDecoration(
-                  labelText: l10n.fieldActualCheckInOptional,
-                  filled: true,
-                  fillColor: tokens.fieldFill,
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _minutesLate,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: l10n.fieldMinutesLateOptional,
-                  filled: true,
-                  fillColor: tokens.fieldFill,
-                ),
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String?>(
-                key: ValueKey(_absenceReason),
-                initialValue: _absenceReason,
-                decoration: InputDecoration(
-                  labelText: l10n.fieldAbsenceReasonOptional,
-                  filled: true,
-                  fillColor: tokens.fieldFill,
-                ),
-                items: [
-                  DropdownMenuItem(value: null, child: Text(l10n.fieldNone)),
-                  ...AbsenceReason.values.map(
-                    (r) => DropdownMenuItem(
-                      value: r,
-                      child: Text(absenceReasonLabel(l10n, r)),
-                    ),
+          child: _loading
+              ? const Center(child: NuqtaLoader())
+              : ListView(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    DarbSpace.pageGutter,
+                    DarbSpace.md,
+                    DarbSpace.pageGutter,
+                    DarbSpace.lg,
                   ),
-                ],
-                onChanged: state.submitting
-                    ? null
-                    : (v) => setState(() => _absenceReason = v),
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: tokens.lantern,
-                  foregroundColor: tokens.ink,
+                  children: [
+                    if (state.errorMessage != null) ...[
+                      Text(
+                        state.errorMessage!,
+                        style: TextStyle(color: tokens.danger),
+                      ),
+                      const SizedBox(height: DarbSpace.sm),
+                    ],
+                    DarbChoiceField<String>(
+                      label: l10n.fieldStatus,
+                      values: AttendanceStatus.values,
+                      labelOf: (s) => attendanceStatusLabel(l10n, s),
+                      selected: _status,
+                      enabled: !state.submitting,
+                      toneOf: attendanceStatusTone,
+                      onChanged: (v) => setState(() => _status = v),
+                    ),
+                    const SizedBox(height: DarbSpace.lg),
+                    DarbSectionHeader(title: l10n.sectionOptional),
+                    DarbTimeField(
+                      controller: _actualCheckIn,
+                      label: l10n.fieldActualCheckInOptional,
+                    ),
+                    const SizedBox(height: DarbSpace.sm),
+                    LanternField(
+                      controller: _minutesLate,
+                      label: l10n.fieldMinutesLateOptional,
+                      requiredField: false,
+                      keyboardType: TextInputType.number,
+                    ),
+                    const SizedBox(height: DarbSpace.sm),
+                    DarbChoiceField<String?>(
+                      label: l10n.fieldAbsenceReasonOptional,
+                      values: [null, ...AbsenceReason.values],
+                      labelOf: (r) => r == null
+                          ? l10n.fieldNone
+                          : absenceReasonLabel(l10n, r),
+                      selected: _absenceReason,
+                      requiredField: false,
+                      enabled: !state.submitting,
+                      onChanged: (v) => setState(() => _absenceReason = v),
+                    ),
+                  ],
                 ),
-                onPressed: state.submitting
-                    ? null
-                    : () async {
-                        final ok = await ensureAuditReason(context);
-                        if (!ok || !context.mounted) return;
-                        final lateText = _minutesLate.text.trim();
-                        context.read<EditAttendanceCubit>().submit(
-                              status: _status,
-                              actualCheckIn: _actualCheckIn.text,
-                              minutesLate: lateText.isEmpty
-                                  ? null
-                                  : int.tryParse(lateText),
-                              absenceReason: _absenceReason,
-                            );
-                      },
-                child: state.submitting
-                    ? SizedBox(
-                        height: 22,
-                        width: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: tokens.ink,
-                        ),
-                      )
-                    : Text(l10n.editAttendanceSubmit),
-              ),
-            ],
-          );
-        },
-      ),
+        );
+      },
     );
   }
 }

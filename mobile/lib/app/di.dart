@@ -61,8 +61,11 @@ import 'theme/app_theme_id.dart';
 
 final getIt = GetIt.instance;
 
-/// Active UX system. Flip this (or wire a settings cubit later) to restyle the app.
-const AppThemeId kActiveTheme = AppThemeId.lanternNight;
+/// Light UX system (Sanctuary Day). Flip to restyle the light palette.
+const AppThemeId kLightTheme = AppThemeId.sanctuaryDay;
+
+/// Dark UX system (Sanctuary Night). Flip to restyle the dark palette.
+const AppThemeId kDarkTheme = AppThemeId.sanctuaryNight;
 
 Future<void> configureDependencies() async {
   if (getIt.isRegistered<TokenStore>()) return;

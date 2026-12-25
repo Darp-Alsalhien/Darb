@@ -2,15 +2,23 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/di.dart';
+import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_card.dart';
+import '../../../core/ui/darb_fields.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/darb_status.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../lookups/domain/entities/lookup_option.dart';
 import '../../lookups/domain/repositories/lookup_repository.dart';
+
 class PaymentFormPage extends StatefulWidget {
   const PaymentFormPage({this.paymentId, super.key});
 
@@ -19,6 +27,29 @@ class PaymentFormPage extends StatefulWidget {
   @override
   State<PaymentFormPage> createState() => _PaymentFormPageState();
 }
+
+const _statusValues = [
+  'PENDING',
+  'PARTIAL',
+  'PAID',
+  'OVERDUE',
+  'WAIVED',
+  'REFUNDED',
+];
+const _methodValues = [
+  'CASH',
+  'BANK_TRANSFER',
+  'CARD',
+  'ONLINE',
+  'OTHER',
+];
+const _cycleValues = [
+  'MONTHLY',
+  'QUARTERLY',
+  'SEMESTER',
+  'ANNUAL',
+  'ONE_TIME',
+];
 
 class _PaymentFormPageState extends State<PaymentFormPage> {
   final _amount = TextEditingController();
@@ -45,11 +76,19 @@ class _PaymentFormPageState extends State<PaymentFormPage> {
     final now = DateTime.now();
     _dueDate.text =
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    _amount.addListener(_onAmount);
+    _amountPaid.addListener(_onAmount);
     _load();
+  }
+
+  void _onAmount() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _amount.removeListener(_onAmount);
+    _amountPaid.removeListener(_onAmount);
     _amount.dispose();
     _dueDate.dispose();
     _amountPaid.dispose();
@@ -154,12 +193,31 @@ class _PaymentFormPageState extends State<PaymentFormPage> {
     final l10n = AppLocalizations.of(context);
     return LanternPage(
       title: _editing ? l10n.editPaymentTitle : l10n.createPaymentTitle,
+      bottomBar: _loading
+          ? null
+          : LanternSubmitButton(
+              label: l10n.saveChanges,
+              busy: _saving,
+              onPressed: _save,
+            ),
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel))
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                DarbSpace.pageGutter,
+                DarbSpace.md,
+                DarbSpace.pageGutter,
+                DarbSpace.lg,
+              ),
               children: [
+                _AmountHero(
+                  controller: _editing ? _amountPaid : _amount,
+                  label: _editing ? l10n.fieldAmountPaid : l10n.fieldAmount,
+                  originalAmount: _editing ? _amount.text : null,
+                ),
+                const SizedBox(height: DarbSpace.lg),
                 if (!_editing) ...[
+                  DarbSectionHeader(title: l10n.sectionWho),
                   MosqueScopePicker(
                     options: _mosques,
                     value: _mosqueId,
@@ -181,115 +239,184 @@ class _PaymentFormPageState extends State<PaymentFormPage> {
                       });
                     },
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: DarbSpace.sm),
                   EntityPickerField(
                     label: l10n.fieldStudent,
                     options: _students,
                     value: _studentId,
                     onChanged: (o) => setState(() => _studentId = o?.id),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: DarbSpace.sm),
                   EntityPickerField(
                     label: l10n.fieldCircle,
                     options: _circles,
                     value: _circleId,
                     onChanged: (o) => setState(() => _circleId = o?.id),
                   ),
-                  const SizedBox(height: 12),
-                  LanternField(
-                    controller: _amount,
-                    label: l10n.fieldAmount,
-                    keyboardType: TextInputType.number,
-                  ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: DarbSpace.lg),
                 ],
-                LanternField(controller: _dueDate, label: l10n.fieldDueDate),
-                const SizedBox(height: 12),
-                if (_editing)
-                  LanternField(
-                    controller: _amountPaid,
-                    label: l10n.fieldAmountPaid,
-                    requiredField: false,
-                    keyboardType: TextInputType.number,
-                  ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _status,
-                  decoration: InputDecoration(labelText: l10n.fieldStatus),
-                  items: const [
-                    'PENDING',
-                    'PARTIAL',
-                    'PAID',
-                    'OVERDUE',
-                    'WAIVED',
-                    'REFUNDED',
-                  ]
-                      .map(
-                        (s) => DropdownMenuItem(
-                          value: s,
-                          child: Text(enumLabel(l10n, s)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _status = v ?? _status),
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _method,
-                  decoration: InputDecoration(labelText: l10n.fieldPaymentMethod),
-                  items: const [
-                    'CASH',
-                    'BANK_TRANSFER',
-                    'CARD',
-                    'ONLINE',
-                    'OTHER',
-                  ]
-                      .map(
-                        (s) => DropdownMenuItem(
-                          value: s,
-                          child: Text(paymentMethodLabel(l10n, s)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _method = v ?? _method),
+                DarbSectionHeader(title: l10n.sectionWhen),
+                DarbDateField(
+                  controller: _dueDate,
+                  label: l10n.fieldDueDate,
                 ),
                 if (!_editing) ...[
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    initialValue: _cycle,
-                    decoration: InputDecoration(labelText: l10n.fieldPaymentCycle),
-                    items: const [
-                      'MONTHLY',
-                      'QUARTERLY',
-                      'SEMESTER',
-                      'ANNUAL',
-                      'ONE_TIME',
-                    ]
-                        .map(
-                          (s) => DropdownMenuItem(
-                            value: s,
-                            child: Text(enumLabel(l10n, s)),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (v) => setState(() => _cycle = v ?? _cycle),
+                  const SizedBox(height: DarbSpace.sm),
+                  DarbChoiceField<String>(
+                    label: l10n.fieldPaymentCycle,
+                    values: _cycleValues,
+                    selected: _cycle,
+                    labelOf: (s) => enumLabel(l10n, s),
+                    onChanged: (v) => setState(() => _cycle = v),
                   ),
                 ],
-                const SizedBox(height: 12),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionHow),
+                DarbChoiceField<String>(
+                  label: l10n.fieldPaymentMethod,
+                  values: _methodValues,
+                  selected: _method,
+                  labelOf: (s) => paymentMethodLabel(l10n, s),
+                  onChanged: (v) => setState(() => _method = v),
+                ),
+                const SizedBox(height: DarbSpace.sm),
+                _StatusList(
+                  label: l10n.fieldStatus,
+                  selected: _status,
+                  onChanged: (v) => setState(() => _status = v),
+                ),
+                const SizedBox(height: DarbSpace.lg),
+                DarbSectionHeader(title: l10n.sectionOptional),
                 LanternField(
                   controller: _notes,
                   label: l10n.fieldNotesOptional,
                   requiredField: false,
-                  maxLines: 3,
-                ),
-                const SizedBox(height: 20),
-                LanternSubmitButton(
-                  label: l10n.saveChanges,
-                  busy: _saving,
-                  onPressed: _save,
+                  maxLines: 4,
                 ),
               ],
             ),
+    );
+  }
+}
+
+class _AmountHero extends StatelessWidget {
+  const _AmountHero({
+    required this.controller,
+    required this.label,
+    this.originalAmount,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final String? originalAmount;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final theme = Theme.of(context);
+    final amountStyle = theme.textTheme.displayLarge?.copyWith(
+      color: tokens.ink,
+      fontFeatures: const [
+        FontFeature.liningFigures(),
+        FontFeature.tabularFigures(),
+      ],
+    );
+    final hintStyle = theme.textTheme.displayLarge?.copyWith(
+      color: tokens.muted,
+      fontFeatures: const [
+        FontFeature.liningFigures(),
+        FontFeature.tabularFigures(),
+      ],
+    );
+    return DarbCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ExcludeSemantics(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(color: tokens.muted),
+            ),
+          ),
+          const SizedBox(height: DarbSpace.xs),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 220),
+              child: Semantics(
+                label: label,
+                child: TextField(
+                  controller: controller,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.ltr,
+                  style: amountStyle,
+                  decoration: InputDecoration(
+                    filled: false,
+                    hintText: '0',
+                    hintStyle: hintStyle,
+                    border: UnderlineInputBorder(
+                      borderSide: BorderSide(color: tokens.outline, width: 1),
+                    ),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: tokens.outline, width: 1),
+                    ),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: tokens.lantern, width: 2),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (originalAmount != null && originalAmount!.trim().isNotEmpty) ...[
+            const SizedBox(height: DarbSpace.xs),
+            Text(
+              '${AppLocalizations.of(context).fieldAmount}  $originalAmount',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: tokens.muted),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _StatusList extends StatelessWidget {
+  const _StatusList({
+    required this.label,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String selected;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
+    return DarbGroup(
+      title: label,
+      children: [
+        for (final status in _statusValues)
+          DarbTile(
+            leading: DarbIconBadge(
+              icon: Icons.payments_outlined,
+              tone: toneForStatus(status),
+            ),
+            title: statusLabel(l10n, status),
+            trailing: status == selected
+                ? Nuqta(size: 8, color: tokens.gold)
+                : null,
+            onTap: () => onChanged(status),
+          ),
+      ],
     );
   }
 }

@@ -39,7 +39,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeStub => 'يبدأ طريقك المسائي من هنا.';
 
   @override
-  String get homePathHint => 'يبدأ طريقك المسائي من هنا.';
+  String get homePathHint => 'يبدأ طريقك من هنا.';
 
   @override
   String get homeShortcuts => 'مساحة عملك';
@@ -259,7 +259,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldEnrollment => 'التسجيل';
 
   @override
-  String get fieldSessionDate => 'تاريخ الجلسة (YYYY-MM-DD)';
+  String get fieldSessionDate => 'تاريخ الجلسة';
 
   @override
   String get fieldSessionDateInvalid => 'استخدم YYYY-MM-DD';
@@ -316,10 +316,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldCapacityOptional => 'السعة (اختياري)';
 
   @override
-  String get fieldStartTimeOptional => 'وقت البدء HH:mm (اختياري)';
+  String get fieldStartTimeOptional => 'وقت البدء (اختياري)';
 
   @override
-  String get fieldEndTimeOptional => 'وقت الانتهاء HH:mm (اختياري)';
+  String get fieldEndTimeOptional => 'وقت الانتهاء (اختياري)';
 
   @override
   String get fieldDaysOfWeekOptional => 'أيام الأسبوع (اختياري)';
@@ -388,7 +388,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldAmount => 'المبلغ';
 
   @override
-  String get fieldDueDate => 'تاريخ الاستحقاق (YYYY-MM-DD)';
+  String get fieldDueDate => 'تاريخ الاستحقاق';
 
   @override
   String get fieldAmountPaid => 'المبلغ المدفوع';
@@ -965,6 +965,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidDate => 'أدخل التاريخ بصيغة YYYY-MM-DD';
 
   @override
+  String get invalidTime => 'أدخل الوقت بصيغة HH:mm';
+
+  @override
   String get confirmPasswordLabel => 'تأكيد كلمة المرور';
 
   @override
@@ -999,6 +1002,263 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldCountry => 'الدولة';
 
   @override
+  String countryName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'AD': 'أندورا',
+      'AE': 'الإمارات العربية المتحدة',
+      'AF': 'أفغانستان',
+      'AG': 'أنتيغوا وبربودا',
+      'AI': 'أنغويلا',
+      'AL': 'ألبانيا',
+      'AM': 'أرمينيا',
+      'AO': 'أنغولا',
+      'AQ': 'أنتاركتيكا',
+      'AR': 'الأرجنتين',
+      'AS': 'ساموا الأمريكية',
+      'AT': 'النمسا',
+      'AU': 'أستراليا',
+      'AW': 'أروبا',
+      'AX': 'جزر آلاند',
+      'AZ': 'أذربيجان',
+      'BA': 'البوسنة والهرسك',
+      'BB': 'بربادوس',
+      'BD': 'بنغلاديش',
+      'BE': 'بلجيكا',
+      'BF': 'بوركينا فاسو',
+      'BG': 'بلغاريا',
+      'BH': 'البحرين',
+      'BI': 'بوروندي',
+      'BJ': 'بنين',
+      'BL': 'سان بارتليمي',
+      'BM': 'برمودا',
+      'BN': 'بروناي',
+      'BO': 'بوليفيا',
+      'BQ': 'هولندا الكاريبية',
+      'BR': 'البرازيل',
+      'BS': 'جزر البهاما',
+      'BT': 'بوتان',
+      'BV': 'جزيرة بوفيه',
+      'BW': 'بوتسوانا',
+      'BY': 'بيلاروس',
+      'BZ': 'بليز',
+      'CA': 'كندا',
+      'CC': 'جزر كوكوس (كيلينغ)',
+      'CD': 'الكونغو - كينشاسا',
+      'CF': 'جمهورية أفريقيا الوسطى',
+      'CG': 'الكونغو - برازافيل',
+      'CH': 'سويسرا',
+      'CI': 'ساحل العاج',
+      'CK': 'جزر كوك',
+      'CL': 'تشيلي',
+      'CM': 'الكاميرون',
+      'CN': 'الصين',
+      'CO': 'كولومبيا',
+      'CR': 'كوستاريكا',
+      'CU': 'كوبا',
+      'CV': 'الرأس الأخضر',
+      'CW': 'كوراساو',
+      'CX': 'جزيرة كريسماس',
+      'CY': 'قبرص',
+      'CZ': 'التشيك',
+      'DE': 'ألمانيا',
+      'DJ': 'جيبوتي',
+      'DK': 'الدانمرك',
+      'DM': 'دومينيكا',
+      'DO': 'جمهورية الدومينيكان',
+      'DZ': 'الجزائر',
+      'EC': 'الإكوادور',
+      'EE': 'إستونيا',
+      'EG': 'مصر',
+      'EH': 'الصحراء الغربية',
+      'ER': 'إريتريا',
+      'ES': 'إسبانيا',
+      'ET': 'إثيوبيا',
+      'FI': 'فنلندا',
+      'FJ': 'فيجي',
+      'FK': 'جزر فوكلاند',
+      'FM': 'ميكرونيزيا',
+      'FO': 'جزر فارو',
+      'FR': 'فرنسا',
+      'GA': 'الغابون',
+      'GB': 'المملكة المتحدة',
+      'GD': 'غرينادا',
+      'GE': 'جورجيا',
+      'GF': 'غويانا الفرنسية',
+      'GG': 'غيرنزي',
+      'GH': 'غانا',
+      'GI': 'جبل طارق',
+      'GL': 'غرينلاند',
+      'GM': 'غامبيا',
+      'GN': 'غينيا',
+      'GP': 'غوادلوب',
+      'GQ': 'غينيا الاستوائية',
+      'GR': 'اليونان',
+      'GS': 'جورجيا الجنوبية وجزر ساندويتش الجنوبية',
+      'GT': 'غواتيمالا',
+      'GU': 'غوام',
+      'GW': 'غينيا بيساو',
+      'GY': 'غيانا',
+      'HK': 'هونغ كونغ الصينية (منطقة إدارية خاصة)',
+      'HM': 'جزيرة هيرد وجزر ماكدونالد',
+      'HN': 'هندوراس',
+      'HR': 'كرواتيا',
+      'HT': 'هايتي',
+      'HU': 'هنغاريا',
+      'ID': 'إندونيسيا',
+      'IE': 'أيرلندا',
+      'IL': 'إسرائيل',
+      'IM': 'جزيرة مان',
+      'IN': 'الهند',
+      'IO': 'الإقليم البريطاني في المحيط الهندي',
+      'IQ': 'العراق',
+      'IR': 'إيران',
+      'IS': 'آيسلندا',
+      'IT': 'إيطاليا',
+      'JE': 'جيرسي',
+      'JM': 'جامايكا',
+      'JO': 'الأردن',
+      'JP': 'اليابان',
+      'KE': 'كينيا',
+      'KG': 'قيرغيزستان',
+      'KH': 'كمبوديا',
+      'KI': 'كيريباتي',
+      'KM': 'جزر القمر',
+      'KN': 'سانت كيتس ونيفيس',
+      'KP': 'كوريا الشمالية',
+      'KR': 'كوريا الجنوبية',
+      'KW': 'الكويت',
+      'KY': 'جزر كايمان',
+      'KZ': 'كازاخستان',
+      'LA': 'لاوس',
+      'LB': 'لبنان',
+      'LC': 'سانت لوسيا',
+      'LI': 'ليختنشتاين',
+      'LK': 'سريلانكا',
+      'LR': 'ليبيريا',
+      'LS': 'ليسوتو',
+      'LT': 'ليتوانيا',
+      'LU': 'لوكسمبورغ',
+      'LV': 'لاتفيا',
+      'LY': 'ليبيا',
+      'MA': 'المغرب',
+      'MC': 'موناكو',
+      'MD': 'مولدوفا',
+      'ME': 'الجبل الأسود',
+      'MF': 'سان مارتن',
+      'MG': 'مدغشقر',
+      'MH': 'جزر مارشال',
+      'MK': 'مقدونيا الشمالية',
+      'ML': 'مالي',
+      'MM': 'ميانمار (بورما)',
+      'MN': 'منغوليا',
+      'MO': 'منطقة ماكاو الإدارية الخاصة',
+      'MP': 'جزر ماريانا الشمالية',
+      'MQ': 'جزر المارتينيك',
+      'MR': 'موريتانيا',
+      'MS': 'مونتسرات',
+      'MT': 'مالطا',
+      'MU': 'موريشيوس',
+      'MV': 'جزر المالديف',
+      'MW': 'ملاوي',
+      'MX': 'المكسيك',
+      'MY': 'ماليزيا',
+      'MZ': 'موزمبيق',
+      'NA': 'ناميبيا',
+      'NC': 'كاليدونيا الجديدة',
+      'NE': 'النيجر',
+      'NF': 'جزيرة نورفولك',
+      'NG': 'نيجيريا',
+      'NI': 'نيكاراغوا',
+      'NL': 'هولندا',
+      'NO': 'النرويج',
+      'NP': 'نيبال',
+      'NR': 'ناورو',
+      'NU': 'نيوي',
+      'NZ': 'نيوزيلندا',
+      'OM': 'عُمان',
+      'PA': 'بنما',
+      'PE': 'بيرو',
+      'PF': 'بولينيزيا الفرنسية',
+      'PG': 'بابوا غينيا الجديدة',
+      'PH': 'الفلبين',
+      'PK': 'باكستان',
+      'PL': 'بولندا',
+      'PM': 'سان بيير ومكويلون',
+      'PN': 'جزر بيتكيرن',
+      'PR': 'بورتوريكو',
+      'PS': 'الأراضي الفلسطينية',
+      'PT': 'البرتغال',
+      'PW': 'بالاو',
+      'PY': 'باراغواي',
+      'QA': 'قطر',
+      'RE': 'روينيون',
+      'RO': 'رومانيا',
+      'RS': 'صربيا',
+      'RU': 'روسيا',
+      'RW': 'رواندا',
+      'SA': 'المملكة العربية السعودية',
+      'SB': 'جزر سليمان',
+      'SC': 'سيشل',
+      'SD': 'السودان',
+      'SE': 'السويد',
+      'SG': 'سنغافورة',
+      'SH': 'سانت هيلينا',
+      'SI': 'سلوفينيا',
+      'SJ': 'سفالبارد وجان ماين',
+      'SK': 'سلوفاكيا',
+      'SL': 'سيراليون',
+      'SM': 'سان مارينو',
+      'SN': 'السنغال',
+      'SO': 'الصومال',
+      'SR': 'سورينام',
+      'SS': 'جنوب السودان',
+      'ST': 'ساو تومي وبرينسيبي',
+      'SV': 'السلفادور',
+      'SX': 'سانت مارتن',
+      'SY': 'سوريا',
+      'SZ': 'إسواتيني',
+      'TC': 'جزر توركس وكايكوس',
+      'TD': 'تشاد',
+      'TF': 'الأقاليم الجنوبية الفرنسية',
+      'TG': 'توغو',
+      'TH': 'تايلاند',
+      'TJ': 'طاجيكستان',
+      'TK': 'توكيلاو',
+      'TL': 'تيمور - ليشتي',
+      'TM': 'تركمانستان',
+      'TN': 'تونس',
+      'TO': 'تونغا',
+      'TR': 'تركيا',
+      'TT': 'ترينيداد وتوباغو',
+      'TV': 'توفالو',
+      'TW': 'تايوان',
+      'TZ': 'تنزانيا',
+      'UA': 'أوكرانيا',
+      'UG': 'أوغندا',
+      'UM': 'جزر الولايات المتحدة النائية',
+      'US': 'الولايات المتحدة',
+      'UY': 'أورغواي',
+      'UZ': 'أوزبكستان',
+      'VA': 'الفاتيكان',
+      'VC': 'سانت فنسنت وجزر غرينادين',
+      'VE': 'فنزويلا',
+      'VG': 'جزر فيرجن البريطانية',
+      'VI': 'جزر فيرجن الأمريكية',
+      'VN': 'فيتنام',
+      'VU': 'فانواتو',
+      'WF': 'جزر والس وفوتونا',
+      'WS': 'ساموا',
+      'YE': 'اليمن',
+      'YT': 'مايوت',
+      'ZA': 'جنوب أفريقيا',
+      'ZM': 'زامبيا',
+      'ZW': 'زيمبابوي',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get onboardingInvitePrefill => 'رمز الدعوة من الرابط';
 
   @override
@@ -1016,5 +1276,532 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String surahTitle(String number) {
     return 'سورة $number';
+  }
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get registerSubtitle => 'ابدأ طريقك مع درب';
+
+  @override
+  String get pasteInviteCode => 'لصق الرمز';
+
+  @override
+  String get changePasswordLead => 'اختر كلمة مرور جديدة لهذا الحساب.';
+
+  @override
+  String get onboardingHaveCode => 'لدي رمز';
+
+  @override
+  String get onboardingFindMosque => 'البحث عن مسجد';
+
+  @override
+  String get onboardingPendingNext =>
+      'سيراجع مسؤول المسجد طلبك. يمكنك إلغاؤه أثناء الانتظار.';
+
+  @override
+  String get onboardingPendingStatus => 'قيد الانتظار';
+
+  @override
+  String get onboardingSearchEmpty => 'جرّب اسمًا أو مدينة أو دولة أخرى.';
+
+  @override
+  String get haveAccountCta => 'لديك حساب؟ سجّل الدخول';
+
+  @override
+  String get clearAction => 'مسح';
+
+  @override
+  String get chooseDate => 'اختر تاريخًا';
+
+  @override
+  String get chooseTime => 'اختر وقتًا';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String get loadingLabel => 'جارٍ التحميل';
+
+  @override
+  String get codeCopied => 'تم نسخ الرمز';
+
+  @override
+  String get sectionDetails => 'التفاصيل';
+
+  @override
+  String get sectionSchedule => 'الجدول';
+
+  @override
+  String get sectionOptional => 'تفاصيل اختيارية';
+
+  @override
+  String get sectionActions => 'الإجراءات';
+
+  @override
+  String get sectionIdentity => 'الهوية';
+
+  @override
+  String get sectionPlace => 'المكان والحدود';
+
+  @override
+  String get sectionLocation => 'المكان';
+
+  @override
+  String get sectionWhen => 'الموعد';
+
+  @override
+  String get sectionHow => 'الطريقة';
+
+  @override
+  String get sectionMessage => 'الرسالة';
+
+  @override
+  String get sectionReportKind => 'نوع التقرير';
+
+  @override
+  String get searchUsersEmpty => 'لا مستخدمين مطابقين';
+
+  @override
+  String get daySunShort => 'ح';
+
+  @override
+  String get dayMonShort => 'ن';
+
+  @override
+  String get dayTueShort => 'ث';
+
+  @override
+  String get dayWedShort => 'ر';
+
+  @override
+  String get dayThuShort => 'خ';
+
+  @override
+  String get dayFriShort => 'ج';
+
+  @override
+  String get daySatShort => 'س';
+
+  @override
+  String get moreGroupLearning => 'التعلّم';
+
+  @override
+  String get moreGroupPeople => 'الأشخاص';
+
+  @override
+  String get moreGroupManagement => 'الإدارة';
+
+  @override
+  String get moreGroupAccount => 'الحساب';
+
+  @override
+  String get homeAllAreas => 'كل الأقسام الأخرى';
+
+  @override
+  String get homeGreetingLead => 'السلام عليكم';
+
+  @override
+  String get homeOpenProfile => 'فتح الملف';
+
+  @override
+  String get homeTakeAttendance => 'تسجيل الحضور';
+
+  @override
+  String homeGoalsFor(String name) {
+    return 'أهداف $name';
+  }
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
+  String get languageNameArabic => 'العربية';
+
+  @override
+  String get languageNameGerman => 'Deutsch';
+
+  @override
+  String get languageSelected => 'محدد';
+
+  @override
+  String get adminEmptyJoinRequests => 'لا طلبات انضمام معلّقة';
+
+  @override
+  String get adminStuckPendingEnrollment => 'تسجيل بانتظار المراجعة';
+
+  @override
+  String get chatEmpty => 'لا رسائل بعد';
+
+  @override
+  String get chatEmptyHint => 'اكتب أول ملاحظة لهذه الحلقة.';
+
+  @override
+  String get chatComposerHint => 'اكتب رسالة';
+
+  @override
+  String get chatYou => 'أنت';
+
+  @override
+  String get statusRead => 'مقروء';
+
+  @override
+  String get statusDelivered => 'تم التسليم';
+
+  @override
+  String get statusFailed => 'فشل الإرسال';
+
+  @override
+  String get statusWithdrawn => 'منسحب';
+
+  @override
+  String get statusApproved => 'مقبول';
+
+  @override
+  String get statusUnknown => 'حالة غير معروفة';
+
+  @override
+  String get fieldOther => 'أخرى';
+
+  @override
+  String ayahRange(String range) {
+    return 'الآيات $range';
+  }
+
+  @override
+  String get fieldName => 'الاسم';
+
+  @override
+  String get fieldGrade => 'التقدير';
+
+  @override
+  String get fieldTajweedScore => 'درجة التجويد';
+
+  @override
+  String get fieldTeacherNotes => 'ملاحظات المعلم';
+
+  @override
+  String get fieldScheduledStart => 'البدء المجدول';
+
+  @override
+  String get fieldActualCheckIn => 'وقت الحضور الفعلي';
+
+  @override
+  String get fieldMinutesLate => 'دقائق التأخر';
+
+  @override
+  String get fieldCapacity => 'السعة';
+
+  @override
+  String get fieldStartTime => 'وقت البدء';
+
+  @override
+  String get fieldEndTime => 'وقت الانتهاء';
+
+  @override
+  String get fieldDaysOfWeek => 'أيام الأسبوع';
+
+  @override
+  String get fieldRoomOrLink => 'القاعة أو الرابط';
+
+  @override
+  String get fieldPhone => 'الهاتف';
+
+  @override
+  String get fieldNationalId => 'رقم الهوية';
+
+  @override
+  String get fieldSpecialization => 'التخصص';
+
+  @override
+  String get fieldMedicalNotes => 'ملاحظات طبية';
+
+  @override
+  String get fieldMemorizedJuz => 'الأجزاء المحفوظة';
+
+  @override
+  String get fieldTimezone => 'المنطقة الزمنية';
+
+  @override
+  String get fieldBio => 'نبذة';
+
+  @override
+  String get fieldDescription => 'الوصف';
+
+  @override
+  String get fieldNotes => 'ملاحظات';
+
+  @override
+  String get fieldAudioUrl => 'رابط الصوت';
+
+  @override
+  String get fieldGender => 'الجنس';
+
+  @override
+  String get fieldDateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get fieldChannel => 'القناة';
+
+  @override
+  String get fieldContent => 'الرسالة';
+
+  @override
+  String get fieldCreatedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldUpdatedAt => 'آخر تحديث';
+
+  @override
+  String get fieldUserName => 'اسم المستخدم';
+
+  @override
+  String get fieldParentName => 'ولي الأمر';
+
+  @override
+  String get fieldBody => 'الرسالة';
+
+  @override
+  String get fieldSenderName => 'من';
+
+  @override
+  String get fieldReceiverName => 'إلى';
+
+  @override
+  String get fieldActive => 'نشط';
+
+  @override
+  String get fieldLastLogin => 'آخر دخول';
+
+  @override
+  String get fieldYearsExperience => 'سنوات الخبرة';
+
+  @override
+  String get fieldIjazahChain => 'سلسلة الإجازة';
+
+  @override
+  String get fieldJoinedAt => 'تاريخ الانضمام';
+
+  @override
+  String get fieldTotalAbsences => 'مجموع الغياب';
+
+  @override
+  String get fieldTotalLateArrivals => 'مجموع التأخر';
+
+  @override
+  String get fieldEnrolledAt => 'تاريخ التسجيل';
+
+  @override
+  String get fieldDiscount => 'الخصم';
+
+  @override
+  String get fieldPaidDate => 'تاريخ الدفع';
+
+  @override
+  String get fieldReceiptUrl => 'الإيصال';
+
+  @override
+  String get fieldGeneratedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get fieldFileUrl => 'الملف';
+
+  @override
+  String get fieldReceivesNotifications => 'يستلم الإشعارات';
+
+  @override
+  String get fieldSentAt => 'تاريخ الإرسال';
+
+  @override
+  String get fieldDeliveredAt => 'تاريخ التسليم';
+
+  @override
+  String get fieldMetadata => 'تفاصيل إضافية';
+
+  @override
+  String get fieldPrimaryAdmin => 'المسؤول الرئيسي';
+
+  @override
+  String get fieldAssignedAt => 'تاريخ التعيين';
+
+  @override
+  String get fieldPostalCode => 'الرمز البريدي';
+
+  @override
+  String get fieldStreet => 'الشارع';
+
+  @override
+  String get fieldHouseNumber => 'رقم المنزل';
+
+  @override
+  String get fieldLogoUrl => 'الشعار';
+
+  @override
+  String get fieldSettings => 'الإعدادات';
+
+  @override
+  String get fieldReviewedAt => 'تاريخ المراجعة';
+
+  @override
+  String get fieldLateThreshold => 'حد التأخر (دقائق)';
+
+  @override
+  String get fieldMonthlyFee => 'الرسوم الشهرية';
+
+  @override
+  String get fieldParentNotified => 'أُبلغ ولي الأمر';
+
+  @override
+  String get fieldExcuseDocumentUrl => 'مستند العذر';
+
+  @override
+  String get fieldBadgeUrl => 'الشارة';
+
+  @override
+  String get fieldAwardedDate => 'تاريخ المنح';
+
+  @override
+  String get fieldCompletedDate => 'تاريخ الإكمال';
+
+  @override
+  String get fieldEnrolledDate => 'تاريخ التسجيل';
+
+  @override
+  String get fieldWithdrawnDate => 'تاريخ الانسحاب';
+
+  @override
+  String get fieldTargetSurahDetail => 'السورة المستهدفة';
+
+  @override
+  String get fieldTargetJuzDetail => 'الجزء المستهدف';
+
+  @override
+  String get fieldAvatarUrl => 'الصورة';
+
+  @override
+  String get fieldSummary => 'الملخص';
+
+  @override
+  String get fieldKind => 'النوع';
+
+  @override
+  String get fieldReadAt => 'وقت القراءة';
+
+  @override
+  String get fieldDensityScore => 'درجة الكثافة';
+
+  @override
+  String get fieldRecordedBy => 'سجّله';
+
+  @override
+  String get fieldAwardedBy => 'منحه';
+
+  @override
+  String get fieldAssignedBy => 'عيّنه';
+
+  @override
+  String get fieldApprovedBy => 'وافق عليه';
+
+  @override
+  String get fieldGeneratedBy => 'أصدره';
+
+  @override
+  String get fieldSetBy => 'حدّده';
+
+  @override
+  String get valueYes => 'نعم';
+
+  @override
+  String get valueNo => 'لا';
+
+  @override
+  String get relationshipFather => 'الأب';
+
+  @override
+  String get relationshipMother => 'الأم';
+
+  @override
+  String get relationshipGuardian => 'ولي الأمر';
+
+  @override
+  String get relationshipOther => 'آخر';
+
+  @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String get chatYesterday => 'أمس';
+
+  @override
+  String get chatChooseReceiver => 'اختر من يستلم هذه الرسالة';
+
+  @override
+  String get notificationUnread => 'غير مقروء';
+
+  @override
+  String juzPathLabel(int count) {
+    return '$count من 30 جزءاً';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'حذف هذا السجل؟';
+
+  @override
+  String get deactivateMosqueTitle => 'إلغاء تفعيل هذا المسجد؟';
+
+  @override
+  String get goalsEmpty => 'لا أهداف بعد';
+
+  @override
+  String get goalsEmptyHint => 'ستظهر هنا الأهداف التي تضعها لهذا الطالب.';
+
+  @override
+  String get adminOverview => 'نظرة عامة';
+
+  @override
+  String get adminJoinRequests => 'طلبات الانضمام';
+
+  @override
+  String get adminNeedsAttention => 'يحتاج إلى متابعة';
+
+  @override
+  String rosterPresentCount(int present, int total) {
+    return '$present من $total حاضرون';
+  }
+
+  @override
+  String get rosterEmptyTitle => 'لا طلاب في هذه الحلقة';
+
+  @override
+  String get rosterEmptyHint =>
+      'عندما يُسجَّل الطلاب في الحلقة، يمكنك تعليم الحضور هنا.';
+
+  @override
+  String get rosterNoCircleTitle => 'لا حلقة لتسجيل الحضور';
+
+  @override
+  String get rosterNoCircleHint => 'أنشئ حلقة أولًا أو اختر مسجدًا آخر.';
+
+  @override
+  String rosterStatusSemantics(String name, String status) {
+    return '$name، $status';
+  }
+
+  @override
+  String get sectionWho => 'المعنيون';
+
+  @override
+  String get sectionPassage => 'المقطع';
+
+  @override
+  String get excuseSubtitle => 'أخبرنا بسبب غياب هذه الجلسة.';
+
+  @override
+  String stepOf(int current, int total) {
+    return '$current من $total';
   }
 }

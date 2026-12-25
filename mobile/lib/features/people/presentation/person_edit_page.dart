@@ -6,8 +6,13 @@ import '../../../core/error/failure.dart';
 import '../../../core/network/audit_reason.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
+import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../lookups/domain/entities/lookup_option.dart';
 import 'person_form_page.dart';
 
 class PersonEditPage extends StatefulWidget {
@@ -23,6 +28,15 @@ class PersonEditPage extends StatefulWidget {
   @override
   State<PersonEditPage> createState() => _PersonEditPageState();
 }
+
+const _permissions = [
+  'FULL_ACCESS',
+  'MANAGE_STUDENTS',
+  'MANAGE_TEACHERS',
+  'MANAGE_CIRCLES',
+  'MANAGE_PAYMENTS',
+  'VIEW_REPORTS',
+];
 
 class _PersonEditPageState extends State<PersonEditPage> {
   final _formKey = GlobalKey<FormState>();
@@ -144,35 +158,40 @@ class _PersonEditPageState extends State<PersonEditPage> {
     };
     return LanternPage(
       title: title,
+      bottomBar: _loading
+          ? null
+          : LanternSubmitButton(
+              label: l10n.saveChanges,
+              busy: _saving,
+              onPressed: _save,
+            ),
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: NuqtaLoader(semanticsLabel: l10n.loadingLabel))
           : Form(
               key: _formKey,
               child: ListView(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  DarbSpace.pageGutter,
+                  DarbSpace.md,
+                  DarbSpace.pageGutter,
+                  DarbSpace.lg,
+                ),
                 children: [
+                  DarbSectionHeader(title: l10n.sectionDetails),
                   if (widget.kind == PersonFormKind.mosqueAdmin)
-                    DropdownButtonFormField<String>(
-                      initialValue: _permission,
-                      decoration:
-                          InputDecoration(labelText: l10n.fieldPermission),
-                      items: const [
-                        'FULL_ACCESS',
-                        'MANAGE_STUDENTS',
-                        'MANAGE_TEACHERS',
-                        'MANAGE_CIRCLES',
-                        'MANAGE_PAYMENTS',
-                        'VIEW_REPORTS',
-                      ]
-                          .map(
-                            (s) => DropdownMenuItem(
-                              value: s,
-                              child: Text(enumLabel(l10n, s)),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (v) =>
-                          setState(() => _permission = v ?? _permission),
+                    EntityPickerField(
+                      label: l10n.fieldPermission,
+                      options: [
+                        for (final permission in _permissions)
+                          LookupOption(
+                            id: permission,
+                            label: enumLabel(l10n, permission),
+                          ),
+                      ],
+                      value: _permission,
+                      onChanged: (o) => setState(
+                        () => _permission = o?.id ?? _permission,
+                      ),
                     )
                   else
                     LanternField(
@@ -188,25 +207,26 @@ class _PersonEditPageState extends State<PersonEditPage> {
                     ),
                   if (widget.kind == PersonFormKind.student ||
                       widget.kind == PersonFormKind.teacher) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: DarbSpace.sm),
                     LanternField(
                       controller: _second,
                       label: widget.kind == PersonFormKind.student
                           ? l10n.fieldNationalIdOptional
                           : l10n.fieldBioOptional,
                       requiredField: false,
-                      maxLines: widget.kind == PersonFormKind.teacher ? 3 : 1,
+                      maxLines: widget.kind == PersonFormKind.teacher ? 4 : 1,
                     ),
                   ],
                   if (widget.kind == PersonFormKind.student) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: DarbSpace.lg),
+                    DarbSectionHeader(title: l10n.sectionOptional),
                     LanternField(
                       controller: _medicalNotes,
                       label: l10n.fieldMedicalNotesOptional,
                       requiredField: false,
-                      maxLines: 3,
+                      maxLines: 4,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: DarbSpace.sm),
                     LanternField(
                       controller: _memorizedJuz,
                       label: l10n.fieldMemorizedJuzOptional,
@@ -214,25 +234,31 @@ class _PersonEditPageState extends State<PersonEditPage> {
                       keyboardType: TextInputType.number,
                     ),
                   ],
-                  if (widget.kind == PersonFormKind.teacher)
-                    SwitchListTile(
-                      title: Text(l10n.fieldAvailable),
-                      value: _available,
-                      onChanged: (v) => setState(() => _available = v),
+                  if (widget.kind == PersonFormKind.teacher) ...[
+                    const SizedBox(height: DarbSpace.lg),
+                    DarbGroup(
+                      children: [
+                        SwitchListTile(
+                          title: Text(l10n.fieldAvailable),
+                          value: _available,
+                          onChanged: (v) => setState(() => _available = v),
+                        ),
+                      ],
                     ),
+                  ],
                   if (widget.kind == PersonFormKind.parentStudent ||
-                      widget.kind == PersonFormKind.mosqueAdmin)
-                    SwitchListTile(
-                      title: Text(l10n.fieldPrimary),
-                      value: _primary,
-                      onChanged: (v) => setState(() => _primary = v),
+                      widget.kind == PersonFormKind.mosqueAdmin) ...[
+                    const SizedBox(height: DarbSpace.lg),
+                    DarbGroup(
+                      children: [
+                        SwitchListTile(
+                          title: Text(l10n.fieldPrimary),
+                          value: _primary,
+                          onChanged: (v) => setState(() => _primary = v),
+                        ),
+                      ],
                     ),
-                  const SizedBox(height: 20),
-                  LanternSubmitButton(
-                    label: l10n.saveChanges,
-                    busy: _saving,
-                    onPressed: _save,
-                  ),
+                  ],
                 ],
               ),
             ),

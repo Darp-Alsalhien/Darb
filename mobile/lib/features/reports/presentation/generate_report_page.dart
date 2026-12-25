@@ -3,9 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/di.dart';
+import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/ui/darb_list.dart';
+import '../../../core/ui/darb_mark.dart';
+import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/form_guards.dart';
 import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
@@ -19,6 +23,14 @@ class GenerateReportPage extends StatefulWidget {
   @override
   State<GenerateReportPage> createState() => _GenerateReportPageState();
 }
+
+const _reportTypes = [
+  'ATTENDANCE_SUMMARY',
+  'FINANCIAL',
+  'STUDENT_PROGRESS',
+  'TEACHER_PERFORMANCE',
+  'ENROLLMENT',
+];
 
 class _GenerateReportPageState extends State<GenerateReportPage> {
   final _title = TextEditingController();
@@ -84,51 +96,68 @@ class _GenerateReportPageState extends State<GenerateReportPage> {
     }
   }
 
+  IconData _iconFor(String type) {
+    return switch (type) {
+      'ATTENDANCE_SUMMARY' => Icons.event_available_outlined,
+      'FINANCIAL' => Icons.payments_outlined,
+      'STUDENT_PROGRESS' => Icons.menu_book_outlined,
+      'TEACHER_PERFORMANCE' => Icons.school_outlined,
+      'ENROLLMENT' => Icons.group_add_outlined,
+      _ => Icons.description_outlined,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final tokens = AppThemeTokens.of(context);
     return LanternPage(
       title: l10n.generateReportTitle,
+      bottomBar: LanternSubmitButton(
+        label: l10n.generateReportSubmit,
+        busy: _saving,
+        onPressed: _save,
+      ),
       child: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.pageGutter,
+          DarbSpace.md,
+          DarbSpace.pageGutter,
+          DarbSpace.lg,
+        ),
         children: [
+          DarbSectionHeader(title: l10n.fieldMosque),
           MosqueScopePicker(
             options: _mosques,
             value: _mosqueId,
             onChanged: (o) => setState(() => _mosqueId = o?.id),
           ),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            initialValue: _type,
-            items: const [
-              'ATTENDANCE_SUMMARY',
-              'FINANCIAL',
-              'STUDENT_PROGRESS',
-              'TEACHER_PERFORMANCE',
-              'ENROLLMENT',
-            ]
-                .map(
-                  (s) => DropdownMenuItem(
-                    value: s,
-                    child: Text(enumLabel(l10n, s)),
-                  ),
-                )
-                .toList(),
-            onChanged: (v) => setState(() => _type = v ?? _type),
+          const SizedBox(height: DarbSpace.lg),
+          DarbGroup(
+            title: l10n.sectionReportKind,
+            children: [
+              for (final type in _reportTypes)
+                DarbTile(
+                  leading: DarbIconBadge(icon: _iconFor(type)),
+                  title: enumLabel(l10n, type),
+                  trailing: type == _type
+                      ? Nuqta(size: 8, color: tokens.gold)
+                      : null,
+                  onTap: () => setState(() => _type = type),
+                ),
+            ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: DarbSpace.lg),
+          DarbSectionHeader(title: l10n.sectionDetails),
           LanternField(controller: _title, label: l10n.fieldTitle),
-          const SizedBox(height: 12),
+          const SizedBox(height: DarbSpace.lg),
+          DarbSectionHeader(title: l10n.sectionOptional),
           LanternField(
             controller: _filters,
             label: l10n.fieldFilters,
             requiredField: false,
-          ),
-          const SizedBox(height: 20),
-          LanternSubmitButton(
-            label: l10n.generateReportSubmit,
-            busy: _saving,
-            onPressed: _save,
+            hint: l10n.fieldFiltersHint,
+            maxLines: 4,
           ),
         ],
       ),

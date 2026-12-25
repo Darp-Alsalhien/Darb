@@ -11,6 +11,7 @@ import '../features/workspace/presentation/selected_child_cubit.dart';
 import '../features/workspace/presentation/workspace_cubit.dart';
 import '../features/workspace/presentation/workspace_state.dart';
 import '../core/l10n/app_l10n.dart';
+import '../core/l10n/western_digits.dart';
 import '../core/network/audit_reason.dart';
 import '../l10n/app_localizations.dart';
 import 'di.dart';
@@ -24,7 +25,7 @@ class DarbApp extends StatefulWidget {
   State<DarbApp> createState() => _DarbAppState();
 }
 
-class _DarbAppState extends State<DarbApp> {
+class _DarbAppState extends State<DarbApp> with WidgetsBindingObserver {
   late final AuthSessionCubit _sessionCubit = getIt<AuthSessionCubit>();
   late final WorkspaceCubit _workspaceCubit = getIt<WorkspaceCubit>();
   late final SelectedChildCubit _selectedChildCubit = getIt<SelectedChildCubit>();
@@ -36,7 +37,9 @@ class _DarbAppState extends State<DarbApp> {
 
   @override
   void initState() {
+    useWesternDigitsInArabic();
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(_localeCubit.restore());
     _authSub = _sessionCubit.stream.listen((state) {
       if (state is AuthSessionAuthenticated) {
@@ -57,7 +60,13 @@ class _DarbAppState extends State<DarbApp> {
   }
 
   @override
+  void didChangeLocales(List<Locale>? locales) {
+    setState(() {});
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     unawaited(_authSub?.cancel() ?? Future<void>.value());
     unawaited(_workspaceSub?.cancel() ?? Future<void>.value());
     _router.dispose();
@@ -76,9 +85,12 @@ class _DarbAppState extends State<DarbApp> {
       ],
       child: BlocBuilder<LocaleCubit, Locale?>(
         builder: (context, locale) {
+          final typeLocale = _typeLocale(locale);
           return MaterialApp.router(
             title: 'Darb',
-            theme: AppTheme.build(kActiveTheme),
+            theme: AppTheme.build(kLightTheme, locale: typeLocale),
+            darkTheme: AppTheme.build(kDarkTheme, locale: typeLocale),
+            themeMode: ThemeMode.system,
             locale: locale,
             routerConfig: _router,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -91,5 +103,12 @@ class _DarbAppState extends State<DarbApp> {
         },
       ),
     );
+  }
+
+  Locale _typeLocale(Locale? override) {
+    if (override != null) return override;
+    final locales = WidgetsBinding.instance.platformDispatcher.locales;
+    if (locales.isNotEmpty) return locales.first;
+    return WidgetsBinding.instance.platformDispatcher.locale;
   }
 }

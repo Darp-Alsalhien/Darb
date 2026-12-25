@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/lookups/domain/entities/lookup_option.dart';
+import '../../l10n/app_localizations.dart';
+import 'entity_picker_field.dart';
+
 const kDefaultTimeZone = 'Asia/Riyadh';
 
 const kIsoCountryCodes = <String>[
@@ -695,6 +699,42 @@ bool isCanonicalTimeZone(String value) {
   return trimmed.isNotEmpty && kCanonicalTimeZones.contains(trimmed);
 }
 
+String countryLabel(AppLocalizations l10n, String raw) {
+  final code = normalizeIsoCountryCode(raw);
+  if (code == null) return raw;
+  return l10n.countryName(code);
+}
+
+String _countrySortKey(String name) {
+  final lower = name.toLowerCase();
+  final buffer = StringBuffer();
+  for (final rune in lower.runes) {
+    switch (rune) {
+      case 0xE4 || 0xE5 || 0xE1 || 0xE3 || 0xE0 || 0xE2: // ä å á ã à â
+        buffer.write('a');
+      case 0xF6 || 0xF3 || 0xF4: // ö ó ô
+        buffer.write('o');
+      case 0xFC: // ü
+        buffer.write('u');
+      case 0xE9 || 0xE8 || 0xEA: // é è ê
+        buffer.write('e');
+      case 0xE7: // ç
+        buffer.write('c');
+      case 0xED || 0xEE: // í î
+        buffer.write('i');
+      case 0xF1: // ñ
+        buffer.write('n');
+      case 0xDF: // ß
+        buffer.write('ss');
+      case 0x622 || 0x623 || 0x625: // آ أ إ
+        buffer.write('ا');
+      default:
+        buffer.writeCharCode(rune);
+    }
+  }
+  return buffer.toString();
+}
+
 class IsoCountryDropdown extends StatelessWidget {
   const IsoCountryDropdown({
     required this.label,
@@ -707,20 +747,38 @@ class IsoCountryDropdown extends StatelessWidget {
   final String? value;
   final ValueChanged<String?> onChanged;
 
+  static final Map<String, List<LookupOption>> _optionsByLocale = {};
+
+  static List<LookupOption> _optionsFor(AppLocalizations l10n) {
+    return _optionsByLocale.putIfAbsent(l10n.localeName, () {
+      final options = [
+        for (final code in kIsoCountryCodes)
+          LookupOption(id: code, label: l10n.countryName(code)),
+      ];
+      options.sort(
+        (a, b) =>
+            _countrySortKey(a.label).compareTo(_countrySortKey(b.label)),
+      );
+      return List.unmodifiable(options);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final selected = normalizeIsoCountryCode(value ?? '');
-    return DropdownButtonFormField<String>(
-      key: ValueKey('country_${selected ?? ''}'),
-      initialValue: selected ?? '',
-      decoration: InputDecoration(labelText: label),
-      items: [
-        const DropdownMenuItem(value: '', child: Text('')),
-        ...kIsoCountryCodes.map(
-          (code) => DropdownMenuItem(value: code, child: Text(code)),
-        ),
+    return EntityPickerField(
+      label: label,
+      requiredField: false,
+      value: selected,
+      options: [
+        if (selected != null) LookupOption(id: '', label: l10n.clearAction),
+        ..._optionsFor(l10n),
       ],
-      onChanged: (next) => onChanged(next == null || next.isEmpty ? null : next),
+      onChanged: (option) {
+        if (option == null) return;
+        onChanged(option.id.isEmpty ? null : option.id);
+      },
     );
   }
 }
@@ -739,24 +797,26 @@ class CanonicalTimeZoneDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final raw = (value ?? '').trim();
-    final selected = raw.isEmpty ? '' : raw;
+    final selected = raw.isEmpty ? null : raw;
     final zones = [
-      if (selected.isNotEmpty && !kCanonicalTimeZones.contains(selected))
+      if (selected != null && !kCanonicalTimeZones.contains(selected))
         selected,
       ...kCanonicalTimeZones,
     ];
-    return DropdownButtonFormField<String>(
-      key: ValueKey('tz_$selected'),
-      initialValue: selected,
-      decoration: InputDecoration(labelText: label),
-      items: [
-        const DropdownMenuItem(value: '', child: Text('')),
-        ...zones.map(
-          (zone) => DropdownMenuItem(value: zone, child: Text(zone)),
-        ),
+    return EntityPickerField(
+      label: label,
+      requiredField: false,
+      value: selected,
+      options: [
+        if (selected != null) LookupOption(id: '', label: l10n.clearAction),
+        for (final zone in zones) LookupOption(id: zone, label: zone),
       ],
-      onChanged: (next) => onChanged(next == null || next.isEmpty ? null : next),
+      onChanged: (option) {
+        if (option == null) return;
+        onChanged(option.id.isEmpty ? null : option.id);
+      },
     );
   }
 }
