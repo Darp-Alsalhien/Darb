@@ -1,0 +1,40 @@
+{
+  "base": "http://127.0.0.1:4175",
+  "mode": "cls",
+  "profile": "CPU x4, 1.6 Mbit/s down, 750 kbit/s up, 150 ms latency, cache disabled, 390x844",
+  "runs": [
+    {
+      "lcp": 3016,
+      "cls": 0.005,
+      "shifts": [
+        0.00504
+      ]
+    },
+    {
+      "lcp": 2912,
+      "cls": 0.005,
+      "shifts": [
+        0.00504
+      ]
+    },
+    {
+      "lcp": 2940,
+      "cls": 0.005,
+      "shifts": [
+        0.00504
+      ]
+    }
+  ],
+  "clsRuns": [
+    0.005,
+    0.005,
+    0.005
+  ],
+  "medianCls": 0.005,
+  "lcpRuns": [
+    3016,
+    2912,
+    2940
+  ],
+  "medianLcp": 2940
+}

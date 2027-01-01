@@ -1,0 +1,13 @@
+role,account,page,lang,width,overflow,console,http,axe,keys,h1,langdir
+landing,-,/,en,320,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,ar,320,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,de,320,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,en,390,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,ar,390,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,de,390,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,en,768,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,ar,768,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,de,768,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,en,1440,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,ar,1440,pass,pass,pass,not measured,pass,pass,pass
+landing,-,/,de,1440,pass,pass,pass,not measured,pass,pass,pass

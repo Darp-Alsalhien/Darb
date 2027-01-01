@@ -1,0 +1,326 @@
+[
+  {
+    "page": "login",
+    "state": "reduced",
+    "account": "-",
+    "before": {
+      "textLength": 240,
+      "h1": 1,
+      "text": "Darb English Quran learning circles platform Enter your email and password to access your account. © 2027 Darb Sign in Enter your email and password to acc"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-login-reduced.png"
+  },
+  {
+    "page": "login",
+    "state": "no3d",
+    "account": "-",
+    "before": {
+      "textLength": 240,
+      "h1": 1,
+      "text": "Darb English Quran learning circles platform Enter your email and password to access your account. © 2027 Darb Sign in Enter your email and password to acc"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-login-no3d.png"
+  },
+  {
+    "page": "login",
+    "state": "api500",
+    "account": "-",
+    "before": {
+      "textLength": 240,
+      "h1": 1,
+      "text": "Darb English Quran learning circles platform Enter your email and password to access your account. © 2027 Darb Sign in Enter your email and password to acc"
+    },
+    "retry": {
+      "retryButtons": 0
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-login-api500.png"
+  },
+  {
+    "page": "login",
+    "state": "badjson",
+    "account": "-",
+    "before": {
+      "textLength": 240,
+      "h1": 1,
+      "text": "Darb English Quran learning circles platform Enter your email and password to access your account. © 2027 Darb Sign in Enter your email and password to acc"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-login-badjson.png"
+  },
+  {
+    "page": "student-dashboard",
+    "state": "reduced",
+    "account": "student.rich",
+    "before": {
+      "textLength": 1382,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-student-dashboard-reduced.png"
+  },
+  {
+    "page": "student-dashboard",
+    "state": "no3d",
+    "account": "student.rich",
+    "before": {
+      "textLength": 1382,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [
+      "Failed to load resource: net::ERR_FAILED",
+      "TypeError: Failed to fetch dynamically imported module: http://localhost:4175/assets/PathScene-3V9yLOk-.js"
+    ],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-student-dashboard-no3d.png"
+  },
+  {
+    "page": "student-dashboard",
+    "state": "api500",
+    "account": "student.rich",
+    "before": {
+      "textLength": 291,
+      "h1": 1,
+      "text": "English Sign out Complete your profile Link your Student account to a mosque to continue. Choose your mosque Join your mosque with an invite code or send a jo"
+    },
+    "retry": {
+      "retryButtons": 0
+    },
+    "uncaught": [],
+    "consoleErrs": [
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    ],
+    "bad": [
+      "500 /api/v1/me/profile"
+    ],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-student-dashboard-api500.png"
+  },
+  {
+    "page": "student-dashboard",
+    "state": "nodata",
+    "account": "student.new",
+    "before": {
+      "textLength": 1206,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Noah Fletcher · Student Toggle sidebar Student · م"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-student-dashboard-nodata.png"
+  },
+  {
+    "page": "student-dashboard",
+    "state": "badjson",
+    "account": "student.rich",
+    "before": {
+      "textLength": 1382,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-student-dashboard-badjson.png"
+  },
+  {
+    "page": "my-path",
+    "state": "reduced",
+    "account": "student.rich",
+    "before": {
+      "textLength": 2787,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-my-path-reduced.png"
+  },
+  {
+    "page": "my-path",
+    "state": "no3d",
+    "account": "student.rich",
+    "before": {
+      "textLength": 2787,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [
+      "Failed to load resource: net::ERR_FAILED",
+      "TypeError: Failed to fetch dynamically imported module: http://localhost:4175/assets/PathScene-3V9yLOk-.js"
+    ],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-my-path-no3d.png"
+  },
+  {
+    "page": "my-path",
+    "state": "api500",
+    "account": "student.rich",
+    "before": {
+      "textLength": 291,
+      "h1": 1,
+      "text": "English Sign out Complete your profile Link your Student account to a mosque to continue. Choose your mosque Join your mosque with an invite code or send a jo"
+    },
+    "retry": {
+      "retryButtons": 0
+    },
+    "uncaught": [],
+    "consoleErrs": [
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    ],
+    "bad": [
+      "500 /api/v1/me/profile"
+    ],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-my-path-api500.png"
+  },
+  {
+    "page": "my-path",
+    "state": "nodata",
+    "account": "student.new",
+    "before": {
+      "textLength": 2269,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Noah Fletcher · Student Toggle sidebar Student · م"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-my-path-nodata.png"
+  },
+  {
+    "page": "my-path",
+    "state": "badjson",
+    "account": "student.rich",
+    "before": {
+      "textLength": 2787,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-my-path-badjson.png"
+  },
+  {
+    "page": "parent-dashboard",
+    "state": "reduced",
+    "account": "parent.two",
+    "before": {
+      "textLength": 858,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home Students Circles Attendance Achievements Messages Notifications Profile Amina Al-Hashimi-Bergmann · Parent Toggle sidebar"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-parent-dashboard-reduced.png"
+  },
+  {
+    "page": "parent-dashboard",
+    "state": "no3d",
+    "account": "parent.two",
+    "before": {
+      "textLength": 858,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home Students Circles Attendance Achievements Messages Notifications Profile Amina Al-Hashimi-Bergmann · Parent Toggle sidebar"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-parent-dashboard-no3d.png"
+  },
+  {
+    "page": "parent-dashboard",
+    "state": "api500",
+    "account": "parent.two",
+    "before": {
+      "textLength": 256,
+      "h1": 1,
+      "text": "English Sign out Link your child Ask your child’s teacher or your mosque for the parent invite code. Type or paste it below to see your child’s attendance and "
+    },
+    "retry": {
+      "retryButtons": 0
+    },
+    "uncaught": [],
+    "consoleErrs": [
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    ],
+    "bad": [
+      "500 /api/v1/me/profile"
+    ],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-parent-dashboard-api500.png"
+  },
+  {
+    "page": "login",
+    "state": "nowebgl",
+    "account": "-",
+    "before": {
+      "textLength": 240,
+      "h1": 1,
+      "text": "Darb English Quran learning circles platform Enter your email and password to access your account. © 2027 Darb Sign in Enter your email and password to acc"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-login-nowebgl.png"
+  },
+  {
+    "page": "student-dashboard",
+    "state": "nowebgl",
+    "account": "student.rich",
+    "before": {
+      "textLength": 1382,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-student-dashboard-nowebgl.png"
+  },
+  {
+    "page": "my-path",
+    "state": "nowebgl",
+    "account": "student.rich",
+    "before": {
+      "textLength": 2787,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home My path Circles Attendance Achievements Messages Notifications Profile Maryam Al-Hashimi · Student Toggle sidebar Student"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-my-path-nowebgl.png"
+  },
+  {
+    "page": "parent-dashboard",
+    "state": "nowebgl",
+    "account": "parent.two",
+    "before": {
+      "textLength": 858,
+      "h1": 1,
+      "text": "Skip to content Darb Navigation Home Students Circles Attendance Achievements Messages Notifications Profile Amina Al-Hashimi-Bergmann · Parent Toggle sidebar"
+    },
+    "uncaught": [],
+    "consoleErrs": [],
+    "bad": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/special-parent-dashboard-nowebgl.png"
+  }
+]

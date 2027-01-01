@@ -1,0 +1,7 @@
+# Large local evidence (screenshots, films) stays out of git; reports and logs are kept.
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.webp
+evidence/**/*.webm
+evidence/**/*.mp4
+evidence/**/*.zip

@@ -1,0 +1,51 @@
+{
+  "base": "http://localhost:4175",
+  "mode": "census",
+  "pages": {
+    "login": {
+      "hosts": {
+        "localhost:4175": 19,
+        "fonts.googleapis.com": 1,
+        "fonts.gstatic.com": 2
+      },
+      "counts": {
+        "Cormorant | 600 | normal": 4,
+        "Cormorant | 500 | normal": 2,
+        "Source Sans 3 | 400 | normal": 4,
+        "Source Sans 3 | 500 | normal": 4
+      },
+      "sevenHundred": [],
+      "loadedFaces": [
+        "Cormorant 500 normal",
+        "Cormorant 600 normal",
+        "Source Sans 3 400 normal",
+        "Source Sans 3 500 normal"
+      ]
+    },
+    "dashboard": {
+      "url": "/en/dashboard",
+      "hosts": {
+        "localhost:4175": 61,
+        "fonts.googleapis.com": 1,
+        "fonts.gstatic.com": 2,
+        "localhost:18089": 6
+      },
+      "counts": {
+        "Source Sans 3 | 400 | normal": 40,
+        "Cormorant | 600 | normal": 12,
+        "Source Sans 3 | 500 | normal": 20,
+        "Cormorant | 500 | normal": 1,
+        "Source Sans 3 | 600 | normal": 16
+      },
+      "sevenHundred": [],
+      "loadedFaces": [
+        "Cormorant 500 normal",
+        "Cormorant 600 normal",
+        "Source Sans 3 400 normal",
+        "Source Sans 3 500 normal",
+        "Source Sans 3 600 normal",
+        "Darb Naskh 400 700 normal"
+      ]
+    }
+  }
+}

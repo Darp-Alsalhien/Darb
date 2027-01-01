@@ -1,0 +1,43 @@
+{
+  "sources": {
+    "routes": "frontend/src/routes/index.tsx",
+    "navigation": "frontend/src/lib/navigation/app-nav.ts (APP_NAV_ITEMS filtered by role, as getNavItemsForRole does)",
+    "landing": "landing/src/main.tsx and landing/src/pages/LandingPage.tsx (single page per locale at /{locale}/)",
+    "accounts": "orchestration/living-path/stack/accounts.json (names and roles only; passwords not copied here)"
+  },
+  "langs": ["en", "ar", "de"],
+  "appWidths": [390, 1440],
+  "landingWidths": [320, 390, 768, 1440],
+  "roles": {
+    "student": {
+      "accounts": ["student.new", "student.mid", "student.rich"],
+      "pages": ["/dashboard", "/journey", "/circles", "/attendance", "/achievements", "/messages", "/notifications", "/settings/profile"]
+    },
+    "parent": {
+      "accounts": ["parent.none", "parent.two"],
+      "childCounts": {"parent.none": 0, "parent.two": 2},
+      "note": "No seeded parent has exactly one child. Not tested.",
+      "pages": ["/dashboard", "/students", "/circles", "/attendance", "/achievements", "/messages", "/notifications", "/settings/profile"]
+    },
+    "teacher": {
+      "accounts": ["teacher.a1", "teacher.a2", "teacher.b"],
+      "pages": ["/dashboard", "/circles", "/enrollments", "/students", "/attendance", "/achievements", "/messages", "/notifications", "/settings/profile"]
+    },
+    "mosque_admin": {
+      "accounts": ["admin.a", "admin.b"],
+      "pages": ["/admin", "/mosques", "/teachers", "/students", "/parent-students", "/circles", "/enrollments", "/attendance", "/achievements", "/messages", "/notifications", "/payments", "/reports", "/settings/profile"]
+    },
+    "super_admin": {
+      "accounts": ["superadmin"],
+      "pages": ["/admin", "/mosques", "/mosque-admins", "/teachers", "/students", "/parent-students", "/circles", "/enrollments", "/attendance", "/achievements", "/messages", "/notifications", "/payments", "/reports", "/settings/profile"]
+    },
+    "signed_out": {
+      "accounts": ["-"],
+      "pages": ["/login", "/register"]
+    },
+    "landing": {
+      "accounts": ["-"],
+      "pages": ["/"]
+    }
+  }
+}

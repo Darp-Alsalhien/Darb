@@ -1,0 +1,5 @@
+tabs cycle 1 refresh statuses 200 | stored user teacher.a1@livingpath.test | tabA /en/circles | tabB /en/dashboard
+tabs cycle 2 refresh statuses 200 | stored user teacher.a1@livingpath.test | tabA /en/circles | tabB /en/dashboard
+tabs cycle 3 refresh statuses 200 | stored user teacher.a1@livingpath.test | tabA /en/circles | tabB /en/dashboard
+tabs cycle 4 refresh statuses 200 | stored user teacher.a1@livingpath.test | tabA /en/circles | tabB /en/dashboard
+tabs cycle 5 refresh statuses 200 | stored user teacher.a1@livingpath.test | tabA /en/circles | tabB /en/dashboard

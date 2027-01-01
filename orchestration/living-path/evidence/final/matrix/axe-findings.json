@@ -1,0 +1,499 @@
+{
+ "tags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa"
+ ],
+ "csvRows": 690,
+ "webRows": 684,
+ "landingRows": 6,
+ "scanErrors": [],
+ "findings": [
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/admin",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/admin",
+   "finalUrl": "http://localhost:4175/de/admin",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/mosques",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/mosques",
+   "finalUrl": "http://localhost:4175/de/mosques",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/mosque-admins",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/mosque-admins",
+   "finalUrl": "http://localhost:4175/de/mosque-admins",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".text-primary",
+     "html": "<a aria-current=\"page\" aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/teachers",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/teachers",
+   "finalUrl": "http://localhost:4175/de/teachers",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/students",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/students",
+   "finalUrl": "http://localhost:4175/de/students",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/parent-students",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/parent-students",
+   "finalUrl": "http://localhost:4175/de/parent-students",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/circles",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/circles",
+   "finalUrl": "http://localhost:4175/de/circles",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/enrollments",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/enrollments",
+   "finalUrl": "http://localhost:4175/de/enrollments",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/attendance",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/attendance",
+   "finalUrl": "http://localhost:4175/de/attendance",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "en",
+   "width": 390,
+   "url": "http://localhost:4175/en/achievements",
+   "finalUrl": "http://localhost:4175/en/achievements",
+   "rule": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".h-10",
+     "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-_r_e_\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" data-slot=\"select-trigger\" class=\"flex h-10 w-full ite...\">",
+     "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  El",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "en",
+   "width": 1440,
+   "url": "http://localhost:4175/en/achievements",
+   "finalUrl": "http://localhost:4175/en/achievements",
+   "rule": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".h-10",
+     "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-_r_28_\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" data-slot=\"select-trigger\" class=\"flex h-10 w-full ite...\">",
+     "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  El",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "ar",
+   "width": 390,
+   "url": "http://localhost:4175/ar/achievements",
+   "finalUrl": "http://localhost:4175/ar/achievements",
+   "rule": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".h-10",
+     "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-_r_e_\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"rtl\" data-state=\"closed\" data-placeholder=\"\" data-slot=\"select-trigger\" class=\"flex h-10 w-full ite...\">",
+     "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  El",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "ar",
+   "width": 1440,
+   "url": "http://localhost:4175/ar/achievements",
+   "finalUrl": "http://localhost:4175/ar/achievements",
+   "rule": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".h-10",
+     "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-_r_28_\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"rtl\" data-state=\"closed\" data-placeholder=\"\" data-slot=\"select-trigger\" class=\"flex h-10 w-full ite...\">",
+     "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  El",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/achievements",
+   "finalUrl": "http://localhost:4175/de/achievements",
+   "rule": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".h-10",
+     "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-_r_e_\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" data-slot=\"select-trigger\" class=\"flex h-10 w-full ite...\">",
+     "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  El",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/achievements",
+   "finalUrl": "http://localhost:4175/de/achievements",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/achievements",
+   "lang": "de",
+   "width": 1440,
+   "url": "http://localhost:4175/de/achievements",
+   "finalUrl": "http://localhost:4175/de/achievements",
+   "rule": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": ".h-10",
+     "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-_r_28_\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" data-slot=\"select-trigger\" class=\"flex h-10 w-full ite...\">",
+     "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  El",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/messages",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/messages",
+   "finalUrl": "http://localhost:4175/de/messages",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/notifications",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/notifications",
+   "finalUrl": "http://localhost:4175/de/notifications",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/payments",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/payments",
+   "finalUrl": "http://localhost:4175/de/payments",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/reports",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/reports",
+   "finalUrl": "http://localhost:4175/de/reports",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  },
+  {
+   "role": "super_admin",
+   "account": "superadmin",
+   "page": "/settings/profile",
+   "lang": "de",
+   "width": 390,
+   "url": "http://localhost:4175/de/settings/profile",
+   "finalUrl": "http://localhost:4175/de/settings/profile",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a[aria-label=\"Moschee-Administratoren\"]",
+     "html": "<a aria-label=\"Moschee-Administrato...\" class=\"flex min-h-14 min-w-...\" href=\"/de/mosque-admins\" data-discover=\"true\">",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "contrast": null
+    }
+   ]
+  }
+ ],
+ "causes": [
+  {
+   "id": "A",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "source": [
+    "frontend/src/components/app-shell/tab-bar.tsx:36",
+    "frontend/src/lib/navigation/app-nav.ts:70",
+    "frontend/src/i18n/locales/app-de.json:7-8"
+   ],
+   "summary": "Mosque-admins tab in the mobile tab bar: aria-label is the long German name (nav.mosqueAdminsTabAria = Moschee-Administratoren), visible text is the short label (nav.mosqueAdminsShort = Admin)."
+  },
+  {
+   "id": "B",
+   "rule": "button-name",
+   "impact": "critical",
+   "source": [
+    "frontend/src/pages/app/achievements/achievements-page.tsx:243-247"
+   ],
+   "summary": "Mosque picker on Achievements (super admin only): FieldLabel has no htmlFor and the SelectTrigger has no id or aria-label, so the combobox has no accessible name."
+  }
+ ]
+}

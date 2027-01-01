@@ -1,0 +1,110 @@
+[
+  {
+    "page": "/admin",
+    "locale": "en",
+    "width": 390,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/achievements",
+    "locale": "en",
+    "width": 390,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/admin",
+    "locale": "ar",
+    "width": 390,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/achievements",
+    "locale": "ar",
+    "width": 390,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/admin",
+    "locale": "de",
+    "width": 390,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/achievements",
+    "locale": "de",
+    "width": 390,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/admin",
+    "locale": "en",
+    "width": 1440,
+    "serious": 0,
+    "critical": 0,
+    "ids": [
+      "moderate:region(18)"
+    ]
+  },
+  {
+    "page": "/achievements",
+    "locale": "en",
+    "width": 1440,
+    "serious": 0,
+    "critical": 0,
+    "ids": [
+      "moderate:region(18)"
+    ]
+  },
+  {
+    "page": "/admin",
+    "locale": "ar",
+    "width": 1440,
+    "serious": 0,
+    "critical": 0,
+    "ids": [
+      "moderate:region(18)"
+    ]
+  },
+  {
+    "page": "/achievements",
+    "locale": "ar",
+    "width": 1440,
+    "serious": 0,
+    "critical": 0,
+    "ids": [
+      "moderate:region(18)"
+    ]
+  },
+  {
+    "page": "/admin",
+    "locale": "de",
+    "width": 1440,
+    "serious": 0,
+    "critical": 0,
+    "ids": [
+      "moderate:region(18)"
+    ]
+  },
+  {
+    "page": "/achievements",
+    "locale": "de",
+    "width": 1440,
+    "serious": 0,
+    "critical": 0,
+    "ids": [
+      "moderate:region(18)"
+    ]
+  }
+]

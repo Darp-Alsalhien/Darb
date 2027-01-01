@@ -1,0 +1,40 @@
+{
+  "base": "http://localhost:4175",
+  "mode": "cls",
+  "profile": "CPU x4, 1.6 Mbit/s down, 750 kbit/s up, 150 ms latency, cache disabled, 390x844",
+  "runs": [
+    {
+      "lcp": 2956,
+      "cls": 0.0001,
+      "shifts": [
+        0.00012
+      ]
+    },
+    {
+      "lcp": 3100,
+      "cls": 0.0001,
+      "shifts": [
+        0.00012
+      ]
+    },
+    {
+      "lcp": 3152,
+      "cls": 0.0001,
+      "shifts": [
+        0.00009
+      ]
+    }
+  ],
+  "clsRuns": [
+    0.0001,
+    0.0001,
+    0.0001
+  ],
+  "medianCls": 0.0001,
+  "lcpRuns": [
+    2956,
+    3100,
+    3152
+  ],
+  "medianLcp": 3100
+}

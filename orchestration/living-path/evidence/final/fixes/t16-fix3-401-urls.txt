@@ -1,0 +1,5 @@
+http://localhost:4177/en/dashboard
+http://localhost:4177/en/dashboard
+http://localhost:4177/en/login
+FINAL http://localhost:4177/en/login
+signin-button=1 choose-mosque=0

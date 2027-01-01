@@ -1,0 +1,10 @@
+const c=require('./common');
+(async()=>{const b=await c.chromium.launch();const ctx=await b.newContext({viewport:{width:1440,height:900}});const a=await ctx.newPage();
+const seen=[];a.on('request',r=>{if(/\/api\/v1\/students\?/.test(r.url()))seen.push(r.url().split('/api/v1/')[1])});
+const signin=async w=>{await a.locator('input[type=email]').fill(c.A[w].email);await a.locator('input[type=password]').fill(c.A[w].password);await a.locator('button[type=submit]').click();await a.waitForURL(u=>!/login/.test(u.pathname));await a.waitForTimeout(1500)};
+const nav=async n=>{await a.getByRole('link',{name:n,exact:true}).first().click();await a.waitForTimeout(1500)};
+await a.goto(c.W+'/en/login');await signin('admin.a');await nav('Students');console.log('admin.a sees Sophie Whitaker',(await c.text(a)).includes('Sophie Whitaker'),'requests',seen.length);
+await a.getByRole('button',{name:/Huda/}).first().click();await a.getByRole('menuitem',{name:/sign out|log ?out/i}).click();await a.waitForURL(/login/);
+seen.length=0;await signin('admin.b');if(!/students/.test(a.url()))await nav('Students');
+console.log('admin.b (other mosque), same tab:',a.url().replace(c.W,''),'| sees mosque A student Sophie Whitaker',(await c.text(a)).includes('Sophie Whitaker'),'| new students requests',seen.length);
+await c.shot(a,'r2-adminB-after-adminA',false);await b.close()})();

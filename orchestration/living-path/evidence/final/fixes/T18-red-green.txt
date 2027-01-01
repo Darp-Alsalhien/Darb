@@ -1,0 +1,13 @@
+RED run, before the service change (targeted class AttendanceExcuseStatusIntegrationTest)
+[ERROR] Tests run: 8, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 11.62 s <<< FAILURE! -- in com.darb.controllers.v1.AttendanceExcuseStatusIntegrationTest
+[ERROR]   AttendanceExcuseStatusIntegrationTest.parentCannotChangeExcuseConfirmedByTeacher:134->assertRefusedAndUnchanged:166 ... ==> expected: <400> but was: <200>
+[ERROR]   AttendanceExcuseStatusIntegrationTest.studentCannotExcuseHolidayRecord:121->assertRefusedAndUnchanged:166 ... ==> expected: <400> but was: <200>
+[ERROR]   AttendanceExcuseStatusIntegrationTest.studentCannotExcuseLateRecord:116->assertRefusedAndUnchanged:166 ... ==> expected: <400> but was: <200>
+[ERROR]   AttendanceExcuseStatusIntegrationTest.studentCannotExcusePresentRecord:111->assertRefusedAndUnchanged:166 ... ==> expected: <400> but was: <200>
+[ERROR] Tests run: 8, Failures: 4, Errors: 0, Skipped: 0
+
+GREEN run, after the change (same class)
+-------------------------------------------------------------------------------
+Test set: com.darb.controllers.v1.AttendanceExcuseStatusIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.066 s -- in com.darb.controllers.v1.AttendanceExcuseStatusIntegrationTest
