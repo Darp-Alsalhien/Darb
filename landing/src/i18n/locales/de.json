@@ -1,4 +1,8 @@
 {
+  "preloadRecovery": {
+    "message": "Eine neuere Version von Darb ist verfügbar. Speichern Sie Ihre Eingaben und laden Sie die Seite neu.",
+    "reload": "Neu laden"
+  },
   "meta": {
     "title": "Darb — Plattform für Koran-Hifz und Moscheezirkel",
     "description": "Darb hilft Moscheen, Koranzirkel zu führen: Lehrkräfte erfassen Anwesenheit und Rezitation, Lernende folgen einem Pfad aus 30 Dschuz, Eltern sehen die Woche jedes Kindes."

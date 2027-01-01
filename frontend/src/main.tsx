@@ -1,3 +1,5 @@
+// First import on purpose: the new-release reload listener must exist before the language file loads.
+import './lib/preload-recovery.ts'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { i18nReady } from './i18n/index.ts'

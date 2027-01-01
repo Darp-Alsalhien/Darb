@@ -1,5 +1,6 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import { reloadForNewRelease } from '../lib/preload-recovery.ts'
 
 export const LOCALE_STORAGE_KEY = 'darb-locale'
 export const DEFAULT_LOCALE = 'en'
@@ -86,8 +87,10 @@ export function persistLocale(locale: Locale): void {
       await i18n.changeLanguage(locale)
       applyDocumentLocale(locale)
     },
-    // The download failed (offline, or a new release replaced the file): a reload fetches it.
-    () => window.location.reload(),
+    // The download failed (offline, or a new release replaced the file): reload once, guarded (see lib/preload-recovery).
+    () => {
+      reloadForNewRelease();
+    },
   )
 }
 

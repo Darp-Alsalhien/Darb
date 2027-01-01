@@ -1,4 +1,8 @@
 {
+  "preloadRecovery": {
+    "message": "A newer version of Darb is available. Save your work, then reload to continue.",
+    "reload": "Reload"
+  },
   "meta": {
     "title": "Darb — Quran memorization and mosque circle platform",
     "description": "Darb helps mosques run Quran circles: teachers record attendance and recitation, students follow a 30-juz path, and parents see each child’s week."

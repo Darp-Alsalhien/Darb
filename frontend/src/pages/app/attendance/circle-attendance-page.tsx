@@ -6,13 +6,14 @@ import {
   CircleDashedIcon,
   Undo2Icon,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { AuditReasonField } from "@/components/shared/audit-reason-field.tsx";
 import { useAuditReason } from "@/lib/hooks/use-audit-reason.ts";
+import { setUnsavedCount } from "@/lib/unsaved-changes.ts";
 import { EntityFormDialog } from "@/components/shared/entity-form-dialog.tsx";
 import { EmptyState } from "@/components/shared/empty-state.tsx";
 import { ErrorState } from "@/components/shared/error-state.tsx";
@@ -103,6 +104,12 @@ export function CircleAttendancePage() {
     });
   const unsaved = roster.filter((row) => row.changed);
   const marked = roster.filter((row) => row.status !== undefined).length;
+
+  // Unsaved marks would be lost on a reload after a new release: tell the reload guard they exist.
+  useEffect(() => {
+    setUnsavedCount("attendance-roster", unsaved.length);
+    return () => setUnsavedCount("attendance-roster", 0);
+  }, [unsaved.length]);
 
   const isError = circleQuery.isError || enrollmentsQuery.isError || attendanceQuery.isError;
   const isLoading = !circleQuery.data || !enrollmentsQuery.data || !attendanceQuery.data;
