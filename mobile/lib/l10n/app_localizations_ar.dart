@@ -601,7 +601,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get auditReasonTitle => 'سبب التدقيق';
 
   @override
-  String get auditReasonHint => 'اشرح تجاوز المشرف العام';
+  String get auditReasonHint => 'لماذا تجري هذا التغيير؟';
 
   @override
   String get auditReasonSubmit => 'متابعة';
@@ -1274,8 +1274,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminStatOverduePayments => 'مدفوعات متأخرة';
 
   @override
-  String surahTitle(String number) {
-    return 'سورة $number';
+  String surahTitle(String surah) {
+    return 'سورة $surah';
   }
 
   @override
@@ -1804,4 +1804,1052 @@ class AppLocalizationsAr extends AppLocalizations {
   String stepOf(int current, int total) {
     return '$current من $total';
   }
+
+  @override
+  String get navMyPath => 'مساري';
+
+  @override
+  String journeyJuzCount(int count, int total) {
+    return '$count من $total جزءًا';
+  }
+
+  @override
+  String get journeyNextStep => 'خطوتك التالية';
+
+  @override
+  String get journeyNoCircleTitle => 'لست في حلقة بعد';
+
+  @override
+  String get journeyNoCircleBody =>
+      'انضم إلى حلقة المسجد برمز الدعوة، فمنها يبدأ مسارك ونقاطك وترتيبك.';
+
+  @override
+  String get journeyNoCircleAction => 'انضم إلى حلقة';
+
+  @override
+  String get journeyGoalNoDate => 'أقرب أهدافك';
+
+  @override
+  String journeyGoalDue(String date) {
+    return 'أقرب أهدافك، وموعده $date';
+  }
+
+  @override
+  String get journeyLogTitle => 'سجّل تلاوتك التالية';
+
+  @override
+  String get journeyLogBody =>
+      'سيراها معلمك ويقيّمها، وعندئذ تُحتسب لك النقاط.';
+
+  @override
+  String get journeyLogAction => 'سجّل تلاوة';
+
+  @override
+  String get journeyStreakLabel => 'حصص متتالية';
+
+  @override
+  String get journeyLevelLabel => 'المستوى';
+
+  @override
+  String get journeyWeekPointsLabel => 'نقاط هذا الأسبوع';
+
+  @override
+  String journeyLevel(int number) {
+    return 'المستوى $number';
+  }
+
+  @override
+  String journeyTotalPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points نقطة في المجموع',
+      many: '$points نقطةً في المجموع',
+      few: '$points نقاط في المجموع',
+      two: 'نقطتان في المجموع',
+      one: 'نقطة واحدة في المجموع',
+      zero: 'لا نقاط بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journeyLevelProgress(int done, int target, int next) {
+    return '$done من $target نقطة نحو المستوى $next';
+  }
+
+  @override
+  String journeyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points نقطة',
+      many: '$points نقطةً',
+      few: '$points نقاط',
+      two: 'نقطتان',
+      one: 'نقطة واحدة',
+      zero: '0 نقطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeyRanking => 'هذا الأسبوع في حلقتك';
+
+  @override
+  String get journeyRankingEmpty =>
+      'لا نقاط في هذه الحلقة هذا الأسبوع بعد. كن أول من يبدأ.';
+
+  @override
+  String get journeyRankingUnranked =>
+      'اجمع أولى نقاطك هذا الأسبوع لتنضم إلى الترتيب.';
+
+  @override
+  String journeyYou(String name) {
+    return '$name (أنت)';
+  }
+
+  @override
+  String get journeyYourPlace => 'ترتيبك';
+
+  @override
+  String get journeyChallenge => 'تحدي الحلقة لهذا الأسبوع';
+
+  @override
+  String journeyChallengeProgress(int current, int target) {
+    return '$current من $target نقطة معًا';
+  }
+
+  @override
+  String get journeyChallengeDone => 'اكتمل التحدي. أحسنتم جميعًا!';
+
+  @override
+  String get journeyEncouragement => 'رسالة لك';
+
+  @override
+  String journeyEncouragementFrom(String name) {
+    return 'من $name';
+  }
+
+  @override
+  String get encouragementMashallah => 'ما شاء الله';
+
+  @override
+  String get encouragementProud => 'أنت مصدر فخر لي';
+
+  @override
+  String get encouragementKeepGoing => 'إلى الأمام دائمًا';
+
+  @override
+  String get encouragementWellDone => 'أحسنت';
+
+  @override
+  String get encouragementDua => 'دعواتي معك';
+
+  @override
+  String get journeyFirstBadge => 'وسامك الأول';
+
+  @override
+  String get journeyYourBadges => 'أوسمتك';
+
+  @override
+  String get journeyBadgeEarned => 'حصلت عليه';
+
+  @override
+  String get journeyChartTitle => 'نقاط الأسابيع الثمانية الأخيرة';
+
+  @override
+  String journeyWeekSemantics(String date, int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points نقطة',
+      many: '$points نقطةً',
+      few: '$points نقاط',
+      two: 'نقطتان',
+      one: 'نقطة واحدة',
+      zero: '0 نقطة',
+    );
+    return 'أسبوع $date: $_temp0';
+  }
+
+  @override
+  String get pointsHowTitle => 'كيف تُحتسب النقاط';
+
+  @override
+  String get pointsRuleAttendance =>
+      'الحضور: 10 نقاط للحاضر، و6 للمتأخر، ولا شيء لغير ذلك.';
+
+  @override
+  String get pointsRuleRecitation =>
+      'التلاوة: 10 نقاط زائد 2 × درجة التقدير (ممتاز 5، جيد جدًا 4، جيد 3، مقبول 2، ضعيف 1).';
+
+  @override
+  String get pointsRuleBestPerDay =>
+      'تُحتسب أفضل تلاوة لك فقط في كل حلقة كل يوم.';
+
+  @override
+  String get pointsRuleSelfLogged =>
+      'التلاوة التي تسجلها بنفسك لا تمنحك نقاطًا حتى يقيّمها معلمك.';
+
+  @override
+  String get pointsRuleGoal =>
+      'الهدف المكتمل: 30 نقطة إن أُنجز في موعده، وإلا 20.';
+
+  @override
+  String get pointsRuleLevel => 'يكتمل المستوى ن بجمع 100 × ن نقطة.';
+
+  @override
+  String get pointsRuleStreak =>
+      'سلسلتك هي الحصص المتتالية التي حضرتها ولو متأخرًا. لا تقطعها العطل ولا العذر الذي يعتمده المعلم أو الإدارة. يقطعها الغياب، وكذلك العذر الذي ترسله بنفسك إلى أن يُعتمد.';
+
+  @override
+  String get pointsRuleWeek =>
+      'يبدأ الأسبوع يوم الاثنين وينتهي يوم الأحد بتوقيت مسجدك. المتساوون في النقاط يتشاركون المرتبة، ومن لا نقاط له لا يظهر في الترتيب.';
+
+  @override
+  String get pointsRuleChallenge =>
+      'هدف تحدي الحلقة: عدد الطلاب النشطين × 40 نقطة.';
+
+  @override
+  String get celebrationTitle => 'أحسنت!';
+
+  @override
+  String celebrationJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جزء',
+      many: '$count جزءًا',
+      few: '$count أجزاء',
+      two: 'جزأين',
+      one: 'جزءًا واحدًا',
+    );
+    return 'بلغ حفظك $_temp0';
+  }
+
+  @override
+  String celebrationLevel(int level) {
+    return 'وصلت إلى المستوى $level';
+  }
+
+  @override
+  String celebrationBadge(String name) {
+    return 'وسام جديد: $name';
+  }
+
+  @override
+  String get celebrationContinue => 'متابعة';
+
+  @override
+  String get ceremonySkip => 'المس للمتابعة';
+
+  @override
+  String get waitingForTeacher => 'بانتظار معلمك';
+
+  @override
+  String get waitingForGrade => 'بانتظار التقييم';
+
+  @override
+  String get recitationTeacherGrades => 'سجّل ما تلوته، ومعلمك يضيف التقدير.';
+
+  @override
+  String get recitationSaved => 'تم الحفظ. بانتظار معلمك.';
+
+  @override
+  String get recitationNoTeacher => 'لا يوجد معلم لهذه الحلقة بعد.';
+
+  @override
+  String get worldPickerTitle => 'اختر مسارك';
+
+  @override
+  String get worldPickerHint =>
+      'العوالم الخمسة كلها متاحة لك، وتقدمك يبقى كما هو.';
+
+  @override
+  String get worldValley => 'وادي الفوانيس';
+
+  @override
+  String get worldValleyAbout => 'فوانيس ويراعات وفجر يطلع على مهل';
+
+  @override
+  String get worldStars => 'سماء النجوم';
+
+  @override
+  String get worldStarsAbout => 'نجوم تتصل في زخارف هندسية';
+
+  @override
+  String get worldGarden => 'الحديقة النامية';
+
+  @override
+  String get worldGardenAbout => 'ماء يجري وأشجار تنمو مع حفظك';
+
+  @override
+  String get worldSea => 'بحر النور';
+
+  @override
+  String get worldSeaAbout => 'أبحر من منارة إلى منارة';
+
+  @override
+  String get worldSummit => 'جبل النور';
+
+  @override
+  String get worldSummitAbout => 'اصعد فوق الغيوم إلى شروق الشمس';
+
+  @override
+  String get badgeFirstRecitation => 'صدى النور';
+
+  @override
+  String get badgeFirstRecitationHow => 'أول تلاوة يسجّلها المعلم أو يقيّمها';
+
+  @override
+  String get badgeRecitations25 => 'صدفة الصدى';
+
+  @override
+  String get badgeRecitations25How => '25 تلاوة يسجّلها المعلم أو يقيّمها';
+
+  @override
+  String get badgeRecitations100 => 'رنين البلور';
+
+  @override
+  String get badgeRecitations100How => '100 تلاوة يسجّلها المعلم أو يقيّمها';
+
+  @override
+  String get badgeStreak7 => 'الجمرة الدافئة';
+
+  @override
+  String get badgeStreak7How => '7 حصص متتالية';
+
+  @override
+  String get badgeStreak30 => 'الفانوس الثابت';
+
+  @override
+  String get badgeStreak30How => '30 حصة متتالية';
+
+  @override
+  String get badgeStreak100 => 'الشمس الصغيرة';
+
+  @override
+  String get badgeStreak100How => '100 حصة متتالية';
+
+  @override
+  String get badgeExcellent10 => 'الجوهرة اللامعة';
+
+  @override
+  String get badgeExcellent10How => '10 تلاوات بتقدير ممتاز';
+
+  @override
+  String get badgeExcellent50 => 'جوهرة النجمة';
+
+  @override
+  String get badgeExcellent50How => '50 تلاوة بتقدير ممتاز';
+
+  @override
+  String get badgeGoals5 => 'البوصلة';
+
+  @override
+  String get badgeGoals5How => 'إكمال 5 أهداف';
+
+  @override
+  String get badgeGoals20 => 'الأسطرلاب';
+
+  @override
+  String get badgeGoals20How => 'إكمال 20 هدفًا';
+
+  @override
+  String get badgeGoalsOnTime5 => 'الساعة الرملية الذهبية';
+
+  @override
+  String get badgeGoalsOnTime5How => 'إكمال 5 أهداف في موعدها';
+
+  @override
+  String get badgeJuz1 => 'بذرة النور';
+
+  @override
+  String get badgeJuz1How => 'حفظ جزء واحد';
+
+  @override
+  String get badgeJuz5 => 'البرعم';
+
+  @override
+  String get badgeJuz5How => 'حفظ 5 أجزاء';
+
+  @override
+  String get badgeJuz10 => 'البوابة الصغيرة';
+
+  @override
+  String get badgeJuz10How => 'حفظ 10 أجزاء';
+
+  @override
+  String get badgeJuz15 => 'الجسر';
+
+  @override
+  String get badgeJuz15How => 'حفظ 15 جزءًا';
+
+  @override
+  String get badgeJuz20 => 'القبة';
+
+  @override
+  String get badgeJuz20How => 'حفظ 20 جزءًا';
+
+  @override
+  String get badgeJuz25 => 'المئذنة';
+
+  @override
+  String get badgeJuz25How => 'حفظ 25 جزءًا';
+
+  @override
+  String get badgeJuz30 => 'مدينة النور';
+
+  @override
+  String get badgeJuz30How => 'حفظ الأجزاء الثلاثين';
+
+  @override
+  String get badgePerfectWeek => 'طوق اللؤلؤ';
+
+  @override
+  String get badgePerfectWeekHow =>
+      'أسبوع كامل فيه حصتان على الأقل مع حضورها كلها';
+
+  @override
+  String get badgeComeback => 'اللهب الصاعد';
+
+  @override
+  String get badgeComebackHow => 'حضور 3 حصص متتالية بعد غياب';
+
+  @override
+  String get badgeActiveWeeks8 => 'العقدة المنسوجة';
+
+  @override
+  String get badgeActiveWeeks8How => 'جمع نقاط في 8 أسابيع مختلفة';
+
+  @override
+  String get badgeUnknown => 'وسام';
+
+  @override
+  String get treasuryTitle => 'الخزانة';
+
+  @override
+  String get treasuryFamilyVoice => 'الصوت';
+
+  @override
+  String get treasuryFamilyFlame => 'الشعلة';
+
+  @override
+  String get treasuryFamilyCraft => 'الإتقان';
+
+  @override
+  String get treasuryFamilyAim => 'الهدف';
+
+  @override
+  String get treasuryFamilyPath => 'المسار';
+
+  @override
+  String get treasuryFamilyHeart => 'القلب';
+
+  @override
+  String get treasuryFamilyOther => 'المزيد';
+
+  @override
+  String treasureSemanticsEarned(String name) {
+    return '$name، تم الحصول عليه';
+  }
+
+  @override
+  String treasureSemanticsLocked(String name, int done, int target) {
+    return '$name، لم يُفتح بعد، $done من $target';
+  }
+
+  @override
+  String get treasureNotYet => 'لم يُضئ بعد';
+
+  @override
+  String treasureNextRecitations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد $count تلاوة',
+      many: 'يضيء بعد $count تلاوة',
+      few: 'يضيء بعد $count تلاوات',
+      two: 'يضيء بعد تلاوتين',
+      one: 'يضيء بعد تلاوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد $count حصة متتالية',
+      many: 'يضيء بعد $count حصة متتالية',
+      few: 'يضيء بعد $count حصص متتالية',
+      two: 'يضيء بعد حصتين متتاليتين',
+      one: 'يضيء بعد حصة متتالية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextExcellent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد $count تلاوة ممتازة',
+      many: 'يضيء بعد $count تلاوة ممتازة',
+      few: 'يضيء بعد $count تلاوات ممتازة',
+      two: 'يضيء بعد تلاوتين ممتازتين',
+      one: 'يضيء بعد تلاوة ممتازة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد إنجاز $count هدف',
+      many: 'يضيء بعد إنجاز $count هدفًا',
+      few: 'يضيء بعد إنجاز $count أهداف',
+      two: 'يضيء بعد إنجاز هدفين',
+      one: 'يضيء بعد إنجاز هدف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextGoalsOnTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد إنجاز $count هدف في موعده',
+      many: 'يضيء بعد إنجاز $count هدفًا في موعدها',
+      few: 'يضيء بعد إنجاز $count أهداف في موعدها',
+      two: 'يضيء بعد إنجاز هدفين في موعدهما',
+      one: 'يضيء بعد إنجاز هدف واحد في موعده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد حفظ $count جزء',
+      many: 'يضيء بعد حفظ $count جزءًا',
+      few: 'يضيء بعد حفظ $count أجزاء',
+      two: 'يضيء بعد حفظ جزأين',
+      one: 'يضيء بعد حفظ جزء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يضيء بعد $count أسبوع فيه نقاط',
+      many: 'يضيء بعد $count أسبوعًا فيها نقاط',
+      few: 'يضيء بعد $count أسابيع فيها نقاط',
+      two: 'يضيء بعد أسبوعين فيهما نقاط',
+      one: 'يضيء بعد أسبوع واحد فيه نقاط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treasureNextPerfectWeek => 'يضيء بعد أسبوع تُحضر فيه كل الحصص';
+
+  @override
+  String get treasureNextComeback => 'يضيء بعد 3 حصص متتالية تلي الغياب';
+
+  @override
+  String get treasureNextUnknown => 'يضيء مع استمرار المسيرة';
+
+  @override
+  String get treasureTurnHint => 'اسحب لتدويره';
+
+  @override
+  String get treasureUnlockTitle => 'كنز جديد';
+
+  @override
+  String get treasureUnlockSkip => 'اضغط للمتابعة';
+
+  @override
+  String get treasureAwarded => 'منحه المعلم';
+
+  @override
+  String get familyWeekTitle => 'هذا الأسبوع';
+
+  @override
+  String get familyChildrenFailed => 'تعذّر تحميل بيانات أبنائك.';
+
+  @override
+  String familyWeekFailed(String name) {
+    return 'تعذّر تحميل أسبوع $name.';
+  }
+
+  @override
+  String get familyAttendedLabel => 'الحصص المحضورة';
+
+  @override
+  String familyAttendedValue(int attended, int scheduled) {
+    return '$attended من $scheduled';
+  }
+
+  @override
+  String get familyAttentionTitle => 'يستحق انتباهك';
+
+  @override
+  String familyAttentionAbsence(String name, String date) {
+    return 'غياب $name يوم $date بلا عذر بعد. ذكر السبب يساعد المعلم.';
+  }
+
+  @override
+  String familyAttentionNoneAttended(String name) {
+    return 'لم يحضر $name أي حصة هذا الأسبوع بعد. قد ينفع تذكير لطيف.';
+  }
+
+  @override
+  String get familyAttentionViewWeek => 'عرض الأسبوع';
+
+  @override
+  String familyAttentionGoalSoon(String name, String title, String date) {
+    return '$name: موعد الهدف «$title» يوم $date. قليل من التشجيع يصنع الكثير.';
+  }
+
+  @override
+  String familyAttentionGoalPast(String name, String title, String date) {
+    return '$name: كان موعد الهدف «$title» يوم $date. يمكنك السؤال بلطف عن سيره.';
+  }
+
+  @override
+  String familyAttentionGoalOpen(String name, String title) {
+    return '$name: تجاوز الهدف «$title» موعده. يمكنك السؤال بلطف عن سيره.';
+  }
+
+  @override
+  String familyCheckFailed(String name) {
+    return 'تعذّر التحقق من كل ما يخص $name.';
+  }
+
+  @override
+  String get familyKindWordTitle => 'أرسل كلمة طيبة';
+
+  @override
+  String get familyKindWordHint => 'كلمات دافئة قليلة قد تعني الكثير.';
+
+  @override
+  String familyEncourage(String name) {
+    return 'شجّع $name';
+  }
+
+  @override
+  String familySheetTitle(String name) {
+    return 'كلمة طيبة إلى $name';
+  }
+
+  @override
+  String get familySend => 'إرسال';
+
+  @override
+  String familySentTitle(String name) {
+    return 'أُرسلت إلى $name';
+  }
+
+  @override
+  String familySentBody(String message) {
+    return '«$message» في طريقها.';
+  }
+
+  @override
+  String get familyDone => 'تم';
+
+  @override
+  String get familyLimitTitle => 'هذا يكفي لليوم';
+
+  @override
+  String get familyLimitBody =>
+      'يمكنك إرسال 5 كلمات طيبة لكل ابن في اليوم. يمكنك إرسال المزيد غدًا.';
+
+  @override
+  String get familySendFailed => 'لم تُرسل. اختيارك محفوظ، فحاول مرة أخرى.';
+
+  @override
+  String get familyExcuseTitle => 'أرسل سبب الغياب';
+
+  @override
+  String get familyExcuseFailed => 'لم يُرسل السبب. حاول مرة أخرى.';
+
+  @override
+  String get familyNoChildTitle => 'لم يُربط أي ابن بعد';
+
+  @override
+  String get familyNoChildBody =>
+      'اطلب رمز دعوة ولي الأمر من معلم ابنك أو من المسجد. ثم أدخله هنا لترى أسبوعه.';
+
+  @override
+  String get familyNoChildAction => 'أدخل رمز الدعوة';
+
+  @override
+  String get familyUnavailableTitle => 'هذه الصفحة غير متاحة';
+
+  @override
+  String get familyUnavailableBody => 'يمكنك رؤية أبنائك فقط.';
+
+  @override
+  String get familyBackHome => 'إلى أبنائي';
+
+  @override
+  String familyBadgesTitle(String name) {
+    return 'أوسمة $name';
+  }
+
+  @override
+  String familyBadgesCount(int earned, int total) {
+    return 'حصل على $earned من $total';
+  }
+
+  @override
+  String get familyAwardsTitle => 'جوائز من المعلم';
+
+  @override
+  String get familyNoGoals => 'لم تُحدد أهداف بعد.';
+
+  @override
+  String familyGoalDue(String date) {
+    return 'الموعد $date';
+  }
+
+  @override
+  String familyGoalDone(String date) {
+    return 'أُنجز $date';
+  }
+
+  @override
+  String get familyRecitationsTitle => 'آخر التلاوات';
+
+  @override
+  String get familyNoRecitations => 'لا تلاوات مسجلة بعد.';
+
+  @override
+  String familySurahAyat(String surah, int from, int to) {
+    return 'سورة $surah، الآيات $from–$to';
+  }
+
+  @override
+  String ayahAboveSurah(String surah, int max) {
+    return 'سورة $surah فيها $max آية، فأدخل رقمًا حتى $max.';
+  }
+
+  @override
+  String get noSurah => 'بدون سورة';
+
+  @override
+  String get familyWaiting => 'بانتظار المعلم';
+
+  @override
+  String familyLoggedBy(String name) {
+    return 'سجّلها $name';
+  }
+
+  @override
+  String familyTeacherNote(String note) {
+    return 'ملاحظة المعلم: $note';
+  }
+
+  @override
+  String get familyAttendanceTitle => 'الحضور في آخر 4 أسابيع';
+
+  @override
+  String get familyNoAttendance => 'لا حضور مسجل في هذه الفترة.';
+
+  @override
+  String familyReason(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String get familyExcusedByFamily => 'أرسلت الأسرة السبب';
+
+  @override
+  String familyExcuseWaiting(String name, String date) {
+    return '$name، $date: أُرسل العذر وهو بانتظار تأكيد المعلم.';
+  }
+
+  @override
+  String get familyExcuseStreakNote =>
+      'لا تُحفظ السلسلة إلا بعد أن يؤكد المعلم العذر.';
+
+  @override
+  String get familySentListTitle => 'الكلمات المرسلة';
+
+  @override
+  String get familyNoEncouragements =>
+      'لم تُرسل شيئًا بعد. كلمة قصيرة قد تعني الكثير.';
+
+  @override
+  String familyNoCircle(String name) {
+    return '$name ليس في حلقة بعد، لذا لا يوجد ترتيب.';
+  }
+
+  @override
+  String familyRankPlace(String name) {
+    return 'ترتيب $name';
+  }
+
+  @override
+  String familyRankNone(String name) {
+    return 'لا نقاط لدى $name هذا الأسبوع بعد، لذا لا ترتيب لعرضه.';
+  }
+
+  @override
+  String get familyRankEmpty => 'لا نقاط في هذه الحلقة هذا الأسبوع بعد.';
+
+  @override
+  String get familyChallengeDone => 'أكملت الحلقة تحدي هذا الأسبوع.';
+
+  @override
+  String get familyRankTitle => 'هذا الأسبوع في الحلقة';
+
+  @override
+  String get auditReasonWhy => 'يُحفظ هذا السبب في سجلات المنصة.';
+
+  @override
+  String auditReasonTooShort(int min) {
+    return 'اكتب $min أحرف على الأقل.';
+  }
+
+  @override
+  String auditReasonTooLong(int max) {
+    return 'الحد الأقصى $max حرف.';
+  }
+
+  @override
+  String get staffToday => 'اليوم';
+
+  @override
+  String get staffOtherCircles => 'الحلقات الأخرى';
+
+  @override
+  String get staffNoneToday => 'لا توجد حلقة اليوم.';
+
+  @override
+  String get staffNoCircles => 'لم تُسند إليك حلقة بعد.';
+
+  @override
+  String staffStudentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طالب',
+      many: '$count طالبًا',
+      few: '$count طلاب',
+      two: 'طالبان',
+      one: 'طالب واحد',
+      zero: 'لا طلاب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staffAttendanceOpen => 'لم يُسجَّل الحضور بعد';
+
+  @override
+  String staffAttendanceSome(int done) {
+    return 'المسجَّل: $done';
+  }
+
+  @override
+  String staffAttendanceTaken(int done, int total) {
+    return 'المسجَّل: $done من $total';
+  }
+
+  @override
+  String get staffWaitingTitle => 'في انتظارك';
+
+  @override
+  String get staffWaitingSubtitle =>
+      'تلاوات سجّلها الطلاب بأنفسهم. لمسة واحدة لتقييمها.';
+
+  @override
+  String get staffWaitingNone => 'لا شيء ينتظر التقييم.';
+
+  @override
+  String staffWaitingMore(int count) {
+    return 'بعد هذه في الانتظار: $count';
+  }
+
+  @override
+  String staffGradeFor(String name) {
+    return 'تقييم $name';
+  }
+
+  @override
+  String staffGraded(String grade) {
+    return 'التقييم: $grade';
+  }
+
+  @override
+  String staffGradeSaving(String grade) {
+    return 'جارٍ الحفظ: $grade';
+  }
+
+  @override
+  String get staffGradeChange => 'تغيير التقييم';
+
+  @override
+  String get staffGradeFailed => 'لم يُحفظ التقييم. حاول مرة أخرى.';
+
+  @override
+  String get staffThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get staffChallengeDone => 'حققت الحلقة هدفها الأسبوعي.';
+
+  @override
+  String get staffNoPoints => 'لا نقاط بعد هذا الأسبوع.';
+
+  @override
+  String get staffCareTitle => 'كلمة طيبة';
+
+  @override
+  String get staffCareSubtitle =>
+      'طلاب تغيبوا أكثر من مرة خلال آخر ١٤ يومًا. رسالة قصيرة قد تعينهم.';
+
+  @override
+  String get staffCareNone => 'لم يتغيب أحد أكثر من مرة.';
+
+  @override
+  String staffAbsences(int count) {
+    return 'مرات الغياب: $count';
+  }
+
+  @override
+  String get staffCirclesWeek => 'أداء الحلقات هذا الأسبوع';
+
+  @override
+  String get staffNothingToDecide => 'لا يوجد ما ينتظر قرارًا الآن.';
+
+  @override
+  String get staffJoinRequest => 'يطلب الانضمام مشرفًا للمسجد';
+
+  @override
+  String staffEnrollmentRequest(String circle) {
+    return 'يطلب الانضمام إلى $circle';
+  }
+
+  @override
+  String get staffAllPresent => 'الجميع حاضرون';
+
+  @override
+  String get staffUndo => 'تراجع';
+
+  @override
+  String get staffRowSaved => 'محفوظ';
+
+  @override
+  String get staffRowUnsaved => 'لم يُحفظ بعد';
+
+  @override
+  String get staffRowUnmarked => 'لم يُحدَّد';
+
+  @override
+  String get staffRowSaving => 'جارٍ الحفظ';
+
+  @override
+  String get staffRowFailed => 'لم يُحفظ. اضغط حفظ للمحاولة مجددًا.';
+
+  @override
+  String staffSaveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حفظ $count تغيير',
+      many: 'حفظ $count تغييرًا',
+      few: 'حفظ $count تغييرات',
+      two: 'حفظ تغييرين',
+      one: 'حفظ تغيير واحد',
+      zero: 'لا تغييرات للحفظ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staffSavedCount(int count) {
+    return 'تم الحفظ: $count';
+  }
+
+  @override
+  String staffFailedCount(int count) {
+    return 'لم يُحفظ: $count. يمكن إعادة المحاولة للأسطر المعلَّمة.';
+  }
+
+  @override
+  String get staffLeaveTitle => 'المغادرة دون حفظ؟';
+
+  @override
+  String staffLeaveBody(int count) {
+    return 'تغييرات لم تُحفظ: $count';
+  }
+
+  @override
+  String get staffStay => 'البقاء';
+
+  @override
+  String get staffDiscard => 'تجاهل';
+
+  @override
+  String get staffNoSessionDay =>
+      'لا تنعقد هذه الحلقة عادةً في هذا اليوم. يمكنك تسجيل الحضور مع ذلك.';
+
+  @override
+  String get staffExcuseSent => 'أرسلت الأسرة عذرًا';
+
+  @override
+  String get staffExcuseConfirm => 'قبول العذر';
+
+  @override
+  String get staffExcuseConfirmed => 'تم قبول العذر.';
+
+  @override
+  String staffRosterMarked(int marked, int total) {
+    return 'حُدِّد $marked من $total';
+  }
+
+  @override
+  String get staffGiveAward => 'منح وسام';
+
+  @override
+  String get staffNoAwards => 'لا أوسمة بعد.';
+
+  @override
+  String get staffPathTitle => 'المسار والحضور';
+
+  @override
+  String get staffSearch => 'ابحث بالاسم';
+
+  @override
+  String get staffClearSearch => 'مسح البحث';
+
+  @override
+  String get staffFilterAll => 'الكل';
+
+  @override
+  String get staffNoMatch => 'لا توجد نتائج مطابقة.';
+
+  @override
+  String staffAttendancePartial(int done, int total) {
+    return 'سُجِّل $done من $total';
+  }
+
+  @override
+  String get staffFinishAttendance => 'إكمال الحضور';
+
+  @override
+  String get staffViewAttendance => 'عرض أو تعديل';
 }

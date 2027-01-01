@@ -1,222 +1,99 @@
-import { useMemo } from "react";
-import { useQueries } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { Users } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 
-import { DataTable } from "@/components/shared/data-table.tsx";
-import { EmptyState } from "@/components/shared/empty-state.tsx";
-import { Badge } from "@/components/ui/badge.tsx";
+import { ErrorState } from "@/components/shared/error-state.tsx";
+import { SectionCard } from "@/components/shared/section-card.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs.tsx";
-import { attendanceApi } from "@/features/attendance/api/attendance-api.ts";
-import { attendanceKeys } from "@/features/attendance/hooks/attendance-keys.ts";
-import { useSubmitExcuse } from "@/features/attendance/hooks/use-attendance.ts";
-import type { AttendanceResponse } from "@/features/attendance/types/index.ts";
+import { AttendanceDayList } from "@/features/family/components/attendance-day-list.tsx";
+import { NoChildState } from "@/features/family/components/no-child.tsx";
+import { QueryContent } from "@/features/family/components/query-content.tsx";
+import { useChildAttendance } from "@/features/family/lib/queries.ts";
 import { useMyChildren } from "@/features/parent-students/hooks/use-parent-students.ts";
 import type { StudentResponse } from "@/features/students/types/index.ts";
-import { formatShortId } from "@/lib/format/ids.ts";
-import type { PageResponse } from "@/lib/types/api.ts";
 
-const ATTENDANCE_PAGE = { page: 0, size: 500 } as const;
+const STEP = 12;
 
-const EXCUSE_REASONS = ["SICK", "FAMILY", "TRAVEL", "PERSONAL", "OTHER"] as const;
+function ChildAttendance({ child, recordId }: { child: StudentResponse; recordId: string | null }) {
+  const { t } = useTranslation("family");
+  const query = useChildAttendance(child.id);
+  const [limit, setLimit] = useState(STEP);
+  const name = child.fullName ?? "";
+  const loaded = !!query.data;
 
-function childLabel(child: StudentResponse): string {
-  return child.fullName ?? formatShortId(child.id);
-}
-
-type ChildAttendanceTableProps = {
-  isLoading: boolean;
-  attendanceData: PageResponse<AttendanceResponse> | undefined;
-  onSubmitExcuse: (attendanceId: string, absenceReason: string) => void;
-  isExcusing: boolean;
-};
-
-function ChildAttendanceTable({
-  isLoading,
-  attendanceData,
-  onSubmitExcuse,
-  isExcusing,
-}: ChildAttendanceTableProps) {
-  const { t } = useTranslation("app");
-
-  const columns = [
-    {
-      id: "sessionDate",
-      header: t("attendance.sessionDate"),
-      cell: (row: AttendanceResponse) => (
-        <span className="font-medium">{row.sessionDate}</span>
-      ),
-    },
-    {
-      id: "circle",
-      header: t("circles.title"),
-      cell: (row: AttendanceResponse) => (
-        <span>{row.circleName ?? formatShortId(row.circleId)}</span>
-      ),
-    },
-    {
-      id: "status",
-      header: t("attendance.status"),
-      cell: (row: AttendanceResponse) => (
-        <Badge variant={row.status === "PRESENT" ? "default" : "outline"}>
-          {t(`attendance.statuses.${row.status}`)}
-        </Badge>
-      ),
-    },
-    {
-      id: "scheduledStart",
-      header: t("circles.startTime"),
-      cell: (row: AttendanceResponse) => (
-        <span className="text-muted-foreground">
-          {row.scheduledStart ? row.scheduledStart.slice(0, 5) : "—"}
-        </span>
-      ),
-    },
-    {
-      id: "checkIn",
-      header: t("attendance.checkIn"),
-      cell: (row: AttendanceResponse) => (
-        <span className="text-muted-foreground">
-          {row.actualCheckIn ? row.actualCheckIn.slice(0, 5) : "—"}
-        </span>
-      ),
-    },
-    {
-      id: "excuse",
-      header: "",
-      className: "text-right",
-      cell: (row: AttendanceResponse) => {
-        if (row.status === "EXCUSED") {
-          return (
-            <span className="text-muted-foreground text-sm">
-              {row.absenceReason
-                ? t(`attendance.absenceReasons.${row.absenceReason}`)
-                : t("attendance.statuses.EXCUSED")}
-            </span>
-          );
-        }
-        return (
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={isExcusing}
-            onClick={() => {
-              const reason = window.prompt(
-                t("attendance.excusePrompt"),
-                EXCUSE_REASONS[0],
-              );
-              if (!reason) return;
-              const normalized = reason.trim().toUpperCase();
-              if (
-                !EXCUSE_REASONS.includes(
-                  normalized as (typeof EXCUSE_REASONS)[number],
-                )
-              ) {
-                toast.error(t("attendance.excuseInvalidReason"));
-                return;
-              }
-              onSubmitExcuse(row.id, normalized);
-            }}
-          >
-            {t("attendance.submitExcuse")}
-          </Button>
-        );
-      },
-    },
-  ];
+  useEffect(() => {
+    if (recordId && loaded) {
+      document.getElementById(`session-${recordId}`)?.scrollIntoView({ block: "center" });
+    }
+  }, [recordId, loaded]);
 
   return (
-    <DataTable
-      columns={columns}
-      data={attendanceData}
-      isLoading={isLoading}
-      emptyMessage={t("attendance.studentEmpty")}
-    />
+    <SectionCard title={name}>
+      <QueryContent
+        query={query}
+        empty={t("attendance.emptyAll")}
+        isEmpty={(page) => page.content.length === 0}
+      >
+        {(page) => {
+          // Always long enough to reach the record an excuse link points at.
+          const needed = page.content.findIndex((r) => r.id === recordId) + 1;
+          const shown = Math.max(limit, needed);
+          return (
+            <div className="flex flex-col gap-3">
+              <AttendanceDayList
+                records={page.content.slice(0, shown)}
+                childName={name}
+                highlightId={recordId}
+              />
+              {page.content.length > shown ? (
+                <Button variant="outline" className="self-start" onClick={() => setLimit(shown + STEP)}>
+                  {t("attendance.showMore")}
+                </Button>
+              ) : null}
+            </div>
+          );
+        }}
+      </QueryContent>
+    </SectionCard>
   );
 }
 
 export function ParentAttendanceView() {
-  const { t } = useTranslation("app");
-  const { data: children, isLoading: childrenLoading } = useMyChildren();
-  const submitExcuse = useSubmitExcuse({
-    onSuccess: () => toast.success(t("attendance.excuseSuccess")),
-    onError: () => toast.error(t("attendance.excuseError")),
-  });
+  const { t } = useTranslation("family");
+  const children = useMyChildren();
+  const [params, setParams] = useSearchParams();
 
-  const studentIds = useMemo(
-    () => (children ?? []).map((child) => child.id),
-    [children],
-  );
-
-  const attendanceQueries = useQueries({
-    queries: studentIds.map((studentId) => ({
-      queryKey: attendanceKeys.student(studentId, ATTENDANCE_PAGE),
-      queryFn: () => attendanceApi.listByStudent(studentId, ATTENDANCE_PAGE),
-      enabled: Boolean(studentId),
-    })),
-  });
-
-  const attendanceLoading = attendanceQueries.some((query) => query.isLoading);
-  const isLoading = childrenLoading || attendanceLoading;
-
-  function handleSubmitExcuse(attendanceId: string, absenceReason: string) {
-    submitExcuse.mutate({ id: attendanceId, body: { absenceReason } });
-  }
-
-  if (childrenLoading) {
-    return <Skeleton className="h-48 w-full" />;
-  }
-
-  if (!children || children.length === 0) {
-    return (
-      <EmptyState
-        icon={<Users className="text-muted-foreground" />}
-        title={t("students.empty")}
-        description={t("students.empty")}
-      />
+  if (children.data === undefined) {
+    return children.isError ? (
+      <ErrorState description={t("children.error")} onRetry={() => void children.refetch()} />
+    ) : (
+      <Skeleton className="h-64 w-full" />
     );
   }
+  if (children.data.length === 0) return <NoChildState />;
 
-  if (children.length === 1) {
-    return (
-      <ChildAttendanceTable
-        isLoading={isLoading}
-        attendanceData={attendanceQueries[0]?.data}
-        onSubmitExcuse={handleSubmitExcuse}
-        isExcusing={submitExcuse.isPending}
-      />
-    );
-  }
-
-  const defaultTab = studentIds[0] ?? "";
+  const selected =
+    children.data.find((c) => c.id === params.get("child")) ?? children.data[0];
 
   return (
-    <Tabs defaultValue={defaultTab}>
-      <TabsList>
-        {children.map((child) => (
-          <TabsTrigger key={child.id} value={child.id}>
-            {childLabel(child)}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {children.map((child, index) => (
-        <TabsContent key={child.id} value={child.id}>
-          <ChildAttendanceTable
-            isLoading={isLoading}
-            attendanceData={attendanceQueries[index]?.data}
-            onSubmitExcuse={handleSubmitExcuse}
-            isExcusing={submitExcuse.isPending}
-          />
-        </TabsContent>
-      ))}
-    </Tabs>
+    <div className="flex max-w-3xl flex-col gap-4">
+      {children.data.length > 1 ? (
+        <div role="group" aria-label={t("common.childSwitcher")} className="flex flex-wrap gap-2">
+          {children.data.map((child) => (
+            <Button
+              key={child.id}
+              variant={child.id === selected.id ? "default" : "outline"}
+              aria-pressed={child.id === selected.id}
+              className="h-auto max-w-full rounded-full px-4 py-2 whitespace-normal"
+              onClick={() => setParams({ child: child.id }, { replace: true })}
+            >
+              <bdi>{child.fullName}</bdi>
+            </Button>
+          ))}
+        </div>
+      ) : null}
+      <ChildAttendance key={selected.id} child={selected} recordId={params.get("record")} />
+    </div>
   );
 }

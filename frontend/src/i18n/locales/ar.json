@@ -87,7 +87,7 @@
       "student": "طالب",
       "teacher": "معلم",
       "parent": "ولي أمر",
-      "mosque_admin": "مسؤول مسجد"
+      "mosque_admin": "مسؤول مسجد", "super_admin": "المسؤول العام"
     },
     "genders": {
       "male": "ذكر",

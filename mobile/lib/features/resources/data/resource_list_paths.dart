@@ -46,7 +46,11 @@ String? resourceListPath({
     case AppDestination.enrollments:
       return '/api/v1/enrollments';
     case AppDestination.attendance:
-      if (selectedCircleId != null && selectedCircleId.isNotEmpty) {
+      // The circle list is staff only (403 for students and parents).
+      if (selectedCircleId != null &&
+          selectedCircleId.isNotEmpty &&
+          normalized != 'STUDENT' &&
+          normalized != 'PARENT') {
         return '/api/v1/attendance/circle/$selectedCircleId';
       }
       if (studentId != null) {
@@ -102,6 +106,8 @@ String? resourceListPath({
       return '/api/v1/users/me';
     case AppDestination.home:
       return '/api/v1/me/profile';
+    case AppDestination.journey:
+      return null;
   }
 }
 

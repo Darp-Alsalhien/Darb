@@ -8,6 +8,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -16,6 +17,7 @@ import lombok.experimental.SuperBuilder;
 import java.time.Instant;
 
 import com.darb.entities.enums.EnrollmentStatus;
+import com.darb.entities.enums.PathWorld;
 
 @Entity
 @Table(name = "students")
@@ -58,4 +60,9 @@ public class Student extends BaseAuditableEntity {
 
     @Column(name = "parent_invite_code", length = 50, unique = true)
     private String parentInviteCode;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(name = "path_world", nullable = false, length = 20)
+    private PathWorld pathWorld = PathWorld.VALLEY;
 }

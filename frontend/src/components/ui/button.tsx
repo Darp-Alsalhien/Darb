@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils.ts";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors outline-hidden motion-reduce:transition-none max-md:min-h-11 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_.lucide:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -22,10 +22,10 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-10 px-4 py-2 text-sm",
-        sm: "h-8 gap-1.5 rounded-md px-3 text-xs",
+        sm: "h-8 gap-1.5 rounded-md px-3 text-xs [&_.lucide:not([class*='size-'])]:size-3.5",
         lg: "h-11 rounded-lg px-6 text-base",
-        icon: "size-10",
-        "icon-sm": "size-8",
+        icon: "size-10 max-md:min-w-11 [&_.lucide:not([class*='size-'])]:size-5",
+        "icon-sm": "size-8 max-md:min-w-11",
       },
     },
     defaultVariants: {

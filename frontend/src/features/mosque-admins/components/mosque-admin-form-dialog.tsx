@@ -4,6 +4,8 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { AuditReasonField } from "@/components/shared/audit-reason-field.tsx";
+import { useAuditReason } from "@/lib/hooks/use-audit-reason.ts";
 import { EntityFormDialog } from "@/components/shared/entity-form-dialog.tsx";
 import {
   Field,
@@ -20,8 +22,12 @@ import {
 } from "@/components/ui/select.tsx";
 import { Switch } from "@/components/ui/switch.tsx";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
-import { useMosques } from "@/features/mosques/hooks/use-mosques.ts";
-import { useUsers } from "@/features/users/hooks/use-users.ts";
+import {
+  useAllMosques,
+} from "@/features/mosques/hooks/use-mosques.ts";
+import {
+  useAllUsers,
+} from "@/features/users/hooks/use-users.ts";
 import {
   applyFieldErrors,
   toMutationError,
@@ -41,6 +47,7 @@ import {
 } from "../schemas/mosque-admin-update.schema.ts";
 import { useCreateMosqueAdmin, useUpdateMosqueAdmin } from "../hooks/use-mosque-admins.ts";
 import type { MosqueAdminResponse } from "../types/index.ts";
+import { translateError } from "@/lib/validation.ts";
 
 const PERMISSIONS: AdminPermission[] = [
   "FULL_ACCESS",
@@ -64,12 +71,14 @@ export function MosqueAdminFormDialog({
 }: MosqueAdminFormDialogProps) {
   const { t } = useTranslation("app");
   const isEdit = Boolean(mosqueAdmin);
+  const audit = useAuditReason();
+  const { reset: resetAudit } = audit;
   const createAdmin = useCreateMosqueAdmin();
   const updateAdmin = useUpdateMosqueAdmin();
   const isPending = createAdmin.isPending || updateAdmin.isPending;
   const { user } = useAuth();
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
-  const { data: usersPage } = useUsers({ page: 0, size: 500 });
+  const { data: mosquesPage } = useAllMosques();
+  const { data: usersPage } = useAllUsers();
 
   const createForm = useForm<MosqueAdminCreateFormValues>({
     resolver: zodResolver(mosqueAdminCreateSchema),
@@ -91,6 +100,7 @@ export function MosqueAdminFormDialog({
 
   useEffect(() => {
     if (!open) {
+      resetAudit();
       createForm.reset();
       editForm.reset();
       return;
@@ -103,13 +113,14 @@ export function MosqueAdminFormDialog({
     } else {
       createForm.reset();
     }
-  }, [open, mosqueAdmin, createForm, editForm]);
+  }, [open, mosqueAdmin, createForm, editForm, resetAudit]);
 
-  async function handleCreateSubmit(values: MosqueAdminCreateFormValues) {
+  async function handleCreateSubmit(values: MosqueAdminCreateFormValues, auditReason?: string) {
     try {
-      await createAdmin.mutateAsync(
-        toMosqueAdminCreateRequestBody(values, user?.userId ?? ""),
-      );
+      await createAdmin.mutateAsync({
+        ...toMosqueAdminCreateRequestBody(values, user?.userId ?? ""),
+        auditReason,
+      });
       toast.success(t("mosqueAdmins.createSuccess"));
       onOpenChange(false);
     } catch (error) {
@@ -121,12 +132,12 @@ export function MosqueAdminFormDialog({
     }
   }
 
-  async function handleEditSubmit(values: MosqueAdminUpdateFormValues) {
+  async function handleEditSubmit(values: MosqueAdminUpdateFormValues, auditReason?: string) {
     if (!mosqueAdmin) return;
     try {
       await updateAdmin.mutateAsync({
         id: mosqueAdmin.id,
-        body: toMosqueAdminUpdateRequestBody(values),
+        body: { ...toMosqueAdminUpdateRequestBody(values), auditReason },
       });
       toast.success(t("mosqueAdmins.updateSuccess"));
       onOpenChange(false);
@@ -150,23 +161,24 @@ export function MosqueAdminFormDialog({
       submitLabel={isEdit ? t("actions.save") : t("actions.create")}
       isPending={isPending}
       onSubmit={() => {
+        const { ok, reason } = audit.check();
         if (isEdit) {
-          void editForm.handleSubmit(handleEditSubmit)();
+          void editForm.handleSubmit((values) => (ok ? handleEditSubmit(values, reason) : undefined))();
         } else {
-          void createForm.handleSubmit(handleCreateSubmit)();
+          void createForm.handleSubmit((values) => (ok ? handleCreateSubmit(values, reason) : undefined))();
         }
       }}
     >
       {isEdit ? (
         <FieldGroup>
           <Field data-invalid={!!editErrors.permission}>
-            <FieldLabel>{t("mosqueAdmins.permission")}</FieldLabel>
+            <FieldLabel htmlFor="mosque-admin-permission">{t("mosqueAdmins.permission")}</FieldLabel>
             <Controller
               name="permission"
               control={editForm.control}
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger aria-invalid={!!editErrors.permission}>
+                  <SelectTrigger id="mosque-admin-permission" aria-invalid={!!editErrors.permission}>
                     <SelectValue placeholder={t("mosqueAdmins.selectPermission")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -181,7 +193,7 @@ export function MosqueAdminFormDialog({
             />
             {editErrors.permission ? (
               <FieldDescription className="text-destructive">
-                {editErrors.permission.message}
+                {translateError(editErrors.permission.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -206,13 +218,13 @@ export function MosqueAdminFormDialog({
       ) : (
         <FieldGroup>
           <Field data-invalid={!!createErrors.userId}>
-            <FieldLabel>{t("mosqueAdmins.userId")}</FieldLabel>
+            <FieldLabel htmlFor="mosque-admin-user">{t("mosqueAdmins.userId")}</FieldLabel>
             <Controller
               name="userId"
               control={createForm.control}
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger aria-invalid={!!createErrors.userId}>
+                  <SelectTrigger id="mosque-admin-user" aria-invalid={!!createErrors.userId}>
                     <SelectValue placeholder={t("users.selectUser")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -227,19 +239,19 @@ export function MosqueAdminFormDialog({
             />
             {createErrors.userId ? (
               <FieldDescription className="text-destructive">
-                {createErrors.userId.message}
+                {translateError(createErrors.userId.message)}
               </FieldDescription>
             ) : null}
           </Field>
 
           <Field data-invalid={!!createErrors.mosqueId}>
-            <FieldLabel>{t("mosqueAdmins.mosqueId")}</FieldLabel>
+            <FieldLabel htmlFor="mosque-admin-mosque">{t("mosqueAdmins.mosqueId")}</FieldLabel>
             <Controller
               name="mosqueId"
               control={createForm.control}
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger aria-invalid={!!createErrors.mosqueId}>
+                  <SelectTrigger id="mosque-admin-mosque" aria-invalid={!!createErrors.mosqueId}>
                     <SelectValue placeholder={t("mosqueAdmins.selectMosque")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -254,19 +266,19 @@ export function MosqueAdminFormDialog({
             />
             {createErrors.mosqueId ? (
               <FieldDescription className="text-destructive">
-                {createErrors.mosqueId.message}
+                {translateError(createErrors.mosqueId.message)}
               </FieldDescription>
             ) : null}
           </Field>
 
           <Field data-invalid={!!createErrors.permission}>
-            <FieldLabel>{t("mosqueAdmins.permission")}</FieldLabel>
+            <FieldLabel htmlFor="mosque-admin-permission-create">{t("mosqueAdmins.permission")}</FieldLabel>
             <Controller
               name="permission"
               control={createForm.control}
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger aria-invalid={!!createErrors.permission}>
+                  <SelectTrigger id="mosque-admin-permission-create" aria-invalid={!!createErrors.permission}>
                     <SelectValue placeholder={t("mosqueAdmins.selectPermission")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -281,7 +293,7 @@ export function MosqueAdminFormDialog({
             />
             {createErrors.permission ? (
               <FieldDescription className="text-destructive">
-                {createErrors.permission.message}
+                {translateError(createErrors.permission.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -304,6 +316,7 @@ export function MosqueAdminFormDialog({
           </Field>
         </FieldGroup>
       )}
+      <AuditReasonField audit={audit} />
     </EntityFormDialog>
   );
 }

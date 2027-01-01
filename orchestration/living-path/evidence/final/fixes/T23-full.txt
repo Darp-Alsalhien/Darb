@@ -1,0 +1,40 @@
+2027-01-01T12:23:50.965Z  INFO 750788 --- [darb-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2027-01-01T12:23:51.008Z  INFO 750788 --- [darb-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 42 ms. Found 20 JPA repository interfaces.
+2027-01-01T12:23:51.055Z  INFO 750788 --- [darb-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2027-01-01T12:23:51.078Z  INFO 750788 --- [darb-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@2b8d64c5
+2027-01-01T12:23:51.079Z  INFO 750788 --- [darb-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2027-01-01T12:23:51.080Z  INFO 750788 --- [darb-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32832/darb_test?loggerLevel=OFF (PostgreSQL 17.12)
+2027-01-01T12:23:51.095Z  INFO 750788 --- [darb-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.007s)
+2027-01-01T12:23:51.119Z  INFO 750788 --- [darb-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 14
+2027-01-01T12:23:51.120Z  INFO 750788 --- [darb-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2027-01-01T12:23:51.150Z  INFO 750788 --- [darb-backend] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2027-01-01T12:23:51.163Z  INFO 750788 --- [darb-backend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2027-01-01T12:23:51.174Z  INFO 750788 --- [darb-backend] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32832/darb_test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: darb_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2027-01-01T12:23:51.327Z  INFO 750788 --- [darb-backend] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2027-01-01T12:23:51.359Z  INFO 750788 --- [darb-backend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2027-01-01T12:23:51.535Z  WARN 750788 --- [darb-backend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2027-01-01T12:23:51.608Z  INFO 750788 --- [darb-backend] [           main] com.darb.DarbApplicationTests            : Started DarbApplicationTests in 0.753 seconds (process running for 57.057)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.768 s -- in com.darb.DarbApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 163, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:11 min
+[INFO] Finished at: 2027-01-01T12:23:51Z
+[INFO] ------------------------------------------------------------------------
+EXIT 0

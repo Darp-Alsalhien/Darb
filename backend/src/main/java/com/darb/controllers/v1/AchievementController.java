@@ -87,7 +87,7 @@ public class AchievementController {
     @GetMapping("/mosque/{mosqueId}")
     @Operation(
             summary = "List achievements by mosque",
-            description = "Returns a paginated list of all achievements awarded within a specific mosque. Accessible by SUPER_ADMIN and MOSQUE_ADMIN."
+            description = "Returns a paginated list of all achievements awarded within a specific mosque. Accessible by SUPER_ADMIN, MOSQUE_ADMIN, and TEACHER."
     )
     @io.swagger.v3.oas.annotations.responses.ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Mosque achievements retrieved successfully"),
@@ -96,7 +96,7 @@ public class AchievementController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Insufficient permissions"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Mosque not found")
     })
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN', 'TEACHER')")
     public ResponseEntity<ApiResponse<PageResponse<AchievementResponse>>> findByMosque(
             Authentication authentication,
             @Parameter(description = "Mosque UUID", required = true) @PathVariable UUID mosqueId,

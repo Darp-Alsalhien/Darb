@@ -48,17 +48,22 @@ export async function loginViaUI(
   await page.goto(loginPath(locale));
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
+  // Armed before the click: the login page redirects only after the profile has loaded, so an
+  // answer that arrives before a listener is set up would never be seen.
+  const profileLoaded = page.waitForResponse(
+    (res) =>
+      res.url().includes("/api/v1/me/profile") &&
+      (res.status() === 200 || res.status() === 404),
+    { timeout: 30_000 },
+  );
+  // Handled here so that a failing click does not leave an unhandled rejection; the await below
+  // still reports a failure of the wait.
+  profileLoaded.catch(() => undefined);
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL((url) => !url.pathname.endsWith("/login"), {
     timeout: 30_000,
   });
-  // ponytail: wait for workspace profile API instead of fixed sleep
-  await page.waitForResponse(
-    (res) =>
-      res.url().includes("/api/v1/me/profile") &&
-      (res.status() === 200 || res.status() === 404),
-    { timeout: 15_000 },
-  );
+  await profileLoaded;
 }
 
 export async function loginViaBrowser(
@@ -134,7 +139,7 @@ export async function waitForAssignedProfile(
 
   while (Date.now() < deadline) {
     const token = await page.evaluate(() =>
-      sessionStorage.getItem("darb.accessToken"),
+      localStorage.getItem("darb.accessToken"),
     );
     if (token) {
       const profile = await getWorkspaceProfile(token);
@@ -158,7 +163,7 @@ export async function assertRouteAccess(
     locale?: string;
     path: string;
     allowed: boolean;
-    heading?: string;
+    heading?: string | RegExp;
   },
 ): Promise<void> {
   const locale = options.locale ?? DEFAULT_LOCALE;

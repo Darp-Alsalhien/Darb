@@ -33,6 +33,7 @@ import {
   type UserUpdateFormValues,
 } from "../schemas/user-update.schema.ts";
 import { useCurrentUser, useUpdateCurrentUser } from "../hooks/use-users.ts";
+import { optionalText, translateError } from "@/lib/validation.ts";
 
 export function ProfileForm() {
   const { t } = useTranslation("app");
@@ -52,7 +53,7 @@ export function ProfileForm() {
           fullName: user.fullName,
           phone: user.phone ?? "",
           gender: user.gender ?? undefined,
-          dateOfBirth: user.dateOfBirth ?? "",
+          dateOfBirth: user.dateOfBirth ?? undefined,
           avatarUrl: user.avatarUrl ?? "",
         }
       : undefined,
@@ -97,13 +98,13 @@ export function ProfileForm() {
       >
         <FieldGroup>
           <Field>
-            <FieldLabel>{t("profile.email")}</FieldLabel>
-            <Input value={user.email} disabled readOnly />
+            <FieldLabel htmlFor="profile-email">{t("profile.email")}</FieldLabel>
+            <Input id="profile-email" value={user.email} disabled readOnly />
           </Field>
 
           <Field>
-            <FieldLabel>{t("profile.role")}</FieldLabel>
-            <Input value={translateRole(user.role)} disabled readOnly />
+            <FieldLabel htmlFor="profile-role">{t("profile.role")}</FieldLabel>
+            <Input id="profile-role" value={translateRole(user.role)} disabled readOnly />
           </Field>
 
           <Field data-invalid={!!errors.fullName}>
@@ -115,7 +116,7 @@ export function ProfileForm() {
             />
             {errors.fullName ? (
               <FieldDescription className="text-destructive">
-                {errors.fullName.message}
+                {translateError(errors.fullName.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -125,7 +126,7 @@ export function ProfileForm() {
             <Input id="profile-phone" aria-invalid={!!errors.phone} {...register("phone")} />
             {errors.phone ? (
               <FieldDescription className="text-destructive">
-                {errors.phone.message}
+                {translateError(errors.phone.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -142,7 +143,7 @@ export function ProfileForm() {
                     field.onChange(value === "" ? undefined : value)
                   }
                 >
-                  <SelectTrigger aria-invalid={!!errors.gender}>
+                  <SelectTrigger aria-label={t("profile.gender")} aria-invalid={!!errors.gender}>
                     <SelectValue placeholder={t("profile.selectPlaceholder")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -154,7 +155,7 @@ export function ProfileForm() {
             />
             {errors.gender ? (
               <FieldDescription className="text-destructive">
-                {errors.gender.message}
+                {translateError(errors.gender.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -165,11 +166,11 @@ export function ProfileForm() {
               id="profile-dob"
               type="date"
               aria-invalid={!!errors.dateOfBirth}
-              {...register("dateOfBirth")}
+              {...register("dateOfBirth", optionalText)}
             />
             {errors.dateOfBirth ? (
               <FieldDescription className="text-destructive">
-                {errors.dateOfBirth.message}
+                {translateError(errors.dateOfBirth.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -183,7 +184,7 @@ export function ProfileForm() {
             />
             {errors.avatarUrl ? (
               <FieldDescription className="text-destructive">
-                {errors.avatarUrl.message}
+                {translateError(errors.avatarUrl.message)}
               </FieldDescription>
             ) : null}
           </Field>

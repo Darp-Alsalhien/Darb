@@ -20,15 +20,15 @@ const absenceReasons = [
 
 const localDate = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "staff:validation.date");
 
 const localTime = z
   .string()
-  .regex(/^\d{2}:\d{2}(:\d{2})?$/, "Time must be HH:mm or HH:mm:ss");
+  .regex(/^\d{2}:\d{2}(:\d{2})?$/, "staff:validation.time");
 
 export const attendanceCreateSchema = z.object({
-  enrollmentId: z.uuid("Invalid enrollment ID"),
-  circleId: z.uuid("Invalid circle ID"),
+  enrollmentId: z.uuid("staff:validation.selection"),
+  circleId: z.uuid("staff:validation.selection"),
   sessionDate: localDate,
   status: z.enum(attendanceStatuses),
   scheduledStart: localTime.optional(),
@@ -37,7 +37,7 @@ export const attendanceCreateSchema = z.object({
   parentNotified: z.boolean().optional(),
   absenceReason: z.enum(absenceReasons).optional(),
   excuseDocumentUrl: z.string().url().optional().or(z.literal("")),
-  recordedBy: z.uuid().optional(),
+  recordedBy: z.uuid("staff:validation.selection").optional(),
 });
 
 export type AttendanceCreateFormValues = z.infer<typeof attendanceCreateSchema>;

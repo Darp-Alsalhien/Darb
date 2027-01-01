@@ -27,7 +27,7 @@ export function StudentsTable({ canWrite }: StudentsTableProps) {
   const { locale } = useParams<{ locale: string }>();
   const localePrefix = locale ?? DEFAULT_LOCALE;
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useStudents(params);
+  const { data, isLoading, isError, refetch } = useStudents(params);
   const deleteMutation = useDeleteStudent();
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<StudentResponse | null>(null);
@@ -49,6 +49,8 @@ export function StudentsTable({ canWrite }: StudentsTableProps) {
       <DataTable
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         onPageChange={setPage}
         columns={[
           {

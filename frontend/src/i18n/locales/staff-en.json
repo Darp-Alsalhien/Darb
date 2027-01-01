@@ -1,0 +1,170 @@
+{
+  "ui": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "selectPlaceholder": "Select…",
+    "searchPlaceholder": "Search…",
+    "noResults": "No results",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "toggleSidebar": "Toggle sidebar",
+    "loading": "Loading",
+    "breadcrumb": "Breadcrumb",
+    "more": "More",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "We couldn't load this. Please try again.",
+    "retry": "Try again",
+    "trendUp": "Up",
+    "trendDown": "Down",
+    "trendFlat": "No change",
+    "actions": "Actions"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "maxLength": "Use at most {{max}} characters.",
+    "minLength": "Use at least {{min}} characters.",
+    "maxValue": "Enter {{max}} or less.",
+    "email": "Enter a valid email address.",
+    "date": "Enter a valid date.",
+    "time": "Enter a valid time.",
+    "selection": "Choose an option from the list.",
+    "amount": "Enter a valid amount, for example 25 or 25.50.",
+    "wholeNumber": "Enter a whole number.",
+    "notNegative": "The number cannot be negative.",
+    "positive": "Enter a number above zero.",
+    "invalid": "This value is not valid."
+  },
+  "teacher": {
+    "today": "Today’s circles",
+    "todayNone": "No circle is scheduled for today.",
+    "otherCircles": "Your other circles",
+    "takeAttendance": "Take attendance",
+    "attendanceTaken": "Recorded today: {{done}} of {{total}}",
+    "students": "Students: {{total}}",
+    "noCircles": "No active circle is assigned to you yet. Your mosque admin assigns circles.",
+    "grading": "Waiting for your grade",
+    "gradingDescription": "Recitations students logged themselves. A grade confirms them.",
+    "gradingNone": "Nothing is waiting for a grade.",
+    "recitation": "Surah {{surah}}, ayat {{from}}–{{to}}",
+    "gradeFor": "Grade for {{name}}",
+    "graded": "Graded {{name}}.",
+    "more": "Showing {{shown}} of {{total}}. Grade these to see the next ones.",
+    "week": "This week in your circles",
+    "challenge": "Circle challenge: {{current}} of {{target}} points",
+    "challengeDone": "Challenge reached",
+    "topNone": "No points recorded this week yet.",
+    "points": "{{points}} points",
+    "care": "May need a kind word",
+    "careDescription": "Two or more absences in the last 14 days.",
+    "careNone": "No one has missed two sessions in the last 14 days.",
+    "absences": "Absences: {{total}}",
+    "shortcuts": "Shortcuts"
+  },
+  "roster": {
+    "allPresent": "All present",
+    "undo": "Undo",
+    "save": "Save attendance",
+    "saved": "Saved",
+    "unsaved": "Not saved",
+    "saving": "Saving…",
+    "failed": "Failed to save",
+    "notMarked": "Not marked",
+    "summary": "Marked {{marked}} of {{total}} · unsaved: {{unsaved}}",
+    "savedToast": "Attendance saved. Records: {{total}}",
+    "failedToast": "Some rows were not saved: {{total}}. Try again.",
+    "excuse": "Excuse sent by the family, waiting for you",
+    "confirmExcuse": "Confirm excuse",
+    "excuseConfirmed": "Excuse confirmed.",
+    "document": "Open document",
+    "statusFor": "Attendance for {{name}}"
+  },
+  "progress": {
+    "title": "Progress",
+    "juz": "Memorized juz",
+    "juzOf": "{{count}} of 30",
+    "points": "Total points",
+    "level": "Level {{level}}",
+    "streak": "Current streak",
+    "longest": "Longest: {{total}}",
+    "week": "Attendance this week",
+    "weekValue": "{{attended}} of {{scheduled}}",
+    "recitations": "Recitations: {{total}}",
+    "setJuz": "Set memorized juz",
+    "setJuzHint": "Choose how many of the 30 juz this student has memorized.",
+    "saveJuz": "Save",
+    "juzSaved": "Memorized juz updated.",
+    "lowerTitle": "Lower the memorized juz?",
+    "lowerDescription": "This changes {{from}} to {{to}}. The student’s path will show fewer lit stations.",
+    "lowerConfirm": "Yes, lower it"
+  },
+  "days": {
+    "label": "Days"
+  },
+  "enums": {
+    "paymentStatus": {
+      "PENDING": "Pending",
+      "PARTIAL": "Partly paid",
+      "PAID": "Paid",
+      "OVERDUE": "Overdue",
+      "WAIVED": "Waived",
+      "REFUNDED": "Refunded"
+    },
+    "paymentMethod": {
+      "CASH": "Cash",
+      "BANK_TRANSFER": "Bank transfer",
+      "CARD": "Card",
+      "ONLINE": "Online",
+      "OTHER": "Other"
+    },
+    "paymentCycle": {
+      "MONTHLY": "Monthly",
+      "QUARTERLY": "Quarterly",
+      "SEMESTER": "Per semester",
+      "ANNUAL": "Yearly",
+      "ONE_TIME": "One time"
+    },
+    "messageStatus": {
+      "SENT": "Sent",
+      "DELIVERED": "Delivered",
+      "READ": "Read"
+    },
+    "notificationStatus": {
+      "PENDING": "Pending",
+      "SENT": "Sent",
+      "DELIVERED": "Delivered",
+      "FAILED": "Failed",
+      "READ": "Read"
+    },
+    "notificationChannel": {
+      "IN_APP": "In the app",
+      "SMS": "SMS",
+      "EMAIL": "Email",
+      "PUSH": "Push"
+    },
+    "reportType": {
+      "ATTENDANCE_SUMMARY": "Attendance summary",
+      "FINANCIAL": "Financial",
+      "STUDENT_PROGRESS": "Student progress",
+      "TEACHER_PERFORMANCE": "Teacher performance",
+      "ENROLLMENT": "Enrollment"
+    },
+    "stuckWork": {
+      "PENDING_JOIN": "Join request waiting"
+    }
+  },
+  "payments": {
+    "mosqueRequired": "Choose a mosque to see its payments."
+  },
+  "onboarding": {
+    "parentTitle": "Link your child",
+    "parentDescription": "Ask your child’s teacher or your mosque for the parent invite code. Type or paste it below to see your child’s attendance and progress."
+  },
+  "students": {
+    "parentDescription": "Your linked children and their records."
+  },
+  "audit": {
+    "label": "Reason for this change",
+    "why": "You are changing this as the platform administrator. A short reason is saved with the change for the platform’s records.",
+    "title": "Why are you making this change?"
+  }
+}

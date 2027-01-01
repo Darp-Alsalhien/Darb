@@ -1,0 +1,1502 @@
+[
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Mosques",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Dashboard",
+  "aria": null,
+  "scrollWidth": 56,
+  "clientWidth": 56,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Admins",
+  "aria": "Mosque admins",
+  "scrollWidth": 39,
+  "clientWidth": 39,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Reports",
+  "aria": null,
+  "scrollWidth": 40,
+  "clientWidth": 40,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "المساجد",
+  "aria": null,
+  "scrollWidth": 36,
+  "clientWidth": 36,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "لوحة التحكم",
+  "aria": null,
+  "scrollWidth": 54,
+  "clientWidth": 54,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "مسؤولو",
+  "aria": "مسؤولو المساجد",
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "التقارير",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Moscheen",
+  "aria": null,
+  "scrollWidth": 52,
+  "clientWidth": 52,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Übersicht",
+  "aria": null,
+  "scrollWidth": 49,
+  "clientWidth": 49,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Admin",
+  "aria": "Moschee-Administratoren",
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Berichte",
+  "aria": null,
+  "scrollWidth": 42,
+  "clientWidth": 42,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Mosques",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Dashboard",
+  "aria": null,
+  "scrollWidth": 56,
+  "clientWidth": 56,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Admins",
+  "aria": "Mosque admins",
+  "scrollWidth": 39,
+  "clientWidth": 39,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Reports",
+  "aria": null,
+  "scrollWidth": 40,
+  "clientWidth": 40,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "المساجد",
+  "aria": null,
+  "scrollWidth": 36,
+  "clientWidth": 36,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "لوحة التحكم",
+  "aria": null,
+  "scrollWidth": 54,
+  "clientWidth": 54,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "مسؤولو",
+  "aria": "مسؤولو المساجد",
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "التقارير",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Moscheen",
+  "aria": null,
+  "scrollWidth": 52,
+  "clientWidth": 52,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Übersicht",
+  "aria": null,
+  "scrollWidth": 49,
+  "clientWidth": 49,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Admin",
+  "aria": "Moschee-Administratoren",
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Berichte",
+  "aria": null,
+  "scrollWidth": 42,
+  "clientWidth": 42,
+  "cut": false
+ },
+ {
+  "role": "super_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Dashboard",
+  "aria": null,
+  "scrollWidth": 56,
+  "clientWidth": 56,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Students",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Circles",
+  "aria": null,
+  "scrollWidth": 33,
+  "clientWidth": 33,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "لوحة التحكم",
+  "aria": null,
+  "scrollWidth": 54,
+  "clientWidth": 54,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "الطلاب",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "الحلقات",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Übersicht",
+  "aria": null,
+  "scrollWidth": 49,
+  "clientWidth": 49,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Schüler",
+  "aria": null,
+  "scrollWidth": 38,
+  "clientWidth": 38,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Lernkreise",
+  "aria": null,
+  "scrollWidth": 53,
+  "clientWidth": 53,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 390,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Dashboard",
+  "aria": null,
+  "scrollWidth": 56,
+  "clientWidth": 56,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Students",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Circles",
+  "aria": null,
+  "scrollWidth": 33,
+  "clientWidth": 33,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "لوحة التحكم",
+  "aria": null,
+  "scrollWidth": 54,
+  "clientWidth": 54,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "الطلاب",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "الحلقات",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Übersicht",
+  "aria": null,
+  "scrollWidth": 49,
+  "clientWidth": 49,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Schüler",
+  "aria": null,
+  "scrollWidth": 38,
+  "clientWidth": 38,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Lernkreise",
+  "aria": null,
+  "scrollWidth": 53,
+  "clientWidth": 53,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "mosque_admin",
+  "width": 360,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "en",
+  "label": "Circles",
+  "aria": null,
+  "scrollWidth": 33,
+  "clientWidth": 33,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "en",
+  "label": "Students",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "en",
+  "label": "Attendance",
+  "aria": null,
+  "scrollWidth": 59,
+  "clientWidth": 59,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "ar",
+  "label": "الحلقات",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "ar",
+  "label": "الطلاب",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "ar",
+  "label": "الحضور",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "de",
+  "label": "Lernkreise",
+  "aria": null,
+  "scrollWidth": 53,
+  "clientWidth": 53,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "de",
+  "label": "Schüler",
+  "aria": null,
+  "scrollWidth": 38,
+  "clientWidth": 38,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "de",
+  "label": "Anwesenheit",
+  "aria": null,
+  "scrollWidth": 67,
+  "clientWidth": 67,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 390,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "en",
+  "label": "Circles",
+  "aria": null,
+  "scrollWidth": 33,
+  "clientWidth": 33,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "en",
+  "label": "Students",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "en",
+  "label": "Attendance",
+  "aria": null,
+  "scrollWidth": 59,
+  "clientWidth": 59,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "ar",
+  "label": "الحلقات",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "ar",
+  "label": "الطلاب",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "ar",
+  "label": "الحضور",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "de",
+  "label": "Lernkreise",
+  "aria": null,
+  "scrollWidth": 53,
+  "clientWidth": 53,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "de",
+  "label": "Schüler",
+  "aria": null,
+  "scrollWidth": 38,
+  "clientWidth": 38,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "de",
+  "label": "Anwesenheit",
+  "aria": null,
+  "scrollWidth": 67,
+  "clientWidth": 67,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "teacher",
+  "width": 360,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "en",
+  "label": "Home",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "en",
+  "label": "My path",
+  "aria": null,
+  "scrollWidth": 41,
+  "clientWidth": 41,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "en",
+  "label": "Circles",
+  "aria": null,
+  "scrollWidth": 33,
+  "clientWidth": 33,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "ar",
+  "label": "الرئيسية",
+  "aria": null,
+  "scrollWidth": 36,
+  "clientWidth": 36,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "ar",
+  "label": "مساري",
+  "aria": null,
+  "scrollWidth": 28,
+  "clientWidth": 28,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "ar",
+  "label": "الحلقات",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "de",
+  "label": "Start",
+  "aria": null,
+  "scrollWidth": 25,
+  "clientWidth": 25,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "de",
+  "label": "Mein Weg",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "de",
+  "label": "Lernkreise",
+  "aria": null,
+  "scrollWidth": 53,
+  "clientWidth": 53,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 390,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "en",
+  "label": "Home",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "en",
+  "label": "My path",
+  "aria": null,
+  "scrollWidth": 41,
+  "clientWidth": 41,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "en",
+  "label": "Circles",
+  "aria": null,
+  "scrollWidth": 33,
+  "clientWidth": 33,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "ar",
+  "label": "الرئيسية",
+  "aria": null,
+  "scrollWidth": 36,
+  "clientWidth": 36,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "ar",
+  "label": "مساري",
+  "aria": null,
+  "scrollWidth": 28,
+  "clientWidth": 28,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "ar",
+  "label": "الحلقات",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "de",
+  "label": "Start",
+  "aria": null,
+  "scrollWidth": 25,
+  "clientWidth": 25,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "de",
+  "label": "Mein Weg",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "de",
+  "label": "Lernkreise",
+  "aria": null,
+  "scrollWidth": 53,
+  "clientWidth": 53,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "student",
+  "width": 360,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "en",
+  "label": "Home",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "en",
+  "label": "Students",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "en",
+  "label": "Attendance",
+  "aria": null,
+  "scrollWidth": 59,
+  "clientWidth": 59,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "ar",
+  "label": "الرئيسية",
+  "aria": null,
+  "scrollWidth": 36,
+  "clientWidth": 36,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "ar",
+  "label": "الطلاب",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "ar",
+  "label": "الحضور",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "de",
+  "label": "Start",
+  "aria": null,
+  "scrollWidth": 25,
+  "clientWidth": 25,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "de",
+  "label": "Schüler",
+  "aria": null,
+  "scrollWidth": 38,
+  "clientWidth": 38,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "de",
+  "label": "Anwesenheit",
+  "aria": null,
+  "scrollWidth": 67,
+  "clientWidth": 67,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 390,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "en",
+  "label": "Home",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "en",
+  "label": "Students",
+  "aria": null,
+  "scrollWidth": 46,
+  "clientWidth": 46,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "en",
+  "label": "Attendance",
+  "aria": null,
+  "scrollWidth": 59,
+  "clientWidth": 59,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "en",
+  "label": "Messages",
+  "aria": null,
+  "scrollWidth": 48,
+  "clientWidth": 48,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "en",
+  "label": "More",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "ar",
+  "label": "الرئيسية",
+  "aria": null,
+  "scrollWidth": 36,
+  "clientWidth": 36,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "ar",
+  "label": "الطلاب",
+  "aria": null,
+  "scrollWidth": 31,
+  "clientWidth": 31,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "ar",
+  "label": "الحضور",
+  "aria": null,
+  "scrollWidth": 34,
+  "clientWidth": 34,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "ar",
+  "label": "الرسائل",
+  "aria": null,
+  "scrollWidth": 32,
+  "clientWidth": 32,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "ar",
+  "label": "المزيد",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "de",
+  "label": "Start",
+  "aria": null,
+  "scrollWidth": 25,
+  "clientWidth": 25,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "de",
+  "label": "Schüler",
+  "aria": null,
+  "scrollWidth": 38,
+  "clientWidth": 38,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "de",
+  "label": "Anwesenheit",
+  "aria": null,
+  "scrollWidth": 67,
+  "clientWidth": 67,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "de",
+  "label": "Nachrichten",
+  "aria": null,
+  "scrollWidth": 62,
+  "clientWidth": 62,
+  "cut": false
+ },
+ {
+  "role": "parent",
+  "width": 360,
+  "locale": "de",
+  "label": "Mehr",
+  "aria": null,
+  "scrollWidth": 26,
+  "clientWidth": 26,
+  "cut": false
+ }
+]

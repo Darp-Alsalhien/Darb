@@ -1,0 +1,84 @@
+{
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "important",
+      "page": "/dashboard and /journey (My path)",
+      "role": "student (student.rich)",
+      "lang": "en (code path shared by ar, de; not screenshotted there)",
+      "width": 1440,
+      "expected": "When /api/v1/me/profile fails with 500, the page shows an error state, not a sign-up screen.",
+      "actual": "Shows 'Complete your profile / Link your Student account to a mosque' with 'Choose your mosque' and a 'Join mosque' button, for a student who is already enrolled.",
+      "proof": "shots/special-student-dashboard-api500.png; special-states.json (api500 rows, bad '500 /api/v1/me/profile')",
+      "file": "frontend/src/features/workspace/context/workspace-provider.tsx:67 (catch sets profile to null, so a failure reads as 'no profile'); frontend/src/routes/app-layout.tsx:36-37 (redirects when needsOnboarding)"
+    },
+    {
+      "id": "D2",
+      "severity": "important",
+      "page": "/dashboard, /journey, /dashboard (parent)",
+      "role": "student and parent",
+      "lang": "en",
+      "width": 1440,
+      "expected": "Failed request shows a 'Try again' control that works after the API recovers.",
+      "actual": "No retry control on any of the three pages (0 buttons found). The only error UI with a retry is the route error page, which this failure never reaches.",
+      "proof": "special-states.json (api500 rows, retry.retryButtons = 0); shots/special-my-path-api500.png, shots/special-parent-dashboard-api500.png",
+      "file": "frontend/src/pages/app/dashboard/student-dashboard.tsx:56 (ErrorState exists only for mosque and circle queries, not for the profile load)"
+    },
+    {
+      "id": "D3",
+      "severity": "minor",
+      "page": "/mosques and /admin (bottom tab bar)",
+      "role": "super_admin",
+      "lang": "en, ar, de",
+      "width": 390,
+      "expected": "The 'Mosque admins' tab label is fully readable (wrapped or shorter).",
+      "actual": "Label clipped with an ellipsis: en 'Mosque admins' scrollWidth 81 > clientWidth 70; ar 'مسؤولو المساجد' 72 > 70; de 'Moschee-Administratoren' 133 > 70 (shown as 'Moschee-A…').",
+      "proof": "shots/super-admin-mosques-ar-390.png, shots/super-admin-mosques-de-390.png; truncation-390.json",
+      "file": "frontend/src/components/app-shell/tab-bar.tsx:40 (label is 'max-w-full truncate' inside a ~70 px tab)"
+    },
+    {
+      "id": "D4",
+      "severity": "nit (probably by design)",
+      "page": "all protected pages (dashboard, students, circles, attendance, achievements, messages, notifications, settings/profile)",
+      "role": "parent (parent.none, 0 linked children)",
+      "lang": "en, ar, de",
+      "width": "390, 1440",
+      "expected": "No 404 response and no redirect (brief rule: no 403/404/5xx).",
+      "actual": "GET /api/v1/me/profile returns 404 (50 console messages over 48 rows); every page redirects to /{lang}/onboarding. Probably intended for an unlinked parent, but the 404 is logged as a console error and is the same signal D1 treats as an error.",
+      "proof": "matrix.csv (parent.none rows: console and http = fail); details.jsonl; shots/fail-parent-parent_none-dashboard-en-390.png (48 such images)",
+      "file": "frontend/src/routes/app-layout.tsx:36 (onboarding redirect); frontend/src/features/workspace/context/workspace-provider.tsx:67; backend /api/v1/me/profile 404 path (not traced)"
+    },
+    {
+      "id": "D5",
+      "severity": "nit (probably by design)",
+      "page": "/mosques",
+      "role": "mosque_admin (admin.a, admin.b)",
+      "lang": "en, ar, de",
+      "width": "390, 1440",
+      "expected": "Page stays at /mosques (the nav item is 'Mosques').",
+      "actual": "Redirects to /mosques/<own mosque id> (12 rows). Probably intended: the nav item is labelled 'Mosque settings' for mosque admins.",
+      "proof": "shots/fail-mosque_admin-admin_a-mosques-en-390.png (and admin_b, 12 images total); details.jsonl (redirected = true)",
+      "file": "frontend/src/features/mosques/components/mosques-list.tsx:329 (<Navigate> to the admin's own mosque)"
+    },
+    {
+      "id": "D6",
+      "severity": "nit",
+      "page": "/en/ (landing)",
+      "role": "public (signed out)",
+      "lang": "en",
+      "width": "390 (emulated phone)",
+      "expected": "Cumulative layout shift at or below 0.1 (the 'good' threshold).",
+      "actual": "Median CLS 0.114 over 3 runs (0.1063, 0.114, 0.114). Login CLS is 0.005. Cause not traced.",
+      "proof": "speed.json (pages.landing); emulated, no real GPU",
+      "file": "not traced; landing/src/sections/Hero.tsx is a candidate, not verified"
+    }
+  ],
+  "notes": [
+    {
+      "id": "N1",
+      "kind": "harness artifact, not a product defect",
+      "summary": "The first landing build (plain 'vite build', as briefed) left the <!--app-html--> placeholder in the served index.html, so /en/ hydrated into an empty node and raised React #418 on all four widths. ar and de did not fail. The project's full 'npm run build' (which prerenders en, ar, de) was run in a private copy, /tmp/t12b-landing-src, and served on 4176; the landing rows and speed were re-run on that build and all 12 rows pass.",
+      "proof": "landing-brief-build-rows.csv and landing-brief-build-details.jsonl (kept); shots/fail-landing-root-root-*.png (4, from the brief build); /tmp/t12b-landing-build.log"
+    }
+  ]
+}

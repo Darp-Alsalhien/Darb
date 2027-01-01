@@ -1,4 +1,9 @@
-import { fetchData, fetchPage, mutateData } from "@/lib/api/pagination.ts";
+import {
+  fetchAllPages,
+  fetchData,
+  fetchPage,
+  mutateData,
+} from "@/lib/api/pagination.ts";
 import type { PageParams } from "@/lib/types/api.ts";
 
 import type {
@@ -12,6 +17,10 @@ const BASE = "/api/v1/attendance";
 export const attendanceApi = {
   list(params: PageParams = {}) {
     return fetchPage<AttendanceResponse>(BASE, params);
+  },
+
+  listByCircleAll(circleId: string, signal?: AbortSignal) {
+    return fetchAllPages<AttendanceResponse>(`${BASE}/circle/${circleId}`, {}, { signal });
   },
 
   listByCircle(circleId: string, params: PageParams = {}) {

@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/field.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
+import { toMutationError } from "@/lib/errors/map-api-error.ts";
 import { parentStudentsApi } from "@/features/parent-students/api/parent-students-api.ts";
 
 type ParentOnboardingProps = {
@@ -92,7 +93,7 @@ export function ParentOnboarding({ onComplete }: ParentOnboardingProps) {
       toast.success(t("onboarding.success"));
       setLinked(true);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : t("onboarding.error"));
+      toast.error(toMutationError(error, t).message);
     } finally {
       setIsSubmitting(false);
     }
@@ -103,7 +104,7 @@ export function ParentOnboarding({ onComplete }: ParentOnboardingProps) {
   if (linked) {
     return (
       <Card className="overflow-hidden border-border/80 shadow-sm">
-        <CardHeader className="border-b border-border/60 bg-card">
+        <CardHeader>
           <CardTitle className="font-serif text-2xl">
             {t("onboarding.parent.linkedTitle")}
           </CardTitle>
@@ -111,7 +112,7 @@ export function ParentOnboarding({ onComplete }: ParentOnboardingProps) {
             {t("onboarding.parent.linkedDescription")}
           </CardDescription>
         </CardHeader>
-        <CardContent className="pt-6">
+        <CardContent>
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 p-4">
               <CheckCircle2Icon className="shrink-0 text-primary" />
@@ -131,15 +132,12 @@ export function ParentOnboarding({ onComplete }: ParentOnboardingProps) {
 
   return (
     <Card className="overflow-hidden border-border/80 shadow-sm">
-      <CardHeader className="border-b border-border/60 bg-card">
+      <CardHeader>
         <CardTitle className="font-serif text-2xl">
-          {t("onboarding.stepTitle")}
+          {t("students.parentInviteCode")}
         </CardTitle>
-        <CardDescription>
-          {t("onboarding.parent.stepDescription")}
-        </CardDescription>
       </CardHeader>
-      <CardContent className="pt-6">
+      <CardContent>
         <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
           <FieldGroup>
             <Field data-invalid={previewError && debouncedCode.length >= 8}>

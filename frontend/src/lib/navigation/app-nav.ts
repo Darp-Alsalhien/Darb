@@ -2,14 +2,15 @@ import type { LucideIcon } from "lucide-react";
 import {
   Award,
   Bell,
-  BookOpen,
   CircleDot,
   ClipboardList,
   CreditCard,
   FileText,
   GraduationCap,
+  House,
   LayoutDashboard,
   MessageSquare,
+  Route,
   Landmark,
   Settings,
   UserCheck,
@@ -21,12 +22,33 @@ import type { UserRole } from "@/lib/types/api.ts";
 export type NavItem = {
   id: string;
   labelKey: string;
+  /**
+   * Shorter label for the phone tab bar only. It must be contained in the full label, so the
+   * visible text stays inside the accessible name (WCAG 2.5.3, label in name).
+   */
+  tabLabelKey?: string;
+  /** Accessible name of the tab when tabLabelKey is used; it must contain the visible label. */
+  tabAriaKey?: string;
   href: string;
   icon: LucideIcon;
   roles: UserRole[];
 };
 
 export const APP_NAV_ITEMS: NavItem[] = [
+  {
+    id: "home",
+    labelKey: "nav.home",
+    href: "/dashboard",
+    icon: House,
+    roles: ["STUDENT", "PARENT", "TEACHER"],
+  },
+  {
+    id: "journey",
+    labelKey: "nav.myPath",
+    href: "/journey",
+    icon: Route,
+    roles: ["STUDENT"],
+  },
   {
     id: "admin",
     labelKey: "nav.admin",
@@ -44,6 +66,8 @@ export const APP_NAV_ITEMS: NavItem[] = [
   {
     id: "mosque-admins",
     labelKey: "nav.mosqueAdmins",
+    tabLabelKey: "nav.mosqueAdminsShort",
+    tabAriaKey: "nav.mosqueAdminsTabAria",
     href: "/mosque-admins",
     icon: UserCheck,
     roles: ["SUPER_ADMIN"],
@@ -132,18 +156,27 @@ export const APP_NAV_ITEMS: NavItem[] = [
     icon: Settings,
     roles: ["SUPER_ADMIN", "MOSQUE_ADMIN", "TEACHER", "STUDENT", "PARENT"],
   },
-  {
-    id: "progress",
-    labelKey: "nav.progress",
-    href: "/dashboard",
-    icon: BookOpen,
-    roles: ["STUDENT", "PARENT"],
-  },
 ];
 
 export function getNavItemsForRole(role: string): NavItem[] {
   const normalized = role.toUpperCase().replace(/-/g, "_") as UserRole;
   return APP_NAV_ITEMS.filter((item) => item.roles.includes(normalized));
+}
+
+/** Phone tab bar: four destinations per role; the fifth tab ("More") opens the sidebar. */
+const TAB_IDS: Record<UserRole, string[]> = {
+  STUDENT: ["home", "journey", "circles", "messages"],
+  PARENT: ["home", "students", "attendance", "messages"],
+  TEACHER: ["circles", "students", "attendance", "messages"],
+  MOSQUE_ADMIN: ["admin", "students", "circles", "messages"],
+  SUPER_ADMIN: ["mosques", "admin", "mosque-admins", "reports"],
+};
+
+export function getTabItemsForRole(role: string): NavItem[] {
+  const items = getNavItemsForRole(role);
+  return (TAB_IDS[normalizeApiRole(role)] ?? []).flatMap(
+    (id) => items.find((item) => item.id === id) ?? [],
+  );
 }
 
 export function mosqueNavMeta(role: string): { labelKey: string; icon: LucideIcon } {

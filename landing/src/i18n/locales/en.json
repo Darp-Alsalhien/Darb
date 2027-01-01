@@ -1,116 +1,351 @@
 {
   "meta": {
-    "title": "Darb — Quran learning circles for every mosque",
-    "description": "Darb helps mosques run Quran circles with clarity: schedules, attendance, memorization progress, and family updates — on the web, Android, and iOS."
+    "title": "Darb — Quran memorization and mosque circle platform",
+    "description": "Darb helps mosques run Quran circles: teachers record attendance and recitation, students follow a 30-juz path, and parents see each child’s week."
+  },
+  "example": "Example",
+  "reset": "Start over",
+  "points": "{{points}} pts",
+  "names": {
+    "sara": "Sara M.",
+    "maryam": "Maryam A.",
+    "yusuf": "Yusuf K.",
+    "hamza": "Hamza R.",
+    "omar": "Omar S.",
+    "aisha": "Aisha B."
+  },
+  "attendance": {
+    "present": "Present",
+    "late": "Late",
+    "excused": "Excused",
+    "absent": "Absent"
   },
   "nav": {
-    "features": "Features",
-    "how": "How it works",
-    "audiences": "Who it's for",
-    "apps": "Mobile apps",
+    "students": "Students",
+    "parents": "Parents",
+    "features": "Teachers & admins",
+    "apps": "Apps",
     "openApp": "Open web app",
     "language": "Language",
-    "menu": "Menu"
+    "menu": "Menu",
+    "primary": "Main navigation",
+    "skip": "Skip to content",
+    "treasures": "Treasures"
   },
   "hero": {
     "brand": "Darb",
-    "headline": "Quran circles that stay on path — together.",
-    "subhead": "Darb is the calm home for mosque learning: plan halqat, track attendance and memorization, and keep parents close — on the web and in the Android and iOS apps.",
+    "kicker": "Darb means “path”",
+    "headline": "Every memorized juz lights your path",
+    "subhead": "Darb is a Quran memorization and mosque circle platform. Teachers record attendance and recitation, students watch their own world grow, and parents follow each child’s week.",
     "primaryCta": "Start on the web",
-    "secondaryCta": "See mobile apps",
-    "trust": "Built for mosques, teachers, students, and families"
+    "secondaryCta": "See how it motivates",
+    "trust": "For mosques, teachers, students and families · English, Arabic and German"
+  },
+  "path": {
+    "label": "Juz memorized",
+    "value": "{{count}} of {{total}}",
+    "alt": "{{world}}: a path of {{total}} stations. Lit: {{count}}.",
+    "hint": "An example student. Choose a world, move the slider, or watch the path grow from the first juz to the thirtieth.",
+    "grow": "Watch it grow",
+    "stop": "Stop",
+    "next": "One more juz"
+  },
+  "students": {
+    "eyebrow": "For students",
+    "title": "Small steps that are easy to see",
+    "subtitle": "Attendance and recitation earn points, steady weeks build a streak, and the circle works towards a shared goal. Try the cards below.",
+    "streak": {
+      "title": "Streak",
+      "body": "Attending or arriving late keeps it going. An excuse confirmed by the teacher does not break it. An absence starts it again.",
+      "unit": "sessions in a row",
+      "history": "Recent sessions, oldest first",
+      "last": "Last session: {{mark}} · +{{points}} pts",
+      "next": "Mark the next session"
+    },
+    "ranking": {
+      "title": "Circle ranking",
+      "body": "Ranked by effort points this week, inside your own circle only: the top three and your own place.",
+      "you": "(you)",
+      "challenge": "Weekly circle challenge: everyone collects points together",
+      "record": "Record an excellent recitation (+{{points}})",
+      "recorded": "Recorded — counted once a day",
+      "fair": "Entries a student logs alone earn points only after a teacher grades them."
+    }
+  },
+  "parents": {
+    "eyebrow": "For parents",
+    "title": "Your child’s week, and a kind word back",
+    "subtitle": "See each child’s path, attendance, recitations and goals without asking the teacher or searching group chats. Then send a kind word.",
+    "week": {
+      "title": "{{name}}’s week",
+      "total": "This week",
+      "recitation": "Recitation: {{grade}}",
+      "noRecitation": "No recitation",
+      "days": {
+        "monday": "Monday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday"
+      },
+      "grades": {
+        "excellent": "Excellent",
+        "veryGood": "Very good"
+      }
+    },
+    "send": {
+      "title": "Send encouragement",
+      "body": "Press a card to send it. Up to five a day for each child.",
+      "cards": {
+        "mashallah": "Masha’Allah",
+        "proud": "I am proud of you",
+        "keepGoing": "Keep going",
+        "wellDone": "Well done",
+        "dua": "I am making du’a for you"
+      },
+      "inbox": "What {{name}} sees",
+      "empty": "No card yet. Press one above.",
+      "from": "From your parent",
+      "delivered": "Delivered · {{count}} of {{limit}} today",
+      "limit": "That is today’s limit."
+    },
+    "parent": "Parent"
   },
   "features": {
-    "eyebrow": "Why Darb",
-    "title": "Everything a circle needs — without the noise.",
-    "subtitle": "One place for the rhythms of Quran education, designed to feel quiet, clear, and trustworthy.",
-    "items": {
-      "circles": {
-        "title": "Halqat that stay organized",
-        "body": "Schedules, groups, and session structure so every circle knows when and where to meet."
+    "eyebrow": "For teachers and mosque admins",
+    "title": "The daily work of a circle, in one place",
+    "subtitle": "What students and parents see comes from what staff record during the session.",
+    "teacher": {
+      "title": "Teachers",
+      "items": {
+        "one": "Mark attendance for the whole circle",
+        "two": "Record each recitation with a grade",
+        "three": "Set memorization goals and follow them",
+        "four": "Review what students log on their own"
       },
-      "progress": {
-        "title": "Memorization you can see",
-        "body": "Follow each student’s path with progress that teachers and parents can understand at a glance."
-      },
-      "attendance": {
-        "title": "Attendance without friction",
-        "body": "Mark presence quickly, spot gaps early, and keep the circle’s rhythm honest."
-      },
-      "families": {
-        "title": "Families stay informed",
-        "body": "Parents see what matters — progress and presence — without chasing updates across chats."
+      "two": "Grade each recitation with one tap"
+    },
+    "admin": {
+      "title": "Mosque admins",
+      "items": {
+        "one": "Create the mosque space and invite teachers",
+        "two": "Set up circles and their schedules",
+        "three": "See attendance and memorization across circles",
+        "four": "Give each role access to what it needs"
       }
-    }
+    },
+    "attendance": "Attendance for the circle",
+    "grade": "Grade {{name}}’s recitation",
+    "graded": "{{name}}: {{grade}}. Points, treasures and the ranking follow.",
+    "oneTap": "One tap on a grade saves it.",
+    "circles": "One mosque, all its circles"
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "Three steps from mosque to daily rhythm.",
+    "title": "From mosque to weekly rhythm in three steps",
     "steps": {
       "one": {
         "title": "Set up your mosque",
-        "body": "Create your space, invite teachers, and define circles in minutes."
+        "body": "Create your space, invite teachers and define your circles."
       },
       "two": {
-        "title": "Run sessions with clarity",
-        "body": "Track attendance and memorization as the circle learns — no spreadsheets required."
+        "title": "Run each session",
+        "body": "Teachers mark attendance and record recitations while the circle learns."
       },
       "three": {
-        "title": "Keep everyone aligned",
-        "body": "Students, teachers, and parents share one source of truth across web and mobile."
-      }
-    }
-  },
-  "audiences": {
-    "eyebrow": "Who it’s for",
-    "title": "One platform, four journeys.",
-    "subtitle": "Darb meets each role where they are — without forcing one workflow on everyone.",
-    "roles": {
-      "admin": {
-        "title": "Mosque admins",
-        "body": "Oversee circles, teachers, and the big picture with less operational drag."
-      },
-      "teacher": {
-        "title": "Teachers",
-        "body": "Focus on students: sessions, attendance, and memorization in a calm daily flow."
-      },
-      "student": {
-        "title": "Students",
-        "body": "See your path clearly — what you’ve memorized and what’s next."
-      },
-      "parent": {
-        "title": "Parents",
-        "body": "Stay close to your child’s learning without interrupting the circle."
+        "title": "Everyone follows along",
+        "body": "Students see their path and parents see the week, from the same records."
       }
     }
   },
   "apps": {
-    "eyebrow": "Mobile",
-    "title": "Darb in your pocket — Android & iOS.",
-    "subtitle": "Teachers and families can check in from anywhere. Download the Android and iOS apps here until the store listings are published.",
-    "android": "Google Play",
-    "ios": "App Store",
-    "androidDownload": "Download Android",
-    "iosDownload": "Download iOS",
-    "comingSoon": "Coming soon",
-    "notify": "Tap a download button and the app file starts immediately. Store listings will replace these links later.",
-    "installHint": "Android: open the APK and allow install from this browser. iPhone: open the downloaded profile in Settings to add Darb to the Home Screen.",
-    "webHint": "Prefer desktop for admin work? The full web experience is ready."
+    "eyebrow": "Where it runs",
+    "title": "On the web, Android and iPhone",
+    "subtitle": "Admins may prefer a larger screen; everyone else can check in from a phone.",
+    "androidDownload": "Download the Android APK",
+    "iosDownload": "Add to iPhone Home Screen",
+    "androidStore": "Open Google Play",
+    "iosStore": "Open the App Store",
+    "web": {
+      "title": "Web app",
+      "body": "The full experience in any modern browser, with nothing to install."
+    },
+    "android": {
+      "title": "Android",
+      "body": "A direct APK download. Open the file and allow installation from your browser."
+    },
+    "ios": {
+      "title": "iPhone",
+      "body": "A configuration profile, not an App Store app: it puts the Darb web app on your Home Screen. Open the file, then install it in Settings."
+    },
+    "storeBody": "Get the app from the store.",
+    "soonBody": "Not published yet. The web app works in your phone’s browser.",
+    "useWeb": "Use the web app",
+    "screenAlt": "The student home screen in Darb: the lantern path at 12 of 30 juz.",
+    "screenNote": "The student screen in English, Arabic and German, with a test student."
   },
   "cta": {
-    "title": "Begin the path with Darb.",
-    "subtitle": "Open the web app to create your mosque space, or download Darb for Android and iOS.",
-    "primary": "Open web app",
-    "secondary": "View mobile apps"
+    "title": "Begin the path with Darb",
+    "subtitle": "Open the web app and set up your mosque’s first circle.",
+    "primary": "Open web app"
   },
   "footer": {
-    "tagline": "Quran learning circles platform",
+    "tagline": "Quran memorization and mosque circle platform",
     "product": "Product",
     "webApp": "Web application",
-    "android": "Android app",
-    "ios": "iOS app",
     "languages": "Languages",
     "rights": "All rights reserved.",
-    "secureNote": "External links open safely in a new tab."
+    "updated": "Last updated: 31 December 2026",
+    "legal": "Legal"
+  },
+  "worlds": {
+    "legend": "Five worlds to choose from",
+    "VALLEY": {
+      "name": "Lantern Valley",
+      "text": "Light a lantern with every juz and watch the valley wake."
+    },
+    "STARS": {
+      "name": "Sky of Stars",
+      "text": "Every juz lights a star, and your sky fills with patterns."
+    },
+    "GARDEN": {
+      "name": "Growing Garden",
+      "text": "Your garden grows greener and fuller with every juz."
+    },
+    "SEA": {
+      "name": "Sea of Light",
+      "text": "Sail from light to light across glowing water."
+    },
+    "SUMMIT": {
+      "name": "Mountain of Light",
+      "text": "Climb gate by gate until you stand above the clouds."
+    }
+  },
+  "treasures": {
+    "eyebrow": "Treasures",
+    "title": "Effort you can hold and turn",
+    "subtitle": "The app has 26 treasures. 21 are for recitation, attendance, goals and memorization and fill as the student gets closer. 5 are awards given by the teacher.",
+    "earned": "Earned",
+    "locked": "Still filling",
+    "turn": "{{name}}. Drag, or use the arrow keys, to turn it.",
+    "hint": "Drag or use the arrow keys to turn it.",
+    "items": {
+      "JUZ_5": {
+        "name": "Sprout",
+        "how": "Memorize 5 juz."
+      },
+      "STREAK_7": {
+        "name": "Warm ember",
+        "how": "Attend 7 sessions in a row."
+      },
+      "PERFECT_WEEK": {
+        "name": "Pearl ring",
+        "how": "Attend every session of a week (at least 2)."
+      },
+      "FIRST_RECITATION": {
+        "name": "Echo of light",
+        "how": "Record your first recitation."
+      },
+      "JUZ_1": {
+        "name": "Seed of light",
+        "how": "Memorize 1 juz."
+      },
+      "COMEBACK": {
+        "name": "Rising flame",
+        "how": "After a missed session, attend 3 in a row."
+      },
+      "RECITATIONS_25": {
+        "name": "Echo shell",
+        "how": "Reach 25 recitations."
+      },
+      "EXCELLENT_10": {
+        "name": "Bright gem",
+        "how": "Get 10 excellent grades."
+      },
+      "GOALS_5": {
+        "name": "Compass",
+        "how": "Complete 5 goals."
+      },
+      "STREAK_30": {
+        "name": "Steady lantern",
+        "how": "Attend 30 sessions in a row."
+      },
+      "JUZ_10": {
+        "name": "Little gate",
+        "how": "Memorize 10 juz."
+      },
+      "JUZ_30": {
+        "name": "City of light",
+        "how": "Memorize 30 juz."
+      }
+    },
+    "count": "{{have}} of {{target}}"
+  },
+  "grades": {
+    "EXCELLENT": "Excellent",
+    "VERY_GOOD": "Very good",
+    "GOOD": "Good",
+    "ACCEPTABLE": "Acceptable",
+    "POOR": "Poor"
+  },
+  "legal": {
+    "backHome": "Back to home",
+    "impressum": {
+      "title": "Imprint — Darb",
+      "description": "Provider and contact details of the Darb website.",
+      "h1": "Imprint",
+      "linkLabel": "Imprint",
+      "providerTitle": "Provider",
+      "contactTitle": "Contact",
+      "emailLabel": "E-mail"
+    },
+    "privacy": {
+      "title": "Privacy — Darb",
+      "description": "Which data the Darb website and web application store, why, and who can see it.",
+      "h1": "Privacy",
+      "linkLabel": "Privacy",
+      "intro": "This page describes the Darb website and the Darb web application as they work today. It does not describe the mobile apps.",
+      "sections": [
+        {
+          "heading": "Who is responsible",
+          "paragraphs": [
+            "The operator named in the imprint is responsible for the data described on this page.",
+            "For questions about your data, write to the contact e-mail address in the imprint."
+          ]
+        },
+        {
+          "heading": "This website",
+          "paragraphs": [
+            "This website sets no cookies and includes no analytics or advertising scripts.",
+            "It stores one setting in your browser: your chosen language, under the name darb-landing-locale. It stays there until you clear your browser storage.",
+            "Fonts are served from this same server. The page does not load fonts, scripts or images from other servers.",
+            "Links to the web application open in a new tab. Those sites have their own rules.",
+            "The web server keeps an access log of the requests it receives, as standard web servers do."
+          ]
+        },
+        {
+          "heading": "The web application",
+          "paragraphs": [
+            "Accounts: full name, e-mail address, phone number, date of birth, gender and, if one is uploaded, a profile picture. Passwords are stored only as a one-way hash, never as readable text.",
+            "Students: national ID number, medical notes, memorized juz, and counts of absences and late arrivals.",
+            "Recitation and attendance: recitation records (surah, verses, grade, tajweed score, teacher notes and an optional recording link), attendance (status, check-in time, minutes late, absence reason and an optional excuse document link), goals, achievements and encouragements.",
+            "Circles and mosques: enrolments, parent and child links, join requests, messages, notifications, payments (amounts, status, method, due and paid dates) and generated reports.",
+            "Audit log: when an administrator changes a protected record with an override, the system records who did it, which mosque and record were affected, the action and the reason given.",
+            "Why: the data is used to run the circles: recording recitation and attendance, showing progress and goals to students and parents, sending notifications, and managing enrolment and payments.",
+            "Who can see it: a student sees their own record. A parent sees the children linked to their account, within the same mosque. Teachers and mosque admins see the records of their own mosque. Super admins see all records.",
+            "Sign-in: the server keeps refresh tokens only as hashes, not as readable values."
+          ]
+        },
+        {
+          "heading": "What the web application stores in your browser",
+          "paragraphs": [
+            "Sign-in tokens and your profile, so that you stay signed in. Signing out removes them.",
+            "Your language choice (darb-locale).",
+            "When you open an invitation link to join a circle, the invitation is kept for the current browser tab until it is used.",
+            "Which celebrations you have already seen, for each student.",
+            "Whether the side menu is open, in a cookie that lasts seven days.",
+            "Fonts are served from this same server, not from a font provider."
+          ]
+        }
+      ]
+    }
   }
 }

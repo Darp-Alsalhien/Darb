@@ -2,6 +2,7 @@ import type { FieldValues, Path, UseFormSetError } from "react-hook-form";
 import type { TFunction } from "i18next";
 
 import { ApiError } from "../api-client.ts";
+import i18n from "../../i18n/index.ts";
 import type { ApiResponse } from "../types/api.ts";
 
 export function extractFieldErrors(body: unknown): Record<string, string> | undefined {
@@ -19,7 +20,9 @@ export function extractFieldErrors(body: unknown): Record<string, string> | unde
 }
 
 export function translateApiMessage(message: string, t: TFunction): string {
-  const translated = t(`errors.api.${message}`, { defaultValue: "" });
+  const translated =
+    t(`errors.api.${message}`, { ns: "app", defaultValue: "" }) ||
+    t(`errors.api.${message}`, { ns: "auth", defaultValue: "" });
   return translated || message;
 }
 
@@ -55,7 +58,7 @@ export function toMutationError(error: unknown, t: TFunction): {
 
 export function unwrapApiResponse<T>(response: ApiResponse<T>): T {
   if (!response.data) {
-    throw new Error(response.message || "Empty response");
+    throw new Error(response.message || i18n.t("errors.server", { ns: "common" }));
   }
   return response.data;
 }

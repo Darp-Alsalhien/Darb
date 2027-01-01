@@ -95,6 +95,8 @@ final class MemorizationSession extends Equatable {
     this.grade,
     this.tajweedScore,
     this.teacherNotes,
+    this.selfReported = false,
+    this.verified = false,
   });
 
   final String id;
@@ -109,6 +111,12 @@ final class MemorizationSession extends Equatable {
   final int? tajweedScore;
   final String? teacherNotes;
 
+  /// Logged by the student rather than by staff.
+  final bool selfReported;
+
+  /// A self-logged entry that staff have graded.
+  final bool verified;
+
   @override
   List<Object?> get props => [
         id,
@@ -122,5 +130,7 @@ final class MemorizationSession extends Equatable {
         grade,
         tajweedScore,
         teacherNotes,
+        selfReported,
+        verified,
       ];
 }

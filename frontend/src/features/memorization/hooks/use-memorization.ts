@@ -84,6 +84,19 @@ export function useCreateMemorization(
   });
 }
 
+export function useCreateMyMemorization() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: memorizationApi.createMine,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: memorizationKeys.all });
+      // The recitation count and badges on the path change with it.
+      void queryClient.invalidateQueries({ queryKey: ["journey"] });
+    },
+  });
+}
+
 export function useUpdateMemorization(
   options?: UseMutationOptions<
     MemorizationProgressResponse,

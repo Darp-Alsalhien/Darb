@@ -1,0 +1,2 @@
+second tab signs in while the refresh is slow | PUTs sent with token of [ '75a63f19' ] | A userId 75a63f19 B 482664a8 | world A VALLEY world B VALLEY
+B already stored, this tab not yet told | PUTs sent with token of [ '75a63f19' ] | A userId 75a63f19 B 482664a8 | world A VALLEY world B VALLEY

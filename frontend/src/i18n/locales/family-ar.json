@@ -1,0 +1,151 @@
+{
+  "dashboard": {
+    "title": "أبناؤك هذا الأسبوع",
+    "description": "التقدم والحضور والتشجيع في نظرة واحدة."
+  },
+  "common": {
+    "childSwitcher": "اختيار الابن أو الابنة"
+  },
+  "attention": {
+    "title": "يحتاج إلى متابعة",
+    "absence": "{{name}}: غياب يوم {{date}} دون عذر حتى الآن.",
+    "excuseWaiting": "{{name}}: {{date}}. أُرسل العذر وهو بانتظار تأكيد المعلم.",
+    "submitExcuse": "تقديم عذر",
+    "overdue": "{{name}}: حلّ موعد الهدف «{{title}}» يوم {{date}}.",
+    "overdueUndated": "{{name}}: تجاوز الهدف «{{title}}» موعده.",
+    "viewGoals": "عرض الأهداف",
+    "noneAttended": "{{name}}: لا يوجد حضور مسجّل هذا الأسبوع حتى الآن.",
+    "viewWeek": "عرض الأسبوع",
+    "checkFailed": "{{name}}: تعذّر التحقق من الأمور التي تحتاج إلى متابعة.",
+    "retry": "إعادة المحاولة"
+  },
+  "card": {
+    "details": "عرض التفاصيل",
+    "encourage": "تشجيع",
+    "encourageName": "تشجيع {{name}}",
+    "detailsName": "عرض التفاصيل: {{name}}",
+    "pathLabel": "{{name}}: الأجزاء المحفوظة {{done}} من {{total}}",
+    "juz": "{{done}} من {{total}} جزءًا",
+    "thisWeek": "هذا الأسبوع",
+    "sessions": "الجلسات التي تم حضورها",
+    "sessionsValue": "{{attended}} من {{scheduled}}",
+    "noSessions": "لا شيء بعد",
+    "recitations": "التسميع",
+    "points": "النقاط",
+    "streak": "السلسلة الحالية",
+    "streakValue_one": "جلسة واحدة",
+    "streakValue_other": "{{count}} جلسة",
+    "streakValue_zero": "لا جلسات",
+    "streakValue_two": "جلستان",
+    "streakValue_few": "{{count}} جلسات",
+    "streakValue_many": "{{count}} جلسة",
+    "nextGoal": "الهدف التالي",
+    "noGoal": "لا يوجد هدف قائم حاليًا.",
+    "due": "الموعد: {{date}}",
+    "loadError": "تعذّر تحميل أسبوع {{name}}."
+  },
+  "child": {
+    "back": "جميع الأبناء",
+    "weekTitle": "هذا الأسبوع",
+    "progressTitle": "النقاط حسب الأسبوع",
+    "attendanceTitle": "الحضور خلال آخر 4 أسابيع",
+    "goalsTitle": "الأهداف",
+    "noGoals": "لم تُحدَّد أهداف بعد.",
+    "recitationsTitle": "آخر التسميع",
+    "noRecitations": "لم يُسجَّل أي تسميع بعد.",
+    "surah": "سورة {{surah}}، الآيات {{from}}–{{to}}",
+    "noGrade": "بانتظار المعلّم",
+    "selfReported": "سجّله الطالب بنفسه",
+    "teacherNote": "ملاحظة المعلّم",
+    "badgesTitle": "الأوسمة",
+    "circleTitle": "الحلقة: {{name}}",
+    "rank": "المركز {{rank}} من {{count}} هذا الأسبوع",
+    "notRanked": "لا توجد نقاط هذا الأسبوع بعد، لذا لا يوجد ترتيب لعرضه.",
+    "noCircle": "لا توجد حلقة بعد، لذا لا يوجد ترتيب ولا تحدٍّ.",
+    "encouragementsTitle": "رسائل التشجيع",
+    "noEncouragements": "لم تُرسل أي رسالة تشجيع بعد. كلمة قصيرة قد تعني الكثير.",
+    "showFewer": "عرض أقل",
+    "badgesEarned": "تم الحصول على {{earned}} من {{total}}",
+    "showAll": "عرض الكل",
+    "sentBy": "من {{name}}",
+    "unlinkedTitle": "هذه الصفحة غير متاحة",
+    "unlinkedDescription": "هذا الطالب غير مرتبط بحسابك. يمكنك الاطلاع على أبنائك فقط.",
+    "backToDashboard": "العودة إلى أبنائي"
+  },
+  "goalStatus": {
+    "IN_PROGRESS": "قيد الإنجاز",
+    "COMPLETED": "مكتمل",
+    "OVERDUE": "تجاوز الموعد",
+    "CANCELLED": "ملغى"
+  },
+  "goalDone": "اكتمل في {{date}}",
+  "grade": {
+    "EXCELLENT": "ممتاز",
+    "VERY_GOOD": "جيد جدًا",
+    "GOOD": "جيد",
+    "ACCEPTABLE": "مقبول",
+    "POOR": "يحتاج إلى مراجعة"
+  },
+  "attendance": {
+    "weekOf": "أسبوع {{date}}",
+    "excuseWaiting": "أُرسل العذر وهو بانتظار تأكيد المعلم",
+    "empty": "لا يوجد حضور مسجّل في هذه الفترة.",
+    "emptyAll": "لم يُسجَّل أي حضور بعد.",
+    "reason": "السبب: {{reason}}",
+    "sentByYou": "العذر مقدَّم من الأسرة",
+    "excuseFor": "تقديم عذر: {{date}}",
+    "showMore": "عرض الجلسات الأقدم"
+  },
+  "excuse": {
+    "title": "تقديم عذر",
+    "description": "{{name}}، {{date}}، {{circle}}",
+    "streakNote": "لا تُحفظ السلسلة إلا بعد أن يؤكد المعلم العذر.",
+    "reason": "السبب",
+    "send": "إرسال العذر",
+    "sending": "جارٍ الإرسال…",
+    "cancel": "إلغاء",
+    "success": "تم إرسال العذر.",
+    "error": "تعذّر إرسال العذر. يُرجى المحاولة مرة أخرى."
+  },
+  "encourage": {
+    "title": "تشجيع {{name}}",
+    "description": "اختيار بطاقة واحدة يرسلها مباشرةً.",
+    "cards": {
+      "MASHALLAH": "ما شاء الله",
+      "PROUD": "أنت مصدر فخر لي",
+      "KEEP_GOING": "إلى الأمام دائمًا",
+      "WELL_DONE": "أحسنت",
+      "DUA": "دعواتي معك"
+    },
+    "sentTitle": "تم الإرسال إلى {{name}}",
+    "sentDescription": "وصلت رسالتك: «{{message}}».",
+    "done": "تم",
+    "limitTitle": "اكتمل العدد المسموح اليوم",
+    "limitDescription": "يمكن إرسال 5 رسائل تشجيع كحدٍّ أقصى لكل طفل في اليوم. يمكنك الإرسال مجددًا غدًا.",
+    "errorTitle": "لم يتم الإرسال",
+    "errorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+  },
+  "noChild": {
+    "title": "لا يوجد طفل مرتبط بعد",
+    "description": "اطلب رمز دعوة ولي الأمر من المعلّم أو من المسجد. ثم أدخله هنا لمتابعة أسبوع طفلك.",
+    "action": "إدخال رمز الدعوة"
+  },
+  "children": {
+    "error": "تعذّر تحميل بيانات أبنائك."
+  },
+  "roster": {
+    "memorization": "الحفظ",
+    "goals": "الأهداف",
+    "record": "سجل الطالب"
+  },
+  "circles": {
+    "description": "الحلقات التي ينتظم فيها أبناؤك.",
+    "empty": "لا توجد حلقة بعد",
+    "emptyDescription": "تظهر الحلقات هنا بعد أن يسجّل المسجد طفلك في إحداها.",
+    "error": "تعذّر تحميل الحلقات.",
+    "students": "المنتظمون",
+    "separator": "، ",
+    "days": "الأيام",
+    "time": "الوقت"
+  }
+}

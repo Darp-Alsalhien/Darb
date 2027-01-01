@@ -46,6 +46,13 @@ void main() {
     );
     expect(present, findsOneWidget);
     expect(absent, findsOneWidget);
+    // Nothing is chosen for the teacher until they say so.
+    expect(
+      tester.getSemantics(present).flagsCollection.isSelected,
+      Tristate.isFalse,
+    );
+    await tester.tap(find.text('Mark all present'));
+    await tester.pump();
     expect(tester.getSemantics(present).label, contains('Present'));
     expect(
       tester.getSemantics(present).flagsCollection.isSelected,

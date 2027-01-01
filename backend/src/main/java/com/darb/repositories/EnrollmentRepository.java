@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
 
 import com.darb.entities.Enrollment;
 import com.darb.entities.enums.EnrollmentStatus;
@@ -24,4 +25,15 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID>, J
     @Lock(LockModeType.OPTIMISTIC)
     Optional<Enrollment> findByStudentIdAndCircleId(UUID studentId, UUID circleId);
     Page<Enrollment> findByCircle_MosqueId(UUID mosqueId, Pageable pageable);
+
+    record ActiveStudent(UUID studentId, UUID userId, String fullName) {
+    }
+
+    @Query("""
+            select new com.darb.repositories.EnrollmentRepository$ActiveStudent(s.id, u.id, u.fullName)
+            from Enrollment e join e.student s join s.user u
+            where e.circle.id = :circleId and e.status = :status
+            order by u.fullName, s.id
+            """)
+    List<ActiveStudent> findStudentsByCircle(UUID circleId, EnrollmentStatus status);
 }

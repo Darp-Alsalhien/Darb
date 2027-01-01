@@ -6,6 +6,8 @@ const USER_KEY = "darb.user";
 
 // BroadcastChannel for cross-tab sync
 const SYNC_CHANNEL = "darb:auth";
+// Same-page notice that the session was cleared (BroadcastChannel does not echo to its sender).
+const LOCAL_CLEARED_EVENT = "darb:session-cleared";
 let channel: BroadcastChannel | null = null;
 
 function getChannel(): BroadcastChannel | null {
@@ -110,13 +112,22 @@ export function clearSession(): void {
   localStorage.removeItem(REFRESH_TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
   broadcast({ type: "SESSION_CLEARED" });
+  // The API client clears the session on a failed refresh. The auth state of this page must
+  // learn it too, or the app keeps treating the user as signed in.
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(LOCAL_CLEARED_EVENT));
+  }
 }
 
 export function subscribeToSync(
   onUpdate: (session: UserSession | null) => void,
 ): () => void {
+  const handleLocalClear = () => onUpdate(null);
+  window.addEventListener(LOCAL_CLEARED_EVENT, handleLocalClear);
+  const stopLocal = () => window.removeEventListener(LOCAL_CLEARED_EVENT, handleLocalClear);
+
   const ch = getChannel();
-  if (!ch) return () => {};
+  if (!ch) return stopLocal;
 
   const handler = (event: MessageEvent<SyncMessage>) => {
     if (event.data.type === "SESSION_UPDATED") {
@@ -142,5 +153,8 @@ export function subscribeToSync(
   };
 
   ch.addEventListener("message", handler);
-  return () => ch.removeEventListener("message", handler);
+  return () => {
+    ch.removeEventListener("message", handler);
+    stopLocal();
+  };
 }

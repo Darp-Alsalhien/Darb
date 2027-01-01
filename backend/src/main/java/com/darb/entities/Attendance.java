@@ -64,4 +64,7 @@ public class Attendance extends BaseAuditableEntity {
     @ManyToOne(optional = false)
     @JoinColumn(name = "recorded_by", nullable = false)
     private User recordedBy;
+
+    @Column(name = "excuse_self_submitted", nullable = false)
+    private boolean excuseSelfSubmitted;
 }

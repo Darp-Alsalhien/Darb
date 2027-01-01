@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { useRef, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +11,15 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
+
+/** Validation is async and errors render a moment later, so look for a short while. */
+function focusFirstInvalid(root: HTMLElement | null, attempts = 20) {
+  window.setTimeout(() => {
+    const invalid = root?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (invalid) invalid.focus();
+    else if (attempts > 1) focusFirstInvalid(root, attempts - 1);
+  }, 50);
+}
 
 type EntityFormDialogProps = {
   open: boolean;
@@ -32,9 +42,12 @@ export function EntityFormDialog({
   onSubmit,
   isPending,
 }: EntityFormDialogProps) {
+  const { t } = useTranslation("staff");
+  const contentRef = useRef<HTMLDivElement>(null);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
+      <DialogContent ref={contentRef} className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description ? <DialogDescription>{description}</DialogDescription> : null}
@@ -47,9 +60,13 @@ export function EntityFormDialog({
             onClick={() => onOpenChange(false)}
             disabled={isPending}
           >
-            Cancel
+            {t("ui.cancel")}
           </Button>
-          <Button type="button" disabled={isPending} onClick={onSubmit}>
+          <Button type="button" disabled={isPending} onClick={() => {
+              onSubmit();
+              focusFirstInvalid(contentRef.current);
+            }}
+          >
             {isPending ? <Spinner data-icon="inline-start" /> : null}
             {submitLabel}
           </Button>

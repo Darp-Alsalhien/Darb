@@ -12,8 +12,8 @@ const adminPermissions = [
 ] as const satisfies readonly AdminPermission[];
 
 export const mosqueAdminCreateSchema = z.object({
-  userId: z.uuid("Invalid user ID"),
-  mosqueId: z.uuid("Invalid mosque ID"),
+  userId: z.uuid("staff:validation.selection"),
+  mosqueId: z.uuid("staff:validation.selection"),
   permission: z.enum(adminPermissions),
   isPrimaryAdmin: z.boolean().optional(),
 });

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 import { enrollmentsApi } from "../api/enrollments-api.ts";
 import type {
   EnrollmentCreateRequest,
@@ -69,4 +70,18 @@ export function useUpdateEnrollment() {
       });
     },
   });
+}
+
+/** Every enrollment, read page after page. The server has no filter by circle. */
+export function useAllEnrollments(enabled = true) {
+  return useAllPages(enrollmentKeys.lists(), (signal) => enrollmentsApi.listAll({}, signal), enabled);
+}
+
+/** Every enrollment of one student, read page after page. */
+export function useAllStudentEnrollments(studentId: string | undefined, enabled = true) {
+  return useAllPages(
+    [...enrollmentKeys.students(), studentId ?? ""],
+    (signal) => enrollmentsApi.listByStudentAll(studentId!, {}, signal),
+    !!studentId && enabled,
+  );
 }

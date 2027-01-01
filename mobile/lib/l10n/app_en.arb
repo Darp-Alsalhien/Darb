@@ -203,7 +203,7 @@
   "mosqueSaved": "Mosque saved",
   "deleteConfirm": "Delete this record?",
   "auditReasonTitle": "Audit reason",
-  "auditReasonHint": "Explain this super admin override",
+  "auditReasonHint": "Why are you making this change?",
   "auditReasonSubmit": "Continue",
   "auditReasonRequired": "Enter an audit reason of at least 8 characters.",
   "inviteCodeAdmin": "Admin invite",
@@ -362,10 +362,10 @@
   "adminStatCircles": "Circles",
   "adminStatPendingEnrollments": "Pending enrollments",
   "adminStatOverduePayments": "Overdue payments",
-  "surahTitle": "Surah {number}",
+  "surahTitle": "Surah {surah}",
   "@surahTitle": {
     "placeholders": {
-      "number": {
+      "surah": {
         "type": "String"
       }
     }
@@ -591,5 +591,481 @@
         "type": "int"
       }
     }
-  }
+  },
+  "navMyPath": "My path",
+  "journeyJuzCount": "{count} of {total} juz",
+  "@journeyJuzCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNextStep": "Next step",
+  "journeyNoCircleTitle": "You are not in a circle yet",
+  "journeyNoCircleBody": "Join a mosque circle with an invite code. Your path, points and ranking start there.",
+  "journeyNoCircleAction": "Join a circle",
+  "journeyGoalNoDate": "Your nearest goal",
+  "journeyGoalDue": "Your nearest goal, due {date}",
+  "@journeyGoalDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyLogTitle": "Log your next recitation",
+  "journeyLogBody": "Your teacher will see it and grade it. Then it counts for points.",
+  "journeyLogAction": "Log a recitation",
+  "journeyStreakLabel": "Session streak",
+  "journeyLevelLabel": "Level",
+  "journeyWeekPointsLabel": "Points this week",
+  "journeyLevel": "Level {number}",
+  "@journeyLevel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyTotalPoints": "{points, plural, =1{1 point in total} other{{points} points in total}}",
+  "@journeyTotalPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyLevelProgress": "{done} of {target} points to level {next}",
+  "@journeyLevelProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyPoints": "{points, plural, =1{1 point} other{{points} points}}",
+  "@journeyPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRanking": "This week in your circle",
+  "journeyRankingEmpty": "No points in this circle yet this week. Yours can be the first.",
+  "journeyRankingUnranked": "Earn your first points this week and you join the ranking.",
+  "journeyYou": "{name} (you)",
+  "@journeyYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyYourPlace": "Your place",
+  "journeyChallenge": "Circle challenge of the week",
+  "journeyChallengeProgress": "{current} of {target} points together",
+  "@journeyChallengeProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyChallengeDone": "Challenge completed. Well done, all of you!",
+  "journeyEncouragement": "A message for you",
+  "journeyEncouragementFrom": "From {name}",
+  "@journeyEncouragementFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "encouragementMashallah": "Masha’Allah",
+  "encouragementProud": "I am proud of you",
+  "encouragementKeepGoing": "Keep going",
+  "encouragementWellDone": "Well done",
+  "encouragementDua": "I am making du’a for you",
+  "journeyFirstBadge": "Your first badge",
+  "journeyYourBadges": "Your badges",
+  "journeyBadgeEarned": "Earned",
+  "journeyChartTitle": "Points in the last 8 weeks",
+  "journeyWeekSemantics": "Week of {date}: {points, plural, =1{1 point} other{{points} points}}",
+  "@journeyWeekSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsHowTitle": "How points work",
+  "pointsRuleAttendance": "Attendance: present 10 points, late 6, otherwise 0.",
+  "pointsRuleRecitation": "Recitation: 10 points plus 2 × the grade (Excellent 5, Very good 4, Good 3, Acceptable 2, Poor 1).",
+  "pointsRuleBestPerDay": "Only your best recitation per circle each day counts.",
+  "pointsRuleSelfLogged": "A recitation you log yourself earns 0 until your teacher grades it.",
+  "pointsRuleGoal": "A completed goal: 30 points if done by its due date, otherwise 20.",
+  "pointsRuleLevel": "Level n is finished with 100 × n points.",
+  "pointsRuleStreak": "Your streak counts sessions in a row where you were present or late. An excuse confirmed by staff and holidays do not break it. Absence resets it, and so does an excuse you send yourself until staff confirm it.",
+  "pointsRuleWeek": "A week runs Monday to Sunday in your mosque’s time zone. Equal points share a rank. With no points you are not ranked.",
+  "pointsRuleChallenge": "Circle challenge target: active students × 40 points.",
+  "celebrationTitle": "Well done!",
+  "celebrationJuz": "You reached {count} juz",
+  "@celebrationJuz": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrationLevel": "You reached level {level}",
+  "@celebrationLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrationBadge": "New badge: {name}",
+  "@celebrationBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrationContinue": "Continue",
+  "ceremonySkip": "Tap to continue",
+  "waitingForTeacher": "Waiting for your teacher",
+  "waitingForGrade": "Waiting for a grade",
+  "recitationTeacherGrades": "Log what you recited. Your teacher adds the grade.",
+  "recitationSaved": "Saved. Waiting for your teacher.",
+  "recitationNoTeacher": "This circle has no teacher yet.",
+  "worldPickerTitle": "Choose your path",
+  "worldPickerHint": "All five worlds are open to you. Your progress stays the same.",
+  "worldValley": "Lantern Valley",
+  "worldValleyAbout": "Lanterns, fireflies and a slow dawn",
+  "worldStars": "Sky of Stars",
+  "worldStarsAbout": "Stars that join into geometric patterns",
+  "worldGarden": "Growing Garden",
+  "worldGardenAbout": "Water flows and trees rise as you learn",
+  "worldSea": "Sea of Light",
+  "worldSeaAbout": "Sail from beacon to beacon",
+  "worldSummit": "Mountain of Light",
+  "worldSummitAbout": "Climb above the clouds to the sunrise",
+  "badgeFirstRecitation": "Echo of light",
+  "badgeFirstRecitationHow": "A first recitation recorded or graded by the teacher",
+  "badgeRecitations25": "Echo shell",
+  "badgeRecitations25How": "25 recitations recorded or graded by the teacher",
+  "badgeRecitations100": "Crystal chime",
+  "badgeRecitations100How": "100 recitations recorded or graded by the teacher",
+  "badgeStreak7": "Warm ember",
+  "badgeStreak7How": "7 sessions in a row",
+  "badgeStreak30": "Steady lantern",
+  "badgeStreak30How": "30 sessions in a row",
+  "badgeStreak100": "Little sun",
+  "badgeStreak100How": "100 sessions in a row",
+  "badgeExcellent10": "Bright gem",
+  "badgeExcellent10How": "10 recitations graded Excellent",
+  "badgeExcellent50": "Star jewel",
+  "badgeExcellent50How": "50 recitations graded Excellent",
+  "badgeGoals5": "Compass",
+  "badgeGoals5How": "5 goals completed",
+  "badgeGoals20": "Astrolabe",
+  "badgeGoals20How": "20 goals completed",
+  "badgeGoalsOnTime5": "Golden hourglass",
+  "badgeGoalsOnTime5How": "5 goals completed by their due date",
+  "badgeJuz1": "Seed of light",
+  "badgeJuz1How": "1 juz memorized",
+  "badgeJuz5": "Sprout",
+  "badgeJuz5How": "5 juz memorized",
+  "badgeJuz10": "Little gate",
+  "badgeJuz10How": "10 juz memorized",
+  "badgeJuz15": "Bridge",
+  "badgeJuz15How": "15 juz memorized",
+  "badgeJuz20": "Dome",
+  "badgeJuz20How": "20 juz memorized",
+  "badgeJuz25": "Minaret",
+  "badgeJuz25How": "25 juz memorized",
+  "badgeJuz30": "City of light",
+  "badgeJuz30How": "All 30 juz memorized",
+  "badgePerfectWeek": "Pearl ring",
+  "badgePerfectWeekHow": "A full week with at least 2 sessions, all of them attended",
+  "badgeComeback": "Rising flame",
+  "badgeComebackHow": "3 sessions attended in a row after a missed one",
+  "badgeActiveWeeks8": "Woven knot",
+  "badgeActiveWeeks8How": "Points earned in 8 different weeks",
+  "badgeUnknown": "Badge",
+  "treasuryTitle": "Treasury",
+  "treasuryFamilyVoice": "Voice",
+  "treasuryFamilyFlame": "Flame",
+  "treasuryFamilyCraft": "Craft",
+  "treasuryFamilyAim": "Aim",
+  "treasuryFamilyPath": "Path",
+  "treasuryFamilyHeart": "Heart",
+  "treasuryFamilyOther": "More",
+  "treasureSemanticsEarned": "{name}, earned",
+  "@treasureSemanticsEarned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureSemanticsLocked": "{name}, not earned yet, {done} of {target}",
+  "@treasureSemanticsLocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNotYet": "Not lit yet",
+  "treasureNextRecitations": "{count, plural, =1{1 more recitation lights it up} other{{count} more recitations light it up}}",
+  "@treasureNextRecitations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextStreak": "{count, plural, =1{1 more session in a row lights it up} other{{count} more sessions in a row light it up}}",
+  "@treasureNextStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextExcellent": "{count, plural, =1{1 more Excellent recitation lights it up} other{{count} more Excellent recitations light it up}}",
+  "@treasureNextExcellent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextGoals": "{count, plural, =1{1 more completed goal lights it up} other{{count} more completed goals light it up}}",
+  "@treasureNextGoals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextGoalsOnTime": "{count, plural, =1{1 more goal on time lights it up} other{{count} more goals on time light it up}}",
+  "@treasureNextGoalsOnTime": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextJuz": "{count, plural, =1{1 more juz lights it up} other{{count} more juz light it up}}",
+  "@treasureNextJuz": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextWeeks": "{count, plural, =1{1 more week with points lights it up} other{{count} more weeks with points light it up}}",
+  "@treasureNextWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextPerfectWeek": "A week with every session attended lights it up",
+  "treasureNextComeback": "3 sessions in a row after a missed one light it up",
+  "treasureNextUnknown": "It lights up as the journey goes on",
+  "treasureTurnHint": "Drag to turn it",
+  "treasureUnlockTitle": "A new treasure",
+  "treasureUnlockSkip": "Tap to continue",
+  "treasureAwarded": "Awarded by the teacher",
+  "familyWeekTitle": "This week",
+  "familyChildrenFailed": "Your children could not be loaded.",
+  "familyWeekFailed": "This week could not be loaded for {name}.",
+  "@familyWeekFailed": {"placeholders": {"name": {"type": "String"}}},
+  "familyAttendedLabel": "Sessions attended",
+  "familyAttendedValue": "{attended} of {scheduled}",
+  "@familyAttendedValue": {"placeholders": {"attended": {"type": "int"}, "scheduled": {"type": "int"}}},
+  "familyAttentionTitle": "Worth your attention",
+  "familyAttentionAbsence": "{name} was away on {date}. A short reason helps the teacher.",
+  "@familyAttentionAbsence": {"placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
+  "familyAttentionNoneAttended": "No session attended by {name} yet this week. A gentle reminder may help.",
+  "@familyAttentionNoneAttended": {"placeholders": {"name": {"type": "String"}}},
+  "familyAttentionViewWeek": "See the week",
+  "familyAttentionGoalSoon": "{name}: the goal “{title}” is due on {date}. A little encouragement goes a long way.",
+  "@familyAttentionGoalSoon": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}, "date": {"type": "String"}}},
+  "familyAttentionGoalPast": "{name}: the goal “{title}” was due on {date}. You could ask how it is going.",
+  "@familyAttentionGoalPast": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}, "date": {"type": "String"}}},
+  "familyAttentionGoalOpen": "{name}: the goal “{title}” is past its due date. You could ask how it is going.",
+  "@familyAttentionGoalOpen": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}}},
+  "familyCheckFailed": "Could not check everything for {name}.",
+  "@familyCheckFailed": {"placeholders": {"name": {"type": "String"}}},
+  "familyKindWordTitle": "Send a kind word",
+  "familyKindWordHint": "A few warm words can mean a lot.",
+  "familyEncourage": "Encourage {name}",
+  "@familyEncourage": {"placeholders": {"name": {"type": "String"}}},
+  "familySheetTitle": "A kind word for {name}",
+  "@familySheetTitle": {"placeholders": {"name": {"type": "String"}}},
+  "familySend": "Send",
+  "familySentTitle": "Sent to {name}",
+  "@familySentTitle": {"placeholders": {"name": {"type": "String"}}},
+  "familySentBody": "“{message}” is on its way.",
+  "@familySentBody": {"placeholders": {"message": {"type": "String"}}},
+  "familyDone": "Done",
+  "familyLimitTitle": "That is all for today",
+  "familyLimitBody": "You can send 5 kind words per child each day. You can send more tomorrow.",
+  "familySendFailed": "It was not sent. Your choice is kept, so please try again.",
+  "familyExcuseTitle": "Send a reason",
+  "familyExcuseFailed": "The reason was not sent. Please try again.",
+  "familyNoChildTitle": "No child linked yet",
+  "familyNoChildBody": "Ask your child’s teacher or mosque for the parent invite code. Then enter it here to see your child’s week.",
+  "familyNoChildAction": "Enter invite code",
+  "familyUnavailableTitle": "This page is not available",
+  "familyUnavailableBody": "You can only see your own children.",
+  "familyBackHome": "Go to my children",
+  "familyBadgesTitle": "{name}'s badges",
+  "@familyBadgesTitle": {"placeholders": {"name": {"type": "String"}}},
+  "familyBadgesCount": "{earned} of {total} earned",
+  "@familyBadgesCount": {"placeholders": {"earned": {"type": "int"}, "total": {"type": "int"}}},
+  "familyAwardsTitle": "Awards from the teacher",
+  "familyNoGoals": "No goals have been set yet.",
+  "familyGoalDue": "Due {date}",
+  "@familyGoalDue": {"placeholders": {"date": {"type": "String"}}},
+  "familyGoalDone": "Completed {date}",
+  "@familyGoalDone": {"placeholders": {"date": {"type": "String"}}},
+  "familyRecitationsTitle": "Latest recitations",
+  "familyNoRecitations": "No recitations recorded yet.",
+  "familySurahAyat": "Surah {surah}, ayat {from}–{to}",
+  "@familySurahAyat": {"placeholders": {"surah": {"type": "String"}, "from": {"type": "int"}, "to": {"type": "int"}}},
+  "ayahAboveSurah": "Surah {surah} has {max} ayat. Enter a number up to {max}.",
+  "@ayahAboveSurah": {"placeholders": {"surah": {"type": "String"}, "max": {"type": "int"}}},
+  "noSurah": "No surah",
+  "familyWaiting": "Waiting for the teacher",
+  "familyLoggedBy": "Logged by {name}",
+  "@familyLoggedBy": {"placeholders": {"name": {"type": "String"}}},
+  "familyTeacherNote": "Teacher’s note: {note}",
+  "@familyTeacherNote": {"placeholders": {"note": {"type": "String"}}},
+  "familyAttendanceTitle": "Attendance, last 4 weeks",
+  "familyNoAttendance": "No attendance recorded in this period.",
+  "familyReason": "Reason: {reason}",
+  "@familyReason": {"placeholders": {"reason": {"type": "String"}}},
+  "familyExcusedByFamily": "Reason sent by the family",
+  "familyExcuseWaiting": "{name}, {date}: excuse sent, waiting for the teacher.",
+  "@familyExcuseWaiting": {"placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
+  "familyExcuseStreakNote": "The streak is kept only once the teacher confirms the excuse.",
+  "familySentListTitle": "Kind words sent",
+  "familyNoEncouragements": "Nothing sent yet. A short one can mean a lot.",
+  "familyNoCircle": "{name} is not in a circle yet, so there is no ranking.",
+  "@familyNoCircle": {"placeholders": {"name": {"type": "String"}}},
+  "familyRankPlace": "{name}'s place",
+  "@familyRankPlace": {"placeholders": {"name": {"type": "String"}}},
+  "familyRankNone": "No points for {name} yet this week, so there is no place to show.",
+  "@familyRankNone": {"placeholders": {"name": {"type": "String"}}},
+  "familyRankEmpty": "No points in this circle yet this week.",
+  "familyChallengeDone": "The circle has completed this week's challenge.",
+  "familyRankTitle": "This week in the circle",
+  "auditReasonWhy": "This reason is kept in the platform's records.",
+  "auditReasonTooShort": "Write at least {min} characters.",
+  "@auditReasonTooShort": {"placeholders": {"min": {"type": "int"}}},
+  "auditReasonTooLong": "Use no more than {max} characters.",
+  "@auditReasonTooLong": {"placeholders": {"max": {"type": "int"}}},
+  "staffToday": "Today",
+  "staffOtherCircles": "Other circles",
+  "staffNoneToday": "No circle meets today.",
+  "staffNoCircles": "No circle is assigned to you yet.",
+  "staffStudentCount": "{count, plural, one{1 student} other{{count} students}}",
+  "@staffStudentCount": {"placeholders": {"count": {"type": "int"}}},
+  "staffAttendanceOpen": "Attendance not taken yet",
+  "staffAttendanceSome": "Recorded: {done}",
+  "@staffAttendanceSome": {"placeholders": {"done": {"type": "int"}}},
+  "staffAttendanceTaken": "Recorded: {done} of {total}",
+  "@staffAttendanceTaken": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "staffWaitingTitle": "Waiting for you",
+  "staffWaitingSubtitle": "Recitations students logged themselves. One tap grades them.",
+  "staffWaitingNone": "Nothing is waiting for a grade.",
+  "staffWaitingMore": "Waiting after these: {count}",
+  "@staffWaitingMore": {"placeholders": {"count": {"type": "int"}}},
+  "staffGradeFor": "Grade for {name}",
+  "@staffGradeFor": {"placeholders": {"name": {"type": "String"}}},
+  "staffGraded": "Graded: {grade}",
+  "@staffGraded": {"placeholders": {"grade": {"type": "String"}}},
+  "staffGradeSaving": "Saving: {grade}",
+  "@staffGradeSaving": {"placeholders": {"grade": {"type": "String"}}},
+  "staffGradeChange": "Change grade",
+  "staffGradeFailed": "The grade was not saved. Please try again.",
+  "staffThisWeek": "This week",
+  "staffChallengeDone": "The circle reached its weekly goal.",
+  "staffNoPoints": "No points yet this week.",
+  "staffCareTitle": "A kind word",
+  "staffCareSubtitle": "Students who were absent more than once in the last 14 days. A short message can help.",
+  "staffCareNone": "No one has been absent more than once.",
+  "staffAbsences": "Absences: {count}",
+  "@staffAbsences": {"placeholders": {"count": {"type": "int"}}},
+  "staffCirclesWeek": "How the circles are doing this week",
+  "staffNothingToDecide": "Nothing needs a decision right now.",
+  "staffJoinRequest": "Asks to join as mosque admin",
+  "staffEnrollmentRequest": "Asks to join {circle}",
+  "@staffEnrollmentRequest": {"placeholders": {"circle": {"type": "String"}}},
+  "staffAllPresent": "Mark all present",
+  "staffUndo": "Undo",
+  "staffRowSaved": "Saved",
+  "staffRowUnsaved": "Not saved yet",
+  "staffRowUnmarked": "Not marked",
+  "staffRowSaving": "Saving",
+  "staffRowFailed": "Not saved. Press save to try again.",
+  "staffSaveCount": "{count, plural, =0{No changes to save} one{Save 1 change} other{Save {count} changes}}",
+  "@staffSaveCount": {"placeholders": {"count": {"type": "int"}}},
+  "staffSavedCount": "Saved: {count}",
+  "@staffSavedCount": {"placeholders": {"count": {"type": "int"}}},
+  "staffFailedCount": "Not saved: {count}. The marked rows can be tried again.",
+  "@staffFailedCount": {"placeholders": {"count": {"type": "int"}}},
+  "staffLeaveTitle": "Leave without saving?",
+  "staffLeaveBody": "Changes not yet saved: {count}",
+  "@staffLeaveBody": {"placeholders": {"count": {"type": "int"}}},
+  "staffStay": "Stay",
+  "staffDiscard": "Discard",
+  "staffNoSessionDay": "This circle does not usually meet on this day. You can still record attendance.",
+  "staffExcuseSent": "The family sent an excuse",
+  "staffExcuseConfirm": "Confirm excuse",
+  "staffExcuseConfirmed": "Excuse confirmed.",
+  "staffRosterMarked": "Marked {marked} of {total}",
+  "@staffRosterMarked": {"placeholders": {"marked": {"type": "int"}, "total": {"type": "int"}}},
+  "staffGiveAward": "Give an award",
+  "staffNoAwards": "No awards yet.",
+  "staffPathTitle": "Path and attendance",
+  "staffSearch": "Search by name",
+  "staffClearSearch": "Clear search",
+  "staffFilterAll": "All",
+  "staffNoMatch": "Nothing matches.",
+  "staffAttendancePartial": "{done} of {total} recorded",
+  "@staffAttendancePartial": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "staffFinishAttendance": "Finish attendance",
+  "staffViewAttendance": "View or change"
 }

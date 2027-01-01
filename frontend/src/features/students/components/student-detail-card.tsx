@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { Badge } from "@/components/ui/badge";
 import type { StudentResponse } from "@/features/students/types/index.ts";
+import { formatDate } from "@/lib/format/dates.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 
 type StudentDetailCardProps = {
@@ -9,7 +10,7 @@ type StudentDetailCardProps = {
 };
 
 export function StudentDetailCard({ student }: StudentDetailCardProps) {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
 
   const fields = [
     { label: t("students.userId"), value: student.fullName ?? formatShortId(student.userId) },
@@ -18,7 +19,7 @@ export function StudentDetailCard({ student }: StudentDetailCardProps) {
     { label: t("students.memorizedJuz"), value: student.memorizedJuz ?? "—" },
     { label: t("students.totalAbsences"), value: student.totalAbsences },
     { label: t("students.totalLateArrivals"), value: student.totalLateArrivals },
-    { label: t("students.enrolledAt"), value: new Date(student.enrolledAt).toLocaleString() },
+    { label: t("students.enrolledAt"), value: formatDate(student.enrolledAt, i18n.language) },
   ];
 
   return (

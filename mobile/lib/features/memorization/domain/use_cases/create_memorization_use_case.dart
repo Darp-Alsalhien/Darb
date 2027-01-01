@@ -6,7 +6,13 @@ final class CreateMemorizationUseCase {
 
   final MemorizationRepository _repository;
 
-  Future<void> call({required MemorizationCreateInput input}) {
-    return _repository.create(input: input);
+  /// [selfReport] is a student logging their own recitation.
+  Future<void> call({
+    required MemorizationCreateInput input,
+    bool selfReport = false,
+  }) {
+    return selfReport
+        ? _repository.createOwn(input: input)
+        : _repository.create(input: input);
   }
 }

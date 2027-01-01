@@ -20,6 +20,8 @@ _MemorizationSessionDto _$MemorizationSessionDtoFromJson(
   grade: json['grade'] as String?,
   tajweedScore: (json['tajweedScore'] as num?)?.toInt(),
   teacherNotes: json['teacherNotes'] as String?,
+  selfReported: json['selfReported'] as bool? ?? false,
+  verified: json['verified'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$MemorizationSessionDtoToJson(
@@ -36,4 +38,6 @@ Map<String, dynamic> _$MemorizationSessionDtoToJson(
   'grade': instance.grade,
   'tajweedScore': instance.tajweedScore,
   'teacherNotes': instance.teacherNotes,
+  'selfReported': instance.selfReported,
+  'verified': instance.verified,
 };

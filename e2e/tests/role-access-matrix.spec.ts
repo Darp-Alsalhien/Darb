@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { test } from "../helpers/test.ts";
 
 import {
   assertRouteAccess,
@@ -19,7 +19,7 @@ type SeedRole = "mosque_admin" | "teacher" | "student";
 type RouteExpectation = {
   path: string;
   allowed: boolean;
-  heading?: string;
+  heading?: string | RegExp;
 };
 
 type RoleAccessRow = {
@@ -37,7 +37,7 @@ const ROLE_ACCESS_MATRIX: RoleAccessRow[] = [
     role: "mosque_admin",
     prepare: () => createMosqueAdminWithMosque(),
     cases: [
-      { path: "/admin", allowed: true, heading: "Mosque command center" },
+      { path: "/admin", allowed: true, heading: "Welcome to your mosque" },
       { path: "/payments", allowed: true, heading: "Payments" },
       { path: "/mosque-admins", allowed: false },
     ],
@@ -60,7 +60,7 @@ const ROLE_ACCESS_MATRIX: RoleAccessRow[] = [
       return createStudentForMosque(admin);
     },
     cases: [
-      { path: "/dashboard", allowed: true, heading: "Dashboard" },
+      { path: "/dashboard", allowed: true, heading: /^As-salamu alaykum, E2E/ },
       { path: "/admin", allowed: false },
     ],
   },

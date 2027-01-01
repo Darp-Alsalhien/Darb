@@ -48,6 +48,7 @@ import {
   deriveProfileStatus,
 } from "@/lib/navigation/post-auth.ts";
 import type { PageResponse } from "@/lib/types/api.ts";
+import { translateError } from "@/lib/validation.ts";
 
 type MemberOnboardingProps = {
   role: "TEACHER" | "STUDENT";
@@ -95,7 +96,7 @@ export function MemberOnboarding({
 
   useEffect(() => {
     const intent = consumeJoinIntent();
-    if (intent && intent.role === role && intent.code) {
+    if (intent && intent.role.toUpperCase() === role && intent.code) {
       joinForm.setValue("inviteCode", intent.code);
       setDebouncedCode(intent.code);
     }
@@ -238,11 +239,12 @@ export function MemberOnboarding({
 
   return (
     <Card className="overflow-hidden border-border/80 shadow-sm">
-      <CardHeader className="border-b border-border/60 bg-card">
+      {/* Spacing: 16px from the description to the rule; the card's 24px gap to the content. */}
+      <CardHeader className="border-b border-border/60 bg-card pb-4">
         <CardTitle className="font-serif text-2xl">{t("onboarding.stepTitle")}</CardTitle>
         <CardDescription>{t("onboarding.member.stepDescription")}</CardDescription>
       </CardHeader>
-      <CardContent className="pt-6">
+      <CardContent>
         <Tabs value={defaultTab} onValueChange={setDefaultTab} className="flex flex-col gap-6">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="invite">{t("onboarding.member.inviteTab")}</TabsTrigger>
@@ -271,7 +273,7 @@ export function MemberOnboarding({
                   />
                   {joinForm.formState.errors.inviteCode ? (
                     <FieldDescription className="text-destructive">
-                      {joinForm.formState.errors.inviteCode.message}
+                      {translateError(joinForm.formState.errors.inviteCode.message)}
                     </FieldDescription>
                   ) : (
                     <FieldDescription>{t("onboarding.member.inviteHint")}</FieldDescription>

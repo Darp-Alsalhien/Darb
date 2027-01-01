@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_json.dart';
+import '../../../core/network/all_pages.dart';
 
 final class OnboardingRemoteDatasource {
   OnboardingRemoteDatasource(this._client);
@@ -34,28 +35,17 @@ final class OnboardingRemoteDatasource {
     String? city,
   }) async {
     try {
-      const size = 20;
-      final all = <Map<String, dynamic>>[];
-      var page = 0;
-      while (page < 50) {
-        final response = await _client.dio.get<Map<String, dynamic>>(
-          '/api/v1/mosques/search',
-          queryParameters: {
-            'page': page,
-            'size': size,
-            if (q != null && q.isNotEmpty) 'q': q,
-            if (country != null && country.isNotEmpty) 'country': country,
-            if (city != null && city.isNotEmpty) 'city': city,
-          },
-        );
-        final items = parseMapList(response.data);
-        all.addAll(items);
-        if (pageIsLast(response.data, itemCount: items.length, size: size)) {
-          break;
-        }
-        page++;
-      }
-      return all;
+      // Every search match, read page by page; throws rather than returning a partial list.
+      return await fetchAllPageMaps(
+        _client.dio,
+        '/api/v1/mosques/search',
+        size: 20,
+        query: {
+          if (q != null && q.isNotEmpty) 'q': q,
+          if (country != null && country.isNotEmpty) 'country': country,
+          if (city != null && city.isNotEmpty) 'city': city,
+        },
+      );
     } on DioException catch (e) {
       throw mapDioFailure(e);
     }

@@ -1,0 +1,30 @@
+02:18 +558 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen attendance_excuse
+02:19 +559 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen memorization_new
+02:21 +560 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen memorization_edit
+02:22 +561 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen goals_teacher
+02:24 +562 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen goals_student
+02:26 +563 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen goals_empty
+02:27 +564 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen achievement_new
+02:28 +565 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen circle_new
+02:31 +566 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen circle_edit
+02:33 +567 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen student_new
+02:35 +568 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen teacher_new
+02:38 +569 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen parent_link_new
+02:40 +570 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen mosque_admin_new
+02:41 +571 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen student_edit
+02:43 +572 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen teacher_edit
+02:45 +573 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen payment_new
+02:50 +574 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen payment_edit
+02:52 +575 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen enrollment_new
+02:54 +576 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen mosque_new
+02:55 +577 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen report_new
+02:58 +578 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen notification_new
+03:02 +579 -6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: (tearDownAll)
+03:03 +579 -6: Some tests failed.
+
+Failing tests:
+  /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/auth/auth_session_late_answer_test.dart: restore answer that arrives after logout does not authenticate
+  /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/auth/auth_session_late_answer_test.dart: restore answer that arrives after sign-in does not replace the new session
+  /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/workspace/workspace_cubit_test.dart: late answer after close does not throw
+  /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/workspace/workspace_cubit_test.dart: late answer for account A after reset without sign-in leaves the reset state
+  ... and 2 more

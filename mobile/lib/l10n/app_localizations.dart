@@ -1276,7 +1276,7 @@ abstract class AppLocalizations {
   /// No description provided for @auditReasonHint.
   ///
   /// In en, this message translates to:
-  /// **'Explain this super admin override'**
+  /// **'Why are you making this change?'**
   String get auditReasonHint;
 
   /// No description provided for @auditReasonSubmit.
@@ -2104,8 +2104,8 @@ abstract class AppLocalizations {
   /// No description provided for @surahTitle.
   ///
   /// In en, this message translates to:
-  /// **'Surah {number}'**
-  String surahTitle(String number);
+  /// **'Surah {surah}'**
+  String surahTitle(String surah);
 
   /// No description provided for @showPassword.
   ///
@@ -3132,6 +3132,1560 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current} of {total}'**
   String stepOf(int current, int total);
+
+  /// No description provided for @navMyPath.
+  ///
+  /// In en, this message translates to:
+  /// **'My path'**
+  String get navMyPath;
+
+  /// No description provided for @journeyJuzCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} juz'**
+  String journeyJuzCount(int count, int total);
+
+  /// No description provided for @journeyNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get journeyNextStep;
+
+  /// No description provided for @journeyNoCircleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not in a circle yet'**
+  String get journeyNoCircleTitle;
+
+  /// No description provided for @journeyNoCircleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a mosque circle with an invite code. Your path, points and ranking start there.'**
+  String get journeyNoCircleBody;
+
+  /// No description provided for @journeyNoCircleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a circle'**
+  String get journeyNoCircleAction;
+
+  /// No description provided for @journeyGoalNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nearest goal'**
+  String get journeyGoalNoDate;
+
+  /// No description provided for @journeyGoalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nearest goal, due {date}'**
+  String journeyGoalDue(String date);
+
+  /// No description provided for @journeyLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your next recitation'**
+  String get journeyLogTitle;
+
+  /// No description provided for @journeyLogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your teacher will see it and grade it. Then it counts for points.'**
+  String get journeyLogBody;
+
+  /// No description provided for @journeyLogAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a recitation'**
+  String get journeyLogAction;
+
+  /// No description provided for @journeyStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session streak'**
+  String get journeyStreakLabel;
+
+  /// No description provided for @journeyLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get journeyLevelLabel;
+
+  /// No description provided for @journeyWeekPointsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Points this week'**
+  String get journeyWeekPointsLabel;
+
+  /// No description provided for @journeyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number}'**
+  String journeyLevel(int number);
+
+  /// No description provided for @journeyTotalPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, =1{1 point in total} other{{points} points in total}}'**
+  String journeyTotalPoints(int points);
+
+  /// No description provided for @journeyLevelProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target} points to level {next}'**
+  String journeyLevelProgress(int done, int target, int next);
+
+  /// No description provided for @journeyPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, =1{1 point} other{{points} points}}'**
+  String journeyPoints(int points);
+
+  /// No description provided for @journeyRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'This week in your circle'**
+  String get journeyRanking;
+
+  /// No description provided for @journeyRankingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No points in this circle yet this week. Yours can be the first.'**
+  String get journeyRankingEmpty;
+
+  /// No description provided for @journeyRankingUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn your first points this week and you join the ranking.'**
+  String get journeyRankingUnranked;
+
+  /// No description provided for @journeyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String journeyYou(String name);
+
+  /// No description provided for @journeyYourPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place'**
+  String get journeyYourPlace;
+
+  /// No description provided for @journeyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle challenge of the week'**
+  String get journeyChallenge;
+
+  /// No description provided for @journeyChallengeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target} points together'**
+  String journeyChallengeProgress(int current, int target);
+
+  /// No description provided for @journeyChallengeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge completed. Well done, all of you!'**
+  String get journeyChallengeDone;
+
+  /// No description provided for @journeyEncouragement.
+  ///
+  /// In en, this message translates to:
+  /// **'A message for you'**
+  String get journeyEncouragement;
+
+  /// No description provided for @journeyEncouragementFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String journeyEncouragementFrom(String name);
+
+  /// No description provided for @encouragementMashallah.
+  ///
+  /// In en, this message translates to:
+  /// **'Masha’Allah'**
+  String get encouragementMashallah;
+
+  /// No description provided for @encouragementProud.
+  ///
+  /// In en, this message translates to:
+  /// **'I am proud of you'**
+  String get encouragementProud;
+
+  /// No description provided for @encouragementKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get encouragementKeepGoing;
+
+  /// No description provided for @encouragementWellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done'**
+  String get encouragementWellDone;
+
+  /// No description provided for @encouragementDua.
+  ///
+  /// In en, this message translates to:
+  /// **'I am making du’a for you'**
+  String get encouragementDua;
+
+  /// No description provided for @journeyFirstBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first badge'**
+  String get journeyFirstBadge;
+
+  /// No description provided for @journeyYourBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Your badges'**
+  String get journeyYourBadges;
+
+  /// No description provided for @journeyBadgeEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get journeyBadgeEarned;
+
+  /// No description provided for @journeyChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points in the last 8 weeks'**
+  String get journeyChartTitle;
+
+  /// No description provided for @journeyWeekSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}: {points, plural, =1{1 point} other{{points} points}}'**
+  String journeyWeekSemantics(String date, int points);
+
+  /// No description provided for @pointsHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How points work'**
+  String get pointsHowTitle;
+
+  /// No description provided for @pointsRuleAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance: present 10 points, late 6, otherwise 0.'**
+  String get pointsRuleAttendance;
+
+  /// No description provided for @pointsRuleRecitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation: 10 points plus 2 × the grade (Excellent 5, Very good 4, Good 3, Acceptable 2, Poor 1).'**
+  String get pointsRuleRecitation;
+
+  /// No description provided for @pointsRuleBestPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your best recitation per circle each day counts.'**
+  String get pointsRuleBestPerDay;
+
+  /// No description provided for @pointsRuleSelfLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'A recitation you log yourself earns 0 until your teacher grades it.'**
+  String get pointsRuleSelfLogged;
+
+  /// No description provided for @pointsRuleGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'A completed goal: 30 points if done by its due date, otherwise 20.'**
+  String get pointsRuleGoal;
+
+  /// No description provided for @pointsRuleLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level n is finished with 100 × n points.'**
+  String get pointsRuleLevel;
+
+  /// No description provided for @pointsRuleStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak counts sessions in a row where you were present or late. An excuse confirmed by staff and holidays do not break it. Absence resets it, and so does an excuse you send yourself until staff confirm it.'**
+  String get pointsRuleStreak;
+
+  /// No description provided for @pointsRuleWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'A week runs Monday to Sunday in your mosque’s time zone. Equal points share a rank. With no points you are not ranked.'**
+  String get pointsRuleWeek;
+
+  /// No description provided for @pointsRuleChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle challenge target: active students × 40 points.'**
+  String get pointsRuleChallenge;
+
+  /// No description provided for @celebrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get celebrationTitle;
+
+  /// No description provided for @celebrationJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached {count} juz'**
+  String celebrationJuz(int count);
+
+  /// No description provided for @celebrationLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}'**
+  String celebrationLevel(int level);
+
+  /// No description provided for @celebrationBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge: {name}'**
+  String celebrationBadge(String name);
+
+  /// No description provided for @celebrationContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get celebrationContinue;
+
+  /// No description provided for @ceremonySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to continue'**
+  String get ceremonySkip;
+
+  /// No description provided for @waitingForTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your teacher'**
+  String get waitingForTeacher;
+
+  /// No description provided for @waitingForGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a grade'**
+  String get waitingForGrade;
+
+  /// No description provided for @recitationTeacherGrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Log what you recited. Your teacher adds the grade.'**
+  String get recitationTeacherGrades;
+
+  /// No description provided for @recitationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Waiting for your teacher.'**
+  String get recitationSaved;
+
+  /// No description provided for @recitationNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'This circle has no teacher yet.'**
+  String get recitationNoTeacher;
+
+  /// No description provided for @worldPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your path'**
+  String get worldPickerTitle;
+
+  /// No description provided for @worldPickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All five worlds are open to you. Your progress stays the same.'**
+  String get worldPickerHint;
+
+  /// No description provided for @worldValley.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Valley'**
+  String get worldValley;
+
+  /// No description provided for @worldValleyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Lanterns, fireflies and a slow dawn'**
+  String get worldValleyAbout;
+
+  /// No description provided for @worldStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky of Stars'**
+  String get worldStars;
+
+  /// No description provided for @worldStarsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars that join into geometric patterns'**
+  String get worldStarsAbout;
+
+  /// No description provided for @worldGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Growing Garden'**
+  String get worldGarden;
+
+  /// No description provided for @worldGardenAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Water flows and trees rise as you learn'**
+  String get worldGardenAbout;
+
+  /// No description provided for @worldSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea of Light'**
+  String get worldSea;
+
+  /// No description provided for @worldSeaAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sail from beacon to beacon'**
+  String get worldSeaAbout;
+
+  /// No description provided for @worldSummit.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain of Light'**
+  String get worldSummit;
+
+  /// No description provided for @worldSummitAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb above the clouds to the sunrise'**
+  String get worldSummitAbout;
+
+  /// No description provided for @badgeFirstRecitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Echo of light'**
+  String get badgeFirstRecitation;
+
+  /// No description provided for @badgeFirstRecitationHow.
+  ///
+  /// In en, this message translates to:
+  /// **'A first recitation recorded or graded by the teacher'**
+  String get badgeFirstRecitationHow;
+
+  /// No description provided for @badgeRecitations25.
+  ///
+  /// In en, this message translates to:
+  /// **'Echo shell'**
+  String get badgeRecitations25;
+
+  /// No description provided for @badgeRecitations25How.
+  ///
+  /// In en, this message translates to:
+  /// **'25 recitations recorded or graded by the teacher'**
+  String get badgeRecitations25How;
+
+  /// No description provided for @badgeRecitations100.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal chime'**
+  String get badgeRecitations100;
+
+  /// No description provided for @badgeRecitations100How.
+  ///
+  /// In en, this message translates to:
+  /// **'100 recitations recorded or graded by the teacher'**
+  String get badgeRecitations100How;
+
+  /// No description provided for @badgeStreak7.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm ember'**
+  String get badgeStreak7;
+
+  /// No description provided for @badgeStreak7How.
+  ///
+  /// In en, this message translates to:
+  /// **'7 sessions in a row'**
+  String get badgeStreak7How;
+
+  /// No description provided for @badgeStreak30.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady lantern'**
+  String get badgeStreak30;
+
+  /// No description provided for @badgeStreak30How.
+  ///
+  /// In en, this message translates to:
+  /// **'30 sessions in a row'**
+  String get badgeStreak30How;
+
+  /// No description provided for @badgeStreak100.
+  ///
+  /// In en, this message translates to:
+  /// **'Little sun'**
+  String get badgeStreak100;
+
+  /// No description provided for @badgeStreak100How.
+  ///
+  /// In en, this message translates to:
+  /// **'100 sessions in a row'**
+  String get badgeStreak100How;
+
+  /// No description provided for @badgeExcellent10.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright gem'**
+  String get badgeExcellent10;
+
+  /// No description provided for @badgeExcellent10How.
+  ///
+  /// In en, this message translates to:
+  /// **'10 recitations graded Excellent'**
+  String get badgeExcellent10How;
+
+  /// No description provided for @badgeExcellent50.
+  ///
+  /// In en, this message translates to:
+  /// **'Star jewel'**
+  String get badgeExcellent50;
+
+  /// No description provided for @badgeExcellent50How.
+  ///
+  /// In en, this message translates to:
+  /// **'50 recitations graded Excellent'**
+  String get badgeExcellent50How;
+
+  /// No description provided for @badgeGoals5.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get badgeGoals5;
+
+  /// No description provided for @badgeGoals5How.
+  ///
+  /// In en, this message translates to:
+  /// **'5 goals completed'**
+  String get badgeGoals5How;
+
+  /// No description provided for @badgeGoals20.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrolabe'**
+  String get badgeGoals20;
+
+  /// No description provided for @badgeGoals20How.
+  ///
+  /// In en, this message translates to:
+  /// **'20 goals completed'**
+  String get badgeGoals20How;
+
+  /// No description provided for @badgeGoalsOnTime5.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden hourglass'**
+  String get badgeGoalsOnTime5;
+
+  /// No description provided for @badgeGoalsOnTime5How.
+  ///
+  /// In en, this message translates to:
+  /// **'5 goals completed by their due date'**
+  String get badgeGoalsOnTime5How;
+
+  /// No description provided for @badgeJuz1.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed of light'**
+  String get badgeJuz1;
+
+  /// No description provided for @badgeJuz1How.
+  ///
+  /// In en, this message translates to:
+  /// **'1 juz memorized'**
+  String get badgeJuz1How;
+
+  /// No description provided for @badgeJuz5.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprout'**
+  String get badgeJuz5;
+
+  /// No description provided for @badgeJuz5How.
+  ///
+  /// In en, this message translates to:
+  /// **'5 juz memorized'**
+  String get badgeJuz5How;
+
+  /// No description provided for @badgeJuz10.
+  ///
+  /// In en, this message translates to:
+  /// **'Little gate'**
+  String get badgeJuz10;
+
+  /// No description provided for @badgeJuz10How.
+  ///
+  /// In en, this message translates to:
+  /// **'10 juz memorized'**
+  String get badgeJuz10How;
+
+  /// No description provided for @badgeJuz15.
+  ///
+  /// In en, this message translates to:
+  /// **'Bridge'**
+  String get badgeJuz15;
+
+  /// No description provided for @badgeJuz15How.
+  ///
+  /// In en, this message translates to:
+  /// **'15 juz memorized'**
+  String get badgeJuz15How;
+
+  /// No description provided for @badgeJuz20.
+  ///
+  /// In en, this message translates to:
+  /// **'Dome'**
+  String get badgeJuz20;
+
+  /// No description provided for @badgeJuz20How.
+  ///
+  /// In en, this message translates to:
+  /// **'20 juz memorized'**
+  String get badgeJuz20How;
+
+  /// No description provided for @badgeJuz25.
+  ///
+  /// In en, this message translates to:
+  /// **'Minaret'**
+  String get badgeJuz25;
+
+  /// No description provided for @badgeJuz25How.
+  ///
+  /// In en, this message translates to:
+  /// **'25 juz memorized'**
+  String get badgeJuz25How;
+
+  /// No description provided for @badgeJuz30.
+  ///
+  /// In en, this message translates to:
+  /// **'City of light'**
+  String get badgeJuz30;
+
+  /// No description provided for @badgeJuz30How.
+  ///
+  /// In en, this message translates to:
+  /// **'All 30 juz memorized'**
+  String get badgeJuz30How;
+
+  /// No description provided for @badgePerfectWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl ring'**
+  String get badgePerfectWeek;
+
+  /// No description provided for @badgePerfectWeekHow.
+  ///
+  /// In en, this message translates to:
+  /// **'A full week with at least 2 sessions, all of them attended'**
+  String get badgePerfectWeekHow;
+
+  /// No description provided for @badgeComeback.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising flame'**
+  String get badgeComeback;
+
+  /// No description provided for @badgeComebackHow.
+  ///
+  /// In en, this message translates to:
+  /// **'3 sessions attended in a row after a missed one'**
+  String get badgeComebackHow;
+
+  /// No description provided for @badgeActiveWeeks8.
+  ///
+  /// In en, this message translates to:
+  /// **'Woven knot'**
+  String get badgeActiveWeeks8;
+
+  /// No description provided for @badgeActiveWeeks8How.
+  ///
+  /// In en, this message translates to:
+  /// **'Points earned in 8 different weeks'**
+  String get badgeActiveWeeks8How;
+
+  /// No description provided for @badgeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get badgeUnknown;
+
+  /// No description provided for @treasuryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasury'**
+  String get treasuryTitle;
+
+  /// No description provided for @treasuryFamilyVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get treasuryFamilyVoice;
+
+  /// No description provided for @treasuryFamilyFlame.
+  ///
+  /// In en, this message translates to:
+  /// **'Flame'**
+  String get treasuryFamilyFlame;
+
+  /// No description provided for @treasuryFamilyCraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Craft'**
+  String get treasuryFamilyCraft;
+
+  /// No description provided for @treasuryFamilyAim.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim'**
+  String get treasuryFamilyAim;
+
+  /// No description provided for @treasuryFamilyPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get treasuryFamilyPath;
+
+  /// No description provided for @treasuryFamilyHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get treasuryFamilyHeart;
+
+  /// No description provided for @treasuryFamilyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get treasuryFamilyOther;
+
+  /// No description provided for @treasureSemanticsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, earned'**
+  String treasureSemanticsEarned(String name);
+
+  /// No description provided for @treasureSemanticsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, not earned yet, {done} of {target}'**
+  String treasureSemanticsLocked(String name, int done, int target);
+
+  /// No description provided for @treasureNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not lit yet'**
+  String get treasureNotYet;
+
+  /// No description provided for @treasureNextRecitations.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more recitation lights it up} other{{count} more recitations light it up}}'**
+  String treasureNextRecitations(int count);
+
+  /// No description provided for @treasureNextStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more session in a row lights it up} other{{count} more sessions in a row light it up}}'**
+  String treasureNextStreak(int count);
+
+  /// No description provided for @treasureNextExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more Excellent recitation lights it up} other{{count} more Excellent recitations light it up}}'**
+  String treasureNextExcellent(int count);
+
+  /// No description provided for @treasureNextGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more completed goal lights it up} other{{count} more completed goals light it up}}'**
+  String treasureNextGoals(int count);
+
+  /// No description provided for @treasureNextGoalsOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more goal on time lights it up} other{{count} more goals on time light it up}}'**
+  String treasureNextGoalsOnTime(int count);
+
+  /// No description provided for @treasureNextJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more juz lights it up} other{{count} more juz light it up}}'**
+  String treasureNextJuz(int count);
+
+  /// No description provided for @treasureNextWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more week with points lights it up} other{{count} more weeks with points light it up}}'**
+  String treasureNextWeeks(int count);
+
+  /// No description provided for @treasureNextPerfectWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'A week with every session attended lights it up'**
+  String get treasureNextPerfectWeek;
+
+  /// No description provided for @treasureNextComeback.
+  ///
+  /// In en, this message translates to:
+  /// **'3 sessions in a row after a missed one light it up'**
+  String get treasureNextComeback;
+
+  /// No description provided for @treasureNextUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'It lights up as the journey goes on'**
+  String get treasureNextUnknown;
+
+  /// No description provided for @treasureTurnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to turn it'**
+  String get treasureTurnHint;
+
+  /// No description provided for @treasureUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new treasure'**
+  String get treasureUnlockTitle;
+
+  /// No description provided for @treasureUnlockSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to continue'**
+  String get treasureUnlockSkip;
+
+  /// No description provided for @treasureAwarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Awarded by the teacher'**
+  String get treasureAwarded;
+
+  /// No description provided for @familyWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get familyWeekTitle;
+
+  /// No description provided for @familyChildrenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your children could not be loaded.'**
+  String get familyChildrenFailed;
+
+  /// No description provided for @familyWeekFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This week could not be loaded for {name}.'**
+  String familyWeekFailed(String name);
+
+  /// No description provided for @familyAttendedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions attended'**
+  String get familyAttendedLabel;
+
+  /// No description provided for @familyAttendedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{attended} of {scheduled}'**
+  String familyAttendedValue(int attended, int scheduled);
+
+  /// No description provided for @familyAttentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth your attention'**
+  String get familyAttentionTitle;
+
+  /// No description provided for @familyAttentionAbsence.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was away on {date}. A short reason helps the teacher.'**
+  String familyAttentionAbsence(String name, String date);
+
+  /// No description provided for @familyAttentionNoneAttended.
+  ///
+  /// In en, this message translates to:
+  /// **'No session attended by {name} yet this week. A gentle reminder may help.'**
+  String familyAttentionNoneAttended(String name);
+
+  /// No description provided for @familyAttentionViewWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'See the week'**
+  String get familyAttentionViewWeek;
+
+  /// No description provided for @familyAttentionGoalSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the goal “{title}” is due on {date}. A little encouragement goes a long way.'**
+  String familyAttentionGoalSoon(String name, String title, String date);
+
+  /// No description provided for @familyAttentionGoalPast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the goal “{title}” was due on {date}. You could ask how it is going.'**
+  String familyAttentionGoalPast(String name, String title, String date);
+
+  /// No description provided for @familyAttentionGoalOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the goal “{title}” is past its due date. You could ask how it is going.'**
+  String familyAttentionGoalOpen(String name, String title);
+
+  /// No description provided for @familyCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check everything for {name}.'**
+  String familyCheckFailed(String name);
+
+  /// No description provided for @familyKindWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a kind word'**
+  String get familyKindWordTitle;
+
+  /// No description provided for @familyKindWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few warm words can mean a lot.'**
+  String get familyKindWordHint;
+
+  /// No description provided for @familyEncourage.
+  ///
+  /// In en, this message translates to:
+  /// **'Encourage {name}'**
+  String familyEncourage(String name);
+
+  /// No description provided for @familySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A kind word for {name}'**
+  String familySheetTitle(String name);
+
+  /// No description provided for @familySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get familySend;
+
+  /// No description provided for @familySentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {name}'**
+  String familySentTitle(String name);
+
+  /// No description provided for @familySentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{message}” is on its way.'**
+  String familySentBody(String message);
+
+  /// No description provided for @familyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get familyDone;
+
+  /// No description provided for @familyLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That is all for today'**
+  String get familyLimitTitle;
+
+  /// No description provided for @familyLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send 5 kind words per child each day. You can send more tomorrow.'**
+  String get familyLimitBody;
+
+  /// No description provided for @familySendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not sent. Your choice is kept, so please try again.'**
+  String get familySendFailed;
+
+  /// No description provided for @familyExcuseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a reason'**
+  String get familyExcuseTitle;
+
+  /// No description provided for @familyExcuseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason was not sent. Please try again.'**
+  String get familyExcuseFailed;
+
+  /// No description provided for @familyNoChildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No child linked yet'**
+  String get familyNoChildTitle;
+
+  /// No description provided for @familyNoChildBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your child’s teacher or mosque for the parent invite code. Then enter it here to see your child’s week.'**
+  String get familyNoChildBody;
+
+  /// No description provided for @familyNoChildAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter invite code'**
+  String get familyNoChildAction;
+
+  /// No description provided for @familyUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is not available'**
+  String get familyUnavailableTitle;
+
+  /// No description provided for @familyUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only see your own children.'**
+  String get familyUnavailableBody;
+
+  /// No description provided for @familyBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my children'**
+  String get familyBackHome;
+
+  /// No description provided for @familyBadgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s badges'**
+  String familyBadgesTitle(String name);
+
+  /// No description provided for @familyBadgesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} earned'**
+  String familyBadgesCount(int earned, int total);
+
+  /// No description provided for @familyAwardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Awards from the teacher'**
+  String get familyAwardsTitle;
+
+  /// No description provided for @familyNoGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals have been set yet.'**
+  String get familyNoGoals;
+
+  /// No description provided for @familyGoalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String familyGoalDue(String date);
+
+  /// No description provided for @familyGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String familyGoalDone(String date);
+
+  /// No description provided for @familyRecitationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest recitations'**
+  String get familyRecitationsTitle;
+
+  /// No description provided for @familyNoRecitations.
+  ///
+  /// In en, this message translates to:
+  /// **'No recitations recorded yet.'**
+  String get familyNoRecitations;
+
+  /// No description provided for @familySurahAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surah}, ayat {from}–{to}'**
+  String familySurahAyat(String surah, int from, int to);
+
+  /// No description provided for @ayahAboveSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surah} has {max} ayat. Enter a number up to {max}.'**
+  String ayahAboveSurah(String surah, int max);
+
+  /// No description provided for @noSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'No surah'**
+  String get noSurah;
+
+  /// No description provided for @familyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the teacher'**
+  String get familyWaiting;
+
+  /// No description provided for @familyLoggedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged by {name}'**
+  String familyLoggedBy(String name);
+
+  /// No description provided for @familyTeacherNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher’s note: {note}'**
+  String familyTeacherNote(String note);
+
+  /// No description provided for @familyAttendanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance, last 4 weeks'**
+  String get familyAttendanceTitle;
+
+  /// No description provided for @familyNoAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance recorded in this period.'**
+  String get familyNoAttendance;
+
+  /// No description provided for @familyReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String familyReason(String reason);
+
+  /// No description provided for @familyExcusedByFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason sent by the family'**
+  String get familyExcusedByFamily;
+
+  /// No description provided for @familyExcuseWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {date}: excuse sent, waiting for the teacher.'**
+  String familyExcuseWaiting(String name, String date);
+
+  /// No description provided for @familyExcuseStreakNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The streak is kept only once the teacher confirms the excuse.'**
+  String get familyExcuseStreakNote;
+
+  /// No description provided for @familySentListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind words sent'**
+  String get familySentListTitle;
+
+  /// No description provided for @familyNoEncouragements.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sent yet. A short one can mean a lot.'**
+  String get familyNoEncouragements;
+
+  /// No description provided for @familyNoCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not in a circle yet, so there is no ranking.'**
+  String familyNoCircle(String name);
+
+  /// No description provided for @familyRankPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s place'**
+  String familyRankPlace(String name);
+
+  /// No description provided for @familyRankNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No points for {name} yet this week, so there is no place to show.'**
+  String familyRankNone(String name);
+
+  /// No description provided for @familyRankEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No points in this circle yet this week.'**
+  String get familyRankEmpty;
+
+  /// No description provided for @familyChallengeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The circle has completed this week\'s challenge.'**
+  String get familyChallengeDone;
+
+  /// No description provided for @familyRankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week in the circle'**
+  String get familyRankTitle;
+
+  /// No description provided for @auditReasonWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'This reason is kept in the platform\'s records.'**
+  String get auditReasonWhy;
+
+  /// No description provided for @auditReasonTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least {min} characters.'**
+  String auditReasonTooShort(int min);
+
+  /// No description provided for @auditReasonTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use no more than {max} characters.'**
+  String auditReasonTooLong(int max);
+
+  /// No description provided for @staffToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get staffToday;
+
+  /// No description provided for @staffOtherCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Other circles'**
+  String get staffOtherCircles;
+
+  /// No description provided for @staffNoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No circle meets today.'**
+  String get staffNoneToday;
+
+  /// No description provided for @staffNoCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'No circle is assigned to you yet.'**
+  String get staffNoCircles;
+
+  /// No description provided for @staffStudentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 student} other{{count} students}}'**
+  String staffStudentCount(int count);
+
+  /// No description provided for @staffAttendanceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not taken yet'**
+  String get staffAttendanceOpen;
+
+  /// No description provided for @staffAttendanceSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded: {done}'**
+  String staffAttendanceSome(int done);
+
+  /// No description provided for @staffAttendanceTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded: {done} of {total}'**
+  String staffAttendanceTaken(int done, int total);
+
+  /// No description provided for @staffWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get staffWaitingTitle;
+
+  /// No description provided for @staffWaitingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations students logged themselves. One tap grades them.'**
+  String get staffWaitingSubtitle;
+
+  /// No description provided for @staffWaitingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting for a grade.'**
+  String get staffWaitingNone;
+
+  /// No description provided for @staffWaitingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting after these: {count}'**
+  String staffWaitingMore(int count);
+
+  /// No description provided for @staffGradeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade for {name}'**
+  String staffGradeFor(String name);
+
+  /// No description provided for @staffGraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Graded: {grade}'**
+  String staffGraded(String grade);
+
+  /// No description provided for @staffGradeSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving: {grade}'**
+  String staffGradeSaving(String grade);
+
+  /// No description provided for @staffGradeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change grade'**
+  String get staffGradeChange;
+
+  /// No description provided for @staffGradeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The grade was not saved. Please try again.'**
+  String get staffGradeFailed;
+
+  /// No description provided for @staffThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get staffThisWeek;
+
+  /// No description provided for @staffChallengeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The circle reached its weekly goal.'**
+  String get staffChallengeDone;
+
+  /// No description provided for @staffNoPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'No points yet this week.'**
+  String get staffNoPoints;
+
+  /// No description provided for @staffCareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A kind word'**
+  String get staffCareTitle;
+
+  /// No description provided for @staffCareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students who were absent more than once in the last 14 days. A short message can help.'**
+  String get staffCareSubtitle;
+
+  /// No description provided for @staffCareNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has been absent more than once.'**
+  String get staffCareNone;
+
+  /// No description provided for @staffAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'Absences: {count}'**
+  String staffAbsences(int count);
+
+  /// No description provided for @staffCirclesWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'How the circles are doing this week'**
+  String get staffCirclesWeek;
+
+  /// No description provided for @staffNothingToDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs a decision right now.'**
+  String get staffNothingToDecide;
+
+  /// No description provided for @staffJoinRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to join as mosque admin'**
+  String get staffJoinRequest;
+
+  /// No description provided for @staffEnrollmentRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to join {circle}'**
+  String staffEnrollmentRequest(String circle);
+
+  /// No description provided for @staffAllPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all present'**
+  String get staffAllPresent;
+
+  /// No description provided for @staffUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get staffUndo;
+
+  /// No description provided for @staffRowSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get staffRowSaved;
+
+  /// No description provided for @staffRowUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get staffRowUnsaved;
+
+  /// No description provided for @staffRowUnmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get staffRowUnmarked;
+
+  /// No description provided for @staffRowSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get staffRowSaving;
+
+  /// No description provided for @staffRowFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Press save to try again.'**
+  String get staffRowFailed;
+
+  /// No description provided for @staffSaveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes to save} one{Save 1 change} other{Save {count} changes}}'**
+  String staffSaveCount(int count);
+
+  /// No description provided for @staffSavedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {count}'**
+  String staffSavedCount(int count);
+
+  /// No description provided for @staffFailedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {count}. The marked rows can be tried again.'**
+  String staffFailedCount(int count);
+
+  /// No description provided for @staffLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get staffLeaveTitle;
+
+  /// No description provided for @staffLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes not yet saved: {count}'**
+  String staffLeaveBody(int count);
+
+  /// No description provided for @staffStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get staffStay;
+
+  /// No description provided for @staffDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get staffDiscard;
+
+  /// No description provided for @staffNoSessionDay.
+  ///
+  /// In en, this message translates to:
+  /// **'This circle does not usually meet on this day. You can still record attendance.'**
+  String get staffNoSessionDay;
+
+  /// No description provided for @staffExcuseSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The family sent an excuse'**
+  String get staffExcuseSent;
+
+  /// No description provided for @staffExcuseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm excuse'**
+  String get staffExcuseConfirm;
+
+  /// No description provided for @staffExcuseConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse confirmed.'**
+  String get staffExcuseConfirmed;
+
+  /// No description provided for @staffRosterMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {marked} of {total}'**
+  String staffRosterMarked(int marked, int total);
+
+  /// No description provided for @staffGiveAward.
+  ///
+  /// In en, this message translates to:
+  /// **'Give an award'**
+  String get staffGiveAward;
+
+  /// No description provided for @staffNoAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'No awards yet.'**
+  String get staffNoAwards;
+
+  /// No description provided for @staffPathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Path and attendance'**
+  String get staffPathTitle;
+
+  /// No description provided for @staffSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get staffSearch;
+
+  /// No description provided for @staffClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get staffClearSearch;
+
+  /// No description provided for @staffFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get staffFilterAll;
+
+  /// No description provided for @staffNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches.'**
+  String get staffNoMatch;
+
+  /// No description provided for @staffAttendancePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} recorded'**
+  String staffAttendancePartial(int done, int total);
+
+  /// No description provided for @staffFinishAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish attendance'**
+  String get staffFinishAttendance;
+
+  /// No description provided for @staffViewAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'View or change'**
+  String get staffViewAttendance;
 }
 
 class _AppLocalizationsDelegate

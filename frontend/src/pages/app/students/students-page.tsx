@@ -22,7 +22,7 @@ export function StudentsPage() {
       <div className="auth-stagger flex flex-col gap-6">
         <PageHeader
           title={t("students.title")}
-          description={t("students.description")}
+          description={t("students.parentDescription", { ns: "staff" })}
         />
         <ParentChildrenView />
       </div>

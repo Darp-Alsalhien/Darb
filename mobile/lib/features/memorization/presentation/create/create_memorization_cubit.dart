@@ -23,6 +23,7 @@ final class CreateMemorizationCubit extends Cubit<CreateMemorizationState> {
     RecitationGrade? grade,
     int? tajweedScore,
     String? teacherNotes,
+    bool selfReport = false,
   }) async {
     emit(
       state.copyWith(
@@ -33,6 +34,7 @@ final class CreateMemorizationCubit extends Cubit<CreateMemorizationState> {
     );
     try {
       await _createMemorization(
+        selfReport: selfReport,
         input: MemorizationCreateInput(
           studentId: studentId.trim(),
           circleId: circleId.trim(),

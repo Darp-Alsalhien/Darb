@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { useMemo } from "react";
@@ -23,6 +24,7 @@ export function Combobox({
   className,
   id,
 }: ComboboxProps) {
+  const { t } = useTranslation("staff");
   const items = useMemo(() => options.map((option) => option.value), [options]);
   const labelByValue = useMemo(
     () => new Map(options.map((option) => [option.value, option.label])),
@@ -42,12 +44,12 @@ export function Combobox({
         type="button"
         data-slot="combobox-trigger"
         className={cn(
-          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-2 text-sm whitespace-nowrap text-foreground shadow-xs transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:opacity-60",
+          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 py-2 text-sm whitespace-nowrap text-foreground shadow-xs transition-colors outline-hidden motion-reduce:transition-none max-md:min-h-11 max-md:text-base focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:opacity-60",
           className,
         )}
       >
         <span className={cn("truncate", !selected && "text-muted-foreground")}>
-          {selected?.label ?? placeholder ?? "Select…"}
+          {selected?.label ?? placeholder ?? t("ui.selectPlaceholder")}
         </span>
         <ChevronDownIcon className="size-4 opacity-60" />
       </ComboboxPrimitive.Trigger>
@@ -59,12 +61,13 @@ export function Combobox({
           >
             <ComboboxPrimitive.Input
               data-slot="combobox-input"
-              placeholder="Search…"
-              className="mb-1 flex h-10 w-full min-w-0 rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              placeholder={t("ui.searchPlaceholder")}
+              aria-label={t("ui.searchPlaceholder")}
+              className="mb-1 flex h-10 w-full min-w-0 rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs outline-hidden placeholder:text-muted-foreground max-md:min-h-11 max-md:text-base focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
             />
             <ComboboxPrimitive.Empty>
               <span className="block px-2 py-1.5 text-sm text-muted-foreground">
-                No results
+                {t("ui.noResults")}
               </span>
             </ComboboxPrimitive.Empty>
             <ComboboxPrimitive.List className="max-h-64 overflow-auto">
@@ -73,7 +76,7 @@ export function Combobox({
                   key={item}
                   value={item}
                   data-slot="combobox-item"
-                  className="flex w-full cursor-default items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50"
+                  className="flex w-full cursor-default items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none max-md:min-h-11 max-md:text-base data-highlighted:ring-2 data-highlighted:ring-ring data-highlighted:ring-inset data-highlighted:bg-muted data-highlighted:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50"
                 >
                   <span className="truncate">{labelByValue.get(item) ?? item}</span>
                   <ComboboxPrimitive.ItemIndicator className="shrink-0">

@@ -10,6 +10,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { cn } from "@/lib/utils";
 
 type EmptyStateProps = {
   title?: string;
@@ -17,6 +18,9 @@ type EmptyStateProps = {
   icon?: ReactNode;
   actionLabel?: string;
   onAction?: () => void;
+  /** Custom action, e.g. a link. Takes precedence over actionLabel/onAction. */
+  action?: ReactNode;
+  className?: string;
 };
 
 export function EmptyState({
@@ -25,21 +29,28 @@ export function EmptyState({
   icon,
   actionLabel,
   onAction,
+  action,
+  className,
 }: EmptyStateProps) {
   const { t } = useTranslation("app");
+  const content =
+    action ??
+    (actionLabel && onAction ? (
+      <Button onClick={onAction}>{actionLabel}</Button>
+    ) : null);
 
   return (
-    <Empty className="border border-dashed border-border bg-card/50">
+    <Empty className={cn("border border-dashed border-border bg-card/50", className)}>
       <EmptyHeader>
-        {icon ? <EmptyMedia variant="icon">{icon}</EmptyMedia> : null}
+        {icon ? (
+          <EmptyMedia variant="icon" aria-hidden="true">
+            {icon}
+          </EmptyMedia>
+        ) : null}
         <EmptyTitle>{title ?? t("empty.title")}</EmptyTitle>
         <EmptyDescription>{description ?? t("empty.description")}</EmptyDescription>
       </EmptyHeader>
-      {actionLabel && onAction ? (
-        <EmptyContent>
-          <Button onClick={onAction}>{actionLabel}</Button>
-        </EmptyContent>
-      ) : null}
+      {content ? <EmptyContent>{content}</EmptyContent> : null}
     </Empty>
   );
 }

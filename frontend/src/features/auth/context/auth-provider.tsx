@@ -18,15 +18,32 @@ import type { LoginRequestBody } from "../schemas/login.schema.ts";
 import type { RegisterRequestBody } from "../schemas/register.schema.ts";
 import {
   clearSession,
+  getRefreshToken,
   getUserSession,
   subscribeToSync,
 } from "../session/storage.ts";
 import type { UserSession } from "../types/index.ts";
-import { ApiError } from "../../../lib/api-client.ts";
+import {
+  ApiError,
+  SESSION_ENDING_REFRESH_STATUSES,
+} from "../../../lib/api-client.ts";
+import { enterAccount } from "../../../lib/query-client.ts";
+import i18n from "../../../i18n/index.ts";
 import { normalizeRole } from "../utils/role.ts";
 
 const DEFAULT_EXPIRES_IN_SEC = 900;
 const REFRESH_LEAD_MS = 60_000;
+/** After a refresh that failed for a reason other than a refusal, try again after this delay. */
+const TRANSIENT_REFRESH_RETRY_MS = 30_000;
+
+/** True when the refresh was refused (or there is no refresh token): the session has ended. */
+function refreshEndedSession(error: unknown): boolean {
+  if (!getRefreshToken()) return true;
+  return (
+    error instanceof ApiError &&
+    SESSION_ENDING_REFRESH_STATUSES.includes(error.status)
+  );
+}
 
 export type AuthActionResult =
   | { ok: true }
@@ -36,6 +53,11 @@ export interface AuthContextValue {
   user: UserSession | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  /**
+   * Counts the changes from one signed-in account to another or to no account. The router is keyed
+   * by it, so a page of the previous account is rebuilt, never kept on screen.
+   */
+  accountGeneration: number;
   login: (body: LoginRequestBody) => Promise<AuthActionResult>;
   logout: () => void;
   register: (body: RegisterRequestBody) => Promise<AuthActionResult>;
@@ -58,7 +80,7 @@ function toActionError(error: unknown): AuthActionResult {
   if (error instanceof Error) {
     return { ok: false, message: error.message };
   }
-  return { ok: false, message: "An unexpected error occurred" };
+  return { ok: false, message: i18n.t("errors.unknown", { ns: "common" }) };
 }
 
 function extractFieldErrors(
@@ -86,12 +108,15 @@ interface AuthProviderProps {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<UserSession | null>(() => {
+  const [initialUser] = useState<UserSession | null>(() => {
     const session = getUserSession();
     return session ? withNormalizedRole(session) : null;
   });
+  const [user, setUser] = useState<UserSession | null>(initialUser);
+  const [accountGeneration, setAccountGeneration] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
+  const accountIdRef = useRef<string | null>(initialUser?.userId ?? null);
   const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const refreshInFlightRef = useRef<Promise<boolean> | null>(null);
   const accessExpiresAtRef = useRef<number | null>(null);
@@ -106,14 +131,33 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, []);
 
+  /**
+   * The only place where the signed-in user changes. When the account changes, the cache and the
+   * running requests of the previous account are dropped before the new user is rendered. Equal
+   * user ids (a refreshed session of the same account) keep the cache and the pages.
+   */
+  const adoptUser = useCallback((session: UserSession | null): UserSession | null => {
+    const normalized = session ? withNormalizedRole(session) : null;
+    const previousId = accountIdRef.current;
+    const nextId = normalized?.userId ?? null;
+    if (nextId !== previousId) {
+      accountIdRef.current = nextId;
+      enterAccount(nextId);
+      if (previousId !== null) {
+        setAccountGeneration((generation) => generation + 1);
+      }
+    }
+    setUser(normalized);
+    return normalized;
+  }, []);
+
   const applySession = useCallback(
     (session: UserSession, expiresInSec = DEFAULT_EXPIRES_IN_SEC) => {
-      const normalized = withNormalizedRole(session);
-      setUser(normalized);
+      const normalized = adoptUser(session);
       accessExpiresAtRef.current = Date.now() + expiresInSec * 1000;
       return normalized;
     },
-    [],
+    [adoptUser],
   );
 
   const scheduleProactiveRefresh = useCallback(
@@ -142,11 +186,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
         applySession(session, expiresIn);
         scheduleProactiveRefresh(expiresIn);
         return true;
-      } catch {
+      } catch (error) {
         clearRefreshTimer();
-        clearSession();
-        setUser(null);
-        accessExpiresAtRef.current = null;
+        if (refreshEndedSession(error)) {
+          clearSession();
+          adoptUser(null);
+          accessExpiresAtRef.current = null;
+        } else {
+          // Outage or lost connection: keep the session. One timer at most, no tight loop.
+          refreshTimerRef.current = setTimeout(() => {
+            void refreshSessionRef.current();
+          }, TRANSIENT_REFRESH_RETRY_MS);
+        }
         return false;
       }
     })();
@@ -157,7 +208,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     } finally {
       refreshInFlightRef.current = null;
     }
-  }, [applySession, clearRefreshTimer, scheduleProactiveRefresh]);
+  }, [adoptUser, applySession, clearRefreshTimer, scheduleProactiveRefresh]);
 
   useEffect(() => {
     refreshSessionRef.current = refreshSession;
@@ -166,9 +217,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const logout = useCallback(() => {
     clearRefreshTimer();
     clearSession();
-    setUser(null);
+    adoptUser(null);
     accessExpiresAtRef.current = null;
-  }, [clearRefreshTimer]);
+  }, [adoptUser, clearRefreshTimer]);
 
   const login = useCallback(
     async (body: LoginRequestBody): Promise<AuthActionResult> => {
@@ -236,31 +287,31 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const unsubscribe = subscribeToSync((session) => {
       if (session) {
-        const normalized = withNormalizedRole(session);
-        setUser(normalized);
         accessExpiresAtRef.current =
           Date.now() + (session.expiresIn ?? DEFAULT_EXPIRES_IN_SEC) * 1000;
+        adoptUser(session);
         scheduleProactiveRefresh(session.expiresIn ?? DEFAULT_EXPIRES_IN_SEC);
       } else {
         clearRefreshTimer();
-        setUser(null);
+        adoptUser(null);
         accessExpiresAtRef.current = null;
       }
     });
     return unsubscribe;
-  }, [clearRefreshTimer, scheduleProactiveRefresh]);
+  }, [adoptUser, clearRefreshTimer, scheduleProactiveRefresh]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
       isAuthenticated: user !== null,
       isLoading,
+      accountGeneration,
       login,
       logout,
       register,
       changePassword,
     }),
-    [user, isLoading, login, logout, register, changePassword],
+    [user, isLoading, accountGeneration, login, logout, register, changePassword],
   );
 
   return (

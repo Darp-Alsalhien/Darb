@@ -4,6 +4,8 @@ import { Controller, useForm, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { AuditReasonField } from "@/components/shared/audit-reason-field.tsx";
+import { useAuditReason } from "@/lib/hooks/use-audit-reason.ts";
 import { EntityFormDialog } from "@/components/shared/entity-form-dialog.tsx";
 import { UserSearchSelect } from "@/components/shared/user-search-select.tsx";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -27,12 +29,15 @@ import {
   type ParentStudentUpdateFormValues,
 } from "@/features/parent-students/schemas/parent-student.schema.ts";
 import type { ParentStudentResponse } from "@/features/parent-students/types/index.ts";
-import { useStudents } from "@/features/students/hooks/use-students.ts";
+import {
+  useAllStudents,
+} from "@/features/students/hooks/use-students.ts";
 import {
   applyFieldErrors,
   toMutationError,
 } from "@/lib/errors/map-api-error.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
+import { translateError } from "@/lib/validation.ts";
 
 type ParentStudentFormDialogProps = {
   open: boolean;
@@ -47,10 +52,12 @@ export function ParentStudentFormDialog({
 }: ParentStudentFormDialogProps) {
   const { t } = useTranslation("app");
   const isEdit = Boolean(link);
+  const audit = useAuditReason();
+  const { reset: resetAudit } = audit;
   const createMutation = useCreateParentStudent();
   const updateMutation = useUpdateParentStudent();
   const isPending = createMutation.isPending || updateMutation.isPending;
-  const { data: studentsPage } = useStudents({ page: 0, size: 500 });
+  const { data: studentsPage } = useAllStudents();
 
   const createForm = useForm<ParentStudentCreateFormValues>({
     resolver: zodResolver(parentStudentCreateSchema),
@@ -74,6 +81,7 @@ export function ParentStudentFormDialog({
 
   useEffect(() => {
     if (!open) return;
+    resetAudit();
     if (link) {
       updateForm.reset({
         relationship: link.relationship ?? "",
@@ -89,16 +97,17 @@ export function ParentStudentFormDialog({
         receivesNotifications: true,
       });
     }
-  }, [open, link, createForm, updateForm]);
+  }, [open, link, createForm, updateForm, resetAudit]);
 
   async function handleSubmit() {
+    const { ok, reason: auditReason } = audit.check();
     if (isEdit && link) {
       const valid = await updateForm.trigger();
-      if (!valid) return;
+      if (!valid || !ok) return;
       try {
         await updateMutation.mutateAsync({
           id: link.id,
-          body: updateForm.getValues(),
+          body: { ...updateForm.getValues(), auditReason },
         });
         toast.success(t("parentStudents.updateSuccess"));
         onOpenChange(false);
@@ -113,9 +122,9 @@ export function ParentStudentFormDialog({
     }
 
     const valid = await createForm.trigger();
-    if (!valid) return;
+    if (!valid || !ok) return;
     try {
-      await createMutation.mutateAsync(createForm.getValues());
+      await createMutation.mutateAsync({ ...createForm.getValues(), auditReason });
       toast.success(t("parentStudents.createSuccess"));
       onOpenChange(false);
     } catch (error) {
@@ -142,26 +151,34 @@ export function ParentStudentFormDialog({
         {!isEdit ? (
           <>
             <Field data-invalid={!!createForm.formState.errors.parentUserId}>
-              <FieldLabel>{t("parentStudents.parentUserId")}</FieldLabel>
+              <FieldLabel htmlFor="link-parent">{t("parentStudents.parentUserId")}</FieldLabel>
               <Controller
                 name="parentUserId"
                 control={createForm.control}
                 render={({ field }) => (
                   <UserSearchSelect
+                    id="link-parent"
+                    label={t("parentStudents.parentUserId")}
+                    invalid={!!createForm.formState.errors.parentUserId}
                     value={field.value}
                     onValueChange={field.onChange}
                   />
                 )}
               />
+              {createForm.formState.errors.parentUserId ? (
+                <p className="text-sm text-destructive">
+                  {translateError(createForm.formState.errors.parentUserId.message)}
+                </p>
+              ) : null}
             </Field>
             <Field data-invalid={!!createForm.formState.errors.studentId}>
-              <FieldLabel>{t("parentStudents.studentId")}</FieldLabel>
+              <FieldLabel htmlFor="link-student">{t("parentStudents.studentId")}</FieldLabel>
               <Controller
                 name="studentId"
                 control={createForm.control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger
+                    <SelectTrigger id="link-student"
                       aria-invalid={!!createForm.formState.errors.studentId}
                     >
                       <SelectValue placeholder={t("payments.studentPlaceholder")} />
@@ -176,14 +193,28 @@ export function ParentStudentFormDialog({
                   </Select>
                 )}
               />
+              {createForm.formState.errors.studentId ? (
+                <p className="text-sm text-destructive">
+                  {translateError(createForm.formState.errors.studentId.message)}
+                </p>
+              ) : null}
             </Field>
           </>
         ) : null}
-        <Field>
+        <Field data-invalid={!!form.formState.errors.relationship}>
           <FieldLabel htmlFor="relationship">
             {t("parentStudents.relationship")}
           </FieldLabel>
-          <Input id="relationship" {...form.register("relationship")} />
+          <Input
+            id="relationship"
+            aria-invalid={!!form.formState.errors.relationship}
+            {...form.register("relationship")}
+          />
+          {form.formState.errors.relationship ? (
+            <p className="text-sm text-destructive">
+              {translateError(form.formState.errors.relationship.message)}
+            </p>
+          ) : null}
         </Field>
         <Field className="flex flex-row items-center gap-3">
           <Controller
@@ -217,6 +248,7 @@ export function ParentStudentFormDialog({
             {t("parentStudents.receivesNotifications")}
           </FieldLabel>
         </Field>
+        <AuditReasonField audit={audit} />
       </FieldGroup>
     </EntityFormDialog>
   );

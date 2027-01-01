@@ -104,10 +104,12 @@ class _PersonEditPageState extends State<PersonEditPage> {
 
   Future<void> _save() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    var audit = const AuditAnswer();
     if (widget.kind == PersonFormKind.parentStudent ||
         widget.kind == PersonFormKind.mosqueAdmin) {
-      final ok = await ensureAuditReason(context);
-      if (!ok || !mounted) return;
+      final asked = await askAuditReason(context);
+      if (asked == null || !mounted) return;
+      audit = asked;
     }
     setState(() => _saving = true);
     try {
@@ -136,7 +138,7 @@ class _PersonEditPageState extends State<PersonEditPage> {
             'isPrimaryAdmin': _primary,
           },
       };
-      await getIt<MutationClient>().put(_path, body);
+      await getIt<MutationClient>().put(_path, body, audit.reason);
       if (!mounted) return;
       if (context.canPop()) context.pop();
     } on Failure catch (e) {

@@ -4,6 +4,8 @@
                 "admin":  "Dashboard",
                 "mosques":  "Mosques",
                 "mosqueAdmins":  "Mosque admins",
+                "mosqueAdminsShort":  "Admins",
+                "mosqueAdminsTabAria":  "Mosque admins",
                 "teachers":  "Teachers",
                 "students":  "Students",
                 "parentStudents":  "Parent links",
@@ -19,7 +21,10 @@
                 "progress":  "My progress",
                 "account":  "Account",
                 "myTeacher":  "My Teacher",
-                "mosqueSettings":  "Settings"
+                "mosqueSettings":  "Settings",
+                "myPath":  "My path",
+                "home":  "Home",
+                "more":  "More"
             },
     "dashboard":  {
                       "myMosque":  "My Mosque",
@@ -97,7 +102,7 @@
                        "parent":  {
                                       "stepDescription":  "Link your account to your child using an invite code from the mosque admin.",
                                       "invitePlaceholder":  "Paste your parent invite code",
-                                      "inviteHint":  "Ask your child\u0027s mosque admin for a parent invite code.",
+                                      "inviteHint":  "The code has at least 8 characters.",
                                       "joinSubmit":  "Link to my child",
                                       "joinPreview":  "Linking to",
                                       "previewLoading":  "Looking up invite code…",
@@ -108,48 +113,56 @@
                                   }
                    },
     "admin":  {
-                  "title":  "Mosque command center",
-                  "description":  "Overview of your mosque operations.",
-                  "fleetTitle":  "Fleet control hub",
-                  "fleetDescription":  "Cross-mosque stuck work needing platform attention.",
-                  "stats":  {
-                                "students":  "Students",
-                                "circles":  "Circles",
-                                "pendingEnrollments":  "Pending enrollments",
-                                "overduePayments":  "Overdue payments"
-                            },
-                  "quickActions":  {
-                                       "addStudent":  "Add student",
-                                       "createCircle":  "Create circle",
-                                       "recordPayment":  "Record payment"
-                                   },
-                  "sections":  {
-                                   "pendingEnrollments":  "Pending enrollments",
-                                   "pendingJoinRequests":  "Pending join requests",
-                                   "fleetStuckWork":  "Fleet stuck work",
-                                   "inviteCodes":  "Member invite codes",
-                                   "recentActivity":  "Recent activity"
-                               },
-                  "stuckWork":  {
-                                      "empty":  "No stuck work across the fleet.",
-                                      "kind":  "Kind",
-                                      "summary":  "Summary",
-                                      "density":  "Queue depth",
-                                      "openMosqueDesk":  "Open mosques"
-                                  },
-                  "inviteCodes":  {
-                                      "admin":  "Admin invite",
-                                      "teacher":  "Teacher invite",
-                                      "student":  "Student invite",
-                                      "copy":  "Copy",
-                                      "copied":  "Copied"
-                                  },
-                  "joinRequests":  {
-                                       "empty":  "No pending join requests.",
-                                       "approveSuccess":  "Join request approved.",
-                                       "rejectSuccess":  "Join request rejected."
-                                   }
-              },
+    "title": "Welcome to your mosque",
+    "description": "What needs you today, and how your mosque is doing.",
+    "fleetTitle": "Fleet control hub",
+    "fleetDescription": "Cross-mosque stuck work needing platform attention.",
+    "stats": {
+      "students": "Students",
+      "circles": "Circles",
+      "pendingEnrollments": "Pending enrollments",
+      "overduePayments": "Overdue payments"
+    },
+    "quickActions": {
+      "addStudent": "Add student",
+      "createCircle": "Create circle",
+      "recordPayment": "Record payment"
+    },
+    "sections": {
+      "pendingEnrollments": "Pending enrollments",
+      "pendingJoinRequests": "Pending join requests",
+      "fleetStuckWork": "Fleet stuck work",
+      "inviteCodes": "Member invite codes",
+      "recentActivity": "Recent activity"
+    },
+    "stuckWork": {
+      "empty": "No stuck work across the fleet.",
+      "kind": "Kind",
+      "summary": "Summary",
+      "density": "Queue depth",
+      "openMosqueDesk": "Open mosques"
+    },
+    "inviteCodes": {
+      "admin": "Admin invite",
+      "teacher": "Teacher invite",
+      "student": "Student invite",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "joinRequests": {
+      "empty": "No pending join requests.",
+      "approveSuccess": "Join request approved.",
+      "rejectSuccess": "Join request rejected."
+    },
+    "reviewEnrollments": "Open enrollments",
+    "overdueWaiting": "Overdue payments waiting: {{total}}",
+    "reviewPayments": "Open payments",
+    "allDone": {
+      "title": "All done: {{list}}.",
+      "nextMosque": "Nothing to do there. To welcome new members, share an invite code below.",
+      "nextFleet": "Nothing to do there. You can still look in on any mosque."
+    }
+  },
     "actions":  {
                     "create":  "Create",
                     "edit":  "Edit",
@@ -312,8 +325,8 @@
                     "create":  "Create circle",
                     "edit":  "Edit circle",
                     "name":  "Name",
-                    "mosqueId":  "Mosque ID",
-                    "teacherId":  "Teacher ID",
+                    "mosqueId":  "Mosque",
+                    "teacherId":  "Teacher",
                     "level":  "Level",
                     "type":  "Type",
                     "status":  "Status",
@@ -343,7 +356,7 @@
                     },
     "attendance":  {
                        "title":  "Attendance",
-                       "description":  "Pick a study circle to mark session attendance.",
+                       "description":  "Session attendance for study circles.",
                        "studentDescription":  "View your attendance records across all circles.",
                        "parentDescription":  "View attendance records for your linked children.",
                        "studentEmpty":  "No attendance records found.",
@@ -352,9 +365,11 @@
                        "checkIn":  "Check-in",
                        "markAttendance":  "Mark attendance",
                        "rosterTitle":  "Session roster",
-                       "rosterDescription":  "Set attendance for each enrolled student.",
+                       "rosterDescription":  "Tap each student's status, then save.",
                        "saveRoster":  "Save attendance",
                        "saved":  "Attendance saved for {{count}} students.",
+                       "saved_one":  "Attendance saved for {{count}} student.",
+                       "saved_other":  "Attendance saved for {{count}} students.",
                        "saveError":  "Could not save attendance.",
                        "student":  "Student",
                        "back":  "Back to circles",
@@ -583,5 +598,26 @@
                                        "PAUSED":  "Paused",
                                        "ENDED":  "Ended"
                                    }
-              }
+              },
+    "shell":  {
+                  "skipToContent":  "Skip to content",
+                  "toggleSidebar":  "Toggle sidebar",
+                  "tabBar":  "Main navigation"
+              },
+    "journey":  {
+                    "title":  "My path"
+                },
+    "family":  {
+                   "childTitle":  "My child"
+               },
+    "notFound":  {
+                     "title":  "Page not found",
+                     "description":  "The page you are looking for does not exist or has moved.",
+                     "home":  "Go to home"
+                 },
+    "routeError":  {
+                       "title":  "Something went wrong",
+                       "description":  "This page could not be loaded. Check your connection and try again.",
+                       "retry":  "Try again"
+                   }
 }

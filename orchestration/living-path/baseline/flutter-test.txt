@@ -1,0 +1,284 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dio 5.11.1 (5.12.0 available)
+  dio_web_adapter 2.2.2 (2.2.3 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+8 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart
+00:00 +0: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: (setUpAll)
+00:00 +0: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen login
+00:00 +1: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen login
+00:00 +2: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen login
+00:01 +3: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen login
+00:02 +4: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen login
+00:03 +5: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen register
+00:04 +6: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen register
+00:04 +7: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen register
+00:05 +8: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen register
+00:06 +9: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen register
+00:06 +10: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen register
+00:07 +11: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen onboarding_admin
+00:08 +12: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen onboarding_admin
+00:11 +13: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen onboarding_admin
+00:11 +14: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen onboarding_admin
+00:13 +15: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/shell/tab_labels_test.dart: German tab labels share one font size at 320pt and 1.3x text
+00:14 +16: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen onboarding_student
+00:15 +17: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/admin/join_request_buttons_test.dart: long German join-request labels stack with approve first
+00:16 +18: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen join
+00:17 +19: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen join
+00:18 +20: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/join_payment_roster_polish_test.dart: RosterCirclePicker renders an outlined circle control
+00:18 +21: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen password
+00:19 +22: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen password
+00:19 +23: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen password
+00:20 +24: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen password
+00:22 +25: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/attendance/circle_roster_status_tap_test.dart: roster status changes in one tap
+00:24 +26: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen forbidden
+00:25 +27: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_teacher
+00:26 +28: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_teacher
+00:26 +29: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_teacher
+00:26 +30: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_teacher
+00:26 +31: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_teacher
+00:29 +32: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_teacher
+00:30 +33: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/auth/login_page_test.dart: login glow is centred on the mark
+00:30 +34: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_student
+00:31 +35: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_student
+00:31 +36: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_student
+00:33 +37: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/auth/auth_api_integration_test.dart: (setUpAll)
+00:37 +37: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_parent
+00:37 +38: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/auth/auth_api_integration_test.dart: login + refresh against live API
+00:40 +39: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_admin
+00:41 +40: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_super
+00:42 +41: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_super
+00:42 +42: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_super
+00:44 +43: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_super
+00:44 +44: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen home_super
+00:45 +45: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_admin
+00:47 +46: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_admin
+00:47 +47: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_admin
+00:49 +48: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:49 +49: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:49 +50: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:49 +51: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:49 +52: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:49 +53: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:49 +54: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +55: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +56: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +57: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +58: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +59: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +60: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +61: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +62: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +63: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +64: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +65: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:51 +66: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen more_student
+00:54 +67: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/resources/mosque_country_test.dart: mosque list row shows the country name, not the code
+00:54 +68: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen profile
+00:54 +69: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen profile
+00:56 +70: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen profile
+00:56 +71: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen profile
+00:56 +72: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen profile
+00:56 +73: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen profile
+00:57 +74: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +75: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +76: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +77: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +78: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +79: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +80: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +81: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +82: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +83: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +84: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +85: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +86: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:57 +87: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:59 +88: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+00:59 +89: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+01:00 +90: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen language
+01:00 +91: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/catalog_reading_edge_test.dart: ReadingEdgeText under English aligns Latin text left
+01:00 +92: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin
+01:00 +93: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin
+01:00 +94: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin
+01:00 +95: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin
+01:04 +96: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin
+01:04 +97: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/features/weekday_labels_test.dart: Arabic day toggles show one letter with full-name semantics
+01:05 +98: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin_super
+01:06 +99: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen admin_super
+01:11 +100: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_circles
+01:17 +101: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_circles
+01:17 +102: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_circles
+01:21 +103: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_circles
+01:21 +104: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_circles
+01:22 +105: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_circles
+01:23 +106: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:24 +107: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:24 +108: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:24 +109: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:24 +110: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:25 +111: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:25 +112: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:25 +113: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:25 +114: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_students
+01:27 +115: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +116: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +117: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +118: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +119: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +120: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +121: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +122: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:28 +123: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:29 +124: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:29 +125: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_attendance
+01:30 +126: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_progress_student
+01:31 +127: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_progress_student
+01:32 +128: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_progress_student
+01:33 +129: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_progress_parent
+01:35 +130: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_progress_parent
+01:35 +131: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_progress_parent
+01:35 +132: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:36 +133: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:36 +134: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:38 +135: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:38 +136: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:38 +137: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:38 +138: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:38 +139: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_payments
+01:39 +140: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_messages
+01:40 +141: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_messages
+01:40 +142: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_messages
+01:41 +143: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_messages
+01:41 +144: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_notifications
+01:43 +145: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_notifications
+01:43 +146: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_notifications
+01:44 +147: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_notifications
+01:44 +148: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/option_pickers_test.dart: IsoCountryDropdown localizes, sorts and filters in German
+01:45 +149: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_achievements
+01:45 +150: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_achievements
+01:45 +151: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_achievements
+01:46 +152: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +153: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +154: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +155: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +156: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +157: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +158: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +159: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_mosques_super
+01:47 +160: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/component_a11y_test.dart: tab bar labels are announced once
+01:47 +161: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_teachers_super
+01:50 +162: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_teachers_super
+01:50 +163: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_teachers_super
+01:50 +164: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_teachers_super
+01:50 +165: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/shared_components_layout_test.dart: shared components fit 320x568 at 1.3 de AppThemeId.sanctuaryNight
+01:50 +166: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:50 +167: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:50 +168: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:52 +169: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:52 +170: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:52 +171: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:52 +172: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:52 +173: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_empty
+01:53 +174: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/darb_tile_wrap_test.dart: in RTL a fitting trailing dot keeps the badge on the right and a long word lifts it above on the right
+01:53 +175: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_error
+01:53 +176: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_error
+01:53 +177: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_error
+01:54 +178: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/entity_picker_field_test.dart: EntityPickerField selection calls onChanged
+01:55 +179: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_circle
+01:55 +180: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_circle
+01:55 +181: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_circle
+01:56 +182: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/component_layout_and_fields_test.dart: DarbTile title gets more than half the row with a short trailing
+01:57 +183: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_student
+01:57 +184: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_student
+01:57 +185: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_student
+01:57 +186: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_student
+01:57 +187: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_student
+01:58 +188: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_student
+01:58 +189: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+01:59 +190: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+02:00 +191: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+02:00 +192: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+02:00 +193: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+02:00 +194: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+02:00 +195: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_attendance_parent
+02:00 +196: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_progress
+02:03 +197: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/darb_date_field_test.dart: DarbDateField stores YYYY-MM-DD with Western digits in Arabic
+02:03 +198: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen list_enrollments
+02:05 +199: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/field_polish_test.dart: empty date and time fields keep label and hint apart
+02:05 +200: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:06 +201: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:06 +202: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:06 +203: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:06 +204: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:06 +205: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:06 +206: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_enrollment
+02:08 +207: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/ui/lantern_field_label_test.dart: short label stays in labelText with no external label
+02:09 +208: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_payment
+02:09 +209: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_payment
+02:09 +210: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_payment
+02:10 +211: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_payment
+02:10 +212: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_payment
+02:11 +213: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_mosque
+02:13 +214: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_mosque
+02:13 +215: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_mosque
+02:14 +216: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +217: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +218: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +219: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +220: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +221: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +222: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:16 +223: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:17 +224: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:17 +225: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:17 +226: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen detail_error
+02:17 +227: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat
+02:20 +228: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/core/l10n/western_digits_test.dart: DarbApp formats Arabic dates with Western digits
+02:20 +229: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_teacher
+02:21 +230: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_teacher
+02:21 +231: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_teacher
+02:22 +232: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_empty
+02:22 +233: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_empty
+02:22 +234: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_empty
+02:22 +235: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_empty
+02:23 +236: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen chat_empty
+02:23 +237: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen roster
+02:26 +238: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen roster_empty
+02:27 +239: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen attendance_new
+02:31 +240: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen attendance_edit
+02:39 +241: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen attendance_excuse
+03:01 +242: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen memorization_new
+03:06 +243: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen memorization_edit
+03:08 +244: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen goals_teacher
+03:11 +245: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen goals_student
+03:15 +246: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen goals_empty
+03:18 +247: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen achievement_new
+03:40 +248: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen circle_new
+03:46 +249: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen circle_edit
+03:48 +250: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen student_new
+03:49 +251: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen teacher_new
+03:52 +252: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen parent_link_new
+03:55 +253: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen mosque_admin_new
+03:58 +254: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen student_edit
+04:54 +255: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen teacher_edit
+05:02 +256: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen payment_new
+05:04 +257: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen payment_edit
+05:06 +258: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen enrollment_new
+05:07 +259: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen mosque_new
+05:09 +260: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen report_new
+05:10 +261: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: screen notification_new
+05:12 +262: /var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/mobile/test/visual/screens_smoke_test.dart: (tearDownAll)
+05:12 +262: All tests passed!

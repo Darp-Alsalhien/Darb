@@ -1,0 +1,69 @@
+{
+  "login": {
+    "reachedSubmitBy": "Tab",
+    "trail": [
+      "a:Darb – Go to home:fv=true",
+      "button:Language: English:fv=true",
+      "input:email:fv=true",
+      "input:password:fv=true",
+      "button:Show password:fv=true",
+      "button:Sign in:fv=true"
+    ],
+    "writes": [],
+    "emailFirst": ""
+  },
+  "worldPicker": {
+    "reachedByTab": true,
+    "focused": {
+      "tag": "input",
+      "label": "_r_1d_",
+      "focusVisible": true,
+      "outline": "auto 1px",
+      "boxShadow": "none",
+      "marker": null
+    },
+    "trailLength": 15,
+    "dialogLike": "not a dialog: inline radio group; Escape has nothing to close",
+    "escapeChangedChecked": false,
+    "writes": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/keyboard-world-picker-focus.png"
+  },
+  "treasureViewer": {
+    "reachedByTab": true,
+    "opened": true,
+    "inside": {
+      "focusInsideDialog": true,
+      "hasTreasure": true
+    },
+    "afterEscape": {
+      "dialogOpen": false,
+      "returnedToOpener": true
+    },
+    "writes": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/keyboard-treasure-viewer.png"
+  },
+  "reasonDialog": {
+    "candidates": [
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete",
+      "Delete"
+    ],
+    "reachedByTab": true,
+    "opened": true,
+    "reasonFieldPresent": true,
+    "afterCancel": {
+      "dialogOpen": false,
+      "returnedToOpener": true,
+      "via": "cancel"
+    },
+    "writes": [],
+    "shot": "/var/lib/t3-code/worktrees/Darb/t3-1b34d669-bce13f12653a3d62/orchestration/living-path/evidence/final/matrix/shots/keyboard-reason-dialog.png"
+  }
+}

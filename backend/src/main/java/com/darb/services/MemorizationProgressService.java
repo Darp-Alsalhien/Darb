@@ -16,6 +16,7 @@ import com.darb.repositories.EnrollmentRepository;
 import com.darb.repositories.MemorizationProgressRepository;
 import com.darb.repositories.StudentRepository;
 import com.darb.repositories.TeacherRepository;
+import com.darb.repositories.UserRepository;
 import com.darb.security.MosqueAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +25,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Slf4j
@@ -36,6 +38,7 @@ public class MemorizationProgressService {
     private final CircleRepository circleRepository;
     private final TeacherRepository teacherRepository;
     private final EnrollmentRepository enrollmentRepository;
+    private final UserRepository userRepository;
     private final MosqueAccessService mosqueAccessService;
 
     @Transactional(readOnly = true)
@@ -69,13 +72,12 @@ public class MemorizationProgressService {
     }
 
     @Transactional
-    public MemorizationProgressResponse create(MemorizationProgressCreateRequest request) {
+    public MemorizationProgressResponse create(MemorizationProgressCreateRequest request, boolean selfReported) {
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Student", "id", request.getStudentId()));
         Circle circle = circleRepository.findById(request.getCircleId())
                 .orElseThrow(() -> new ResourceNotFoundException("Circle", "id", request.getCircleId()));
-        Teacher teacher = teacherRepository.findById(request.getTeacherId())
-                .orElseThrow(() -> new ResourceNotFoundException("Teacher", "id", request.getTeacherId()));
+        Teacher teacher = selfReported ? circle.getTeacher() : requireTeacherOfMosque(request.getTeacherId(), circle);
 
         // Verify active enrollment with optimistic locking to prevent TOCTOU race
         Enrollment enrollment = enrollmentRepository
@@ -86,6 +88,11 @@ public class MemorizationProgressService {
             throw new BadRequestException("Student enrollment is not active");
         }
 
+        // Students never grade themselves, so only staff input reaches these three fields.
+        if (!selfReported && request.getGrade() == null) {
+            throw new BadRequestException("grade is required");
+        }
+
         MemorizationProgress progress = MemorizationProgress.builder()
                 .student(student)
                 .circle(circle)
@@ -93,11 +100,12 @@ public class MemorizationProgressService {
                 .surahNumber(request.getSurahNumber())
                 .ayahFrom(request.getAyahFrom())
                 .ayahTo(request.getAyahTo())
-                .grade(request.getGrade())
-                .tajweedScore(request.getTajweedScore())
-                .teacherNotes(request.getTeacherNotes())
+                .grade(selfReported ? null : request.getGrade())
+                .tajweedScore(selfReported ? null : request.getTajweedScore())
+                .teacherNotes(selfReported ? null : request.getTeacherNotes())
                 .audioUrl(request.getAudioUrl())
                 .sessionDate(request.getSessionDate())
+                .selfReported(selfReported)
                 .build();
 
         return toResponse(memorizationProgressRepository.save(progress));
@@ -110,6 +118,8 @@ public class MemorizationProgressService {
 
         if (request.getGrade() != null) {
             progress.setGrade(request.getGrade());
+            progress.setVerifiedAt(Instant.now());
+            progress.setVerifiedBy(userRepository.getReferenceById(callerId));
         }
         if (request.getTajweedScore() != null) {
             progress.setTajweedScore(request.getTajweedScore());
@@ -129,6 +139,16 @@ public class MemorizationProgressService {
         memorizationProgressRepository.deleteById(id);
     }
 
+    /** Any teacher of the circle's mosque may be named, so that another teacher can stand in. */
+    private Teacher requireTeacherOfMosque(UUID teacherId, Circle circle) {
+        Teacher teacher = teacherRepository.findById(teacherId)
+                .orElseThrow(() -> new ResourceNotFoundException("Teacher", "id", teacherId));
+        if (!teacher.getMosque().getId().equals(circle.getMosque().getId())) {
+            throw new BadRequestException("teacherId must belong to a teacher of the circle's mosque");
+        }
+        return teacher;
+    }
+
     private MemorizationProgress findEntityOrThrow(UUID id) {
         return memorizationProgressRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("MemorizationProgress", "id", id));
@@ -138,6 +158,7 @@ public class MemorizationProgressService {
         return MemorizationProgressResponse.builder()
                 .id(progress.getId())
                 .studentId(progress.getStudent().getId())
+                .studentName(progress.getStudent().getUser().getFullName())
                 .circleId(progress.getCircle().getId())
                 .teacherId(progress.getTeacher().getId())
                 .surahNumber(progress.getSurahNumber())
@@ -149,6 +170,8 @@ public class MemorizationProgressService {
                 .audioUrl(progress.getAudioUrl())
                 .sessionDate(progress.getSessionDate())
                 .createdAt(progress.getCreatedAt())
+                .selfReported(progress.isSelfReported())
+                .verified(progress.getVerifiedAt() != null)
                 .build();
     }
 }

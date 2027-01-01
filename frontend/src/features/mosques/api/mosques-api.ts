@@ -1,5 +1,6 @@
 import { apiFetch } from "@/lib/api-client.ts";
 import {
+  fetchAllPages,
   fetchData,
   fetchPage,
   mutateData,
@@ -25,6 +26,9 @@ const BASE_PATH = "/api/v1/mosques";
 export const mosquesApi = {
   list: (params: PageParams = {}) =>
     fetchPage<MosqueResponse>(BASE_PATH, params),
+
+  listAll: (params: PageParams = {}, signal?: AbortSignal) =>
+    fetchAllPages<MosqueResponse>(`${BASE_PATH}`, params, { signal }),
 
   getById: (id: string) => fetchData<MosqueResponse>(`${BASE_PATH}/${id}`),
 

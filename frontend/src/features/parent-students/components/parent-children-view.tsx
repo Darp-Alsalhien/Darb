@@ -1,135 +1,83 @@
-﻿import { Link, useParams } from "react-router-dom";
+import { BookOpenIcon, CircleDotIcon, FileTextIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link, useParams } from "react-router-dom";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState } from "@/components/shared/empty-state.tsx";
+import { ErrorState } from "@/components/shared/error-state.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card } from "@/components/ui/card.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { EncourageButton } from "@/features/family/components/encourage-button.tsx";
+import { NoChildState } from "@/features/family/components/no-child.tsx";
 import { useMyChildren } from "@/features/parent-students/hooks/use-parent-students.ts";
-import { formatShortId } from "@/lib/format/ids.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
-import { BookOpen, CircleDot, ExternalLink, GraduationCap, Users } from "lucide-react";
 
 export function ParentChildrenView() {
-  const { t } = useTranslation("app");
-  const { locale } = useParams<{ locale: string }>();
-  const localePrefix = locale ?? DEFAULT_LOCALE;
-  const { data: children, isLoading } = useMyChildren();
+  const { t } = useTranslation("family");
+  const { locale = DEFAULT_LOCALE } = useParams<{ locale: string }>();
+  const children = useMyChildren();
 
-  if (isLoading) {
-    return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <Card key={i}>
-            <CardHeader>
-              <Skeleton className="h-5 w-32" />
-              <Skeleton className="h-4 w-24" />
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-col gap-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-3/4" />
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+  if (children.data === undefined) {
+    return children.isError ? (
+      <ErrorState description={t("children.error")} onRetry={() => void children.refetch()} />
+    ) : (
+      <div className="grid gap-4 md:grid-cols-2">
+        <Skeleton className="h-64 w-full" />
+        <Skeleton className="h-64 w-full" />
       </div>
     );
   }
-
-  if (!children || children.length === 0) {
-    return (
-      <EmptyState
-        icon={<Users className="text-muted-foreground" />}
-        title={t("students.empty")}
-        description={t("students.empty")}
-      />
-    );
-  }
+  if (children.data.length === 0) return <NoChildState />;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {children.map((child) => (
-        <Link
-          key={child.id}
-          to={`/${localePrefix}/students/${child.id}`}
-          className="transition-colors hover:opacity-80"
-        >
-          <Card className="h-full">
-            <CardHeader>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex flex-col gap-1">
-                  <CardTitle className="text-lg">
-                    {t("students.detail")} #{child.fullName ?? formatShortId(child.id)}
-                  </CardTitle>
-                  <CardDescription>
-                    {t("students.mosqueId")}:{" "}
-                    {child.mosqueName ?? formatShortId(child.mosqueId)}
-                  </CardDescription>
-                </div>
-                <Badge variant="outline">
-                  {t(`enums.enrollmentStatus.${child.status}`)}
-                </Badge>
+    <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+      {children.data.map((child) => {
+        const name = child.fullName ?? "";
+        const links = [
+          { to: `memorization/student/${child.id}`, icon: BookOpenIcon, label: t("roster.memorization") },
+          { to: `goals/student/${child.id}`, icon: CircleDotIcon, label: t("roster.goals") },
+          { to: `students/${child.id}`, icon: FileTextIcon, label: t("roster.record") },
+        ];
+        return (
+          <li key={child.id} className="min-w-0">
+            <Card className="h-full min-w-0 gap-4 p-4 sm:p-5">
+              <div className="flex min-w-0 flex-col gap-1">
+                <h2 className="text-2xl leading-snug wrap-break-word">
+                  <bdi>{name}</bdi>
+                </h2>
+                <p className="text-sm wrap-break-word text-muted-foreground">
+                  <bdi>{child.mosqueName}</bdi>
+                </p>
               </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-4">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <BookOpen className="size-4" />
-                  <span>
-                    {t("students.memorizedJuz")}: {child.memorizedJuz ?? "—"}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <GraduationCap className="size-4" />
-                  <span>
-                    {t("students.totalAbsences")}: {child.totalAbsences}
-                  </span>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center gap-3">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  asChild
-                  onClick={(e) => e.stopPropagation()}
-                >
+              <p className="font-serif text-xl font-semibold lining-nums">
+                {t("card.juz", { done: child.memorizedJuz ?? 0, total: 30 })}
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {links.map((link) => (
+                  <li key={link.to}>
+                    <Button variant="ghost" size="sm" asChild>
+                      <Link to={`/${locale}/${link.to}`}>
+                        <link.icon data-icon="inline-start" aria-hidden="true" />
+                        {link.label}
+                      </Link>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto grid grid-cols-2 gap-2">
+                <Button variant="outline" asChild>
                   <Link
-                    to={`/${localePrefix}/memorization/student/${child.id}`}
+                    to={`/${locale}/family/${child.id}`}
+                    aria-label={t("card.detailsName", { name })}
                   >
-                    <BookOpen className="mr-1 size-3.5" />
-                    {t("memorization.title")}
+                    {t("card.details")}
                   </Link>
                 </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  asChild
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <Link to={`/${localePrefix}/goals/student/${child.id}`}>
-                    <CircleDot className="mr-1 size-3.5" />
-                    {t("goals.title")}
-                  </Link>
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  asChild
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <Link to={`/${localePrefix}/students/${child.id}`}>
-                    <ExternalLink className="mr-1 size-3.5" />
-                    {t("actions.view")}
-                  </Link>
-                </Button>
+                <EncourageButton studentId={child.id} childName={name} />
               </div>
-            </CardContent>
-          </Card>
-        </Link>
-      ))}
-    </div>
+            </Card>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
-

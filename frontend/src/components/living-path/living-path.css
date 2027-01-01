@@ -1,0 +1,186 @@
+.living-path-pulse {
+  animation: living-path-pulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes living-path-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.living-path-burst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  z-index: 20;
+}
+
+.living-path-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(255 214 102 / 0.45), transparent 62%);
+  animation: living-path-flash 1.6s ease-out both;
+}
+
+.living-path-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffd666;
+  box-shadow: 0 0 8px 2px rgb(184 149 43 / 0.8);
+  opacity: 0;
+  animation: living-path-spark 1.45s cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay) both;
+}
+
+@keyframes living-path-spark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) - 50%), calc(var(--dy) + 6cqmax - 50%)) scale(0.6);
+  }
+}
+
+@keyframes living-path-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living-path-pulse,
+  .living-path-spark {
+    animation: none;
+  }
+}
+
+/* Portal between worlds: closes in 0.4s, opens in 0.55s. */
+.living-path-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+.living-path-portal > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150cqmax;
+  height: 150cqmax;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    repeating-conic-gradient(rgb(255 224 140 / 0.16) 0 4deg, transparent 4deg 15deg),
+    radial-gradient(circle, #fff6d0 0 4%, #e8b842 10%, #135055 30%, #04191d 62%, #e8b842 67%, #04191d 70%);
+}
+
+.living-path-portal-in > span {
+  animation: living-path-portal-in 0.4s cubic-bezier(0.5, 0, 0.75, 0.6) both;
+}
+
+.living-path-portal-out > span {
+  animation: living-path-portal-out 0.55s cubic-bezier(0.45, 0.1, 0.55, 0.9) both;
+  -webkit-mask: radial-gradient(circle, transparent var(--living-path-hole), #000 calc(var(--living-path-hole) + 7%));
+  mask: radial-gradient(circle, transparent var(--living-path-hole), #000 calc(var(--living-path-hole) + 7%));
+}
+
+@property --living-path-hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes living-path-portal-in {
+  from {
+    transform: translate(-50%, -50%) scale(0) rotate(-140deg);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes living-path-portal-out {
+  from {
+    --living-path-hole: 0%;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  to {
+    --living-path-hole: 56%;
+    transform: translate(-50%, -50%) scale(1.15) rotate(60deg);
+    opacity: 0.6;
+  }
+}
+
+/* Ready-made movements for world previews. */
+.lp-twinkle {
+  animation: lp-twinkle 2.4s ease-in-out infinite;
+}
+.lp-float {
+  animation: lp-float 5s ease-in-out infinite;
+}
+.lp-sway {
+  animation: lp-sway 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+.lp-drift {
+  animation: lp-drift 11s ease-in-out infinite alternate;
+}
+
+@keyframes lp-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes lp-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes lp-sway {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes lp-drift {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-twinkle,
+  .lp-float,
+  .lp-sway,
+  .lp-drift {
+    animation: none;
+  }
+}

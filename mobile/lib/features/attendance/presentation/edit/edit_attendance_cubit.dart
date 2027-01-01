@@ -36,6 +36,7 @@ final class EditAttendanceCubit extends Cubit<EditAttendanceState> {
     String? actualCheckIn,
     int? minutesLate,
     String? absenceReason,
+    String? auditReason,
   }) async {
     emit(const EditAttendanceState(submitting: true));
     try {
@@ -46,6 +47,7 @@ final class EditAttendanceCubit extends Cubit<EditAttendanceState> {
           actualCheckIn: actualCheckIn,
           minutesLate: minutesLate,
           absenceReason: absenceReason,
+          auditReason: auditReason,
         ),
       );
       emit(const EditAttendanceState(success: true));

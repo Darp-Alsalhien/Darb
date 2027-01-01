@@ -1,11 +1,6 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
-import ar from './locales/ar.json'
-import appEn from './locales/app-en.json'
-import de from './locales/de.json'
-import en from './locales/en.json'
-
 export const LOCALE_STORAGE_KEY = 'darb-locale'
 export const DEFAULT_LOCALE = 'en'
 export const SUPPORTED_LOCALES = ['en', 'ar', 'de'] as const
@@ -22,13 +17,14 @@ const API_ROLE_TO_I18N_KEY: Record<string, string> = {
   SUPER_ADMIN: 'super_admin',
 }
 
-type LocaleBundle = { common: Record<string, unknown>; auth: Record<string, unknown> }
+type Bundle = typeof import('./bundles/en.ts')
 
-const resources = {
-  en: { common: (en as LocaleBundle).common, auth: (en as LocaleBundle).auth, app: appEn },
-  ar: { common: (ar as LocaleBundle).common, auth: (ar as LocaleBundle).auth, app: appEn },
-  de: { common: (de as LocaleBundle).common, auth: (de as LocaleBundle).auth, app: appEn },
-} as const
+/** One chunk per language, so only the one in use is downloaded. */
+const BUNDLES: Record<Locale, () => Promise<Bundle>> = {
+  en: () => import('./bundles/en.ts'),
+  ar: () => import('./bundles/ar.ts') as Promise<Bundle>,
+  de: () => import('./bundles/de.ts') as Promise<Bundle>,
+}
 
 function readStoredLocale(): string | null {
   if (typeof window === 'undefined') {
@@ -62,28 +58,64 @@ export function translateRole(
   return i18n.t(roleI18nKey(apiRole), { ns: 'auth', ...options })
 }
 
-export function persistLocale(locale: Locale): void {
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(LOCALE_STORAGE_KEY, locale)
-  }
-  void i18n.changeLanguage(locale)
+function applyDocumentLocale(locale: Locale): void {
   document.documentElement.lang = locale
   document.documentElement.dir = isRtlLocale(locale) ? 'rtl' : 'ltr'
 }
 
-const initialLocale = normalizeLocale(readStoredLocale())
+async function loadLocale(locale: Locale): Promise<void> {
+  if (i18n.hasResourceBundle(locale, 'common')) return
+  const { default: namespaces } = await BUNDLES[locale]()
+  for (const [namespace, strings] of Object.entries(namespaces)) {
+    i18n.addResourceBundle(locale, namespace, strings)
+  }
+}
+
+let requestedLocale: Locale
+
+/** Switches once the language has arrived, so no raw keys or half-turned page are shown. */
+export function persistLocale(locale: Locale): void {
+  requestedLocale = locale
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(LOCALE_STORAGE_KEY, locale)
+  }
+  void loadLocale(locale).then(
+    async () => {
+      // A later choice wins, however the downloads finish.
+      if (requestedLocale !== locale) return
+      await i18n.changeLanguage(locale)
+      applyDocumentLocale(locale)
+    },
+    // The download failed (offline, or a new release replaced the file): a reload fetches it.
+    () => window.location.reload(),
+  )
+}
+
+/** The address names the language first ("/ar/login"); otherwise the last one chosen. */
+function startingLocale(): Locale {
+  const fromPath = window.location.pathname.split('/')[1]
+  return normalizeLocale(
+    SUPPORTED_LOCALES.includes(fromPath as Locale) ? fromPath : readStoredLocale(),
+  )
+}
+
+const initialLocale = startingLocale()
+requestedLocale = initialLocale
 
 void i18n.use(initReactI18next).init({
-  resources,
+  resources: {},
+  partialBundledLanguages: true,
   lng: initialLocale,
   fallbackLng: DEFAULT_LOCALE,
   supportedLngs: [...SUPPORTED_LOCALES],
-  ns: ['common', 'auth', 'app'],
+  ns: ['common', 'auth', 'app', 'journey', 'family', 'staff'],
   defaultNS: 'common',
   interpolation: { escapeValue: false },
 })
 
-document.documentElement.lang = initialLocale
-document.documentElement.dir = isRtlLocale(initialLocale) ? 'rtl' : 'ltr'
+applyDocumentLocale(initialLocale)
+
+/** Resolves when the first language is loaded; render after it. */
+export const i18nReady: Promise<void> = loadLocale(initialLocale)
 
 export default i18n

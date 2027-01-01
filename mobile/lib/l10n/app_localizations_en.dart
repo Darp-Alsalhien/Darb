@@ -605,7 +605,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auditReasonTitle => 'Audit reason';
 
   @override
-  String get auditReasonHint => 'Explain this super admin override';
+  String get auditReasonHint => 'Why are you making this change?';
 
   @override
   String get auditReasonSubmit => 'Continue';
@@ -1280,8 +1280,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminStatOverduePayments => 'Overdue payments';
 
   @override
-  String surahTitle(String number) {
-    return 'Surah $number';
+  String surahTitle(String surah) {
+    return 'Surah $surah';
   }
 
   @override
@@ -1812,4 +1812,1014 @@ class AppLocalizationsEn extends AppLocalizations {
   String stepOf(int current, int total) {
     return '$current of $total';
   }
+
+  @override
+  String get navMyPath => 'My path';
+
+  @override
+  String journeyJuzCount(int count, int total) {
+    return '$count of $total juz';
+  }
+
+  @override
+  String get journeyNextStep => 'Next step';
+
+  @override
+  String get journeyNoCircleTitle => 'You are not in a circle yet';
+
+  @override
+  String get journeyNoCircleBody =>
+      'Join a mosque circle with an invite code. Your path, points and ranking start there.';
+
+  @override
+  String get journeyNoCircleAction => 'Join a circle';
+
+  @override
+  String get journeyGoalNoDate => 'Your nearest goal';
+
+  @override
+  String journeyGoalDue(String date) {
+    return 'Your nearest goal, due $date';
+  }
+
+  @override
+  String get journeyLogTitle => 'Log your next recitation';
+
+  @override
+  String get journeyLogBody =>
+      'Your teacher will see it and grade it. Then it counts for points.';
+
+  @override
+  String get journeyLogAction => 'Log a recitation';
+
+  @override
+  String get journeyStreakLabel => 'Session streak';
+
+  @override
+  String get journeyLevelLabel => 'Level';
+
+  @override
+  String get journeyWeekPointsLabel => 'Points this week';
+
+  @override
+  String journeyLevel(int number) {
+    return 'Level $number';
+  }
+
+  @override
+  String journeyTotalPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points in total',
+      one: '1 point in total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journeyLevelProgress(int done, int target, int next) {
+    return '$done of $target points to level $next';
+  }
+
+  @override
+  String journeyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeyRanking => 'This week in your circle';
+
+  @override
+  String get journeyRankingEmpty =>
+      'No points in this circle yet this week. Yours can be the first.';
+
+  @override
+  String get journeyRankingUnranked =>
+      'Earn your first points this week and you join the ranking.';
+
+  @override
+  String journeyYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get journeyYourPlace => 'Your place';
+
+  @override
+  String get journeyChallenge => 'Circle challenge of the week';
+
+  @override
+  String journeyChallengeProgress(int current, int target) {
+    return '$current of $target points together';
+  }
+
+  @override
+  String get journeyChallengeDone =>
+      'Challenge completed. Well done, all of you!';
+
+  @override
+  String get journeyEncouragement => 'A message for you';
+
+  @override
+  String journeyEncouragementFrom(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String get encouragementMashallah => 'Masha’Allah';
+
+  @override
+  String get encouragementProud => 'I am proud of you';
+
+  @override
+  String get encouragementKeepGoing => 'Keep going';
+
+  @override
+  String get encouragementWellDone => 'Well done';
+
+  @override
+  String get encouragementDua => 'I am making du’a for you';
+
+  @override
+  String get journeyFirstBadge => 'Your first badge';
+
+  @override
+  String get journeyYourBadges => 'Your badges';
+
+  @override
+  String get journeyBadgeEarned => 'Earned';
+
+  @override
+  String get journeyChartTitle => 'Points in the last 8 weeks';
+
+  @override
+  String journeyWeekSemantics(String date, int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return 'Week of $date: $_temp0';
+  }
+
+  @override
+  String get pointsHowTitle => 'How points work';
+
+  @override
+  String get pointsRuleAttendance =>
+      'Attendance: present 10 points, late 6, otherwise 0.';
+
+  @override
+  String get pointsRuleRecitation =>
+      'Recitation: 10 points plus 2 × the grade (Excellent 5, Very good 4, Good 3, Acceptable 2, Poor 1).';
+
+  @override
+  String get pointsRuleBestPerDay =>
+      'Only your best recitation per circle each day counts.';
+
+  @override
+  String get pointsRuleSelfLogged =>
+      'A recitation you log yourself earns 0 until your teacher grades it.';
+
+  @override
+  String get pointsRuleGoal =>
+      'A completed goal: 30 points if done by its due date, otherwise 20.';
+
+  @override
+  String get pointsRuleLevel => 'Level n is finished with 100 × n points.';
+
+  @override
+  String get pointsRuleStreak =>
+      'Your streak counts sessions in a row where you were present or late. An excuse confirmed by staff and holidays do not break it. Absence resets it, and so does an excuse you send yourself until staff confirm it.';
+
+  @override
+  String get pointsRuleWeek =>
+      'A week runs Monday to Sunday in your mosque’s time zone. Equal points share a rank. With no points you are not ranked.';
+
+  @override
+  String get pointsRuleChallenge =>
+      'Circle challenge target: active students × 40 points.';
+
+  @override
+  String get celebrationTitle => 'Well done!';
+
+  @override
+  String celebrationJuz(int count) {
+    return 'You reached $count juz';
+  }
+
+  @override
+  String celebrationLevel(int level) {
+    return 'You reached level $level';
+  }
+
+  @override
+  String celebrationBadge(String name) {
+    return 'New badge: $name';
+  }
+
+  @override
+  String get celebrationContinue => 'Continue';
+
+  @override
+  String get ceremonySkip => 'Tap to continue';
+
+  @override
+  String get waitingForTeacher => 'Waiting for your teacher';
+
+  @override
+  String get waitingForGrade => 'Waiting for a grade';
+
+  @override
+  String get recitationTeacherGrades =>
+      'Log what you recited. Your teacher adds the grade.';
+
+  @override
+  String get recitationSaved => 'Saved. Waiting for your teacher.';
+
+  @override
+  String get recitationNoTeacher => 'This circle has no teacher yet.';
+
+  @override
+  String get worldPickerTitle => 'Choose your path';
+
+  @override
+  String get worldPickerHint =>
+      'All five worlds are open to you. Your progress stays the same.';
+
+  @override
+  String get worldValley => 'Lantern Valley';
+
+  @override
+  String get worldValleyAbout => 'Lanterns, fireflies and a slow dawn';
+
+  @override
+  String get worldStars => 'Sky of Stars';
+
+  @override
+  String get worldStarsAbout => 'Stars that join into geometric patterns';
+
+  @override
+  String get worldGarden => 'Growing Garden';
+
+  @override
+  String get worldGardenAbout => 'Water flows and trees rise as you learn';
+
+  @override
+  String get worldSea => 'Sea of Light';
+
+  @override
+  String get worldSeaAbout => 'Sail from beacon to beacon';
+
+  @override
+  String get worldSummit => 'Mountain of Light';
+
+  @override
+  String get worldSummitAbout => 'Climb above the clouds to the sunrise';
+
+  @override
+  String get badgeFirstRecitation => 'Echo of light';
+
+  @override
+  String get badgeFirstRecitationHow =>
+      'A first recitation recorded or graded by the teacher';
+
+  @override
+  String get badgeRecitations25 => 'Echo shell';
+
+  @override
+  String get badgeRecitations25How =>
+      '25 recitations recorded or graded by the teacher';
+
+  @override
+  String get badgeRecitations100 => 'Crystal chime';
+
+  @override
+  String get badgeRecitations100How =>
+      '100 recitations recorded or graded by the teacher';
+
+  @override
+  String get badgeStreak7 => 'Warm ember';
+
+  @override
+  String get badgeStreak7How => '7 sessions in a row';
+
+  @override
+  String get badgeStreak30 => 'Steady lantern';
+
+  @override
+  String get badgeStreak30How => '30 sessions in a row';
+
+  @override
+  String get badgeStreak100 => 'Little sun';
+
+  @override
+  String get badgeStreak100How => '100 sessions in a row';
+
+  @override
+  String get badgeExcellent10 => 'Bright gem';
+
+  @override
+  String get badgeExcellent10How => '10 recitations graded Excellent';
+
+  @override
+  String get badgeExcellent50 => 'Star jewel';
+
+  @override
+  String get badgeExcellent50How => '50 recitations graded Excellent';
+
+  @override
+  String get badgeGoals5 => 'Compass';
+
+  @override
+  String get badgeGoals5How => '5 goals completed';
+
+  @override
+  String get badgeGoals20 => 'Astrolabe';
+
+  @override
+  String get badgeGoals20How => '20 goals completed';
+
+  @override
+  String get badgeGoalsOnTime5 => 'Golden hourglass';
+
+  @override
+  String get badgeGoalsOnTime5How => '5 goals completed by their due date';
+
+  @override
+  String get badgeJuz1 => 'Seed of light';
+
+  @override
+  String get badgeJuz1How => '1 juz memorized';
+
+  @override
+  String get badgeJuz5 => 'Sprout';
+
+  @override
+  String get badgeJuz5How => '5 juz memorized';
+
+  @override
+  String get badgeJuz10 => 'Little gate';
+
+  @override
+  String get badgeJuz10How => '10 juz memorized';
+
+  @override
+  String get badgeJuz15 => 'Bridge';
+
+  @override
+  String get badgeJuz15How => '15 juz memorized';
+
+  @override
+  String get badgeJuz20 => 'Dome';
+
+  @override
+  String get badgeJuz20How => '20 juz memorized';
+
+  @override
+  String get badgeJuz25 => 'Minaret';
+
+  @override
+  String get badgeJuz25How => '25 juz memorized';
+
+  @override
+  String get badgeJuz30 => 'City of light';
+
+  @override
+  String get badgeJuz30How => 'All 30 juz memorized';
+
+  @override
+  String get badgePerfectWeek => 'Pearl ring';
+
+  @override
+  String get badgePerfectWeekHow =>
+      'A full week with at least 2 sessions, all of them attended';
+
+  @override
+  String get badgeComeback => 'Rising flame';
+
+  @override
+  String get badgeComebackHow =>
+      '3 sessions attended in a row after a missed one';
+
+  @override
+  String get badgeActiveWeeks8 => 'Woven knot';
+
+  @override
+  String get badgeActiveWeeks8How => 'Points earned in 8 different weeks';
+
+  @override
+  String get badgeUnknown => 'Badge';
+
+  @override
+  String get treasuryTitle => 'Treasury';
+
+  @override
+  String get treasuryFamilyVoice => 'Voice';
+
+  @override
+  String get treasuryFamilyFlame => 'Flame';
+
+  @override
+  String get treasuryFamilyCraft => 'Craft';
+
+  @override
+  String get treasuryFamilyAim => 'Aim';
+
+  @override
+  String get treasuryFamilyPath => 'Path';
+
+  @override
+  String get treasuryFamilyHeart => 'Heart';
+
+  @override
+  String get treasuryFamilyOther => 'More';
+
+  @override
+  String treasureSemanticsEarned(String name) {
+    return '$name, earned';
+  }
+
+  @override
+  String treasureSemanticsLocked(String name, int done, int target) {
+    return '$name, not earned yet, $done of $target';
+  }
+
+  @override
+  String get treasureNotYet => 'Not lit yet';
+
+  @override
+  String treasureNextRecitations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more recitations light it up',
+      one: '1 more recitation lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more sessions in a row light it up',
+      one: '1 more session in a row lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextExcellent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more Excellent recitations light it up',
+      one: '1 more Excellent recitation lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more completed goals light it up',
+      one: '1 more completed goal lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextGoalsOnTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more goals on time light it up',
+      one: '1 more goal on time lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextJuz(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more juz light it up',
+      one: '1 more juz lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasureNextWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more weeks with points light it up',
+      one: '1 more week with points lights it up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treasureNextPerfectWeek =>
+      'A week with every session attended lights it up';
+
+  @override
+  String get treasureNextComeback =>
+      '3 sessions in a row after a missed one light it up';
+
+  @override
+  String get treasureNextUnknown => 'It lights up as the journey goes on';
+
+  @override
+  String get treasureTurnHint => 'Drag to turn it';
+
+  @override
+  String get treasureUnlockTitle => 'A new treasure';
+
+  @override
+  String get treasureUnlockSkip => 'Tap to continue';
+
+  @override
+  String get treasureAwarded => 'Awarded by the teacher';
+
+  @override
+  String get familyWeekTitle => 'This week';
+
+  @override
+  String get familyChildrenFailed => 'Your children could not be loaded.';
+
+  @override
+  String familyWeekFailed(String name) {
+    return 'This week could not be loaded for $name.';
+  }
+
+  @override
+  String get familyAttendedLabel => 'Sessions attended';
+
+  @override
+  String familyAttendedValue(int attended, int scheduled) {
+    return '$attended of $scheduled';
+  }
+
+  @override
+  String get familyAttentionTitle => 'Worth your attention';
+
+  @override
+  String familyAttentionAbsence(String name, String date) {
+    return '$name was away on $date. A short reason helps the teacher.';
+  }
+
+  @override
+  String familyAttentionNoneAttended(String name) {
+    return 'No session attended by $name yet this week. A gentle reminder may help.';
+  }
+
+  @override
+  String get familyAttentionViewWeek => 'See the week';
+
+  @override
+  String familyAttentionGoalSoon(String name, String title, String date) {
+    return '$name: the goal “$title” is due on $date. A little encouragement goes a long way.';
+  }
+
+  @override
+  String familyAttentionGoalPast(String name, String title, String date) {
+    return '$name: the goal “$title” was due on $date. You could ask how it is going.';
+  }
+
+  @override
+  String familyAttentionGoalOpen(String name, String title) {
+    return '$name: the goal “$title” is past its due date. You could ask how it is going.';
+  }
+
+  @override
+  String familyCheckFailed(String name) {
+    return 'Could not check everything for $name.';
+  }
+
+  @override
+  String get familyKindWordTitle => 'Send a kind word';
+
+  @override
+  String get familyKindWordHint => 'A few warm words can mean a lot.';
+
+  @override
+  String familyEncourage(String name) {
+    return 'Encourage $name';
+  }
+
+  @override
+  String familySheetTitle(String name) {
+    return 'A kind word for $name';
+  }
+
+  @override
+  String get familySend => 'Send';
+
+  @override
+  String familySentTitle(String name) {
+    return 'Sent to $name';
+  }
+
+  @override
+  String familySentBody(String message) {
+    return '“$message” is on its way.';
+  }
+
+  @override
+  String get familyDone => 'Done';
+
+  @override
+  String get familyLimitTitle => 'That is all for today';
+
+  @override
+  String get familyLimitBody =>
+      'You can send 5 kind words per child each day. You can send more tomorrow.';
+
+  @override
+  String get familySendFailed =>
+      'It was not sent. Your choice is kept, so please try again.';
+
+  @override
+  String get familyExcuseTitle => 'Send a reason';
+
+  @override
+  String get familyExcuseFailed => 'The reason was not sent. Please try again.';
+
+  @override
+  String get familyNoChildTitle => 'No child linked yet';
+
+  @override
+  String get familyNoChildBody =>
+      'Ask your child’s teacher or mosque for the parent invite code. Then enter it here to see your child’s week.';
+
+  @override
+  String get familyNoChildAction => 'Enter invite code';
+
+  @override
+  String get familyUnavailableTitle => 'This page is not available';
+
+  @override
+  String get familyUnavailableBody => 'You can only see your own children.';
+
+  @override
+  String get familyBackHome => 'Go to my children';
+
+  @override
+  String familyBadgesTitle(String name) {
+    return '$name\'s badges';
+  }
+
+  @override
+  String familyBadgesCount(int earned, int total) {
+    return '$earned of $total earned';
+  }
+
+  @override
+  String get familyAwardsTitle => 'Awards from the teacher';
+
+  @override
+  String get familyNoGoals => 'No goals have been set yet.';
+
+  @override
+  String familyGoalDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String familyGoalDone(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String get familyRecitationsTitle => 'Latest recitations';
+
+  @override
+  String get familyNoRecitations => 'No recitations recorded yet.';
+
+  @override
+  String familySurahAyat(String surah, int from, int to) {
+    return 'Surah $surah, ayat $from–$to';
+  }
+
+  @override
+  String ayahAboveSurah(String surah, int max) {
+    return 'Surah $surah has $max ayat. Enter a number up to $max.';
+  }
+
+  @override
+  String get noSurah => 'No surah';
+
+  @override
+  String get familyWaiting => 'Waiting for the teacher';
+
+  @override
+  String familyLoggedBy(String name) {
+    return 'Logged by $name';
+  }
+
+  @override
+  String familyTeacherNote(String note) {
+    return 'Teacher’s note: $note';
+  }
+
+  @override
+  String get familyAttendanceTitle => 'Attendance, last 4 weeks';
+
+  @override
+  String get familyNoAttendance => 'No attendance recorded in this period.';
+
+  @override
+  String familyReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get familyExcusedByFamily => 'Reason sent by the family';
+
+  @override
+  String familyExcuseWaiting(String name, String date) {
+    return '$name, $date: excuse sent, waiting for the teacher.';
+  }
+
+  @override
+  String get familyExcuseStreakNote =>
+      'The streak is kept only once the teacher confirms the excuse.';
+
+  @override
+  String get familySentListTitle => 'Kind words sent';
+
+  @override
+  String get familyNoEncouragements =>
+      'Nothing sent yet. A short one can mean a lot.';
+
+  @override
+  String familyNoCircle(String name) {
+    return '$name is not in a circle yet, so there is no ranking.';
+  }
+
+  @override
+  String familyRankPlace(String name) {
+    return '$name\'s place';
+  }
+
+  @override
+  String familyRankNone(String name) {
+    return 'No points for $name yet this week, so there is no place to show.';
+  }
+
+  @override
+  String get familyRankEmpty => 'No points in this circle yet this week.';
+
+  @override
+  String get familyChallengeDone =>
+      'The circle has completed this week\'s challenge.';
+
+  @override
+  String get familyRankTitle => 'This week in the circle';
+
+  @override
+  String get auditReasonWhy =>
+      'This reason is kept in the platform\'s records.';
+
+  @override
+  String auditReasonTooShort(int min) {
+    return 'Write at least $min characters.';
+  }
+
+  @override
+  String auditReasonTooLong(int max) {
+    return 'Use no more than $max characters.';
+  }
+
+  @override
+  String get staffToday => 'Today';
+
+  @override
+  String get staffOtherCircles => 'Other circles';
+
+  @override
+  String get staffNoneToday => 'No circle meets today.';
+
+  @override
+  String get staffNoCircles => 'No circle is assigned to you yet.';
+
+  @override
+  String staffStudentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staffAttendanceOpen => 'Attendance not taken yet';
+
+  @override
+  String staffAttendanceSome(int done) {
+    return 'Recorded: $done';
+  }
+
+  @override
+  String staffAttendanceTaken(int done, int total) {
+    return 'Recorded: $done of $total';
+  }
+
+  @override
+  String get staffWaitingTitle => 'Waiting for you';
+
+  @override
+  String get staffWaitingSubtitle =>
+      'Recitations students logged themselves. One tap grades them.';
+
+  @override
+  String get staffWaitingNone => 'Nothing is waiting for a grade.';
+
+  @override
+  String staffWaitingMore(int count) {
+    return 'Waiting after these: $count';
+  }
+
+  @override
+  String staffGradeFor(String name) {
+    return 'Grade for $name';
+  }
+
+  @override
+  String staffGraded(String grade) {
+    return 'Graded: $grade';
+  }
+
+  @override
+  String staffGradeSaving(String grade) {
+    return 'Saving: $grade';
+  }
+
+  @override
+  String get staffGradeChange => 'Change grade';
+
+  @override
+  String get staffGradeFailed => 'The grade was not saved. Please try again.';
+
+  @override
+  String get staffThisWeek => 'This week';
+
+  @override
+  String get staffChallengeDone => 'The circle reached its weekly goal.';
+
+  @override
+  String get staffNoPoints => 'No points yet this week.';
+
+  @override
+  String get staffCareTitle => 'A kind word';
+
+  @override
+  String get staffCareSubtitle =>
+      'Students who were absent more than once in the last 14 days. A short message can help.';
+
+  @override
+  String get staffCareNone => 'No one has been absent more than once.';
+
+  @override
+  String staffAbsences(int count) {
+    return 'Absences: $count';
+  }
+
+  @override
+  String get staffCirclesWeek => 'How the circles are doing this week';
+
+  @override
+  String get staffNothingToDecide => 'Nothing needs a decision right now.';
+
+  @override
+  String get staffJoinRequest => 'Asks to join as mosque admin';
+
+  @override
+  String staffEnrollmentRequest(String circle) {
+    return 'Asks to join $circle';
+  }
+
+  @override
+  String get staffAllPresent => 'Mark all present';
+
+  @override
+  String get staffUndo => 'Undo';
+
+  @override
+  String get staffRowSaved => 'Saved';
+
+  @override
+  String get staffRowUnsaved => 'Not saved yet';
+
+  @override
+  String get staffRowUnmarked => 'Not marked';
+
+  @override
+  String get staffRowSaving => 'Saving';
+
+  @override
+  String get staffRowFailed => 'Not saved. Press save to try again.';
+
+  @override
+  String staffSaveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count changes',
+      one: 'Save 1 change',
+      zero: 'No changes to save',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staffSavedCount(int count) {
+    return 'Saved: $count';
+  }
+
+  @override
+  String staffFailedCount(int count) {
+    return 'Not saved: $count. The marked rows can be tried again.';
+  }
+
+  @override
+  String get staffLeaveTitle => 'Leave without saving?';
+
+  @override
+  String staffLeaveBody(int count) {
+    return 'Changes not yet saved: $count';
+  }
+
+  @override
+  String get staffStay => 'Stay';
+
+  @override
+  String get staffDiscard => 'Discard';
+
+  @override
+  String get staffNoSessionDay =>
+      'This circle does not usually meet on this day. You can still record attendance.';
+
+  @override
+  String get staffExcuseSent => 'The family sent an excuse';
+
+  @override
+  String get staffExcuseConfirm => 'Confirm excuse';
+
+  @override
+  String get staffExcuseConfirmed => 'Excuse confirmed.';
+
+  @override
+  String staffRosterMarked(int marked, int total) {
+    return 'Marked $marked of $total';
+  }
+
+  @override
+  String get staffGiveAward => 'Give an award';
+
+  @override
+  String get staffNoAwards => 'No awards yet.';
+
+  @override
+  String get staffPathTitle => 'Path and attendance';
+
+  @override
+  String get staffSearch => 'Search by name';
+
+  @override
+  String get staffClearSearch => 'Clear search';
+
+  @override
+  String get staffFilterAll => 'All';
+
+  @override
+  String get staffNoMatch => 'Nothing matches.';
+
+  @override
+  String staffAttendancePartial(int done, int total) {
+    return '$done of $total recorded';
+  }
+
+  @override
+  String get staffFinishAttendance => 'Finish attendance';
+
+  @override
+  String get staffViewAttendance => 'View or change';
 }

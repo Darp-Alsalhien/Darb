@@ -18,6 +18,7 @@ import { Separator } from "@/components/ui/separator.tsx";
 import { getCountryOptions } from "@/lib/countries.ts";
 
 import { TimeZoneSelect } from "./timezone-select.tsx";
+import { translateError } from "@/lib/validation.ts";
 
 type MosqueFieldsProps<TFormValues extends FieldValues> = {
   register: UseFormRegister<TFormValues>;
@@ -83,7 +84,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("name") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("name")?.message}
+                {translateError(errorFor("name")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -116,7 +117,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("addressCountry") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("addressCountry")?.message}
+                {translateError(errorFor("addressCountry")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -133,7 +134,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("addressStreet") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("addressStreet")?.message}
+                {translateError(errorFor("addressStreet")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -150,7 +151,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("addressHouseNumber") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("addressHouseNumber")?.message}
+                {translateError(errorFor("addressHouseNumber")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -167,7 +168,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("addressPostalCode") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("addressPostalCode")?.message}
+                {translateError(errorFor("addressPostalCode")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -184,7 +185,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("city") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("city")?.message}
+                {translateError(errorFor("city")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -201,7 +202,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("addressState") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("addressState")?.message}
+                {translateError(errorFor("addressState")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -227,7 +228,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("phone") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("phone")?.message}
+                {translateError(errorFor("phone")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -245,7 +246,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("email") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("email")?.message}
+                {translateError(errorFor("email")?.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -267,7 +268,7 @@ export function MosqueFields<TFormValues extends FieldValues>({
             />
             {errorFor("timezone") ? (
               <FieldDescription className="text-destructive">
-                {errorFor("timezone")?.message}
+                {translateError(errorFor("timezone")?.message)}
               </FieldDescription>
             ) : null}
           </Field>

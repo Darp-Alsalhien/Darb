@@ -8,14 +8,14 @@ export const userUpdateSchema = z.object({
   fullName: z
     .string()
     .trim()
-    .min(1, "Full name is required")
-    .max(150, "Full name must be at most 150 characters")
+    .min(1, "staff:validation.required")
+    .max(150, "staff:validation.maxLength|max=150")
     .optional(),
-  phone: z.string().trim().max(30, "Phone must be at most 30 characters").optional(),
+  phone: z.string().trim().max(30, "staff:validation.maxLength|max=30").optional(),
   gender: z.enum(genders).optional(),
   dateOfBirth: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date of birth must be YYYY-MM-DD")
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "staff:validation.date")
     .optional(),
   avatarUrl: z.string().trim().optional(),
 });

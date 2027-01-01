@@ -12,9 +12,22 @@
 @import "@fontsource/noto-naskh-arabic/600.css";
 @import "@fontsource/noto-naskh-arabic/700.css";
 
+/* Stand-in for Source Sans 3 until its file arrives. Arial and Liberation Sans
+   are installed widely and share metrics; size-adjust matches Source Sans 3's
+   advance widths (measured: 94.0% of Liberation Sans over the en and de copy).
+   Without it, the swap reflows the hero text and shifts the layout below it.
+   Arial also has Arabic letters, and Source Sans 3 does not, so the range
+   keeps this face to Latin characters and Arabic falls through to Noto Naskh. */
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 94%;
+  unicode-range: U+0000-00FF, U+0100-017F, U+2000-206F, U+20A0-20CF;
+}
+
 /* Match frontend sanctuary brand — warm parchment, deep teal, gold accent */
 @theme {
-  --font-sans: "Source Sans 3", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant", "Noto Naskh Arabic", ui-serif, Georgia, serif;
   --font-arabic: "Noto Naskh Arabic", "Source Sans 3", serif;
 
@@ -30,6 +43,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
   --color-border: var(--border);
   --color-ring: var(--ring);
 }
@@ -47,6 +61,7 @@
   --muted-foreground: #5c574f;
   --accent: #b8952b;
   --accent-foreground: #1a1814;
+  --accent-text: #725a0f;
   --border: #d9d2c4;
   --ring: #0c4a4e;
   --radius: 0.5rem;
@@ -55,6 +70,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Anchor targets clear the sticky header. Not scroll-padding: that also scrolls
+     the page whenever something inside the header takes focus. */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  /* Gold rings on the dark panels, teal rings on parchment. */
+  .on-dark {
+    --ring: #ffd666;
+  }
+
+  /* Letter spacing breaks joined Arabic letters. */
+  html[lang="ar"] * {
+    letter-spacing: normal !important;
   }
 
   body {
@@ -80,13 +111,14 @@
     letter-spacing: -0.02em;
   }
 
+
   ::selection {
     background: color-mix(in srgb, var(--accent) 40%, white);
     color: var(--foreground);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 }
@@ -94,6 +126,8 @@
 @layer utilities {
   .font-serif {
     font-family: var(--font-serif);
+    /* Cormorant's default zero reads as the letter o. */
+    font-variant-numeric: lining-nums;
   }
 
   .text-balance {
@@ -121,15 +155,164 @@
       linear-gradient(165deg, #0c4a4e 0%, #08383b 48%, #0a3f43 100%);
   }
 
-  .glass-panel {
-    background: color-mix(in srgb, var(--card) 82%, transparent);
-    backdrop-filter: blur(16px) saturate(1.15);
-    border: 1px solid color-mix(in srgb, white 40%, var(--border));
+  .path-slider {
+    height: 2rem;
+    accent-color: #ffd666;
+    cursor: pointer;
+  }
+
+  /* On a wide screen the whole 16:9 path fits under the headline. */
+  @media (width >= 64rem) {
+    .hero-stage {
+      width: min(100%, max(46rem, (100svh - 20rem) * 16 / 9));
+      margin-inline: auto;
+    }
+  }
+
+  .world-card {
+    position: relative;
+    display: block;
+    min-width: 0;
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid rgb(247 243 235 / 0.18);
+    border-radius: 0.9rem;
+    background: #072b30;
+    color: var(--primary-foreground);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .world-card:hover { transform: translateY(-3px); }
+  .world-card:has(:checked) {
+    border-color: #ffd666;
+    box-shadow: 0 0 20px rgb(255 214 102 / 0.35);
+  }
+  .world-card:has(:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* Scroll drawing: --p comes from useScrollProgress, --i is the order. Only
+     decoration fades, never text. */
+  .fill-step {
+    opacity: clamp(0, calc((var(--p, 1) - var(--i, 0) * 0.14) * 7), 1);
+    transform: scale(clamp(0.5, calc(0.5 + (var(--p, 1) - var(--i, 0) * 0.14) * 4), 1));
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .draw-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: clamp(0, calc(1 - var(--p, 1) * 1.6), 1);
+  }
+
+  .road {
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: 1.25rem;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(var(--accent), var(--accent)) top / 100% calc(var(--p, 1) * 100%) no-repeat var(--border);
+  }
+  @media (width >= 48rem) {
+    .road {
+      inset-block: 1.25rem auto;
+      inset-inline: 16.6%;
+      width: auto;
+      height: 4px;
+      background-position: left;
+      background-size: calc(var(--p, 1) * 100%) 100%;
+    }
+    [dir="rtl"] .road { background-position: right; }
+  }
+
+  .kind-word-track {
+    position: relative;
+    height: 7.5rem;
+    margin-bottom: -1rem;
+    container-type: inline-size;
+  }
+  /* The card rides the dotted arc, from 6.7% to 93.3% of the width, and stays inside. */
+  .kind-word-card {
+    --w: 9.5rem;
+    --t: var(--p, 1);
+    position: absolute;
+    top: calc(92px - 294px * var(--t) * (1 - var(--t)) - 1.4rem);
+    inset-inline-start: clamp(0px, calc(6.667cqw + 86.666cqw * var(--t) - var(--w) / 2), calc(100cqw - var(--w)));
+    z-index: 1;
+    display: flex;
+    width: var(--w);
+    min-height: 2.6rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid #ffd666;
+    border-radius: 0.75rem;
+    background: var(--primary);
+    color: #ffd666;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 12px 24px -10px rgb(12 74 78 / 0.65);
+  }
+  .arrived {
+    box-shadow: 0 0 22px 6px rgb(255 214 102 / 0.8);
+    opacity: clamp(0, calc((var(--p, 1) - 0.85) * 7), 1);
+  }
+
+  .week-bar {
+    position: absolute;
+    bottom: -1px;
+    inset-inline-start: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: scaleX(clamp(0, calc((var(--p, 1) - var(--i, 0) * 0.14) * 3), 1));
+    transform-origin: left;
+  }
+  [dir="rtl"] .week-bar { transform-origin: right; }
+
+  .phones {
+    display: flex;
+    justify-content: center;
+    perspective: 1200px;
+  }
+  .phone {
+    width: clamp(7rem, 26vw, 15rem);
+    overflow: hidden;
+    border: 5px solid var(--foreground);
+    border-radius: 1.6rem;
+    background: var(--foreground);
+    box-shadow: 0 30px 50px -30px rgb(26 24 20 / 0.6);
+  }
+  .phone img { display: block; width: 100%; height: auto; }
+  /* The side phones fan out as the section arrives. */
+  .phone:not(:nth-child(2)) {
+    opacity: 0.9;
+    margin-inline: calc(var(--p, 1) * 1.5rem - 2.5rem);
+    transform: rotate(calc(var(--side) * var(--p, 1) * 8deg)) translateY(1.5rem) scale(0.9);
+  }
+  [dir="rtl"] .phone:not(:nth-child(2)) {
+    transform: rotate(calc(var(--side) * var(--p, 1) * -8deg)) translateY(1.5rem) scale(0.9);
+  }
+  .phone:nth-child(2) { position: relative; z-index: 1; }
+
+  .card-arrive {
+    animation: card-arrive 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes card-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(-1.5rem) scale(0.92);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    .card-arrive {
+      animation: none;
     }
   }
 }

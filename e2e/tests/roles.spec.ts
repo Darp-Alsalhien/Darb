@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test.ts";
 
 import { loginViaUI, waitPastOnboarding } from "../helpers/auth.ts";
 import { MOSQUE_ADMIN_REQUIRED_NAV } from "../helpers/nav.ts";
@@ -19,7 +19,7 @@ test.describe("Role matrix", () => {
 
     await page.goto(`/${LOCALE}/admin`);
     await expect(
-      page.getByRole("heading", { name: "Mosque command center" }),
+      page.getByRole("heading", { name: "Welcome to your mosque" }),
     ).toBeVisible();
 
     await page.goto(`/${LOCALE}/students`);
@@ -58,7 +58,10 @@ test.describe("Role matrix", () => {
     );
 
     await page.context().clearCookies();
-    await page.evaluate(() => sessionStorage.clear());
+    await page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
 
     const bareStudent = await createBareStudent();
     await loginViaUI(page, bareStudent.email, bareStudent.password, LOCALE);

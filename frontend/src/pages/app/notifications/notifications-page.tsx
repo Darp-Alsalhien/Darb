@@ -11,18 +11,14 @@ import {
   useMyNotifications,
 } from "@/features/notifications/hooks/use-notifications.ts";
 import type { NotificationResponse } from "@/features/notifications/types/index.ts";
+import { formatDateTime } from "@/lib/format/dates.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 
-function formatInstant(value?: string | null): string {
-  if (!value) return "—";
-  return new Date(value).toLocaleString();
-}
-
 export function NotificationsPage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useMyNotifications(params);
+  const { data, isLoading, isError, refetch } = useMyNotifications(params);
   const markRead = useMarkNotificationAsRead();
 
   const columns = useMemo(
@@ -47,7 +43,7 @@ export function NotificationsPage() {
         id: "channel",
         header: t("notifications.channel"),
         cell: (row: NotificationResponse) => (
-          <Badge variant="outline">{row.channel}</Badge>
+          <Badge variant="outline">{t(`enums.notificationChannel.${row.channel}`, { ns: "staff" })}</Badge>
         ),
       },
       {
@@ -55,7 +51,7 @@ export function NotificationsPage() {
         header: t("notifications.status"),
         cell: (row: NotificationResponse) => (
           <Badge variant={row.status === "READ" ? "secondary" : "default"}>
-            {row.status}
+            {t(`enums.notificationStatus.${row.status}`, { ns: "staff" })}
           </Badge>
         ),
       },
@@ -64,14 +60,14 @@ export function NotificationsPage() {
         header: t("notifications.sentAt"),
         cell: (row: NotificationResponse) => (
           <span className="text-sm text-muted-foreground">
-            {formatInstant(row.sentAt)}
+            {row.sentAt ? formatDateTime(row.sentAt, i18n.language) : "—"}
           </span>
         ),
       },
       {
         id: "actions",
         header: "",
-        className: "w-32 text-right",
+        className: "w-32 text-end",
         cell: (row: NotificationResponse) =>
           row.status !== "READ" ? (
             <Button
@@ -85,7 +81,7 @@ export function NotificationsPage() {
           ) : null,
       },
     ],
-    [markRead.isPending, t],
+    [i18n.language, markRead.isPending, t],
   );
 
   async function handleMarkRead(id: string) {
@@ -107,6 +103,8 @@ export function NotificationsPage() {
         columns={columns}
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         emptyMessage={t("notifications.empty")}
         onPageChange={setPage}
       />

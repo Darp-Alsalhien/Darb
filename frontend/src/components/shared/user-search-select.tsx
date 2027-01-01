@@ -27,11 +27,18 @@ export function UserSearchSelect({
   onValueChange,
   placeholder,
   className,
+  id,
+  label,
+  invalid,
 }: {
   value: string;
   onValueChange: (userId: string) => void;
   placeholder?: string;
   className?: string;
+  id?: string;
+  /** Names both controls; the visible field label points at the search box. */
+  label?: string;
+  invalid?: boolean;
 }) {
   const { t } = useTranslation("app");
   const [query, setQuery] = useState("");
@@ -59,6 +66,7 @@ export function UserSearchSelect({
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <Input
+        id={id}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder={placeholder ?? t("users.searchPlaceholder")}
@@ -70,7 +78,7 @@ export function UserSearchSelect({
           setQuery("");
         }}
       >
-        <SelectTrigger>
+        <SelectTrigger aria-label={label} aria-invalid={invalid}>
           <SelectValue placeholder={placeholder ?? t("users.selectUser")} />
         </SelectTrigger>
         <SelectContent>

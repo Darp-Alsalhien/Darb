@@ -1,0 +1,295 @@
+{
+  "profile": "emulated, no real GPU: CPU x4, 1.6 Mbit/s down, 750 kbit/s up, 150 ms latency, 390x844",
+  "pages": {
+    "login": {
+      "url": "http://localhost:4175/en/login",
+      "runs": [
+        {
+          "lcp": 2852,
+          "cls": 0.005
+        },
+        {
+          "lcp": 2752,
+          "cls": 0.005
+        },
+        {
+          "lcp": 2772,
+          "cls": 0.005
+        }
+      ],
+      "medianLcpMs": 2772,
+      "medianCls": 0.005
+    },
+    "landing": {
+      "url": "http://localhost:4176/en/",
+      "runs": [
+        {
+          "lcp": 700,
+          "cls": 0.1063
+        },
+        {
+          "lcp": 732,
+          "cls": 0.114
+        },
+        {
+          "lcp": 660,
+          "cls": 0.114
+        }
+      ],
+      "medianLcpMs": 700,
+      "medianCls": 0.114
+    }
+  },
+  "sizes": {
+    "entry": {
+      "file": "index-DIYzMGj-.js",
+      "rawBytes": 461071,
+      "gzipBytes": 142296
+    },
+    "myPath": {
+      "files": [
+        {
+          "file": "/assets/index-DIYzMGj-.js",
+          "raw": 461071,
+          "gzip": 142296,
+          "three": false
+        },
+        {
+          "file": "/assets/en-xNNd3jHM.js",
+          "raw": 40135,
+          "gzip": 13104,
+          "three": false
+        },
+        {
+          "file": "/assets/DialogTitle-BT4VGeHm.js",
+          "raw": 9665,
+          "gzip": 3384,
+          "three": false
+        },
+        {
+          "file": "/assets/useBaseUiId-C7ZvKLib.js",
+          "raw": 2662,
+          "gzip": 1251,
+          "three": false
+        },
+        {
+          "file": "/assets/app-shell-Dh9Qewpb.js",
+          "raw": 45649,
+          "gzip": 14334,
+          "three": false
+        },
+        {
+          "file": "/assets/useRenderElement-Bu5qTgfF.js",
+          "raw": 4263,
+          "gzip": 1849,
+          "three": false
+        },
+        {
+          "file": "/assets/floating-ui.utils-_0BqMbYG.js",
+          "raw": 3907,
+          "gzip": 1729,
+          "three": false
+        },
+        {
+          "file": "/assets/useScrollLock-CwU7YuFD.js",
+          "raw": 47923,
+          "gzip": 16586,
+          "three": false
+        },
+        {
+          "file": "/assets/separator-zuvHqo3W.js",
+          "raw": 10808,
+          "gzip": 4496,
+          "three": false
+        },
+        {
+          "file": "/assets/dist-Dmd5wAjL.js",
+          "raw": 465,
+          "gzip": 341,
+          "three": false
+        },
+        {
+          "file": "/assets/floating-ui.react-dom-DxY2YphX.js",
+          "raw": 18516,
+          "gzip": 7265,
+          "three": false
+        },
+        {
+          "file": "/assets/badge-hJvaNkcn.js",
+          "raw": 1484,
+          "gzip": 707,
+          "three": false
+        },
+        {
+          "file": "/assets/check-BnW2aZcA.js",
+          "raw": 113,
+          "gzip": 130,
+          "three": false
+        },
+        {
+          "file": "/assets/input-d7GiV1aZ.js",
+          "raw": 618,
+          "gzip": 378,
+          "three": false
+        },
+        {
+          "file": "/assets/Combination-D8-_v1tj.js",
+          "raw": 12407,
+          "gzip": 4729,
+          "three": false
+        },
+        {
+          "file": "/assets/app-logo-link-DtLvos7V.js",
+          "raw": 2417,
+          "gzip": 1094,
+          "three": false
+        },
+        {
+          "file": "/assets/locale-switcher-D0ySMvQ7.js",
+          "raw": 62324,
+          "gzip": 16792,
+          "three": false
+        },
+        {
+          "file": "/assets/pagination-B27zOTc6.js",
+          "raw": 11631,
+          "gzip": 3978,
+          "three": false
+        },
+        {
+          "file": "/assets/journey-page-CWSv4dv8.js",
+          "raw": 3810,
+          "gzip": 1709,
+          "three": false
+        },
+        {
+          "file": "/assets/stats-row-C3fWdI5I.js",
+          "raw": 84593,
+          "gzip": 28037,
+          "three": false
+        },
+        {
+          "file": "/assets/stat-card-DYCXvFPn.js",
+          "raw": 1818,
+          "gzip": 870,
+          "three": false
+        },
+        {
+          "file": "/assets/card-CRoxU3Y8.js",
+          "raw": 1081,
+          "gzip": 396,
+          "three": false
+        },
+        {
+          "file": "/assets/error-state-8tUXFet4.js",
+          "raw": 2249,
+          "gzip": 927,
+          "three": false
+        },
+        {
+          "file": "/assets/section-card-BfMNdAT0.js",
+          "raw": 806,
+          "gzip": 443,
+          "three": false
+        },
+        {
+          "file": "/assets/dialog-DNiloESx.js",
+          "raw": 2675,
+          "gzip": 1077,
+          "three": false
+        },
+        {
+          "file": "/assets/Fallback-CraZ24ec.js",
+          "raw": 6540,
+          "gzip": 2812,
+          "three": false
+        },
+        {
+          "file": "/assets/dates-CLsdR6ZO.js",
+          "raw": 1430,
+          "gzip": 665,
+          "three": false
+        },
+        {
+          "file": "/assets/page-header-C7dA6mpG.js",
+          "raw": 613,
+          "gzip": 342,
+          "three": false
+        },
+        {
+          "file": "/assets/select-B1sTPi-O.js",
+          "raw": 49934,
+          "gzip": 13402,
+          "three": false
+        },
+        {
+          "file": "/assets/camera-59d7dE5l.js",
+          "raw": 864,
+          "gzip": 518,
+          "three": false
+        },
+        {
+          "file": "/assets/Drama-xvw-6E-W.js",
+          "raw": 5057,
+          "gzip": 2073,
+          "three": false
+        },
+        {
+          "file": "/assets/PathScene-3V9yLOk-.js",
+          "raw": 6479,
+          "gzip": 2876,
+          "three": false
+        },
+        {
+          "file": "/assets/gpu-Det29eIA.js",
+          "raw": 183009,
+          "gzip": 57824,
+          "three": false
+        },
+        {
+          "file": "/assets/three.module-BTuwXf89.js",
+          "raw": 755363,
+          "gzip": 188685,
+          "three": true
+        },
+        {
+          "file": "/assets/valley-DoMGBAAu.js",
+          "raw": 25647,
+          "gzip": 7749,
+          "three": false
+        }
+      ],
+      "totalRaw": 1868026,
+      "totalGzip": 544848,
+      "threeChunks": [
+        "/assets/three.module-BTuwXf89.js"
+      ]
+    }
+  },
+  "threeOnStartPages": {
+    "teacher": {
+      "account": "teacher.a1",
+      "page": "/en/circles",
+      "jsFiles": 52,
+      "threeChunks": []
+    },
+    "mosque_admin": {
+      "account": "admin.a",
+      "page": "/en/admin",
+      "jsFiles": 37,
+      "threeChunks": []
+    },
+    "super_admin": {
+      "account": "superadmin",
+      "page": "/en/mosques",
+      "jsFiles": 43,
+      "threeChunks": []
+    },
+    "parent": {
+      "account": "parent.two",
+      "page": "/en/dashboard",
+      "jsFiles": 52,
+      "threeChunks": []
+    }
+  }
+}

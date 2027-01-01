@@ -12,6 +12,8 @@ export interface ParentStudentResponse {
 }
 
 export interface ParentStudentCreateRequest {
+  /** Required from a super admin, ignored otherwise. */
+  auditReason?: string;
   parentUserId: Uuid;
   studentId: Uuid;
   relationship?: string;
@@ -20,6 +22,8 @@ export interface ParentStudentCreateRequest {
 }
 
 export interface ParentStudentUpdateRequest {
+  /** Required from a super admin, ignored otherwise. */
+  auditReason?: string;
   relationship?: string;
   isPrimary?: boolean;
   receivesNotifications?: boolean;

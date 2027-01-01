@@ -8,13 +8,16 @@ import 'package:darb_mobile/features/auth/data/repositories/auth_repository_impl
 import 'package:darb_mobile/features/auth/data/session_cache.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Live API smoke against local Spring Boot.
-/// Skip automatically when the API is unreachable.
+/// Live API smoke against an isolated test backend.
+///
+/// It registers a real account, so there is no default URL: it runs only when
+/// `--dart-define=API_BASE_URL=...` names the backend, and is skipped otherwise.
 void main() {
-  const baseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:8089',
-  );
+  const baseUrl = String.fromEnvironment('API_BASE_URL');
+  const skipReason = baseUrl == ''
+      ? 'Live auth API test: pass --dart-define=API_BASE_URL=<isolated test '
+          'backend, e.g. http://127.0.0.1:18089> to run it.'
+      : null;
 
   late final Dio probe = Dio(
     BaseOptions(
@@ -24,28 +27,7 @@ void main() {
     ),
   );
 
-  setUpAll(() async {
-    try {
-      await probe.post<dynamic>(
-        '/api/v1/auth/login',
-        data: {'email': 'x@y.z', 'password': 'nope-nope'},
-        options: Options(
-          validateStatus: (s) => s != null && s < 500,
-        ),
-      );
-    } catch (_) {
-      // ignore — handled below
-    }
-  });
-
   test('login + refresh against live API', () async {
-    final reachable = await _isApiUp(probe);
-    if (!reachable) {
-      // ignore: avoid_print
-      print('SKIP: API not reachable at $baseUrl');
-      return;
-    }
-
     final email =
         'mobile.e0.${DateTime.now().millisecondsSinceEpoch}.${Random().nextInt(9999)}@darb.test';
     const password = 'P@ssw0rd1!';
@@ -101,20 +83,7 @@ void main() {
     await repo.logout();
     expect(await store.readAccessToken(), isNull);
     expect(await repo.restoreSession(), isNull);
-  });
-}
-
-Future<bool> _isApiUp(Dio dio) async {
-  try {
-    final res = await dio.post<dynamic>(
-      '/api/v1/auth/login',
-      data: {'email': 'probe@darb.test', 'password': 'not-a-real-password'},
-      options: Options(validateStatus: (s) => s != null && s < 500),
-    );
-    return res.statusCode == 401 || res.statusCode == 400 || res.statusCode == 200;
-  } catch (_) {
-    return false;
-  }
+  }, skip: skipReason);
 }
 
 final class _MemoryTokenStore implements TokenStore {

@@ -16,7 +16,9 @@ import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
 import '../../../core/ui/entity_picker_field.dart';
 import '../../../core/ui/form_guards.dart';
+import '../../../core/quran/surahs.dart';
 import '../../../core/ui/lantern_form.dart';
+import '../../../core/ui/surah_picker_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -34,7 +36,7 @@ class StudentGoalsPage extends StatefulWidget {
 
 class _StudentGoalsPageState extends State<StudentGoalsPage> {
   final _title = TextEditingController();
-  final _targetSurah = TextEditingController();
+  int? _targetSurah;
   final _targetJuz = TextEditingController();
   final _dueDate = TextEditingController();
   List<Map<String, dynamic>> _goals = const [];
@@ -54,7 +56,6 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
   @override
   void dispose() {
     _title.dispose();
-    _targetSurah.dispose();
     _targetJuz.dispose();
     _dueDate.dispose();
     super.dispose();
@@ -122,7 +123,7 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
       return;
     }
     try {
-      final surah = int.tryParse(_targetSurah.text.trim());
+      final surah = _targetSurah;
       final juz = int.tryParse(_targetJuz.text.trim());
       await getIt<MutationClient>().post('/api/v1/goals', {
         'studentId': widget.studentId,
@@ -134,7 +135,7 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
         if (due.isNotEmpty) 'dueDate': due,
       });
       _title.clear();
-      _targetSurah.clear();
+      _targetSurah = null;
       _targetJuz.clear();
       _dueDate.clear();
       await _load();
@@ -193,11 +194,13 @@ class _StudentGoalsPageState extends State<StudentGoalsPage> {
                 const SizedBox(height: DarbSpace.sm),
                 LanternField(controller: _title, label: l10n.fieldGoalTitle),
                 const SizedBox(height: DarbSpace.sm),
-                LanternField(
-                  controller: _targetSurah,
+                SurahPickerField(
                   label: l10n.fieldTargetSurah,
                   requiredField: false,
-                  keyboardType: TextInputType.number,
+                  emptyLabel: l10n.noSurah,
+                  value: _targetSurah,
+                  onChanged: (surah) =>
+                      setSheetState(() => _targetSurah = surah),
                 ),
                 const SizedBox(height: DarbSpace.sm),
                 LanternField(
@@ -331,7 +334,7 @@ class _GoalTile extends StatelessWidget {
     final status = '${goal['status'] ?? ''}';
     final target = [
       if (goal['targetSurah'] != null)
-        l10n.surahTitle('${goal['targetSurah']}'),
+        l10n.surahTitle(surahName(goal['targetSurah'], l10n.localeName)),
       if (goal['targetJuz'] != null) l10n.juzTitle('${goal['targetJuz']}'),
     ].join(' · ');
     final due = '${goal['dueDate'] ?? ''}'.split('T').first;

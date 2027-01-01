@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 
 import { usersApi } from "../api/users-api.ts";
 import type { UserUpdateRequest } from "../types/index.ts";
@@ -91,4 +92,9 @@ export function useDeleteUser() {
       void queryClient.invalidateQueries({ queryKey: userKeys.lists() });
     },
   });
+}
+
+/** Every user, read page after page. */
+export function useAllUsers(enabled = true) {
+  return useAllPages(userKeys.lists(), (signal) => usersApi.listAll({}, signal), enabled);
 }

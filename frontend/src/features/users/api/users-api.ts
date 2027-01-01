@@ -1,9 +1,11 @@
 import { apiFetch } from "@/lib/api-client.ts";
 import {
+  fetchAllPages,
   fetchData,
   fetchPage,
   mutateData,
 } from "@/lib/api/pagination.ts";
+import i18n from "@/i18n/index.ts";
 import type {
   ApiResponse,
   PageParams,
@@ -30,9 +32,12 @@ export const usersApi = {
     if (params.sort) search.set("sort", params.sort);
     const url = `${BASE_PATH}/search?${search.toString()}`;
     const response = await apiFetch<ApiResponse<PageResponse<UserResponse>>>(url, { auth: true });
-    if (!response.data) throw new Error("Empty search response");
+    if (!response.data) throw new Error(i18n.t("errors.server", { ns: "common" }));
     return response.data;
   },
+
+  listAll: (params: PageParams = {}, signal?: AbortSignal) =>
+    fetchAllPages<UserResponse>(`${BASE_PATH}`, params, { signal }),
 
   getById: (id: string) => fetchData<UserResponse>(`${BASE_PATH}/${id}`),
 

@@ -40,12 +40,12 @@ void main() {
       expect(items.map((e) => e.id), isNot(contains(AppDestination.admin)));
     });
 
-    test('default landing paths match web', () {
-      expect(defaultLandingPath('SUPER_ADMIN'), '/mosques');
-      expect(defaultLandingPath('MOSQUE_ADMIN'), '/admin');
-      expect(defaultLandingPath('TEACHER'), '/circles');
+    test('staff and parents land on their home', () {
+      expect(defaultLandingPath('SUPER_ADMIN'), '/home');
+      expect(defaultLandingPath('MOSQUE_ADMIN'), '/home');
+      expect(defaultLandingPath('TEACHER'), '/home');
       expect(defaultLandingPath('STUDENT'), '/dashboard');
-      expect(defaultLandingPath('PARENT'), '/dashboard');
+      expect(defaultLandingPath('PARENT'), '/home');
     });
 
     test('mutate helpers match web staff/admin gates', () {

@@ -1,0 +1,6 @@
+URLS
+http://localhost:4177/en/dashboard
+http://localhost:4177/en/onboarding
+FINAL http://localhost:4177/en/onboarding signin=0 choose=1
+
+  1 passed (8.4s)

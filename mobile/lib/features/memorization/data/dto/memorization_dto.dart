@@ -21,6 +21,8 @@ abstract class MemorizationSessionDto with _$MemorizationSessionDto {
     String? grade,
     int? tajweedScore,
     String? teacherNotes,
+    @Default(false) bool selfReported,
+    @Default(false) bool verified,
   }) = _MemorizationSessionDto;
 
   factory MemorizationSessionDto.fromJson(Map<String, dynamic> json) =>
@@ -38,6 +40,8 @@ abstract class MemorizationSessionDto with _$MemorizationSessionDto {
         grade: RecitationGrade.tryParse(grade),
         tajweedScore: tajweedScore,
         teacherNotes: teacherNotes,
+        selfReported: selfReported,
+        verified: verified,
       );
 }
 
@@ -59,6 +63,14 @@ Map<String, dynamic> memorizationCreateBody(MemorizationCreateInput input) {
     body['teacherNotes'] = input.teacherNotes;
   }
   return body;
+}
+
+/// Body for POST `/api/v1/memorization/me`: students never send a grade.
+Map<String, dynamic> memorizationSelfReportBody(MemorizationCreateInput input) {
+  return memorizationCreateBody(input)
+    ..remove('grade')
+    ..remove('tajweedScore')
+    ..remove('teacherNotes');
 }
 
 Map<String, dynamic> memorizationUpdateBody(MemorizationUpdateInput input) {

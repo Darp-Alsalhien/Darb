@@ -16,15 +16,15 @@ const notificationStatuses = [
 ] as const;
 
 export const notificationCreateSchema = z.object({
-  mosqueId: z.uuid(),
-  recipientUserId: z.uuid(),
-  senderUserId: z.uuid().optional(),
+  mosqueId: z.uuid("staff:validation.selection"),
+  recipientUserId: z.uuid("staff:validation.selection"),
+  senderUserId: z.uuid("staff:validation.selection").optional(),
   title: z
     .string()
     .trim()
-    .min(1, "Title is required")
-    .max(255, "Title must be at most 255 characters"),
-  body: z.string().trim().min(1, "Body is required"),
+    .min(1, "staff:validation.required")
+    .max(255, "staff:validation.maxLength|max=255"),
+  body: z.string().trim().min(1, "staff:validation.required"),
   channel: z.enum(notificationChannels),
   status: z.enum(notificationStatuses).optional(),
   metadata: z.string().optional(),

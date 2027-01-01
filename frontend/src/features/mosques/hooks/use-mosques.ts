@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 import { mosqueAdminKeys } from "@/features/mosque-admins/hooks/query-keys.ts";
 
 import { mosquesApi } from "../api/mosques-api.ts";
@@ -130,4 +131,9 @@ export function useReactivateMosque() {
       void queryClient.invalidateQueries({ queryKey: mosqueKeys.detail(id) });
     },
   });
+}
+
+/** Every mosque, read page after page. */
+export function useAllMosques(enabled = true) {
+  return useAllPages(mosqueKeys.lists(), (signal) => mosquesApi.listAll({}, signal), enabled);
 }

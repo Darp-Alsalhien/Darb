@@ -1,0 +1,542 @@
+[
+  {
+    "account": "superadmin",
+    "page": "/mosques",
+    "lang": "en",
+    "hits": [
+      {
+        "text": "Skip to content",
+        "scrollWidth": 102,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Toggle sidebar",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Sam Superadmin",
+        "scrollWidth": 87,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "Mosque admins",
+        "scrollWidth": 81,
+        "clientWidth": 70,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "superadmin",
+    "page": "/admin",
+    "lang": "en",
+    "hits": [
+      {
+        "text": "Skip to content",
+        "scrollWidth": 102,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Toggle sidebar",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Sam Superadmin",
+        "scrollWidth": 87,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "Mosque admins",
+        "scrollWidth": 81,
+        "clientWidth": 70,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "superadmin",
+    "page": "/mosques",
+    "lang": "ar",
+    "hits": [
+      {
+        "text": "تخطَّ إلى المحتوى",
+        "scrollWidth": 100,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "إظهار الشريط الجانبي أو إخفاؤه",
+        "scrollWidth": 178,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Sam Superadmin",
+        "scrollWidth": 87,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "مسؤولو المساجد",
+        "scrollWidth": 72,
+        "clientWidth": 70,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "superadmin",
+    "page": "/admin",
+    "lang": "ar",
+    "hits": [
+      {
+        "text": "تخطَّ إلى المحتوى",
+        "scrollWidth": 100,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "إظهار الشريط الجانبي أو إخفاؤه",
+        "scrollWidth": 178,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Sam Superadmin",
+        "scrollWidth": 87,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "مسؤولو المساجد",
+        "scrollWidth": 72,
+        "clientWidth": 70,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "superadmin",
+    "page": "/mosques",
+    "lang": "de",
+    "hits": [
+      {
+        "text": "Zum Inhalt springen",
+        "scrollWidth": 136,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Seitenleiste ein- oder ausblenden",
+        "scrollWidth": 228,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Sam Superadmin",
+        "scrollWidth": 87,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "Moschee-Administratoren",
+        "scrollWidth": 133,
+        "clientWidth": 70,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "superadmin",
+    "page": "/admin",
+    "lang": "de",
+    "hits": [
+      {
+        "text": "Zum Inhalt springen",
+        "scrollWidth": 136,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Seitenleiste ein- oder ausblenden",
+        "scrollWidth": 228,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Sam Superadmin",
+        "scrollWidth": 87,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "Moschee-Administratoren",
+        "scrollWidth": 133,
+        "clientWidth": 70,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "admin.a",
+    "page": "/admin",
+    "lang": "en",
+    "hits": [
+      {
+        "text": "Skip to content",
+        "scrollWidth": 102,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Toggle sidebar",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Huda Al-Farsi",
+        "scrollWidth": 68,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "admin.a",
+    "page": "/admin",
+    "lang": "ar",
+    "hits": [
+      {
+        "text": "تخطَّ إلى المحتوى",
+        "scrollWidth": 100,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "إظهار الشريط الجانبي أو إخفاؤه",
+        "scrollWidth": 178,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Huda Al-Farsi",
+        "scrollWidth": 68,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "admin.a",
+    "page": "/admin",
+    "lang": "de",
+    "hits": [
+      {
+        "text": "Zum Inhalt springen",
+        "scrollWidth": 136,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Seitenleiste ein- oder ausblenden",
+        "scrollWidth": 228,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Huda Al-Farsi",
+        "scrollWidth": 68,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "teacher.a1",
+    "page": "/circles",
+    "lang": "en",
+    "hits": [
+      {
+        "text": "Skip to content",
+        "scrollWidth": 102,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Toggle sidebar",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "الأستاذ ياسر المنصور",
+        "scrollWidth": 90,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "teacher.a1",
+    "page": "/circles",
+    "lang": "ar",
+    "hits": [
+      {
+        "text": "تخطَّ إلى المحتوى",
+        "scrollWidth": 100,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "إظهار الشريط الجانبي أو إخفاؤه",
+        "scrollWidth": 178,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "الأستاذ ياسر المنصور",
+        "scrollWidth": 90,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "teacher.a1",
+    "page": "/circles",
+    "lang": "de",
+    "hits": [
+      {
+        "text": "Zum Inhalt springen",
+        "scrollWidth": 136,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Seitenleiste ein- oder ausblenden",
+        "scrollWidth": 228,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "الأستاذ ياسر المنصور",
+        "scrollWidth": 90,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "student.rich",
+    "page": "/dashboard",
+    "lang": "en",
+    "hits": [
+      {
+        "text": "Skip to content",
+        "scrollWidth": 102,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Toggle sidebar",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Maryam Al-Hashimi",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "Rank 1",
+        "scrollWidth": 40,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Rank 2",
+        "scrollWidth": 40,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Rank 3",
+        "scrollWidth": 40,
+        "clientWidth": 1,
+        "ellipsis": false
+      }
+    ]
+  },
+  {
+    "account": "student.rich",
+    "page": "/dashboard",
+    "lang": "ar",
+    "hits": [
+      {
+        "text": "تخطَّ إلى المحتوى",
+        "scrollWidth": 100,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "إظهار الشريط الجانبي أو إخفاؤه",
+        "scrollWidth": 178,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Maryam Al-Hashimi",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "المرتبة 1",
+        "scrollWidth": 44,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "المرتبة 2",
+        "scrollWidth": 44,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "المرتبة 3",
+        "scrollWidth": 44,
+        "clientWidth": 1,
+        "ellipsis": false
+      }
+    ]
+  },
+  {
+    "account": "student.rich",
+    "page": "/dashboard",
+    "lang": "de",
+    "hits": [
+      {
+        "text": "Zum Inhalt springen",
+        "scrollWidth": 136,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Seitenleiste ein- oder ausblenden",
+        "scrollWidth": 228,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Maryam Al-Hashimi",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": true
+      },
+      {
+        "text": "Platz 1",
+        "scrollWidth": 40,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Platz 2",
+        "scrollWidth": 40,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Platz 3",
+        "scrollWidth": 40,
+        "clientWidth": 1,
+        "ellipsis": false
+      }
+    ]
+  },
+  {
+    "account": "parent.two",
+    "page": "/dashboard",
+    "lang": "en",
+    "hits": [
+      {
+        "text": "Skip to content",
+        "scrollWidth": 102,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Toggle sidebar",
+        "scrollWidth": 99,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Amina Al-Hashimi-Bergmann",
+        "scrollWidth": 148,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "parent.two",
+    "page": "/dashboard",
+    "lang": "ar",
+    "hits": [
+      {
+        "text": "تخطَّ إلى المحتوى",
+        "scrollWidth": 100,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "إظهار الشريط الجانبي أو إخفاؤه",
+        "scrollWidth": 178,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Amina Al-Hashimi-Bergmann",
+        "scrollWidth": 148,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  },
+  {
+    "account": "parent.two",
+    "page": "/dashboard",
+    "lang": "de",
+    "hits": [
+      {
+        "text": "Zum Inhalt springen",
+        "scrollWidth": 136,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Seitenleiste ein- oder ausblenden",
+        "scrollWidth": 228,
+        "clientWidth": 1,
+        "ellipsis": false
+      },
+      {
+        "text": "Amina Al-Hashimi-Bergmann",
+        "scrollWidth": 148,
+        "clientWidth": 1,
+        "ellipsis": true
+      }
+    ]
+  }
+]

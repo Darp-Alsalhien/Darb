@@ -3,14 +3,10 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
-import { workspaceApi } from "@/features/workspace/api/workspace-api.ts";
+import { loadProfileStatus } from "@/features/workspace/api/workspace-api.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
-import {
-  deriveProfileStatus,
-  resolvePostAuthPath,
-  saveJoinIntent,
-} from "@/lib/navigation/post-auth.ts";
+import { resolvePostAuthPath, saveJoinIntent } from "@/lib/navigation/post-auth.ts";
 
 export function JoinRedirectPage() {
   const { locale } = useParams<{ locale: string }>();
@@ -38,8 +34,7 @@ export function JoinRedirectPage() {
     if (workspaceLoading) return;
 
     void (async () => {
-      const profile = await workspaceApi.getProfile();
-      const status = deriveProfileStatus(profile, false);
+      const status = await loadProfileStatus();
       const path = resolvePostAuthPath({
         locale: localePrefix,
         role: user.role,

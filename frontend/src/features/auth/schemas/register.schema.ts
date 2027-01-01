@@ -14,32 +14,32 @@ export const registerSchema = z
     fullName: z
       .string()
       .trim()
-      .min(1, "Full name is required")
-      .max(150, "Full name must be at most 150 characters"),
+      .min(1, "auth:validation.fullNameRequired")
+      .max(150, "staff:validation.maxLength|max=150"),
     email: z
-      .email("Invalid email format")
-      .max(255, "Email must be at most 255 characters"),
+      .email("auth:validation.emailInvalid")
+      .max(255, "staff:validation.maxLength|max=255"),
     phone: z
       .string()
       .trim()
-      .max(30, "Phone must be at most 30 characters")
+      .max(30, "staff:validation.maxLength|max=30")
       .optional()
       .or(z.literal("")),
     password: z
       .string()
-      .min(8, "Password must be at least 8 characters")
-      .max(128, "Password must be at most 128 characters"),
-    confirmPassword: z.string().min(1, "Please confirm your password."),
+      .min(8, "auth:validation.passwordMin|min=8")
+      .max(128, "auth:validation.passwordMax|max=128"),
+    confirmPassword: z.string().min(1, "auth:validation.confirmPasswordRequired"),
     role: z.enum(registerRoles).optional().default("student"),
     gender: z.enum(genders).optional(),
     dateOfBirth: z
       .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/, "Date of birth must be YYYY-MM-DD")
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "auth:validation.dateOfBirthInvalid")
       .optional()
       .or(z.literal("")),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
+    message: "auth:validation.confirmPasswordMismatch",
     path: ["confirmPassword"],
   });
 

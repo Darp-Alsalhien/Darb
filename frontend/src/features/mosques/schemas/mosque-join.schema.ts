@@ -4,8 +4,8 @@ export const mosqueJoinSchema = z.object({
   inviteCode: z
     .string()
     .trim()
-    .min(8, "Invite code must be at least 8 characters")
-    .max(32, "Invite code must be at most 32 characters"),
+    .min(8, "staff:validation.minLength|min=8")
+    .max(32, "staff:validation.maxLength|max=32"),
 });
 
 export type MosqueJoinFormValues = z.infer<typeof mosqueJoinSchema>;

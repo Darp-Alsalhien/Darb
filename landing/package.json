@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.tmp/ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "sync": "node scripts/sync-worlds.mjs",
+    "sync:check": "node scripts/sync-worlds.mjs --check",
     "preview": "vite preview",
     "audit:prod": "npm audit --omit=dev --audit-level=high"
   },
@@ -14,15 +16,15 @@
     "@fontsource/cormorant": "^5.2.8",
     "@fontsource/noto-naskh-arabic": "^5.2.8",
     "@fontsource/source-sans-3": "^5.2.9",
+    "@react-three/fiber": "^9.8.2",
     "clsx": "^2.1.1",
     "i18next": "^26.2.0",
     "lucide-react": "^1.16.0",
-    "motion": "^12.43.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-i18next": "^17.0.8",
-    "react-router-dom": "^7.15.1",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,6 +32,7 @@
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../staff/presentation/student_sections.dart';
 import '../../../app/di.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
@@ -101,6 +102,10 @@ class _ResourceDetailView extends StatelessWidget {
             ),
           ),
           ready: (item) {
+            // The server would turn any record into an excused absence.
+            final canExcuse =
+                showExcuse &&
+                (item.fields['status'] ?? '').toUpperCase() == 'ABSENT';
             if (_markedInboxIds.add('$destination-$id')) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 _markInboxRead(context, destination, id);
@@ -111,7 +116,7 @@ class _ResourceDetailView extends StatelessWidget {
               id: id,
               item: item,
               role: role,
-              showExcuse: showExcuse,
+              showExcuse: canExcuse,
               showEdit: showEdit,
               canAdmin: canAdmin,
               host: this,
@@ -257,10 +262,12 @@ class _ResourceDetailView extends StatelessWidget {
       ),
     );
     if (confirmed != true || !context.mounted) return;
+    var audit = const AuditAnswer();
     if (destination == AppDestination.parentStudents ||
         destination == AppDestination.mosqueAdmins) {
-      final ok = await ensureAuditReason(context);
-      if (!ok || !context.mounted) return;
+      final asked = await askAuditReason(context);
+      if (asked == null || !context.mounted) return;
+      audit = asked;
     }
     final path = switch (destination) {
       AppDestination.students => '/api/v1/students/$id',
@@ -272,7 +279,7 @@ class _ResourceDetailView extends StatelessWidget {
     };
     if (path == null) return;
     try {
-      await getIt<MutationClient>().delete(path);
+      await getIt<MutationClient>().delete(path, audit.reason);
       if (context.mounted && context.canPop()) context.pop();
     } on Failure catch (e) {
       if (!context.mounted) return;
@@ -286,12 +293,12 @@ class _ResourceDetailView extends StatelessWidget {
     String id,
     String status,
   ) async {
-    final ok = await ensureAuditReason(context);
-    if (!ok || !context.mounted) return;
+    final audit = await askAuditReason(context);
+    if (audit == null || !context.mounted) return;
     try {
       await getIt<MutationClient>().put('/api/v1/enrollments/$id', {
         'status': status,
-      });
+      }, audit.reason);
       if (context.mounted) {
         context.read<ResourceDetailCubit>().load();
       }
@@ -482,6 +489,16 @@ class _DetailReady extends StatelessWidget {
         ),
         children: [
           CatalogDetailIdentity(destination: destination, item: item),
+          if (destination == AppDestination.students &&
+              roleCanMutateStaff(role)) ...[
+            const SizedBox(height: DarbSpace.lg),
+            StaffStudentSections(
+              key: ValueKey('student-$id'),
+              studentId: id,
+              mosqueId: item.fields['mosqueId'],
+              canAward: roleCanAwardAchievements(role),
+            ),
+          ],
           if (actions.isNotEmpty) ...[
             const SizedBox(height: DarbSpace.lg),
             DarbGroup(
@@ -547,5 +564,6 @@ String _detailTitle(AppDestination destination, AppLocalizations l10n) {
     AppDestination.progress => l10n.navProgress,
     AppDestination.profile => l10n.navProfile,
     AppDestination.home => l10n.detailsTitle,
+    AppDestination.journey => l10n.navMyPath,
   };
 }

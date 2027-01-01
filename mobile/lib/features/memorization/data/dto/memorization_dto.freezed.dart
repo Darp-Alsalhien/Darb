@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MemorizationSessionDto {
 
- String get id; String get studentId; String get circleId; String get teacherId; int get surahNumber; int get ayahFrom; int get ayahTo; String get sessionDate; String? get grade; int? get tajweedScore; String? get teacherNotes;
+ String get id; String get studentId; String get circleId; String get teacherId; int get surahNumber; int get ayahFrom; int get ayahTo; String get sessionDate; String? get grade; int? get tajweedScore; String? get teacherNotes; bool get selfReported; bool get verified;
 /// Create a copy of MemorizationSessionDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $MemorizationSessionDtoCopyWith<MemorizationSessionDto> get copyWith => _$Memori
 @override
 bool operator ==(Object other) {
   final _this = this as MemorizationSessionDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MemorizationSessionDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.studentId, _this.studentId) || other.studentId == _this.studentId)&&(identical(other.circleId, _this.circleId) || other.circleId == _this.circleId)&&(identical(other.teacherId, _this.teacherId) || other.teacherId == _this.teacherId)&&(identical(other.surahNumber, _this.surahNumber) || other.surahNumber == _this.surahNumber)&&(identical(other.ayahFrom, _this.ayahFrom) || other.ayahFrom == _this.ayahFrom)&&(identical(other.ayahTo, _this.ayahTo) || other.ayahTo == _this.ayahTo)&&(identical(other.sessionDate, _this.sessionDate) || other.sessionDate == _this.sessionDate)&&(identical(other.grade, _this.grade) || other.grade == _this.grade)&&(identical(other.tajweedScore, _this.tajweedScore) || other.tajweedScore == _this.tajweedScore)&&(identical(other.teacherNotes, _this.teacherNotes) || other.teacherNotes == _this.teacherNotes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MemorizationSessionDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.studentId, _this.studentId) || other.studentId == _this.studentId)&&(identical(other.circleId, _this.circleId) || other.circleId == _this.circleId)&&(identical(other.teacherId, _this.teacherId) || other.teacherId == _this.teacherId)&&(identical(other.surahNumber, _this.surahNumber) || other.surahNumber == _this.surahNumber)&&(identical(other.ayahFrom, _this.ayahFrom) || other.ayahFrom == _this.ayahFrom)&&(identical(other.ayahTo, _this.ayahTo) || other.ayahTo == _this.ayahTo)&&(identical(other.sessionDate, _this.sessionDate) || other.sessionDate == _this.sessionDate)&&(identical(other.grade, _this.grade) || other.grade == _this.grade)&&(identical(other.tajweedScore, _this.tajweedScore) || other.tajweedScore == _this.tajweedScore)&&(identical(other.teacherNotes, _this.teacherNotes) || other.teacherNotes == _this.teacherNotes)&&(identical(other.selfReported, _this.selfReported) || other.selfReported == _this.selfReported)&&(identical(other.verified, _this.verified) || other.verified == _this.verified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MemorizationSessionDto;
-  return Object.hash(runtimeType,_this.id,_this.studentId,_this.circleId,_this.teacherId,_this.surahNumber,_this.ayahFrom,_this.ayahTo,_this.sessionDate,_this.grade,_this.tajweedScore,_this.teacherNotes);
+  return Object.hash(runtimeType,_this.id,_this.studentId,_this.circleId,_this.teacherId,_this.surahNumber,_this.ayahFrom,_this.ayahTo,_this.sessionDate,_this.grade,_this.tajweedScore,_this.teacherNotes,_this.selfReported,_this.verified);
 }
 
 @override
 String toString() {
   final _this = this as MemorizationSessionDto;
-  return 'MemorizationSessionDto(id: ${_this.id}, studentId: ${_this.studentId}, circleId: ${_this.circleId}, teacherId: ${_this.teacherId}, surahNumber: ${_this.surahNumber}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, sessionDate: ${_this.sessionDate}, grade: ${_this.grade}, tajweedScore: ${_this.tajweedScore}, teacherNotes: ${_this.teacherNotes})';
+  return 'MemorizationSessionDto(id: ${_this.id}, studentId: ${_this.studentId}, circleId: ${_this.circleId}, teacherId: ${_this.teacherId}, surahNumber: ${_this.surahNumber}, ayahFrom: ${_this.ayahFrom}, ayahTo: ${_this.ayahTo}, sessionDate: ${_this.sessionDate}, grade: ${_this.grade}, tajweedScore: ${_this.tajweedScore}, teacherNotes: ${_this.teacherNotes}, selfReported: ${_this.selfReported}, verified: ${_this.verified})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $MemorizationSessionDtoCopyWith<$Res>  {
   factory $MemorizationSessionDtoCopyWith(MemorizationSessionDto value, $Res Function(MemorizationSessionDto) _then) = _$MemorizationSessionDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String studentId, String circleId, String teacherId, int surahNumber, int ayahFrom, int ayahTo, String sessionDate, String? grade, int? tajweedScore, String? teacherNotes
+ String id, String studentId, String circleId, String teacherId, int surahNumber, int ayahFrom, int ayahTo, String sessionDate, String? grade, int? tajweedScore, String? teacherNotes, bool selfReported, bool verified
 });
 
 
@@ -71,7 +71,7 @@ class _$MemorizationSessionDtoCopyWithImpl<$Res>
 
 /// Create a copy of MemorizationSessionDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? studentId = null,Object? circleId = null,Object? teacherId = null,Object? surahNumber = null,Object? ayahFrom = null,Object? ayahTo = null,Object? sessionDate = null,Object? grade = freezed,Object? tajweedScore = freezed,Object? teacherNotes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? studentId = null,Object? circleId = null,Object? teacherId = null,Object? surahNumber = null,Object? ayahFrom = null,Object? ayahTo = null,Object? sessionDate = null,Object? grade = freezed,Object? tajweedScore = freezed,Object? teacherNotes = freezed,Object? selfReported = null,Object? verified = null,}) {
   return _then(MemorizationSessionDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,studentId: null == studentId ? _self.studentId : studentId // ignore: cast_nullable_to_non_nullable
@@ -84,7 +84,9 @@ as int,sessionDate: null == sessionDate ? _self.sessionDate : sessionDate // ign
 as String,grade: freezed == grade ? _self.grade : grade // ignore: cast_nullable_to_non_nullable
 as String?,tajweedScore: freezed == tajweedScore ? _self.tajweedScore : tajweedScore // ignore: cast_nullable_to_non_nullable
 as int?,teacherNotes: freezed == teacherNotes ? _self.teacherNotes : teacherNotes // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,selfReported: null == selfReported ? _self.selfReported : selfReported // ignore: cast_nullable_to_non_nullable
+as bool,verified: null == verified ? _self.verified : verified // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -169,10 +171,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String studentId,  String circleId,  String teacherId,  int surahNumber,  int ayahFrom,  int ayahTo,  String sessionDate,  String? grade,  int? tajweedScore,  String? teacherNotes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String studentId,  String circleId,  String teacherId,  int surahNumber,  int ayahFrom,  int ayahTo,  String sessionDate,  String? grade,  int? tajweedScore,  String? teacherNotes,  bool selfReported,  bool verified)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MemorizationSessionDto() when $default != null:
-return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.surahNumber,_that.ayahFrom,_that.ayahTo,_that.sessionDate,_that.grade,_that.tajweedScore,_that.teacherNotes);case _:
+return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.surahNumber,_that.ayahFrom,_that.ayahTo,_that.sessionDate,_that.grade,_that.tajweedScore,_that.teacherNotes,_that.selfReported,_that.verified);case _:
   return orElse();
 
 }
@@ -190,10 +192,10 @@ return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.su
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String studentId,  String circleId,  String teacherId,  int surahNumber,  int ayahFrom,  int ayahTo,  String sessionDate,  String? grade,  int? tajweedScore,  String? teacherNotes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String studentId,  String circleId,  String teacherId,  int surahNumber,  int ayahFrom,  int ayahTo,  String sessionDate,  String? grade,  int? tajweedScore,  String? teacherNotes,  bool selfReported,  bool verified)  $default,) {final _that = this;
 switch (_that) {
 case _MemorizationSessionDto():
-return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.surahNumber,_that.ayahFrom,_that.ayahTo,_that.sessionDate,_that.grade,_that.tajweedScore,_that.teacherNotes);case _:
+return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.surahNumber,_that.ayahFrom,_that.ayahTo,_that.sessionDate,_that.grade,_that.tajweedScore,_that.teacherNotes,_that.selfReported,_that.verified);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +212,10 @@ return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.su
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String studentId,  String circleId,  String teacherId,  int surahNumber,  int ayahFrom,  int ayahTo,  String sessionDate,  String? grade,  int? tajweedScore,  String? teacherNotes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String studentId,  String circleId,  String teacherId,  int surahNumber,  int ayahFrom,  int ayahTo,  String sessionDate,  String? grade,  int? tajweedScore,  String? teacherNotes,  bool selfReported,  bool verified)?  $default,) {final _that = this;
 switch (_that) {
 case _MemorizationSessionDto() when $default != null:
-return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.surahNumber,_that.ayahFrom,_that.ayahTo,_that.sessionDate,_that.grade,_that.tajweedScore,_that.teacherNotes);case _:
+return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.surahNumber,_that.ayahFrom,_that.ayahTo,_that.sessionDate,_that.grade,_that.tajweedScore,_that.teacherNotes,_that.selfReported,_that.verified);case _:
   return null;
 
 }
@@ -225,7 +227,7 @@ return $default(_that.id,_that.studentId,_that.circleId,_that.teacherId,_that.su
 @JsonSerializable()
 
 class _MemorizationSessionDto extends MemorizationSessionDto {
-  const _MemorizationSessionDto({required this.id, required this.studentId, required this.circleId, required this.teacherId, required this.surahNumber, required this.ayahFrom, required this.ayahTo, required this.sessionDate, this.grade, this.tajweedScore, this.teacherNotes}): super._();
+  const _MemorizationSessionDto({required this.id, required this.studentId, required this.circleId, required this.teacherId, required this.surahNumber, required this.ayahFrom, required this.ayahTo, required this.sessionDate, this.grade, this.tajweedScore, this.teacherNotes, this.selfReported = false, this.verified = false}): super._();
   factory _MemorizationSessionDto.fromJson(Map<String, dynamic> json) => _$MemorizationSessionDtoFromJson(json);
 
 @override final  String id;
@@ -239,6 +241,8 @@ class _MemorizationSessionDto extends MemorizationSessionDto {
 @override final  String? grade;
 @override final  int? tajweedScore;
 @override final  String? teacherNotes;
+@override@JsonKey() final  bool selfReported;
+@override@JsonKey() final  bool verified;
 
 /// Create a copy of MemorizationSessionDto
 /// with the given fields replaced by the non-null parameter values.
@@ -253,18 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MemorizationSessionDto&&(identical(other.id, id) || other.id == id)&&(identical(other.studentId, studentId) || other.studentId == studentId)&&(identical(other.circleId, circleId) || other.circleId == circleId)&&(identical(other.teacherId, teacherId) || other.teacherId == teacherId)&&(identical(other.surahNumber, surahNumber) || other.surahNumber == surahNumber)&&(identical(other.ayahFrom, ayahFrom) || other.ayahFrom == ayahFrom)&&(identical(other.ayahTo, ayahTo) || other.ayahTo == ayahTo)&&(identical(other.sessionDate, sessionDate) || other.sessionDate == sessionDate)&&(identical(other.grade, grade) || other.grade == grade)&&(identical(other.tajweedScore, tajweedScore) || other.tajweedScore == tajweedScore)&&(identical(other.teacherNotes, teacherNotes) || other.teacherNotes == teacherNotes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MemorizationSessionDto&&(identical(other.id, id) || other.id == id)&&(identical(other.studentId, studentId) || other.studentId == studentId)&&(identical(other.circleId, circleId) || other.circleId == circleId)&&(identical(other.teacherId, teacherId) || other.teacherId == teacherId)&&(identical(other.surahNumber, surahNumber) || other.surahNumber == surahNumber)&&(identical(other.ayahFrom, ayahFrom) || other.ayahFrom == ayahFrom)&&(identical(other.ayahTo, ayahTo) || other.ayahTo == ayahTo)&&(identical(other.sessionDate, sessionDate) || other.sessionDate == sessionDate)&&(identical(other.grade, grade) || other.grade == grade)&&(identical(other.tajweedScore, tajweedScore) || other.tajweedScore == tajweedScore)&&(identical(other.teacherNotes, teacherNotes) || other.teacherNotes == teacherNotes)&&(identical(other.selfReported, selfReported) || other.selfReported == selfReported)&&(identical(other.verified, verified) || other.verified == verified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,studentId,circleId,teacherId,surahNumber,ayahFrom,ayahTo,sessionDate,grade,tajweedScore,teacherNotes);
+    return Object.hash(runtimeType,id,studentId,circleId,teacherId,surahNumber,ayahFrom,ayahTo,sessionDate,grade,tajweedScore,teacherNotes,selfReported,verified);
 }
 
 @override
 String toString() {
-    return 'MemorizationSessionDto(id: $id, studentId: $studentId, circleId: $circleId, teacherId: $teacherId, surahNumber: $surahNumber, ayahFrom: $ayahFrom, ayahTo: $ayahTo, sessionDate: $sessionDate, grade: $grade, tajweedScore: $tajweedScore, teacherNotes: $teacherNotes)';
+    return 'MemorizationSessionDto(id: $id, studentId: $studentId, circleId: $circleId, teacherId: $teacherId, surahNumber: $surahNumber, ayahFrom: $ayahFrom, ayahTo: $ayahTo, sessionDate: $sessionDate, grade: $grade, tajweedScore: $tajweedScore, teacherNotes: $teacherNotes, selfReported: $selfReported, verified: $verified)';
 }
 
 
@@ -275,7 +279,7 @@ abstract mixin class _$MemorizationSessionDtoCopyWith<$Res> implements $Memoriza
   factory _$MemorizationSessionDtoCopyWith(_MemorizationSessionDto value, $Res Function(_MemorizationSessionDto) _then) = __$MemorizationSessionDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String studentId, String circleId, String teacherId, int surahNumber, int ayahFrom, int ayahTo, String sessionDate, String? grade, int? tajweedScore, String? teacherNotes
+ String id, String studentId, String circleId, String teacherId, int surahNumber, int ayahFrom, int ayahTo, String sessionDate, String? grade, int? tajweedScore, String? teacherNotes, bool selfReported, bool verified
 });
 
 
@@ -292,7 +296,7 @@ class __$MemorizationSessionDtoCopyWithImpl<$Res>
 
 /// Create a copy of MemorizationSessionDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? studentId = null,Object? circleId = null,Object? teacherId = null,Object? surahNumber = null,Object? ayahFrom = null,Object? ayahTo = null,Object? sessionDate = null,Object? grade = freezed,Object? tajweedScore = freezed,Object? teacherNotes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? studentId = null,Object? circleId = null,Object? teacherId = null,Object? surahNumber = null,Object? ayahFrom = null,Object? ayahTo = null,Object? sessionDate = null,Object? grade = freezed,Object? tajweedScore = freezed,Object? teacherNotes = freezed,Object? selfReported = null,Object? verified = null,}) {
   return _then(_MemorizationSessionDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,studentId: null == studentId ? _self.studentId : studentId // ignore: cast_nullable_to_non_nullable
@@ -305,7 +309,9 @@ as int,sessionDate: null == sessionDate ? _self.sessionDate : sessionDate // ign
 as String,grade: freezed == grade ? _self.grade : grade // ignore: cast_nullable_to_non_nullable
 as String?,tajweedScore: freezed == tajweedScore ? _self.tajweedScore : tajweedScore // ignore: cast_nullable_to_non_nullable
 as int?,teacherNotes: freezed == teacherNotes ? _self.teacherNotes : teacherNotes // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,selfReported: null == selfReported ? _self.selfReported : selfReported // ignore: cast_nullable_to_non_nullable
+as bool,verified: null == verified ? _self.verified : verified // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

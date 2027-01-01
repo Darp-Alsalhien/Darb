@@ -26,12 +26,10 @@ import {
   applyFieldErrors,
   translateAuthApiMessage,
 } from "@/features/auth/utils/form-errors.ts";
-import { workspaceApi } from "@/features/workspace/api/workspace-api.ts";
+import { loadProfileStatus } from "@/features/workspace/api/workspace-api.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
-import {
-  deriveProfileStatus,
-  resolvePostAuthPath,
-} from "@/lib/navigation/post-auth.ts";
+import { resolvePostAuthPath } from "@/lib/navigation/post-auth.ts";
+import { translateError } from "@/lib/validation.ts";
 
 export function LoginForm() {
   const { t } = useTranslation("auth");
@@ -60,8 +58,7 @@ export function LoginForm() {
     const result = await login(values);
     if (result.ok) {
       toast.success(t("login.success"));
-      const profile = await workspaceApi.getProfile();
-      const profileStatus = deriveProfileStatus(profile, false);
+      const profileStatus = await loadProfileStatus();
       const returnTo =
         (location.state as { from?: { pathname?: string } } | null)?.from
           ?.pathname ?? null;
@@ -120,7 +117,7 @@ export function LoginForm() {
             />
             {errors.email ? (
               <FieldDescription className="text-destructive">
-                {errors.email.message}
+                {translateError(errors.email.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -154,7 +151,7 @@ export function LoginForm() {
             </div>
             {errors.password ? (
               <FieldDescription className="text-destructive">
-                {errors.password.message}
+                {translateError(errors.password.message)}
               </FieldDescription>
             ) : null}
           </Field>

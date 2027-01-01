@@ -1,0 +1,21 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Analyzing mobile...                                             
+
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._tokenStore') to initialize the field • lib/core/network/api_client.dart:20:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._refreshTokens') to initialize the field • lib/core/network/api_client.dart:21:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._onSessionExpired') to initialize the field • lib/core/network/api_client.dart:22:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._createAttendanceUseCase') to initialize the field • lib/features/attendance/presentation/create/create_attendance_cubit.dart:12:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._submitExcuseUseCase') to initialize the field • lib/features/attendance/presentation/excuse/submit_excuse_cubit.dart:13:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._remote') to initialize the field • lib/features/auth/data/repositories/auth_repository_impl.dart:16:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._tokenStore') to initialize the field • lib/features/auth/data/repositories/auth_repository_impl.dart:17:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._sessionCache') to initialize the field • lib/features/auth/data/repositories/auth_repository_impl.dart:18:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._loginUseCase') to initialize the field • lib/features/auth/presentation/login/login_cubit.dart:13:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._sessionCubit') to initialize the field • lib/features/auth/presentation/login/login_cubit.dart:14:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._repository') to initialize the field • lib/features/resources/presentation/resource_detail_cubit.dart:16:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field. Try using an initializing formal ('this._repository') to initialize the field • lib/features/resources/presentation/resource_list_cubit.dart:18:9 • prefer_initializing_formals
+   info • The import of 'package:flutter/widgets.dart' is unnecessary because all of the used elements are also provided by the import of 'package:material_ui/material_ui.dart'. Try removing the import directive • test/app/theme_and_l10n_test.dart:5:8 • unnecessary_import
+
+13 issues found. (ran in 2.1s)

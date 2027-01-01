@@ -40,6 +40,7 @@ import {
   useJoinPreview,
   useOnboardMosque,
 } from "../hooks/use-mosques.ts";
+import { translateError } from "@/lib/validation.ts";
 
 type MosqueAdminOnboardingProps = {
   onComplete: (inviteCode?: string) => void;
@@ -132,13 +133,13 @@ export function MosqueAdminOnboarding({ onComplete }: MosqueAdminOnboardingProps
   if (createdInviteCode) {
     return (
       <Card className="overflow-hidden border-border/80 shadow-sm">
-        <CardHeader className="brand-panel-pattern border-b border-border/60">
+        <CardHeader className="brand-panel-pattern border-b border-border/60 pb-4">
           <CardTitle className="font-serif text-2xl">
             {t("onboarding.mosqueAdmin.createSuccess")}
           </CardTitle>
           <CardDescription>{t("onboarding.mosqueAdmin.inviteCodeHint")}</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-6 pt-6">
+        <CardContent className="flex flex-col gap-6">
           <Alert className="border-accent/40 bg-accent/10">
             <KeyRoundIcon />
             <AlertTitle>{t("onboarding.mosqueAdmin.inviteCode")}</AlertTitle>
@@ -162,11 +163,12 @@ export function MosqueAdminOnboarding({ onComplete }: MosqueAdminOnboardingProps
 
   return (
     <Card className="overflow-hidden border-border/80 shadow-sm">
-      <CardHeader className="brand-panel-pattern border-b border-border/60">
+      {/* Spacing: 16px from the description to the rule; the card's 24px gap to the content. */}
+      <CardHeader className="brand-panel-pattern border-b border-border/60 pb-4">
         <CardTitle className="font-serif text-2xl">{t("onboarding.stepTitle")}</CardTitle>
         <CardDescription>{t("onboarding.mosqueAdmin.stepDescription")}</CardDescription>
       </CardHeader>
-      <CardContent className="pt-6">
+      <CardContent>
         <Tabs defaultValue="create" className="flex flex-col gap-6">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="create">{t("onboarding.mosqueAdmin.createTab")}</TabsTrigger>
@@ -216,7 +218,7 @@ export function MosqueAdminOnboarding({ onComplete }: MosqueAdminOnboardingProps
                   />
                   {joinForm.formState.errors.inviteCode ? (
                     <FieldDescription className="text-destructive">
-                      {joinForm.formState.errors.inviteCode.message}
+                      {translateError(joinForm.formState.errors.inviteCode.message)}
                     </FieldDescription>
                   ) : (
                     <FieldDescription>{t("onboarding.mosqueAdmin.inviteCodeHint")}</FieldDescription>

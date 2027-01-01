@@ -4,18 +4,18 @@ export const teacherUpdateSchema = z.object({
   specialization: z
     .string()
     .trim()
-    .max(200, "Specialization must be at most 200 characters")
+    .max(200, "staff:validation.maxLength|max=200")
     .optional(),
   bio: z.string().trim().optional(),
   yearsExperience: z
     .number()
-    .int("Years of experience must be a whole number")
-    .min(0, "Years of experience cannot be negative")
+    .int("staff:validation.wholeNumber")
+    .min(0, "staff:validation.notNegative")
     .optional(),
   ijazahChain: z
     .string()
     .trim()
-    .max(255, "Ijazah chain must be at most 255 characters")
+    .max(255, "staff:validation.maxLength|max=255")
     .optional(),
   isAvailable: z.boolean().optional(),
 });

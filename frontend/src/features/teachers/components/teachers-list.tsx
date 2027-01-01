@@ -19,7 +19,7 @@ import type { TeacherResponse } from "../types/index.ts";
 export function TeachersList() {
   const { t } = useTranslation("app");
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useTeachers(params);
+  const { data, isLoading, isError, refetch } = useTeachers(params);
   const deleteTeacher = useDeleteTeacher();
 
   const [formOpen, setFormOpen] = useState(false);
@@ -123,6 +123,8 @@ export function TeachersList() {
         ]}
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         onPageChange={setPage}
       />
 

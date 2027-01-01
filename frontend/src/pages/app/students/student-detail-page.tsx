@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { ConfirmDeleteDialog } from "@/components/shared/confirm-delete-dialog.tsx";
+import { ErrorState } from "@/components/shared/error-state.tsx";
 import { PageHeader } from "@/components/shared/page-header.tsx";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
 import { StudentDetailCard } from "@/features/students/components/student-detail-card.tsx";
 import { StudentFormDialog } from "@/features/students/components/student-form-dialog.tsx";
+import { StudentProgress } from "@/features/students/components/student-progress.tsx";
 import {
   useDeleteStudent,
   useRegenerateParentInviteCode,
@@ -19,7 +21,7 @@ import {
 } from "@/features/students/hooks/use-students.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
-import { canManageStudents } from "@/lib/navigation/role-permissions.ts";
+import { canManageMemorization, canManageStudents } from "@/lib/navigation/role-permissions.ts";
 import {
   Award,
   BookOpen,
@@ -38,7 +40,7 @@ export function StudentDetailPage() {
   const { id, locale } = useParams<{ id: string; locale: string }>();
   const localePrefix = locale ?? DEFAULT_LOCALE;
   const canWrite = canManageStudents(user?.role);
-  const { data: student, isLoading, isError } = useStudent(id ?? "");
+  const { data: student, isLoading, isError, refetch } = useStudent(id ?? "");
   const deleteMutation = useDeleteStudent();
   const regenerateMutation = useRegenerateParentInviteCode();
   const [editOpen, setEditOpen] = useState(false);
@@ -91,7 +93,7 @@ export function StudentDetailPage() {
     return (
       <div className="flex flex-col gap-4">
         <PageHeader title={t("students.detail")} />
-        <p className="text-sm text-muted-foreground">{t("table.empty")}</p>
+        <ErrorState onRetry={() => void refetch()} />
         <Button variant="outline" asChild>
           <Link to={`/${localePrefix}/students`}>
             <ChevronLeftIcon data-icon="inline-start" />
@@ -105,7 +107,7 @@ export function StudentDetailPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={t("students.detail")}
+        title={student.fullName ?? t("students.detail")}
         actions={
           canWrite ? (
             <div className="flex gap-2">
@@ -125,6 +127,8 @@ export function StudentDetailPage() {
           {t("students.backToList")}
         </Link>
       </Button>
+      <StudentProgress studentId={student.id} canEdit={canManageMemorization(user?.role)} />
+
       <StudentDetailCard student={student} />
 
       {canWrite && displayParentInviteCode ? (
@@ -137,8 +141,8 @@ export function StudentDetailPage() {
             <CardDescription>{t("students.parentInviteHint")}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono text-sm">{displayParentInviteCode}</p>
-            <div className="flex gap-2">
+            <p className="min-w-0 font-mono text-sm break-all" dir="ltr">{displayParentInviteCode}</p>
+            <div className="flex flex-wrap gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -166,7 +170,7 @@ export function StudentDetailPage() {
       ) : null}
 
       <div className="flex flex-col gap-4">
-        <h3 className="font-serif text-lg font-semibold">{t("studentRecord.title")}</h3>
+        <h2 className="font-serif text-lg font-semibold">{t("studentRecord.title")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {[
             {

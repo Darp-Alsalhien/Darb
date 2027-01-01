@@ -1,18 +1,21 @@
 # Darb
 
-> Darb is a Quran learning circles platform for mosques — schedules, attendance, memorization progress, and family updates in one place.
+> Darb (Arabic for "path") is a Quran memorization and mosque circle platform. Teachers record attendance and recitation, students follow a path of 30 juz, and parents see each child's week.
 
-## Product
-- Web application for mosque admins, teachers, students, and parents
-- Android and iOS apps available as direct downloads until store listings are published
-- Languages: English, Arabic (RTL), German
+## What it does
+- Students: a 30-juz path in one of five worlds (Lantern Valley, Sky of Stars, Growing Garden, Sea of Light, Mountain of Light), 26 treasures to earn and turn in 3D, attendance and recitation points, streaks, badges, a weekly effort-points ranking inside their own circle (top three plus their own place) and a shared circle challenge
+- Parents: each child's week, and ready-made encouragement cards (up to five a day per child)
+- Teachers: attendance, one-tap grading of recitations, memorization goals, review of student-logged entries
+- Mosque admins: mosque setup, teacher invitations, circles and schedules, attendance and memorization overview
+- Languages: English, Arabic (right to left), German
+- Platforms: web app; an Android APK as a direct download; on iPhone a configuration profile that adds the web app to the Home Screen
 
-## Key pages
-- https://darb.app/en — English landing
-- https://darb.app/ar — Arabic landing
-- https://darb.app/de — German landing
+## Pages
+- https://darb.app/en : English
+- https://darb.app/ar : Arabic
+- https://darb.app/de : German
 
-## Optional
+## Links
 - Web app: https://app.darb.app
 - Android download: https://darb.app/downloads/darb-android.apk
-- iOS download: https://darb.app/downloads/darb-ios.mobileconfig
+- iPhone Home Screen profile: https://darb.app/downloads/darb-ios.mobileconfig

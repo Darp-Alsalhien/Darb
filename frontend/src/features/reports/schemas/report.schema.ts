@@ -9,14 +9,14 @@ const reportTypes = [
 ] as const;
 
 export const reportCreateSchema = z.object({
-  mosqueId: z.uuid(),
-  generatedBy: z.uuid().optional(),
+  mosqueId: z.uuid("staff:validation.selection"),
+  generatedBy: z.uuid("staff:validation.selection").optional(),
   type: z.enum(reportTypes),
   title: z
     .string()
     .trim()
-    .min(1, "Title is required")
-    .max(255, "Title must be at most 255 characters"),
+    .min(1, "staff:validation.required")
+    .max(255, "staff:validation.maxLength|max=255"),
   filters: z.string().optional(),
   fileUrl: z.string().optional(),
 });

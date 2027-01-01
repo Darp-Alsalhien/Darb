@@ -65,4 +65,7 @@ public class AttendanceResponse {
 
     @Schema(description = "Record creation timestamp")
     private Instant createdAt;
+
+    @Schema(description = "The excuse was submitted by the student or parent and not yet confirmed by staff")
+    private boolean excuseSelfSubmitted;
 }

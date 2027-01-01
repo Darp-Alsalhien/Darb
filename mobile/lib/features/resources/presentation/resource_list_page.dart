@@ -11,6 +11,7 @@ import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_mark.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/lantern_form.dart';
+import '../../../core/l10n/enum_labels.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
@@ -92,10 +93,117 @@ class ResourceListPage extends StatelessWidget {
   }
 }
 
-class _ResourceListView extends StatelessWidget {
+class _ResourceListView extends StatefulWidget {
   const _ResourceListView({required this.destination});
 
   final AppDestination destination;
+
+  @override
+  State<_ResourceListView> createState() => _ResourceListViewState();
+}
+
+class _ResourceListViewState extends State<_ResourceListView> {
+  final _search = TextEditingController();
+
+  /// A status, `WAITING` for ungraded recitations, or null for everything.
+  String? _filter;
+
+  AppDestination get destination => widget.destination;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// Lists staff look things up in.
+  static const _searchable = {
+    AppDestination.students,
+    AppDestination.teachers,
+    AppDestination.circles,
+    AppDestination.enrollments,
+    AppDestination.attendance,
+    AppDestination.progress,
+    AppDestination.achievements,
+  };
+
+  List<CatalogItem> _matching(List<CatalogItem> items) {
+    final query = _search.text.trim().toLowerCase();
+    return [
+      for (final item in items)
+        if (_passes(item) &&
+            (query.isEmpty ||
+                [
+                  item.title,
+                  item.fields['studentName'],
+                  item.fields['fullName'],
+                  item.fields['circleName'],
+                  item.fields['name'],
+                ].any((v) => v?.toLowerCase().contains(query) ?? false)))
+          item,
+    ];
+  }
+
+  bool _passes(CatalogItem item) => switch (_filter) {
+    null => true,
+    'WAITING' =>
+      item.fields['selfReported'] == 'true' && item.fields['verified'] != 'true',
+    final status => (item.fields['status'] ?? '').toUpperCase() == status,
+  };
+
+  /// At the bottom of the page, where one hand reaches it.
+  Widget _searchBar(AppLocalizations l10n) {
+    final filters = <String, String>{
+      if (destination == AppDestination.progress)
+        'WAITING': l10n.waitingForGrade,
+      if (destination == AppDestination.attendance) ...{
+        'ABSENT': statusLabel(l10n, 'ABSENT'),
+        'LATE': statusLabel(l10n, 'LATE'),
+      },
+      if (destination == AppDestination.enrollments)
+        'PENDING': statusLabel(l10n, 'PENDING'),
+    };
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (filters.isNotEmpty) ...[
+          Wrap(
+            spacing: DarbSpace.xs,
+            children: [
+              for (final entry in {null: l10n.staffFilterAll, ...filters}
+                  .entries)
+                ChoiceChip(
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  label: Text(entry.value),
+                  selected: _filter == entry.key,
+                  onSelected: (_) => setState(() => _filter = entry.key),
+                ),
+            ],
+          ),
+          const SizedBox(height: DarbSpace.xxs),
+        ],
+        TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: l10n.staffSearch,
+            isDense: true,
+            filled: true,
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: l10n.staffClearSearch,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => setState(_search.clear),
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
 
   Future<void> _openAndReload(BuildContext context, String path) async {
     await context.push(path);
@@ -119,13 +227,26 @@ class _ResourceListView extends StatelessWidget {
       (c) => c.state.mapOrNull(authenticated: (s) => s.session.userId),
     );
     final createPath = createPathForDestination(destination);
+    // Students log their own recitations; they cannot edit anything else.
+    final studentLog =
+        destination == AppDestination.progress &&
+        normalizeRole(role) == 'STUDENT';
     final showFab =
         createPath != null &&
         role.isNotEmpty &&
-        roleCanMutateDestination(role, destination);
+        (studentLog || roleCanMutateDestination(role, destination));
 
+    final searching = _searchable.contains(destination) &&
+        roleCanMutateStaff(role) &&
+        context.select<ResourceListCubit, bool>(
+          (c) => c.state.maybeWhen(
+            ready: (items) => items.isNotEmpty,
+            orElse: () => false,
+          ),
+        );
     return LanternPage(
       title: title,
+      bottomBar: searching ? _searchBar(l10n) : null,
       actions: [
         if (destination == AppDestination.attendance &&
             roleCanMutateStaff(role))
@@ -199,6 +320,7 @@ class _ResourceListView extends StatelessWidget {
                         ),
                       );
                     }
+                    final shown = searching ? _matching(items) : items;
                     return RefreshIndicator(
                       color: tokens.lantern,
                       onRefresh: () => _reload(context),
@@ -212,10 +334,11 @@ class _ResourceListView extends StatelessWidget {
                               MediaQuery.paddingOf(context).bottom,
                         ),
                         children: [
+                          if (shown.isEmpty) Text(l10n.staffNoMatch),
                           DarbEntrance(
                             child: DarbGroup(
                               children: [
-                                for (final item in items)
+                                for (final item in shown)
                                   CatalogListRow(
                                     destination: destination,
                                     item: item,
@@ -276,6 +399,7 @@ String _titleForDestination(AppDestination destination, AppLocalizations l10n) {
     AppDestination.progress => l10n.navProgress,
     AppDestination.profile => l10n.navProfile,
     AppDestination.home => l10n.navHome,
+    AppDestination.journey => l10n.navMyPath,
   };
 }
 

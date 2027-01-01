@@ -1,4 +1,5 @@
 import {
+  fetchAllPages,
   fetchData,
   fetchPage,
   mutateData,
@@ -18,6 +19,16 @@ export const enrollmentsApi = {
 
   listByStudent: (studentId: string, params: PageParams = {}) =>
     fetchPage<EnrollmentResponse>(`${BASE_PATH}/student/${studentId}`, params),
+
+  listAll: (params: PageParams = {}, signal?: AbortSignal) =>
+    fetchAllPages<EnrollmentResponse>(`${BASE_PATH}`, params, { signal }),
+
+  listByStudentAll: (
+    studentId: string,
+    params: PageParams = {},
+    signal?: AbortSignal,
+  ) =>
+    fetchAllPages<EnrollmentResponse>(`${BASE_PATH}/student/${studentId}`, params, { signal }),
 
   getById: (id: string) =>
     fetchData<EnrollmentResponse>(`${BASE_PATH}/${id}`),

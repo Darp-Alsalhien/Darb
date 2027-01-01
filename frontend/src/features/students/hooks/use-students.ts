@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 import { studentsApi } from "../api/students-api.ts";
 import type {
   StudentCreateRequest,
@@ -68,4 +69,9 @@ export function useRegenerateParentInviteCode() {
       void queryClient.invalidateQueries({ queryKey: studentKeys.detail(id) });
     },
   });
+}
+
+/** Every student, read page after page. */
+export function useAllStudents(enabled = true) {
+  return useAllPages(studentKeys.lists(), (signal) => studentsApi.listAll({}, signal), enabled);
 }

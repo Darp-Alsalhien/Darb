@@ -1,0 +1,2246 @@
+{
+  "label": "with-unicode-range",
+  "base": "http://127.0.0.1:4176",
+  "profile": "emulated: CPU x4, 1.6 Mbit/s down, 750 kbit/s up, 150 ms latency, cache disabled",
+  "cells": {
+    "en-390": {
+      "clsRuns": [
+        0.0003,
+        0.0003,
+        0.0003
+      ],
+      "medianCls": 0.0003,
+      "lcpRuns": [
+        696,
+        824,
+        828
+      ],
+      "medianLcp": 824,
+      "shifts": [
+        [
+          {
+            "value": 0.0003,
+            "startMs": 1171,
+            "cumulative": 0.0003,
+            "sources": [
+              {
+                "node": "section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center",
+                "text": "See how it motivates",
+                "previousRect": {
+                  "x": 157,
+                  "y": 343,
+                  "w": 181,
+                  "h": 44
+                },
+                "currentRect": {
+                  "x": 162,
+                  "y": 343,
+                  "w": 186,
+                  "h": 44
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.0003,
+            "startMs": 1225,
+            "cumulative": 0.0003,
+            "sources": [
+              {
+                "node": "section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center",
+                "text": "See how it motivates",
+                "previousRect": {
+                  "x": 157,
+                  "y": 343,
+                  "w": 181,
+                  "h": 44
+                },
+                "currentRect": {
+                  "x": 162,
+                  "y": 343,
+                  "w": 186,
+                  "h": 44
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.0003,
+            "startMs": 1269,
+            "cumulative": 0.0003,
+            "sources": [
+              {
+                "node": "section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center",
+                "text": "See how it motivates",
+                "previousRect": {
+                  "x": 157,
+                  "y": 343,
+                  "w": 181,
+                  "h": 44
+                },
+                "currentRect": {
+                  "x": 162,
+                  "y": 343,
+                  "w": 186,
+                  "h": 44
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "ar-390": {
+      "clsRuns": [
+        0.0036,
+        0.0036,
+        0.0042
+      ],
+      "medianCls": 0.0036,
+      "lcpRuns": [
+        956,
+        724,
+        928
+      ],
+      "medianLcp": 928,
+      "shifts": [
+        [
+          {
+            "value": 0.00054,
+            "startMs": 1207,
+            "cumulative": 0.00054,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 223,
+                  "w": 359,
+                  "h": 79
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 218,
+                  "w": 358,
+                  "h": 79
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00192,
+            "startMs": 1334,
+            "cumulative": 0.00246,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 120,
+                  "w": 359,
+                  "h": 100
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 109,
+                  "w": 359,
+                  "h": 100
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 95,
+                  "w": 358,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 91,
+                  "w": 358,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 282,
+                  "y": 19,
+                  "w": 46,
+                  "h": 41
+                },
+                "currentRect": {
+                  "x": 282,
+                  "y": 11,
+                  "w": 46,
+                  "h": 41
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00111,
+            "startMs": 1516,
+            "cumulative": 0.00358,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 109,
+                  "w": 359,
+                  "h": 82
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 118,
+                  "w": 359,
+                  "h": 82
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 282,
+                  "y": 11,
+                  "w": 46,
+                  "h": 29
+                },
+                "currentRect": {
+                  "x": 282,
+                  "y": 17,
+                  "w": 46,
+                  "h": 29
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00054,
+            "startMs": 1073,
+            "cumulative": 0.00054,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 223,
+                  "w": 359,
+                  "h": 79
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 218,
+                  "w": 358,
+                  "h": 79
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00192,
+            "startMs": 1151,
+            "cumulative": 0.00246,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 120,
+                  "w": 359,
+                  "h": 100
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 109,
+                  "w": 359,
+                  "h": 100
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 95,
+                  "w": 358,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 91,
+                  "w": 358,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 282,
+                  "y": 19,
+                  "w": 46,
+                  "h": 41
+                },
+                "currentRect": {
+                  "x": 282,
+                  "y": 11,
+                  "w": 46,
+                  "h": 41
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00111,
+            "startMs": 1380,
+            "cumulative": 0.00358,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 109,
+                  "w": 359,
+                  "h": 82
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 118,
+                  "w": 359,
+                  "h": 82
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 282,
+                  "y": 11,
+                  "w": 46,
+                  "h": 29
+                },
+                "currentRect": {
+                  "x": 282,
+                  "y": 17,
+                  "w": 46,
+                  "h": 29
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00313,
+            "startMs": 1172,
+            "cumulative": 0.00313,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 120,
+                  "w": 359,
+                  "h": 100
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 109,
+                  "w": 359,
+                  "h": 100
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 223,
+                  "w": 359,
+                  "h": 79
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 218,
+                  "w": 358,
+                  "h": 79
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 95,
+                  "w": 358,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 91,
+                  "w": 358,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 282,
+                  "y": 19,
+                  "w": 46,
+                  "h": 41
+                },
+                "currentRect": {
+                  "x": 282,
+                  "y": 11,
+                  "w": 46,
+                  "h": 41
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 315,
+                  "y": 403,
+                  "w": 47,
+                  "h": 21
+                },
+                "currentRect": {
+                  "x": 315,
+                  "y": 399,
+                  "w": 47,
+                  "h": 21
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00111,
+            "startMs": 1418,
+            "cumulative": 0.00424,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 16,
+                  "y": 109,
+                  "w": 359,
+                  "h": 82
+                },
+                "currentRect": {
+                  "x": 16,
+                  "y": 118,
+                  "w": 359,
+                  "h": 82
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 282,
+                  "y": 11,
+                  "w": 46,
+                  "h": 29
+                },
+                "currentRect": {
+                  "x": 282,
+                  "y": 17,
+                  "w": 46,
+                  "h": 29
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "de-390": {
+      "clsRuns": [
+        0.0189,
+        0.0189,
+        0.0189
+      ],
+      "medianCls": 0.0189,
+      "lcpRuns": [
+        712,
+        732,
+        672
+      ],
+      "medianLcp": 712,
+      "shifts": [
+        [
+          {
+            "value": 0.01888,
+            "startMs": 1188,
+            "cumulative": 0.01888,
+            "sources": [
+              {
+                "node": "div.relative.min-h-screen > main#main > section.on-dark.relative > div.relative.mx-auto > div.mt-6 > div.hero-stage.relative",
+                "text": "Beispiel",
+                "previousRect": {
+                  "x": 0,
+                  "y": 366,
+                  "w": 390,
+                  "h": 478
+                },
+                "currentRect": {
+                  "x": 0,
+                  "y": 392,
+                  "w": 390,
+                  "h": 452
+                }
+              },
+              {
+                "node": "main#main > section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex",
+                "text": "Im Web starten\nSo motiviert Darb",
+                "previousRect": {
+                  "x": 0,
+                  "y": 325,
+                  "w": 374,
+                  "h": 100
+                },
+                "currentRect": {
+                  "x": 0,
+                  "y": 351,
+                  "w": 374,
+                  "h": 100
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00001,
+            "startMs": 1193,
+            "cumulative": 0.00001,
+            "sources": [
+              {
+                "node": "div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center > svg",
+                "text": "",
+                "previousRect": {
+                  "x": 276,
+                  "y": 357,
+                  "w": 16,
+                  "h": 16
+                },
+                "currentRect": {
+                  "x": 285,
+                  "y": 357,
+                  "w": 16,
+                  "h": 16
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.01888,
+            "startMs": 1256,
+            "cumulative": 0.01889,
+            "sources": [
+              {
+                "node": "div.relative.min-h-screen > main#main > section.on-dark.relative > div.relative.mx-auto > div.mt-6 > div.hero-stage.relative",
+                "text": "Beispiel",
+                "previousRect": {
+                  "x": 0,
+                  "y": 366,
+                  "w": 390,
+                  "h": 478
+                },
+                "currentRect": {
+                  "x": 0,
+                  "y": 392,
+                  "w": 390,
+                  "h": 452
+                }
+              },
+              {
+                "node": "main#main > section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex",
+                "text": "Im Web starten\nSo motiviert Darb",
+                "previousRect": {
+                  "x": 0,
+                  "y": 325,
+                  "w": 374,
+                  "h": 100
+                },
+                "currentRect": {
+                  "x": 0,
+                  "y": 351,
+                  "w": 374,
+                  "h": 100
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.01888,
+            "startMs": 1179,
+            "cumulative": 0.01888,
+            "sources": [
+              {
+                "node": "div.relative.min-h-screen > main#main > section.on-dark.relative > div.relative.mx-auto > div.mt-6 > div.hero-stage.relative",
+                "text": "Beispiel",
+                "previousRect": {
+                  "x": 0,
+                  "y": 366,
+                  "w": 390,
+                  "h": 478
+                },
+                "currentRect": {
+                  "x": 0,
+                  "y": 392,
+                  "w": 390,
+                  "h": 452
+                }
+              },
+              {
+                "node": "main#main > section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex",
+                "text": "Im Web starten\nSo motiviert Darb",
+                "previousRect": {
+                  "x": 0,
+                  "y": 325,
+                  "w": 374,
+                  "h": 100
+                },
+                "currentRect": {
+                  "x": 0,
+                  "y": 351,
+                  "w": 374,
+                  "h": 100
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "en-1440": {
+      "clsRuns": [
+        0.0006,
+        0.0005,
+        0.0005
+      ],
+      "medianCls": 0.0005,
+      "lcpRuns": [
+        728,
+        736,
+        1124
+      ],
+      "medianLcp": 736,
+      "shifts": [
+        [
+          {
+            "value": 0.0002,
+            "startMs": 1181,
+            "cumulative": 0.0002,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center",
+                "text": "English\nالعربية\nDeutsch\nOpen web app",
+                "previousRect": {
+                  "x": 1031,
+                  "y": 0,
+                  "w": 266,
+                  "h": 97
+                },
+                "currentRect": {
+                  "x": 1028,
+                  "y": 0,
+                  "w": 269,
+                  "h": 97
+                }
+              },
+              {
+                "node": "section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center",
+                "text": "See how it motivates",
+                "previousRect": {
+                  "x": 941,
+                  "y": 215,
+                  "w": 181,
+                  "h": 44
+                },
+                "currentRect": {
+                  "x": 946,
+                  "y": 215,
+                  "w": 186,
+                  "h": 44
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.0004,
+            "startMs": 1322,
+            "cumulative": 0.0006,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 143,
+                  "y": 128,
+                  "w": 608,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 125,
+                  "w": 607,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 799,
+                  "y": 112,
+                  "w": 497,
+                  "h": 84
+                },
+                "currentRect": {
+                  "x": 799,
+                  "y": 109,
+                  "w": 497,
+                  "h": 84
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "Students\nTreasures\nParents\nTeachers & admins\nApps",
+                "previousRect": {
+                  "x": 463,
+                  "y": 22,
+                  "w": 377,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 458,
+                  "y": 22,
+                  "w": 381,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 463,
+                  "y": 24,
+                  "w": 52,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 458,
+                  "y": 22,
+                  "w": 55,
+                  "h": 20
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00024,
+            "startMs": 1186,
+            "cumulative": 0.00024,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center",
+                "text": "English\nالعربية\nDeutsch\nOpen web app",
+                "previousRect": {
+                  "x": 1031,
+                  "y": 0,
+                  "w": 266,
+                  "h": 97
+                },
+                "currentRect": {
+                  "x": 1027,
+                  "y": 0,
+                  "w": 270,
+                  "h": 97
+                }
+              },
+              {
+                "node": "section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center",
+                "text": "See how it motivates",
+                "previousRect": {
+                  "x": 941,
+                  "y": 215,
+                  "w": 181,
+                  "h": 44
+                },
+                "currentRect": {
+                  "x": 946,
+                  "y": 215,
+                  "w": 186,
+                  "h": 44
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "Students\nTreasures\nParents\nTeachers & admins\nApps",
+                "previousRect": {
+                  "x": 465,
+                  "y": 22,
+                  "w": 377,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 461,
+                  "y": 22,
+                  "w": 381,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 465,
+                  "y": 24,
+                  "w": 52,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 461,
+                  "y": 22,
+                  "w": 55,
+                  "h": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00022,
+            "startMs": 1282,
+            "cumulative": 0.00046,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 143,
+                  "y": 128,
+                  "w": 608,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 125,
+                  "w": 607,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 799,
+                  "y": 112,
+                  "w": 497,
+                  "h": 84
+                },
+                "currentRect": {
+                  "x": 799,
+                  "y": 109,
+                  "w": 497,
+                  "h": 84
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00024,
+            "startMs": 1301,
+            "cumulative": 0.00024,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center",
+                "text": "English\nالعربية\nDeutsch\nOpen web app",
+                "previousRect": {
+                  "x": 1031,
+                  "y": 0,
+                  "w": 266,
+                  "h": 97
+                },
+                "currentRect": {
+                  "x": 1027,
+                  "y": 0,
+                  "w": 270,
+                  "h": 97
+                }
+              },
+              {
+                "node": "section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center",
+                "text": "See how it motivates",
+                "previousRect": {
+                  "x": 941,
+                  "y": 215,
+                  "w": 181,
+                  "h": 44
+                },
+                "currentRect": {
+                  "x": 946,
+                  "y": 215,
+                  "w": 186,
+                  "h": 44
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "Students\nTreasures\nParents\nTeachers & admins\nApps",
+                "previousRect": {
+                  "x": 465,
+                  "y": 22,
+                  "w": 377,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 461,
+                  "y": 22,
+                  "w": 381,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 465,
+                  "y": 24,
+                  "w": 52,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 461,
+                  "y": 22,
+                  "w": 55,
+                  "h": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00022,
+            "startMs": 1412,
+            "cumulative": 0.00046,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 143,
+                  "y": 128,
+                  "w": 608,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 125,
+                  "w": 607,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 799,
+                  "y": 112,
+                  "w": 497,
+                  "h": 84
+                },
+                "currentRect": {
+                  "x": 799,
+                  "y": 109,
+                  "w": 497,
+                  "h": 84
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "ar-1440": {
+      "clsRuns": [
+        0.0041,
+        0.0044,
+        0.0041
+      ],
+      "medianCls": 0.0041,
+      "lcpRuns": [
+        1004,
+        1108,
+        1096
+      ],
+      "medianLcp": 1096,
+      "shifts": [
+        [
+          {
+            "value": 0.00013,
+            "startMs": 1145,
+            "cumulative": 0.00013,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 144,
+                  "y": 111,
+                  "w": 498,
+                  "h": 89
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 106,
+                  "w": 497,
+                  "h": 89
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00127,
+            "startMs": 1224,
+            "cumulative": 0.0014,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 128,
+                  "w": 608,
+                  "h": 167
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 110,
+                  "w": 608,
+                  "h": 167
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 103,
+                  "w": 608,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 99,
+                  "w": 607,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1177,
+                  "y": 829,
+                  "w": 121,
+                  "h": 15
+                },
+                "currentRect": {
+                  "x": 1178,
+                  "y": 825,
+                  "w": 119,
+                  "h": 19
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1172,
+                  "y": 19,
+                  "w": 46,
+                  "h": 41
+                },
+                "currentRect": {
+                  "x": 1172,
+                  "y": 11,
+                  "w": 46,
+                  "h": 41
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00081,
+            "startMs": 2063,
+            "cumulative": 0.00221,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 110,
+                  "w": 608,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 125,
+                  "w": 608,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1172,
+                  "y": 11,
+                  "w": 46,
+                  "h": 29
+                },
+                "currentRect": {
+                  "x": 1172,
+                  "y": 17,
+                  "w": 46,
+                  "h": 29
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00013,
+            "startMs": 2382,
+            "cumulative": 0.00234,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "للطلاب\nالكنوز\nلأولياء الأمور\nللمعلّمين والإدارة\nالتطبيقات",
+                "previousRect": {
+                  "x": 605,
+                  "y": 20,
+                  "w": 380,
+                  "h": 22
+                },
+                "currentRect": {
+                  "x": 629,
+                  "y": 20,
+                  "w": 341,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 680,
+                  "y": 24,
+                  "w": 99,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 700,
+                  "y": 20,
+                  "w": 83,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 797,
+                  "y": 24,
+                  "w": 73,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 801,
+                  "y": 20,
+                  "w": 66,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 605,
+                  "y": 24,
+                  "w": 55,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 629,
+                  "y": 20,
+                  "w": 51,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 944,
+                  "y": 24,
+                  "w": 41,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 936,
+                  "y": 20,
+                  "w": 34,
+                  "h": 24
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00004,
+            "startMs": 2507,
+            "cumulative": 0.00238,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "للطلاب\nالكنوز\nلأولياء الأمور\nللمعلّمين والإدارة\nالتطبيقات",
+                "previousRect": {
+                  "x": 629,
+                  "y": 20,
+                  "w": 341,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 633,
+                  "y": 20,
+                  "w": 340,
+                  "h": 24
+                }
+              },
+              {
+                "node": "div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center > label.inline-flex.items-center > svg",
+                "text": "",
+                "previousRect": {
+                  "x": 389,
+                  "y": 24,
+                  "w": 16,
+                  "h": 16
+                },
+                "currentRect": {
+                  "x": 397,
+                  "y": 24,
+                  "w": 16,
+                  "h": 16
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00168,
+            "startMs": 2803,
+            "cumulative": 0.00406,
+            "sources": [
+              {
+                "node": "div.relative.min-h-screen > main#main > section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div",
+                "text": "«درب» منصة لحفظ القرآن وإدارة حلقات المساجد: يسجّل المعلّمون",
+                "previousRect": {
+                  "x": 144,
+                  "y": 105,
+                  "w": 525,
+                  "h": 192
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 135,
+                  "w": 525,
+                  "h": 162
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00176,
+            "startMs": 1183,
+            "cumulative": 0.00176,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 128,
+                  "w": 608,
+                  "h": 167
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 110,
+                  "w": 608,
+                  "h": 167
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 144,
+                  "y": 111,
+                  "w": 498,
+                  "h": 89
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 106,
+                  "w": 497,
+                  "h": 89
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 103,
+                  "w": 608,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 99,
+                  "w": 607,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1177,
+                  "y": 829,
+                  "w": 121,
+                  "h": 15
+                },
+                "currentRect": {
+                  "x": 1178,
+                  "y": 825,
+                  "w": 119,
+                  "h": 19
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1172,
+                  "y": 19,
+                  "w": 46,
+                  "h": 41
+                },
+                "currentRect": {
+                  "x": 1172,
+                  "y": 11,
+                  "w": 46,
+                  "h": 41
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00081,
+            "startMs": 2009,
+            "cumulative": 0.00257,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 110,
+                  "w": 608,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 125,
+                  "w": 608,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1172,
+                  "y": 11,
+                  "w": 46,
+                  "h": 29
+                },
+                "currentRect": {
+                  "x": 1172,
+                  "y": 17,
+                  "w": 46,
+                  "h": 29
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00002,
+            "startMs": 2386,
+            "cumulative": 0.00259,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "للطلاب\nالكنوز\nلأولياء الأمور\nللمعلّمين والإدارة\nالتطبيقات",
+                "previousRect": {
+                  "x": 605,
+                  "y": 20,
+                  "w": 380,
+                  "h": 22
+                },
+                "currentRect": {
+                  "x": 609,
+                  "y": 20,
+                  "w": 380,
+                  "h": 22
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00013,
+            "startMs": 2621,
+            "cumulative": 0.00272,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "للطلاب\nالكنوز\nلأولياء الأمور\nللمعلّمين والإدارة\nالتطبيقات",
+                "previousRect": {
+                  "x": 609,
+                  "y": 20,
+                  "w": 380,
+                  "h": 22
+                },
+                "currentRect": {
+                  "x": 633,
+                  "y": 20,
+                  "w": 340,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 684,
+                  "y": 24,
+                  "w": 99,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 704,
+                  "y": 20,
+                  "w": 82,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 802,
+                  "y": 24,
+                  "w": 73,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 805,
+                  "y": 20,
+                  "w": 65,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 609,
+                  "y": 24,
+                  "w": 55,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 633,
+                  "y": 20,
+                  "w": 51,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 948,
+                  "y": 24,
+                  "w": 41,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 939,
+                  "y": 20,
+                  "w": 34,
+                  "h": 24
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00168,
+            "startMs": 2808,
+            "cumulative": 0.00441,
+            "sources": [
+              {
+                "node": "div.relative.min-h-screen > main#main > section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div",
+                "text": "«درب» منصة لحفظ القرآن وإدارة حلقات المساجد: يسجّل المعلّمون",
+                "previousRect": {
+                  "x": 144,
+                  "y": 105,
+                  "w": 525,
+                  "h": 192
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 135,
+                  "w": 525,
+                  "h": 162
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00013,
+            "startMs": 1203,
+            "cumulative": 0.00013,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 144,
+                  "y": 111,
+                  "w": 498,
+                  "h": 89
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 106,
+                  "w": 497,
+                  "h": 89
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00127,
+            "startMs": 1326,
+            "cumulative": 0.0014,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 128,
+                  "w": 608,
+                  "h": 167
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 110,
+                  "w": 608,
+                  "h": 167
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 103,
+                  "w": 608,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 99,
+                  "w": 607,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1177,
+                  "y": 829,
+                  "w": 121,
+                  "h": 15
+                },
+                "currentRect": {
+                  "x": 1178,
+                  "y": 825,
+                  "w": 119,
+                  "h": 19
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1172,
+                  "y": 19,
+                  "w": 46,
+                  "h": 41
+                },
+                "currentRect": {
+                  "x": 1172,
+                  "y": 11,
+                  "w": 46,
+                  "h": 41
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00081,
+            "startMs": 1933,
+            "cumulative": 0.00221,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 689,
+                  "y": 110,
+                  "w": 608,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 689,
+                  "y": 125,
+                  "w": 608,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 1172,
+                  "y": 11,
+                  "w": 46,
+                  "h": 29
+                },
+                "currentRect": {
+                  "x": 1172,
+                  "y": 17,
+                  "w": 46,
+                  "h": 29
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00013,
+            "startMs": 2294,
+            "cumulative": 0.00234,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "للطلاب\nالكنوز\nلأولياء الأمور\nللمعلّمين والإدارة\nالتطبيقات",
+                "previousRect": {
+                  "x": 605,
+                  "y": 20,
+                  "w": 380,
+                  "h": 22
+                },
+                "currentRect": {
+                  "x": 629,
+                  "y": 20,
+                  "w": 341,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 680,
+                  "y": 24,
+                  "w": 99,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 700,
+                  "y": 20,
+                  "w": 83,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 797,
+                  "y": 24,
+                  "w": 73,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 801,
+                  "y": 20,
+                  "w": 66,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 605,
+                  "y": 24,
+                  "w": 55,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 629,
+                  "y": 20,
+                  "w": 51,
+                  "h": 24
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 944,
+                  "y": 24,
+                  "w": 41,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 936,
+                  "y": 20,
+                  "w": 34,
+                  "h": 24
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00004,
+            "startMs": 2554,
+            "cumulative": 0.00238,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "للطلاب\nالكنوز\nلأولياء الأمور\nللمعلّمين والإدارة\nالتطبيقات",
+                "previousRect": {
+                  "x": 629,
+                  "y": 20,
+                  "w": 341,
+                  "h": 24
+                },
+                "currentRect": {
+                  "x": 633,
+                  "y": 20,
+                  "w": 340,
+                  "h": 24
+                }
+              },
+              {
+                "node": "div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center > label.inline-flex.items-center > svg",
+                "text": "",
+                "previousRect": {
+                  "x": 389,
+                  "y": 24,
+                  "w": 16,
+                  "h": 16
+                },
+                "currentRect": {
+                  "x": 397,
+                  "y": 24,
+                  "w": 16,
+                  "h": 16
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00168,
+            "startMs": 2914,
+            "cumulative": 0.00406,
+            "sources": [
+              {
+                "node": "div.relative.min-h-screen > main#main > section.on-dark.relative > div.relative.mx-auto > div.grid.items-end > div",
+                "text": "«درب» منصة لحفظ القرآن وإدارة حلقات المساجد: يسجّل المعلّمون",
+                "previousRect": {
+                  "x": 144,
+                  "y": 105,
+                  "w": 525,
+                  "h": 192
+                },
+                "currentRect": {
+                  "x": 144,
+                  "y": 135,
+                  "w": 525,
+                  "h": 162
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "de-1440": {
+      "clsRuns": [
+        0.0009,
+        0.0005,
+        0.0006
+      ],
+      "medianCls": 0.0006,
+      "lcpRuns": [
+        732,
+        752,
+        1136
+      ],
+      "medianLcp": 752,
+      "shifts": [
+        [
+          {
+            "value": 0.00014,
+            "startMs": 1161,
+            "cumulative": 0.00014,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center",
+                "text": "English\nالعربية\nDeutsch\nWeb-App öffnen",
+                "previousRect": {
+                  "x": 1022,
+                  "y": 0,
+                  "w": 275,
+                  "h": 97
+                },
+                "currentRect": {
+                  "x": 1018,
+                  "y": 0,
+                  "w": 279,
+                  "h": 97
+                }
+              },
+              {
+                "node": "div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center > svg",
+                "text": "",
+                "previousRect": {
+                  "x": 1059,
+                  "y": 252,
+                  "w": 16,
+                  "h": 16
+                },
+                "currentRect": {
+                  "x": 1068,
+                  "y": 252,
+                  "w": 16,
+                  "h": 16
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00075,
+            "startMs": 1304,
+            "cumulative": 0.00089,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 144,
+                  "y": 151,
+                  "w": 607,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 140,
+                  "y": 148,
+                  "w": 611,
+                  "h": 137
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 799,
+                  "y": 106,
+                  "w": 497,
+                  "h": 113
+                },
+                "currentRect": {
+                  "x": 799,
+                  "y": 103,
+                  "w": 497,
+                  "h": 113
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "Lernende\nSchätze\nEltern\nLehrkräfte & Leitung\nApps",
+                "previousRect": {
+                  "x": 466,
+                  "y": 22,
+                  "w": 362,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 457,
+                  "y": 22,
+                  "w": 373,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 661,
+                  "y": 24,
+                  "w": 117,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 657,
+                  "y": 22,
+                  "w": 123,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 466,
+                  "y": 24,
+                  "w": 53,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 457,
+                  "y": 22,
+                  "w": 57,
+                  "h": 20
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00014,
+            "startMs": 1198,
+            "cumulative": 0.00014,
+            "sources": [
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center",
+                "text": "English\nالعربية\nDeutsch\nWeb-App öffnen",
+                "previousRect": {
+                  "x": 1022,
+                  "y": 0,
+                  "w": 275,
+                  "h": 97
+                },
+                "currentRect": {
+                  "x": 1018,
+                  "y": 0,
+                  "w": 279,
+                  "h": 97
+                }
+              },
+              {
+                "node": "div.relative.mx-auto > div.grid.items-end > div > div.mt-5.flex > a.inline-flex.items-center > svg",
+                "text": "",
+                "previousRect": {
+                  "x": 1059,
+                  "y": 252,
+                  "w": 16,
+                  "h": 16
+                },
+                "currentRect": {
+                  "x": 1068,
+                  "y": 252,
+                  "w": 16,
+                  "h": 16
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00022,
+            "startMs": 1257,
+            "cumulative": 0.00037,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 799,
+                  "y": 106,
+                  "w": 497,
+                  "h": 113
+                },
+                "currentRect": {
+                  "x": 799,
+                  "y": 103,
+                  "w": 497,
+                  "h": 113
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "Lernende\nSchätze\nEltern\nLehrkräfte & Leitung\nApps",
+                "previousRect": {
+                  "x": 466,
+                  "y": 22,
+                  "w": 362,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 460,
+                  "y": 22,
+                  "w": 373,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 466,
+                  "y": 24,
+                  "w": 53,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 460,
+                  "y": 22,
+                  "w": 57,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 607,
+                  "y": 24,
+                  "w": 34,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 604,
+                  "y": 22,
+                  "w": 36,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 798,
+                  "y": 24,
+                  "w": 30,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 803,
+                  "y": 22,
+                  "w": 30,
+                  "h": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00015,
+            "startMs": 1293,
+            "cumulative": 0.00051,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 144,
+                  "y": 151,
+                  "w": 607,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 140,
+                  "y": 148,
+                  "w": 611,
+                  "h": 137
+                }
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "value": 0.00048,
+            "startMs": 1418,
+            "cumulative": 0.00048,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 799,
+                  "y": 106,
+                  "w": 497,
+                  "h": 113
+                },
+                "currentRect": {
+                  "x": 799,
+                  "y": 103,
+                  "w": 497,
+                  "h": 113
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > div.hidden.items-center",
+                "text": "English\nالعربية\nDeutsch\nWeb-App öffnen",
+                "previousRect": {
+                  "x": 1022,
+                  "y": 0,
+                  "w": 275,
+                  "h": 97
+                },
+                "currentRect": {
+                  "x": 1017,
+                  "y": 0,
+                  "w": 280,
+                  "h": 97
+                }
+              },
+              {
+                "node": "body > div#root > div.relative.min-h-screen > header.sticky.top-0 > div.mx-auto.flex > nav.hidden.items-center",
+                "text": "Lernende\nSchätze\nEltern\nLehrkräfte & Leitung\nApps",
+                "previousRect": {
+                  "x": 468,
+                  "y": 22,
+                  "w": 362,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 460,
+                  "y": 22,
+                  "w": 373,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 663,
+                  "y": 24,
+                  "w": 117,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 660,
+                  "y": 22,
+                  "w": 123,
+                  "h": 20
+                }
+              },
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 468,
+                  "y": 24,
+                  "w": 53,
+                  "h": 20
+                },
+                "currentRect": {
+                  "x": 460,
+                  "y": 22,
+                  "w": 57,
+                  "h": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00015,
+            "startMs": 1529,
+            "cumulative": 0.00063,
+            "sources": [
+              {
+                "node": "(none)",
+                "text": "",
+                "previousRect": {
+                  "x": 144,
+                  "y": 151,
+                  "w": 607,
+                  "h": 137
+                },
+                "currentRect": {
+                  "x": 140,
+                  "y": 148,
+                  "w": 611,
+                  "h": 137
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}

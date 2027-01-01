@@ -1,6 +1,12 @@
 import { z } from "zod";
 
+import i18n from "@/i18n/index.ts";
+
 import type { MemorizationProgressUpdateRequest } from "../types/index.ts";
+
+const msg = (key: string) => ({
+  error: () => i18n.t(`validation.${key}`, { ns: "journey" }),
+});
 
 const recitationGrades = [
   "EXCELLENT",
@@ -12,9 +18,9 @@ const recitationGrades = [
 
 export const memorizationUpdateSchema = z.object({
   grade: z.enum(recitationGrades).optional(),
-  tajweedScore: z.number().int().min(0).max(100).optional(),
-  teacherNotes: z.string().max(2000).optional(),
-  audioUrl: z.string().url().optional().or(z.literal("")),
+  tajweedScore: z.number(msg("score")).int(msg("score")).min(0, msg("score")).max(100, msg("score")).optional(),
+  teacherNotes: z.string().max(2000, msg("tooLong")).optional(),
+  audioUrl: z.string().url(msg("url")).optional().or(z.literal("")),
 });
 
 export type MemorizationUpdateFormValues = z.infer<
