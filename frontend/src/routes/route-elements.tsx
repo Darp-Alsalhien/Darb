@@ -1,10 +1,10 @@
 import { lazy, Suspense } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import { resolvePostAuthPath } from "@/lib/navigation/post-auth.ts";
-import { DEFAULT_LOCALE } from "@/i18n/index.ts";
+import i18n, { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AppLayout } from "./app-layout.tsx";
 import { ProtectedRoute } from "./protected-route.tsx";
@@ -140,6 +140,22 @@ export const AchievementsPage = lazy(() =>
   })),
 );
 
+export const JourneyPage = lazy(() =>
+  import("../features/journey/pages/journey-page.tsx").then((m) => ({
+    default: m.JourneyPage,
+  })),
+);
+export const ChildPage = lazy(() =>
+  import("../features/family/pages/child-page.tsx").then((m) => ({
+    default: m.ChildPage,
+  })),
+);
+export const NotFoundPage = lazy(() =>
+  import("../pages/app/not-found-page.tsx").then((m) => ({
+    default: m.NotFoundPage,
+  })),
+);
+
 function PageFallback() {
   return (
     <div className="flex flex-col gap-3 p-6">
@@ -156,10 +172,13 @@ export function LazyPage({ children }: { children: React.ReactNode }) {
 export function RootRedirect() {
   const { isAuthenticated, user, isLoading } = useAuth();
   const { profileStatus, isLoading: workspaceLoading } = useWorkspace();
+  const { locale: localeParam } = useParams<{ locale: string }>();
+  // At "/" there is no locale segment: use the one the user last chose.
+  const locale = localeParam ?? i18n.language ?? DEFAULT_LOCALE;
   if (isLoading || (isAuthenticated && workspaceLoading)) return null;
   if (isAuthenticated && user) {
     const path = resolvePostAuthPath({
-      locale: DEFAULT_LOCALE,
+      locale,
       role: user.role,
       profileStatus,
     });
@@ -167,7 +186,7 @@ export function RootRedirect() {
       return <Navigate to={path} replace />;
     }
   }
-  return <Navigate to={`/${DEFAULT_LOCALE}/login`} replace />;
+  return <Navigate to={`/${locale}/login`} replace />;
 }
 
 export function ProtectedAppPage({ children }: { children: React.ReactNode }) {

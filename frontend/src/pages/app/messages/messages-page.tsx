@@ -16,19 +16,16 @@ import type { MessageResponse } from "@/features/messages/types/index.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
+import { formatDateTime } from "@/lib/format/dates.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
 
-function formatInstant(value: string): string {
-  return new Date(value).toLocaleString();
-}
-
 export function MessagesPage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { user } = useAuth();
   const { locale } = useParams<{ locale: string }>();
   const localePrefix = locale ?? DEFAULT_LOCALE;
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useMyMessages(params);
+  const { data, isLoading, isError, refetch } = useMyMessages(params);
   const markRead = useMarkMessageAsRead();
 
   const columns = useMemo(
@@ -57,7 +54,7 @@ export function MessagesPage() {
         header: t("messages.status"),
         cell: (row: MessageResponse) => (
           <Badge variant={row.status === "READ" ? "secondary" : "default"}>
-            {row.status}
+            {t(`enums.messageStatus.${row.status}`, { ns: "staff" })}
           </Badge>
         ),
       },
@@ -66,14 +63,14 @@ export function MessagesPage() {
         header: t("messages.sentAt"),
         cell: (row: MessageResponse) => (
           <span className="text-sm text-muted-foreground">
-            {formatInstant(row.sentAt)}
+            {row.sentAt ? formatDateTime(row.sentAt, i18n.language) : "—"}
           </span>
         ),
       },
       {
         id: "actions",
         header: "",
-        className: "w-40 text-right",
+        className: "w-40 text-end",
         cell: (row: MessageResponse) => {
           const isReceiver = user?.userId === row.receiverId;
           const canMarkRead = isReceiver && row.status !== "READ";
@@ -100,7 +97,7 @@ export function MessagesPage() {
         },
       },
     ],
-    [localePrefix, markRead.isPending, t, user?.userId],
+    [i18n.language, localePrefix, markRead.isPending, t, user?.userId],
   );
 
   async function handleMarkRead(id: string) {
@@ -122,6 +119,8 @@ export function MessagesPage() {
         columns={columns}
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         emptyMessage={t("messages.emptyInbox")}
         onPageChange={setPage}
       />

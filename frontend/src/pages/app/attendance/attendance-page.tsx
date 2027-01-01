@@ -13,6 +13,7 @@ import type { AttendanceResponse } from "@/features/attendance/types/index.ts";
 import type { CircleResponse } from "@/features/circles/types/index.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
+import { formatDate } from "@/lib/format/dates.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 import { canMarkAttendance } from "@/lib/navigation/role-permissions.ts";
@@ -21,12 +22,12 @@ import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
 import { ParentAttendanceView } from "./parent-attendance-view.tsx";
 
 function StudentAttendanceView() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { profile } = useWorkspace();
   const { params, setPage } = usePagination();
   const studentId = profile?.studentId;
 
-  const { data: attendanceData, isLoading: attendanceLoading } =
+  const { data: attendanceData, isLoading: attendanceLoading, isError, refetch } =
     useAttendanceByStudent(studentId, params);
 
   const columns = [
@@ -34,7 +35,7 @@ function StudentAttendanceView() {
       id: "sessionDate",
       header: t("attendance.sessionDate"),
       cell: (row: AttendanceResponse) => (
-        <span className="font-medium">{row.sessionDate}</span>
+        <span className="font-medium">{formatDate(row.sessionDate, i18n.language)}</span>
       ),
     },
     {
@@ -78,6 +79,8 @@ function StudentAttendanceView() {
       columns={columns}
       data={attendanceData}
       isLoading={attendanceLoading}
+      isError={isError}
+      onRetry={() => void refetch()}
       emptyMessage={t("attendance.studentEmpty")}
       onPageChange={setPage}
     />
@@ -98,7 +101,7 @@ export function AttendancePage() {
   const canMark = canMarkAttendance(user?.role);
 
   // PARENT/STUDENT use student-scoped views — do not hit mosque pageForCaller.
-  const { data, isLoading } = useCircles(params, {
+  const { data, isLoading, isError, refetch } = useCircles(params, {
     enabled: !isStudent && !isParent,
   });
 
@@ -132,14 +135,14 @@ export function AttendancePage() {
         id: "level",
         header: t("circles.level"),
         cell: (row: CircleResponse) => (
-          <Badge variant="secondary">{row.level.replace(/_/g, " ")}</Badge>
+          <Badge variant="secondary">{t(`enums.circleLevel.${row.level}`)}</Badge>
         ),
       },
       {
         id: "status",
         header: t("students.status"),
         cell: (row: CircleResponse) => (
-          <Badge variant="outline">{row.status.replace(/_/g, " ")}</Badge>
+          <Badge variant="outline">{t(`enums.circleStatus.${row.status}`)}</Badge>
         ),
       },
     ];
@@ -153,7 +156,7 @@ export function AttendancePage() {
       {
         id: "actions",
         header: "",
-        className: "text-right",
+        className: "text-end",
         cell: (row: CircleResponse) => (
           <Button variant="outline" size="sm" asChild>
             <Link to={`/${localePrefix}/attendance/circle/${row.id}`}>
@@ -186,6 +189,8 @@ export function AttendancePage() {
           columns={columns}
           data={filteredData}
           isLoading={isLoading}
+          isError={isError}
+          onRetry={() => void refetch()}
           onPageChange={setPage}
         />
       )}

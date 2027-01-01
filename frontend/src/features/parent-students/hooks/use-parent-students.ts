@@ -70,7 +70,8 @@ export function useDeleteParentStudent() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: string) => parentStudentsApi.delete(id),
+    mutationFn: ({ id, auditReason }: { id: string; auditReason?: string }) =>
+      parentStudentsApi.delete(id, auditReason),
     onSuccess: () => {
       void queryClient.invalidateQueries({
         queryKey: parentStudentKeys.lists(),

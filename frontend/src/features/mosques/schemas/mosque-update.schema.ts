@@ -4,30 +4,30 @@ export const mosqueUpdateSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Mosque name is required")
-    .max(200, "Mosque name must be at most 200 characters"),
-  city: z.string().trim().min(1, "City is required").max(100, "City must be at most 100 characters"),
-  phone: z.string().trim().max(30, "Phone must be at most 30 characters").optional(),
+    .min(1, "staff:validation.required")
+    .max(200, "staff:validation.maxLength|max=200"),
+  city: z.string().trim().min(1, "staff:validation.required").max(100, "staff:validation.maxLength|max=100"),
+  phone: z.string().trim().max(30, "staff:validation.maxLength|max=30").optional(),
   email: z
-    .email("Invalid email format")
-    .max(255, "Email must be at most 255 characters")
+    .email("staff:validation.email")
+    .max(255, "staff:validation.maxLength|max=255")
     .optional()
     .or(z.literal("")),
   logoUrl: z.string().trim().optional(),
   timezone: z
     .string()
     .trim()
-    .max(50, "Timezone must be at most 50 characters")
+    .max(50, "staff:validation.maxLength|max=50")
     .optional(),
   addressCountry: z
     .string()
-    .regex(/^[A-Z]{2}$/, "Country must be a two-letter ISO code")
+    .regex(/^[A-Z]{2}$/, "staff:validation.selection")
     .optional()
     .or(z.literal("")),
-  addressPostalCode: z.string().trim().max(20, "Postal code must be at most 20 characters").optional(),
-  addressStreet: z.string().trim().max(200, "Street must be at most 200 characters").optional(),
-  addressHouseNumber: z.string().trim().max(20, "House number must be at most 20 characters").optional(),
-  addressState: z.string().trim().min(1, "State / Region is required").max(100, "State must be at most 100 characters"),
+  addressPostalCode: z.string().trim().max(20, "staff:validation.maxLength|max=20").optional(),
+  addressStreet: z.string().trim().max(200, "staff:validation.maxLength|max=200").optional(),
+  addressHouseNumber: z.string().trim().max(20, "staff:validation.maxLength|max=20").optional(),
+  addressState: z.string().trim().min(1, "staff:validation.required").max(100, "staff:validation.maxLength|max=100"),
 });
 
 export type MosqueUpdateFormValues = z.infer<typeof mosqueUpdateSchema>;

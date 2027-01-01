@@ -20,7 +20,7 @@ const absenceReasons = [
 
 const localTime = z
   .string()
-  .regex(/^\d{2}:\d{2}(:\d{2})?$/, "Time must be HH:mm or HH:mm:ss");
+  .regex(/^\d{2}:\d{2}(:\d{2})?$/, "staff:validation.time");
 
 export const attendanceUpdateSchema = z.object({
   status: z.enum(attendanceStatuses).optional(),

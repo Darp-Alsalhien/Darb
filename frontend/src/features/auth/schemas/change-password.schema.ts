@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const changePasswordSchema = z.object({
-  currentPassword: z.string().min(1, "Current password is required"),
+  currentPassword: z.string().min(1, "auth:validation.currentPasswordRequired"),
   newPassword: z
     .string()
-    .min(8, "New password must be at least 8 characters")
-    .max(128, "New password must be at most 128 characters"),
+    .min(8, "auth:validation.passwordMin|min=8")
+    .max(128, "auth:validation.passwordMax|max=128"),
 });
 
 export type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;

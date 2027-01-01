@@ -7,7 +7,9 @@ import { CircleFormDialog } from "@/features/circles/components/circle-form-dial
 import { CirclesTable } from "@/features/circles/components/circles-table.tsx";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
-import { useStudentEnrollments } from "@/features/enrollments/hooks/use-enrollments.ts";
+import {
+  useAllStudentEnrollments,
+} from "@/features/enrollments/hooks/use-enrollments.ts";
 import { canManageCircles } from "@/lib/navigation/role-permissions.ts";
 import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
 import { ParentCirclesView } from "./parent-circles-view.tsx";
@@ -15,10 +17,7 @@ import { ParentCirclesView } from "./parent-circles-view.tsx";
 function StudentCirclesView() {
   const { profile } = useWorkspace();
   const studentId = profile?.studentId;
-  const { data: enrollmentsPage } = useStudentEnrollments(studentId, {
-    page: 0,
-    size: 500,
-  });
+  const { data: enrollmentsPage } = useAllStudentEnrollments(studentId);
 
   const circleIds = useMemo(() => {
     const content = enrollmentsPage?.content;

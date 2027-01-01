@@ -22,7 +22,9 @@ import {
 } from "@/components/ui/select.tsx";
 import { Switch } from "@/components/ui/switch.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
-import { useMosques } from "@/features/mosques/hooks/use-mosques.ts";
+import {
+  useAllMosques,
+} from "@/features/mosques/hooks/use-mosques.ts";
 import {
   applyFieldErrors,
   toMutationError,
@@ -40,6 +42,7 @@ import {
 } from "../schemas/teacher-update.schema.ts";
 import { useCreateTeacher, useUpdateTeacher } from "../hooks/use-teachers.ts";
 import type { TeacherResponse } from "../types/index.ts";
+import { translateError } from "@/lib/validation.ts";
 
 type TeacherFormDialogProps = {
   open: boolean;
@@ -53,7 +56,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
   const createTeacher = useCreateTeacher();
   const updateTeacher = useUpdateTeacher();
   const isPending = createTeacher.isPending || updateTeacher.isPending;
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
+  const { data: mosquesPage } = useAllMosques();
 
   const createForm = useForm<TeacherCreateFormValues>({
     resolver: zodResolver(teacherCreateSchema),
@@ -160,7 +163,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {editErrors.specialization ? (
               <FieldDescription className="text-destructive">
-                {editErrors.specialization.message}
+                {translateError(editErrors.specialization.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -178,7 +181,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {editErrors.yearsExperience ? (
               <FieldDescription className="text-destructive">
-                {editErrors.yearsExperience.message}
+                {translateError(editErrors.yearsExperience.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -192,7 +195,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {editErrors.ijazahChain ? (
               <FieldDescription className="text-destructive">
-                {editErrors.ijazahChain.message}
+                {translateError(editErrors.ijazahChain.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -206,7 +209,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {editErrors.bio ? (
               <FieldDescription className="text-destructive">
-                {editErrors.bio.message}
+                {translateError(editErrors.bio.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -229,12 +232,15 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
       ) : (
         <FieldGroup>
           <Field data-invalid={!!createErrors.userId}>
-            <FieldLabel>{t("teachers.userId")}</FieldLabel>
+            <FieldLabel htmlFor="teacher-user">{t("teachers.userId")}</FieldLabel>
             <Controller
               name="userId"
               control={createForm.control}
               render={({ field }) => (
                 <UserSearchSelect
+                  id="teacher-user"
+                  label={t("teachers.userId")}
+                  invalid={!!createErrors.userId}
                   value={field.value}
                   onValueChange={field.onChange}
                 />
@@ -242,19 +248,19 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {createErrors.userId ? (
               <FieldDescription className="text-destructive">
-                {createErrors.userId.message}
+                {translateError(createErrors.userId.message)}
               </FieldDescription>
             ) : null}
           </Field>
 
           <Field data-invalid={!!createErrors.mosqueId}>
-            <FieldLabel>{t("teachers.mosqueId")}</FieldLabel>
+            <FieldLabel htmlFor="teacher-mosque">{t("teachers.mosqueId")}</FieldLabel>
             <Controller
               name="mosqueId"
               control={createForm.control}
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger aria-invalid={!!createErrors.mosqueId}>
+                  <SelectTrigger id="teacher-mosque" aria-invalid={!!createErrors.mosqueId}>
                     <SelectValue placeholder={t("teachers.selectMosque")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -269,7 +275,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {createErrors.mosqueId ? (
               <FieldDescription className="text-destructive">
-                {createErrors.mosqueId.message}
+                {translateError(createErrors.mosqueId.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -285,7 +291,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {createErrors.specialization ? (
               <FieldDescription className="text-destructive">
-                {createErrors.specialization.message}
+                {translateError(createErrors.specialization.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -303,7 +309,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {createErrors.yearsExperience ? (
               <FieldDescription className="text-destructive">
-                {createErrors.yearsExperience.message}
+                {translateError(createErrors.yearsExperience.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -317,7 +323,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {createErrors.ijazahChain ? (
               <FieldDescription className="text-destructive">
-                {createErrors.ijazahChain.message}
+                {translateError(createErrors.ijazahChain.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -331,7 +337,7 @@ export function TeacherFormDialog({ open, onOpenChange, teacher }: TeacherFormDi
             />
             {createErrors.bio ? (
               <FieldDescription className="text-destructive">
-                {createErrors.bio.message}
+                {translateError(createErrors.bio.message)}
               </FieldDescription>
             ) : null}
           </Field>

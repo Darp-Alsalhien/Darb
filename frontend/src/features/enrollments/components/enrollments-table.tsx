@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { DataTable } from "@/components/shared/data-table.tsx";
+import { AuditReasonField } from "@/components/shared/audit-reason-field.tsx";
+import { useAuditReason } from "@/lib/hooks/use-audit-reason.ts";
+import { EntityFormDialog } from "@/components/shared/entity-form-dialog.tsx";
 import { Button } from "@/components/ui/button";
 import { EnrollmentStatusBadge } from "@/features/enrollments/components/enrollment-status-badge.tsx";
 import {
@@ -9,6 +13,7 @@ import {
   useUpdateEnrollment,
 } from "@/features/enrollments/hooks/use-enrollments.ts";
 import type { EnrollmentResponse } from "@/features/enrollments/types/index.ts";
+import { formatDate } from "@/lib/format/dates.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
@@ -18,34 +23,47 @@ type EnrollmentsTableProps = {
 };
 
 export function EnrollmentsTable({ canManage }: EnrollmentsTableProps) {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useEnrollments(params);
+  const { data, isLoading, isError, refetch } = useEnrollments(params);
   const updateMutation = useUpdateEnrollment();
+
+  const audit = useAuditReason();
+  const [asking, setAsking] = useState<{ enrollment: EnrollmentResponse; status: "ACTIVE" | "REJECTED" } | null>(null);
 
   async function updateStatus(
     enrollment: EnrollmentResponse,
     status: "ACTIVE" | "REJECTED",
+    auditReason?: string,
   ) {
+    if (audit.required && !auditReason) {
+      audit.reset();
+      setAsking({ enrollment, status });
+      return;
+    }
     try {
       await updateMutation.mutateAsync({
         id: enrollment.id,
-        body: { status },
+        body: { status, auditReason },
       });
       toast.success(
         status === "ACTIVE"
           ? t("enrollments.approveSuccess")
           : t("enrollments.rejectSuccess"),
       );
+      setAsking(null);
     } catch (error) {
       toast.error(toMutationError(error, t).message);
     }
   }
 
   return (
+    <>
     <DataTable
       data={data}
       isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
       onPageChange={setPage}
       columns={[
         {
@@ -66,7 +84,7 @@ export function EnrollmentsTable({ canManage }: EnrollmentsTableProps) {
         {
           id: "enrolledDate",
           header: t("enrollments.enrolledDate"),
-          cell: (row) => row.enrolledDate ?? "—",
+          cell: (row) => (row.enrolledDate ? formatDate(row.enrolledDate, i18n.language) : "—"),
         },
         {
           id: "notes",
@@ -110,5 +128,20 @@ export function EnrollmentsTable({ canManage }: EnrollmentsTableProps) {
           : []),
       ]}
     />
+    <EntityFormDialog
+      open={asking !== null}
+      onOpenChange={(open) => !open && setAsking(null)}
+      title={t("staff:audit.title")}
+      description={asking ? `${asking.enrollment.studentName} · ${asking.enrollment.circleName}` : undefined}
+      submitLabel={asking?.status === "REJECTED" ? t("actions.reject") : t("actions.approve")}
+      isPending={updateMutation.isPending}
+      onSubmit={() => {
+        const { ok, reason } = audit.check();
+        if (ok && asking) void updateStatus(asking.enrollment, asking.status, reason);
+      }}
+    >
+      <AuditReasonField audit={audit} />
+    </EntityFormDialog>
+    </>
   );
 }

@@ -1,8 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 import {
   createPayment,
+  getAllMosquePayments,
+  getAllPayments,
   getMosquePayments,
   getPayment,
   getPayments,
@@ -61,4 +64,18 @@ export function useUpdatePayment() {
       void queryClient.invalidateQueries({ queryKey: paymentKeys.all });
     },
   });
+}
+
+/** Every payment, read page after page. */
+export function useAllPayments() {
+  return useAllPages([...paymentKeys.all, "list"], (signal) => getAllPayments(signal));
+}
+
+/** Every payment of one mosque, read page after page. */
+export function useAllMosquePayments(mosqueId: string | undefined) {
+  return useAllPages(
+    [...paymentKeys.all, "mosque", mosqueId ?? ""],
+    (signal) => getAllMosquePayments(mosqueId!, signal),
+    !!mosqueId,
+  );
 }

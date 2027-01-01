@@ -88,7 +88,7 @@ function MosqueFilterToolbar({
 
   return (
     <div className="flex flex-wrap items-end gap-3">
-      <Field className="w-64">
+      <Field className="w-full sm:w-64">
         <FieldLabel htmlFor="mosque-search">{t("mosques.name")}</FieldLabel>
         <Input
           id="mosque-search"
@@ -97,16 +97,17 @@ function MosqueFilterToolbar({
           placeholder={t("mosques.searchPlaceholder")}
         />
       </Field>
-      <Field className="w-48">
-        <FieldLabel>{t("mosques.country")}</FieldLabel>
+      <Field className="w-full sm:w-48">
+        <FieldLabel htmlFor="mosque-country-filter">{t("mosques.country")}</FieldLabel>
         <Combobox
+          id="mosque-country-filter"
           options={countryOptions}
           value={country ?? null}
           onValueChange={(value) => setFilter({ country: value ?? undefined })}
           placeholder={t("mosques.allCountries")}
         />
       </Field>
-      <Field className="w-48">
+      <Field className="w-full sm:w-48">
         <FieldLabel htmlFor="mosque-city-filter">{t("mosques.city")}</FieldLabel>
         <Input
           id="mosque-city-filter"
@@ -136,7 +137,7 @@ function SuperAdminMosquesTable() {
   const { locale } = useParams<{ locale: string }>();
   const localePrefix = locale ?? DEFAULT_LOCALE;
   const { params, setPage, q, country, city, setFilter } = usePagination();
-  const { data, isLoading } = useMosques(params);
+  const { data, isLoading, isError, refetch } = useMosques(params);
   const deleteMosque = useDeleteMosque();
   const reactivateMosque = useReactivateMosque();
 
@@ -267,6 +268,8 @@ function SuperAdminMosquesTable() {
         ]}
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         emptyMessage={
           data && data.content.length === 0 && (q || country || city)
             ? t("mosques.emptyFiltered")

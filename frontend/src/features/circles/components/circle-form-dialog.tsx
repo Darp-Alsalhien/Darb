@@ -31,8 +31,12 @@ import {
   type CircleUpdateFormValues,
 } from "@/features/circles/schemas/circle.schema.ts";
 import type { CircleResponse } from "@/features/circles/types/index.ts";
-import { useMosques } from "@/features/mosques/hooks/use-mosques.ts";
-import { useTeachers } from "@/features/teachers/hooks/use-teachers.ts";
+import {
+  useAllMosques,
+} from "@/features/mosques/hooks/use-mosques.ts";
+import {
+  useAllTeachers,
+} from "@/features/teachers/hooks/use-teachers.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import {
   applyFieldErrors,
@@ -40,6 +44,8 @@ import {
 } from "@/lib/errors/map-api-error.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import type { CircleLevel, CircleStatus, CircleType } from "@/lib/types/api.ts";
+import { DayPicker } from "./day-picker.tsx";
+import { optionalNumber, optionalText, translateError } from "@/lib/validation.ts";
 
 const LEVELS: CircleLevel[] = [
   "BEGINNER",
@@ -64,8 +70,8 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
   const createMutation = useCreateCircle();
   const updateMutation = useUpdateCircle();
   const isPending = createMutation.isPending || updateMutation.isPending;
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
-  const { data: teachersPage } = useTeachers({ page: 0, size: 500 });
+  const { data: mosquesPage } = useAllMosques();
+  const { data: teachersPage } = useAllTeachers();
 
   const createForm = useForm<CircleCreateFormValues>({
     resolver: zodResolver(circleCreateSchema),
@@ -77,8 +83,8 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
       type: "IN_PERSON",
       status: "PLANNING",
       capacity: undefined,
-      startTime: "",
-      endTime: "",
+      startTime: undefined,
+      endTime: undefined,
       daysOfWeek: "",
       roomOrLink: "",
     },
@@ -103,8 +109,8 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
         type: circle.type,
         status: circle.status,
         capacity: circle.capacity ?? undefined,
-        startTime: circle.startTime ?? "",
-        endTime: circle.endTime ?? "",
+        startTime: circle.startTime ?? undefined,
+        endTime: circle.endTime ?? undefined,
         daysOfWeek: circle.daysOfWeek ?? "",
         roomOrLink: circle.roomOrLink ?? "",
         lateThresholdMinutes: circle.lateThresholdMinutes ?? undefined,
@@ -119,8 +125,8 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
         type: "IN_PERSON",
         status: "PLANNING",
         capacity: undefined,
-        startTime: "",
-        endTime: "",
+        startTime: undefined,
+        endTime: undefined,
         daysOfWeek: "",
         roomOrLink: "",
       });
@@ -176,13 +182,13 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
         {!isEdit ? (
           <>
             <Field data-invalid={!!createForm.formState.errors.mosqueId}>
-              <FieldLabel>{t("circles.mosqueId")}</FieldLabel>
+              <FieldLabel htmlFor="circle-mosque">{t("circles.mosqueId")}</FieldLabel>
               <Controller
                 name="mosqueId"
                 control={createForm.control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger aria-invalid={!!createForm.formState.errors.mosqueId}>
+                    <SelectTrigger id="circle-mosque" aria-invalid={!!createForm.formState.errors.mosqueId}>
                       <SelectValue placeholder={t("circles.selectMosque")} />
                     </SelectTrigger>
                     <SelectContent>
@@ -197,18 +203,18 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
               />
               {createForm.formState.errors.mosqueId ? (
                 <FieldDescription className="text-destructive">
-                  {createForm.formState.errors.mosqueId.message}
+                  {translateError(createForm.formState.errors.mosqueId.message)}
                 </FieldDescription>
               ) : null}
             </Field>
             <Field data-invalid={!!createForm.formState.errors.teacherId}>
-              <FieldLabel>{t("circles.teacherId")}</FieldLabel>
+              <FieldLabel htmlFor="circle-teacher">{t("circles.teacherId")}</FieldLabel>
               <Controller
                 name="teacherId"
                 control={createForm.control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger aria-invalid={!!createForm.formState.errors.teacherId}>
+                    <SelectTrigger id="circle-teacher" aria-invalid={!!createForm.formState.errors.teacherId}>
                       <SelectValue placeholder={t("circles.selectTeacher")} />
                     </SelectTrigger>
                     <SelectContent>
@@ -223,7 +229,7 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
               />
               {createForm.formState.errors.teacherId ? (
                 <FieldDescription className="text-destructive">
-                  {createForm.formState.errors.teacherId.message}
+                  {translateError(createForm.formState.errors.teacherId.message)}
                 </FieldDescription>
               ) : null}
             </Field>
@@ -231,16 +237,21 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
         ) : null}
         <Field>
           <FieldLabel htmlFor="name">{t("circles.name")}</FieldLabel>
-          <Input id="name" {...form.register("name")} />
+          <Input id="name" aria-invalid={!!form.formState.errors.name} {...form.register("name")} />
+          {form.formState.errors.name ? (
+            <FieldDescription className="text-destructive">
+              {translateError(form.formState.errors.name.message)}
+            </FieldDescription>
+          ) : null}
         </Field>
         <Field>
-          <FieldLabel>{t("circles.level")}</FieldLabel>
+          <FieldLabel htmlFor="circle-level">{t("circles.level")}</FieldLabel>
           <Controller
             name="level"
             control={form.control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="circle-level">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -257,13 +268,13 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
           />
         </Field>
         <Field>
-          <FieldLabel>{t("circles.type")}</FieldLabel>
+          <FieldLabel htmlFor="circle-type">{t("circles.type")}</FieldLabel>
           <Controller
             name="type"
             control={form.control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="circle-type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -280,13 +291,13 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
           />
         </Field>
         <Field>
-          <FieldLabel>{t("circles.status")}</FieldLabel>
+          <FieldLabel htmlFor="circle-status">{t("circles.status")}</FieldLabel>
           <Controller
             name="status"
             control={form.control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="circle-status">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -308,30 +319,51 @@ export function CircleFormDialog({ open, onOpenChange, circle }: CircleFormDialo
             id="capacity"
             type="number"
             min={1}
-            {...form.register("capacity", { valueAsNumber: true })}
+            aria-invalid={!!form.formState.errors.capacity}
+            {...form.register("capacity", optionalNumber)}
           />
+          {form.formState.errors.capacity ? (
+            <FieldDescription className="text-destructive">
+              {translateError(form.formState.errors.capacity.message)}
+            </FieldDescription>
+          ) : null}
         </Field>
         <Field>
-          <FieldLabel htmlFor="daysOfWeek">{t("circles.daysOfWeek")}</FieldLabel>
-          <Input
-            id="daysOfWeek"
-            placeholder="Mon,Wed,Fri"
-            {...form.register("daysOfWeek")}
+          <FieldLabel id="days-label">{t("circles.daysOfWeek")}</FieldLabel>
+          <Controller
+            name="daysOfWeek"
+            control={form.control}
+            render={({ field }) => <DayPicker value={field.value} onChange={field.onChange} />}
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="startTime">{t("circles.startTime")}</FieldLabel>
-            <Input id="startTime" type="time" {...form.register("startTime")} />
+            <Input id="startTime" type="time" aria-invalid={!!form.formState.errors.startTime} {...form.register("startTime", optionalText)} />
+            {form.formState.errors.startTime ? (
+              <FieldDescription className="text-destructive">
+                {translateError(form.formState.errors.startTime.message)}
+              </FieldDescription>
+            ) : null}
           </Field>
           <Field>
             <FieldLabel htmlFor="endTime">{t("circles.endTime")}</FieldLabel>
-            <Input id="endTime" type="time" {...form.register("endTime")} />
+            <Input id="endTime" type="time" aria-invalid={!!form.formState.errors.endTime} {...form.register("endTime", optionalText)} />
+            {form.formState.errors.endTime ? (
+              <FieldDescription className="text-destructive">
+                {translateError(form.formState.errors.endTime.message)}
+              </FieldDescription>
+            ) : null}
           </Field>
         </div>
         <Field>
           <FieldLabel htmlFor="roomOrLink">{t("circles.roomOrLink")}</FieldLabel>
-          <Input id="roomOrLink" {...form.register("roomOrLink")} />
+          <Input id="roomOrLink" aria-invalid={!!form.formState.errors.roomOrLink} {...form.register("roomOrLink")} />
+          {form.formState.errors.roomOrLink ? (
+            <FieldDescription className="text-destructive">
+              {translateError(form.formState.errors.roomOrLink.message)}
+            </FieldDescription>
+          ) : null}
         </Field>
       </FieldGroup>
     </EntityFormDialog>

@@ -22,7 +22,7 @@ import type { MosqueAdminResponse } from "../types/index.ts";
 export function MosqueAdminsList() {
   const { t } = useTranslation("app");
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useMosqueAdmins(params);
+  const { data, isLoading, isError, refetch } = useMosqueAdmins(params);
   const deleteAdmin = useDeleteMosqueAdmin();
 
   const [formOpen, setFormOpen] = useState(false);
@@ -39,10 +39,10 @@ export function MosqueAdminsList() {
     setFormOpen(true);
   }
 
-  async function handleDelete() {
+  async function handleDelete(auditReason?: string) {
     if (!deletingAdmin) return;
     try {
-      await deleteAdmin.mutateAsync(deletingAdmin.id);
+      await deleteAdmin.mutateAsync({ id: deletingAdmin.id, auditReason });
       toast.success(t("mosqueAdmins.deleteSuccess"));
       setDeletingAdmin(null);
     } catch (error) {
@@ -118,6 +118,8 @@ export function MosqueAdminsList() {
         ]}
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         onPageChange={setPage}
       />
 
@@ -132,7 +134,8 @@ export function MosqueAdminsList() {
         onOpenChange={(open) => {
           if (!open) setDeletingAdmin(null);
         }}
-        onConfirm={() => void handleDelete()}
+        audited
+        onConfirm={(reason) => void handleDelete(reason)}
         isPending={deleteAdmin.isPending}
       />
     </div>

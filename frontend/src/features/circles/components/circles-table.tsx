@@ -10,13 +10,15 @@ import { CircleFormDialog } from "@/features/circles/components/circle-form-dial
 import {
   useCircles,
   useDeleteCircle,
+  useAllCircles,
 } from "@/features/circles/hooks/use-circles.ts";
 import type { CircleResponse } from "@/features/circles/types/index.ts";
+import { formatDays } from "@/lib/format/week-days.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 
-function formatSchedule(circle: CircleResponse): string {
-  const days = circle.daysOfWeek ?? "—";
+function formatSchedule(circle: CircleResponse, locale: string): string {
+  const days = formatDays(circle.daysOfWeek, locale);
   const start = circle.startTime?.slice(0, 5) ?? "—";
   const end = circle.endTime?.slice(0, 5) ?? "—";
   return `${days} · ${start}–${end}`;
@@ -29,9 +31,12 @@ type CirclesTableProps = {
 };
 
 export function CirclesTable({ canWrite, circleIds }: CirclesTableProps) {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useCircles(circleIds ? { page: 0, size: 500 } : params);
+  const pagedQuery = useCircles(params);
+  // With a set of ids the filter needs every circle, so read them all.
+  const allQuery = useAllCircles(Boolean(circleIds));
+  const { data, isLoading, isError, refetch } = circleIds ? allQuery : pagedQuery;
   const deleteMutation = useDeleteCircle();
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CircleResponse | null>(null);
@@ -58,6 +63,8 @@ export function CirclesTable({ canWrite, circleIds }: CirclesTableProps) {
     <>
       <DataTable
         data={filteredData}
+        isError={isError}
+        onRetry={() => void refetch()}
         isLoading={isLoading}
         onPageChange={setPage}
         columns={[
@@ -80,7 +87,7 @@ export function CirclesTable({ canWrite, circleIds }: CirclesTableProps) {
             id: "schedule",
             header: t("circles.schedule"),
             cell: (row) => (
-              <span className="text-muted-foreground">{formatSchedule(row)}</span>
+              <span className="text-muted-foreground">{formatSchedule(row, i18n.language)}</span>
             ),
           },
           {

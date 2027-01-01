@@ -1,5 +1,6 @@
 import { apiFetch } from "@/lib/api-client.ts";
 import {
+  fetchAllPages,
   fetchData,
   fetchPage,
   mutateData,
@@ -16,6 +17,9 @@ const BASE_PATH = "/api/v1/students";
 export const studentsApi = {
   list: (params: PageParams = {}) =>
     fetchPage<StudentResponse>(BASE_PATH, params),
+
+  listAll: (params: PageParams = {}, signal?: AbortSignal) =>
+    fetchAllPages<StudentResponse>(`${BASE_PATH}`, params, { signal }),
 
   getById: (id: string) => fetchData<StudentResponse>(`${BASE_PATH}/${id}`),
 

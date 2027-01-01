@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api-client.ts";
+import { auditReasonHeaders } from "@/lib/audit-reason.ts";
 import {
   fetchData,
   fetchPage,
@@ -34,10 +35,11 @@ export const mosqueAdminsApi = {
       body: JSON.stringify(body),
     }),
 
-  delete: async (id: string): Promise<void> => {
+  delete: async (id: string, auditReason?: string): Promise<void> => {
     await apiFetch<ApiResponse<void>>(`${BASE_PATH}/${id}`, {
       method: "DELETE",
       auth: true,
+      headers: auditReasonHeaders(auditReason),
     });
   },
 

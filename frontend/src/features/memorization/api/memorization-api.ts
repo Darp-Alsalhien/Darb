@@ -35,6 +35,14 @@ export const memorizationApi = {
     });
   },
 
+  /** Student's own log. The server takes the student from the session and ignores any grade. */
+  createMine(body: MemorizationProgressCreateRequest) {
+    return mutateData<MemorizationProgressResponse>(`${BASE}/me`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  },
+
   update(id: string, body: MemorizationProgressUpdateRequest) {
     return mutateData<MemorizationProgressResponse>(`${BASE}/${id}`, {
       method: "PUT",

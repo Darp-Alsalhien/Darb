@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-query";
 
 import type { PageParams, PageResponse } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 
 import { goalsApi } from "../api/goals-api.ts";
 import type {
@@ -85,4 +86,13 @@ export function useUpdateGoal(
       return userOnSuccess?.(...args);
     },
   });
+}
+
+/** Every goal of one student, read page after page. */
+export function useAllGoalsByStudent(studentId: string | undefined, enabled = true) {
+  return useAllPages(
+    [...goalKeys.students(), studentId ?? ""],
+    (signal) => goalsApi.listByStudentAll(studentId!, signal),
+    !!studentId && enabled,
+  );
 }

@@ -21,3 +21,4 @@ export type {
   GoalResponse,
   GoalUpdateRequest,
 } from "./types/index.ts";
+export { GoalCards } from "./components/goal-cards.tsx";

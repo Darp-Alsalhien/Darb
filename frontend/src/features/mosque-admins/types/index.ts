@@ -15,6 +15,8 @@ export interface MosqueAdminResponse {
 }
 
 export interface MosqueAdminCreateRequest {
+  /** Required from a super admin, ignored otherwise. */
+  auditReason?: string;
   userId: Uuid;
   mosqueId: Uuid;
   permission: AdminPermission;
@@ -23,6 +25,8 @@ export interface MosqueAdminCreateRequest {
 }
 
 export interface MosqueAdminUpdateRequest {
+  /** Required from a super admin, ignored otherwise. */
+  auditReason?: string;
   permission?: AdminPermission;
   isPrimaryAdmin?: boolean;
 }

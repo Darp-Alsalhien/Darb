@@ -87,7 +87,7 @@
       "student": "Schüler",
       "teacher": "Lehrer",
       "parent": "Elternteil",
-      "mosque_admin": "Moschee-Administrator"
+      "mosque_admin": "Moschee-Administrator", "super_admin": "Super-Administrator"
     },
     "genders": {
       "male": "Männlich",

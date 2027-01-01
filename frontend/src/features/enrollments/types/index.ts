@@ -27,6 +27,8 @@ export interface EnrollmentCreateRequest {
 }
 
 export interface EnrollmentUpdateRequest {
+  /** Required from a super admin, ignored otherwise. */
+  auditReason?: string;
   status?: EnrollmentStatus;
   withdrawnDate?: LocalDate;
   notes?: string;

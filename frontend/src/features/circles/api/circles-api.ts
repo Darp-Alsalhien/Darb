@@ -1,5 +1,6 @@
 import { apiFetch } from "@/lib/api-client.ts";
 import {
+  fetchAllPages,
   fetchData,
   fetchPage,
   mutateData,
@@ -16,6 +17,9 @@ const BASE_PATH = "/api/v1/circles";
 export const circlesApi = {
   list: (params: PageParams = {}) =>
     fetchPage<CircleResponse>(BASE_PATH, params),
+
+  listAll: (params: PageParams = {}, signal?: AbortSignal) =>
+    fetchAllPages<CircleResponse>(`${BASE_PATH}`, params, { signal }),
 
   getById: (id: string) => fetchData<CircleResponse>(`${BASE_PATH}/${id}`),
 

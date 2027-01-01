@@ -52,7 +52,7 @@ export function AppLogoLink({ variant, size, className }: AppLogoLinkProps) {
     <Link
       to={homePath}
       className={cn(logoLinkVariants({ variant, size }), className)}
-      aria-label={t("goToHome")}
+      aria-label={`${t("appName")} – ${t("goToHome")}`}
     >
       <span
         data-logo-mark

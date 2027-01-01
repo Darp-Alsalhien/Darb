@@ -7,6 +7,7 @@ import {
   persistLocale,
   type Locale,
 } from "../i18n/index.ts";
+import { DocumentTitle } from "./document-title.tsx";
 
 function isSupportedLocale(value: string | undefined): value is Locale {
   return (
@@ -33,5 +34,11 @@ export function LocaleLayout() {
     );
   }
 
-  return <Outlet />;
+  // DocumentTitle stays before the Outlet so an error screen's own title wins.
+  return (
+    <>
+      <DocumentTitle />
+      <Outlet />
+    </>
+  );
 }

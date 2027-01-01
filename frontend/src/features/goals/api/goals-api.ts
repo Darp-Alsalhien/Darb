@@ -1,4 +1,9 @@
-import { fetchData, fetchPage, mutateData } from "@/lib/api/pagination.ts";
+import {
+  fetchAllPages,
+  fetchData,
+  fetchPage,
+  mutateData,
+} from "@/lib/api/pagination.ts";
 import type { PageParams } from "@/lib/types/api.ts";
 
 import type {
@@ -12,6 +17,10 @@ const BASE = "/api/v1/goals";
 export const goalsApi = {
   getById(id: string) {
     return fetchData<GoalResponse>(`${BASE}/${id}`);
+  },
+
+  listByStudentAll(studentId: string, signal?: AbortSignal) {
+    return fetchAllPages<GoalResponse>(`${BASE}/student/${studentId}`, {}, { signal });
   },
 
   listByStudent(studentId: string, params: PageParams = {}) {

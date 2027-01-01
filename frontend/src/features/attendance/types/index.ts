@@ -23,6 +23,8 @@ export interface AttendanceResponse {
   excuseDocumentUrl?: string;
   recordedBy?: Uuid;
   createdAt?: Instant;
+  /** Excused by the student or parent and not yet confirmed by staff. */
+  excuseSelfSubmitted?: boolean;
 }
 
 export interface AttendanceCreateRequest {
@@ -40,6 +42,8 @@ export interface AttendanceCreateRequest {
 }
 
 export interface AttendanceUpdateRequest {
+  /** Required from a super admin, ignored otherwise. */
+  auditReason?: string;
   status?: AttendanceStatus;
   actualCheckIn?: LocalTime;
   minutesLate?: number;

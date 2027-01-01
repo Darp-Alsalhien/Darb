@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 import { circlesApi } from "../api/circles-api.ts";
 import type {
   CircleCreateRequest,
@@ -60,4 +61,9 @@ export function useDeleteCircle() {
       void queryClient.invalidateQueries({ queryKey: circleKeys.lists() });
     },
   });
+}
+
+/** Every circle, read page after page (use only where a full list is needed). */
+export function useAllCircles(enabled = true) {
+  return useAllPages(circleKeys.lists(), (signal) => circlesApi.listAll({}, signal), enabled);
 }

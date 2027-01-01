@@ -33,6 +33,7 @@ import {
   translateAuthApiMessage,
 } from "@/features/auth/utils/form-errors.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
+import { translateError } from "@/lib/validation.ts";
 
 export function ChangePasswordForm() {
   const { t } = useTranslation("auth");
@@ -115,7 +116,7 @@ export function ChangePasswordForm() {
                 </div>
                 {errors.currentPassword ? (
                   <FieldDescription className="text-destructive">
-                    {errors.currentPassword.message}
+                    {translateError(errors.currentPassword.message)}
                   </FieldDescription>
                 ) : null}
               </Field>
@@ -149,7 +150,7 @@ export function ChangePasswordForm() {
                 </div>
                 {errors.newPassword ? (
                   <FieldDescription className="text-destructive">
-                    {errors.newPassword.message}
+                    {translateError(errors.newPassword.message)}
                   </FieldDescription>
                 ) : null}
               </Field>

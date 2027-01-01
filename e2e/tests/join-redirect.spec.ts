@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "../helpers/test.ts";
 
 import { E2E_PASSWORD, registerUser, uniqueEmail } from "../helpers/api.ts";
 import { expectOnboardingRedirect } from "../helpers/auth.ts";
@@ -74,16 +74,19 @@ test.describe("Join deep-link", () => {
     // Stay on this tab: loginViaUI's page.goto would re-run storage-clearing init scripts.
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Password", { exact: true }).fill(E2E_PASSWORD);
+    // Armed before the click, like loginViaUI: the redirect waits for the profile answer.
+    const profileLoaded = page.waitForResponse(
+      (res) =>
+        res.url().includes("/api/v1/me/profile") &&
+        (res.status() === 200 || res.status() === 404),
+      { timeout: 30_000 },
+    );
+    profileLoaded.catch(() => undefined);
     await page.getByRole("button", { name: "Sign in" }).click();
     await page.waitForURL((url) => !url.pathname.endsWith("/login"), {
       timeout: 30_000,
     });
-    await page.waitForResponse(
-      (res) =>
-        res.url().includes("/api/v1/me/profile") &&
-        (res.status() === 200 || res.status() === 404),
-      { timeout: 15_000 },
-    );
+    await profileLoaded;
     await expectOnboardingRedirect(page, LOCALE);
 
     await expect(page.locator("#member-invite-code")).toHaveValue(

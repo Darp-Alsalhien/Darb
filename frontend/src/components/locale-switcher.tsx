@@ -136,7 +136,7 @@ export function LocaleSwitcher({
   }
 
   return (
-    <DropdownMenu>
+    <DropdownMenu dir={isRtlLocale(activeLocale) ? "rtl" : "ltr"}>
       <DropdownMenuTrigger
         className={cn(triggerVariants({ variant }), className)}
         aria-label={`${t("language")}: ${LOCALE_NATIVE_NAMES[activeLocale]}`}

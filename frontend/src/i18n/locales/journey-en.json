@@ -1,0 +1,304 @@
+{
+  "points": {
+    "count_one": "{{count}} point",
+    "count_other": "{{count}} points"
+  },
+  "dashboard": {
+    "greeting": "As-salamu alaykum, {{name}}",
+    "subtitle": "Every step on your path counts."
+  },
+  "path": {
+    "juz": "{{done}} of {{total}} juz",
+    "label": "Learning path: {{done}} of {{total}} juz memorized",
+    "open": "Open my path"
+  },
+  "myPath": {
+    "description": "Your memorization, points and badges in one place."
+  },
+  "next": {
+    "title": "Your next step",
+    "due": "Due {{date}}",
+    "wasDue": "Planned for {{date}}. You can still finish it.",
+    "noDue": "No due date",
+    "viewGoals": "View goals",
+    "logTitle": "Log a recitation",
+    "logText": "Tell your teacher what you practised today.",
+    "logAction": "Log recitation",
+    "noCircleTitle": "Join a study circle",
+    "noCircleText": "You are not in a circle yet. Ask your teacher or mosque admin to add you. Then your sessions, ranking and goals appear here.",
+    "circlesAction": "View circles",
+    "noMosqueText": "Join your mosque first. Then you can be added to a study circle.",
+    "joinMosque": "Join a mosque"
+  },
+  "level": {
+    "title": "Level",
+    "value": "Level {{level}}",
+    "progress": "{{current}} of {{next}} points to level {{level}}"
+  },
+  "week": {
+    "title": "This week",
+    "details": "Sessions attended: {{attended}}/{{scheduled}} · Recitations: {{recitations}}"
+  },
+  "streak": {
+    "title": "Current streak",
+    "value_one": "{{count}} session",
+    "value_other": "{{count}} sessions",
+    "longest_one": "Best: {{count}} session in a row",
+    "longest_other": "Best: {{count}} sessions in a row",
+    "none": "A streak starts with the first session attended."
+  },
+  "ranking": {
+    "title": "Circle ranking",
+    "description": "Effort points this week",
+    "unranked": "Your first points this week put you on the board.",
+    "you": "You",
+    "rank": "Rank {{rank}}",
+    "circle": "Circle",
+    "noCircle": "The ranking appears once you are in a circle."
+  },
+  "encouragement": {
+    "title": "From your family",
+    "from": "From {{name}}",
+    "empty": "Messages of encouragement from your parents appear here.",
+    "codes": {
+      "MASHALLAH": "Masha’Allah",
+      "PROUD": "I am proud of you",
+      "KEEP_GOING": "Keep going",
+      "WELL_DONE": "Well done",
+      "DUA": "I am making du’a for you"
+    }
+  },
+  "badges": {
+    "title": "Badges",
+    "all": "All badges",
+    "recent": "Your badges",
+    "first": "Your first badge comes with your first recitation.",
+    "empty": "No badges yet.",
+    "earned": "Earned",
+    "progress": "{{progress}} of {{target}}",
+    "names": {
+      "FIRST_RECITATION": "Echo of light",
+      "RECITATIONS_25": "Echo shell",
+      "RECITATIONS_100": "Crystal chime",
+      "STREAK_7": "Warm ember",
+      "STREAK_30": "Steady lantern",
+      "STREAK_100": "Little sun",
+      "EXCELLENT_10": "Bright gem",
+      "EXCELLENT_50": "Star jewel",
+      "GOALS_5": "Compass",
+      "GOALS_20": "Astrolabe",
+      "GOALS_ON_TIME_5": "Golden hourglass",
+      "JUZ_1": "Seed of light",
+      "JUZ_5": "Sprout",
+      "JUZ_10": "Little gate",
+      "JUZ_15": "Bridge",
+      "JUZ_20": "Dome",
+      "JUZ_25": "Minaret",
+      "JUZ_30": "City of light",
+      "PERFECT_WEEK": "Pearl ring",
+      "COMEBACK": "Rising flame",
+      "ACTIVE_WEEKS_8": "Woven knot"
+    },
+    "descriptions": {
+      "FIRST_RECITATION": "Earned by recording the first recitation.",
+      "RECITATIONS_25": "Earned by reaching 25 recitations.",
+      "RECITATIONS_100": "Earned by reaching 100 recitations.",
+      "STREAK_7": "Earned by attending 7 sessions in a row.",
+      "STREAK_30": "Earned by attending 30 sessions in a row.",
+      "STREAK_100": "Earned by attending 100 sessions in a row.",
+      "EXCELLENT_10": "Earned by getting 10 excellent grades.",
+      "EXCELLENT_50": "Earned by getting 50 excellent grades.",
+      "GOALS_5": "Earned by completing 5 goals.",
+      "GOALS_20": "Earned by completing 20 goals.",
+      "GOALS_ON_TIME_5": "Earned by completing 5 goals by their due date.",
+      "JUZ_1": "Earned by memorizing 1 juz.",
+      "JUZ_5": "Earned by memorizing 5 juz.",
+      "JUZ_10": "Earned by memorizing 10 juz.",
+      "JUZ_15": "Earned by memorizing 15 juz.",
+      "JUZ_20": "Earned by memorizing 20 juz.",
+      "JUZ_25": "Earned by memorizing 25 juz.",
+      "JUZ_30": "Earned by memorizing 30 juz.",
+      "PERFECT_WEEK": "Earned by attending every session of a week (at least 2).",
+      "COMEBACK": "Earned by attending 3 sessions in a row after a missed session.",
+      "ACTIVE_WEEKS_8": "Earned by gaining points in 8 different weeks."
+    },
+    "cheers": {
+      "FIRST_RECITATION": "One recitation is enough to begin.",
+      "RECITATIONS_25": "Practice makes your voice steadier.",
+      "RECITATIONS_100": "Little by little becomes a lot.",
+      "STREAK_7": "Showing up is a strength.",
+      "STREAK_30": "Your light grows with every session.",
+      "STREAK_100": "Patience carries you very far.",
+      "EXCELLENT_10": "Care shows in every verse you practise.",
+      "EXCELLENT_50": "Careful work shines.",
+      "GOALS_5": "A clear goal shows the way.",
+      "GOALS_20": "Goal after goal, you find your direction.",
+      "GOALS_ON_TIME_5": "Good planning makes things lighter.",
+      "JUZ_1": "Every long path starts with a first part.",
+      "JUZ_5": "What you care for grows.",
+      "JUZ_10": "A new door opens on your way.",
+      "JUZ_15": "Halfway is a fine place to look ahead.",
+      "JUZ_20": "Look how much you carry with you now.",
+      "JUZ_25": "The finish is coming into view.",
+      "JUZ_30": "The whole path, one step at a time.",
+      "PERFECT_WEEK": "A whole week, beautifully done.",
+      "COMEBACK": "Starting again is something to be proud of.",
+      "ACTIVE_WEEKS_8": "Week by week it becomes a habit."
+    },
+    "families": {
+      "VOICE": "Voice",
+      "FLAME": "Flame",
+      "CRAFT": "Craft",
+      "AIM": "Aim",
+      "PATH": "Path",
+      "HEART": "Heart",
+      "OTHER": "More treasures"
+    },
+    "next": "Next up",
+    "unknown": "New treasure",
+    "viewer": "{{name}} in 3D. Drag or use the arrow keys to turn it.",
+    "viewerStill": "Picture of {{name}}",
+    "youEarned": "You earned this.",
+    "progressWords": "{{progress}} of {{target}} so far."
+  },
+  "celebrate": {
+    "juz": "Well done! Your path now shows {{done}} juz.",
+    "level": "You reached level {{level}}!",
+    "badge": "New badge: {{name}}",
+    "more_one": "{{count}} more new treasure is waiting for you.",
+    "more_other": "{{count}} more new treasures are waiting for you."
+  },
+  "mosque": {
+    "title": "My mosque and teacher",
+    "teacher": "Teacher",
+    "mosque": "Mosque",
+    "none": "You have not joined a mosque yet."
+  },
+  "links": {
+    "title": "Shortcuts",
+    "goals": "Goals",
+    "recitations": "Recitations",
+    "attendance": "Attendance",
+    "achievements": "Achievements"
+  },
+  "chart": {
+    "title": "Last 8 weeks",
+    "description": "Points per week",
+    "empty": "No points in the last 8 weeks yet.",
+    "item_one": "Week of {{date}}: {{count}} point",
+    "item_other": "Week of {{date}}: {{count}} points"
+  },
+  "challenge": {
+    "title": "Weekly circle challenge",
+    "description": "The whole circle collects points together.",
+    "progress": "{{current}} of {{target}} points",
+    "done": "Challenge reached together. Masha'Allah!",
+    "keepGoing": "Every point brings the circle closer.",
+    "empty": "The challenge starts when the circle has students."
+  },
+  "rules": {
+    "title": "How points work",
+    "attendance": "Attendance: present 10 points, late 6 points, otherwise 0.",
+    "recitation": "A graded recitation: 10 points plus 2 × the grade (Excellent 20, Very good 18, Good 16, Acceptable 14, Poor 12).",
+    "best": "Only your best recitation per circle per day counts.",
+    "self": "A recitation you log yourself earns points after your teacher grades it.",
+    "goal": "A completed goal: 30 points if finished by its due date, otherwise 20.",
+    "level": "To finish level n you need 100 × n points.",
+    "streak": "Your streak counts sessions in a row where you were present or late. Holidays and excuses confirmed by staff do not break it. An absence, or an excuse you send yourself until staff confirm it, starts it again.",
+    "week": "A week runs from Monday to Sunday in your mosque's time zone. Equal points share the same rank.",
+    "challenge": "The circle challenge target is 40 points for each active student."
+  },
+  "goals": {
+    "surah": "Surah {{surah}}",
+    "noSurah": "No surah",
+    "juz": "Juz {{number}}",
+    "due": "Due {{date}}",
+    "completedOn": "Completed {{date}}",
+    "open": "Open goals",
+    "finished": "Finished and closed",
+    "emptyTitle": "No goals yet",
+    "emptyStudent": "Goals from your teacher appear here.",
+    "emptyOther": "No goals have been set for this student.",
+    "statusOf": "Status of {{title}}",
+    "ownDescription": "What you are working towards."
+  },
+  "recitation": {
+    "log": "Log recitation",
+    "logTitle": "Log your recitation",
+    "logHint": "Your teacher checks it and gives the grade. Points come with the grade.",
+    "saved": "Saved. Waiting for your teacher.",
+    "waiting": "Waiting for your teacher",
+    "selfLogged": "Logged by the student",
+    "surah": "Surah {{surah}}",
+    "ayahs": "Ayah {{from}}–{{to}}",
+    "tajweed": "Tajweed {{score}}/100",
+    "grade": "Grade",
+    "gradeTitle": "Grade this recitation",
+    "graded": "Grade saved.",
+    "emptyTitle": "No recitations yet",
+    "emptyStudent": "Log what you practised and your teacher will check it.",
+    "emptyOther": "No recitations have been recorded for this student.",
+    "noCircle": "You can log recitations once you are in a study circle.",
+    "waitingOther": "Waiting for the teacher",
+    "ayahHeader": "Ayahs",
+    "surahHeader": "Surah",
+    "ownDescription": "What you have recited and how it went."
+  },
+  "awards": {
+    "title": "Awards from your teachers",
+    "listTitle": "Awards",
+    "awarded": "Awarded {{date}}",
+    "emptyTitle": "No awards yet",
+    "emptyStudent": "Awards from your teachers appear here.",
+    "emptyOther": "No awards have been given yet.",
+    "titleLabel": "Title",
+    "descriptionLabel": "Description",
+    "ownDescription": "Your badges and the awards from your teachers."
+  },
+  "validation": {
+    "title": "Enter a title of up to 200 characters.",
+    "circle": "Choose a circle.",
+    "student": "Choose a student.",
+    "teacher": "This circle has no teacher.",
+    "mosque": "Choose a mosque.",
+    "surah": "Enter a surah number from 1 to 114.",
+    "ayahAboveSurah": "Surah {{surah}} has {{max}} ayat. Enter a number up to {{max}}.",
+    "juz": "Enter a juz number from 1 to 30.",
+    "ayah": "Enter an ayah number of 1 or more.",
+    "score": "Enter a whole number from 0 to 100.",
+    "date": "Choose a date.",
+    "grade": "Choose a grade.",
+    "url": "Enter a valid web address.",
+    "tooLong": "This text is too long."
+  },
+  "worlds": {
+    "legend": "Choose your path",
+    "saveError": "Your choice could not be saved. Please try again.",
+    "names": {
+      "VALLEY": "Lantern Valley",
+      "STARS": "Sky of Stars",
+      "GARDEN": "Growing Garden",
+      "SEA": "Sea of Light",
+      "SUMMIT": "Mountain of Light"
+    },
+    "descriptions": {
+      "VALLEY": "Light a lantern with every juz and watch the valley wake.",
+      "STARS": "Every juz lights a star, and your sky fills with patterns.",
+      "GARDEN": "Your garden grows greener and fuller with every juz.",
+      "SEA": "Sail from light to light across glowing water.",
+      "SUMMIT": "Climb gate by gate until you stand above the clouds."
+    },
+    "milestone": {
+      "VALLEY_one": "{{count}} more juz until your valley sees the dawn",
+      "VALLEY_other": "{{count}} more juz until your valley sees the dawn",
+      "STARS_one": "{{count}} more juz until your sky takes on a new pattern",
+      "STARS_other": "{{count}} more juz until your sky takes on a new pattern",
+      "GARDEN_one": "{{count}} more juz until your garden blooms anew",
+      "GARDEN_other": "{{count}} more juz until your garden blooms anew",
+      "SEA_one": "{{count}} more juz until a new view opens on your sea",
+      "SEA_other": "{{count}} more juz until a new view opens on your sea",
+      "SUMMIT_one": "{{count}} more juz until you reach a new height",
+      "SUMMIT_other": "{{count}} more juz until you reach a new height"
+    }
+  }
+}

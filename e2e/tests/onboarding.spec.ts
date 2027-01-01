@@ -1,5 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test.ts";
 
+import { API_URL } from "../helpers/env.ts";
 import {
   loginUser,
   registerUser,
@@ -23,7 +24,7 @@ test.describe("Onboarding", () => {
     await loginViaUI(page, founderEmail, undefined, LOCALE);
     await expect(page).toHaveURL(new RegExp(`/${LOCALE}/admin`));
     await expect(
-      page.getByRole("heading", { name: "Mosque command center" }),
+      page.getByRole("heading", { name: "Welcome to your mosque" }),
     ).toBeVisible();
   });
 
@@ -58,7 +59,7 @@ test.describe("Onboarding", () => {
     await page.getByRole("button", { name: "Continue to dashboard" }).click();
     await expect(page).toHaveURL(new RegExp(`/${LOCALE}/admin`));
     await expect(
-      page.getByRole("heading", { name: "Mosque command center" }),
+      page.getByRole("heading", { name: "Welcome to your mosque" }),
     ).toBeVisible();
   });
 
@@ -84,7 +85,7 @@ test.describe("Onboarding", () => {
     await page.getByRole("button", { name: "Join mosque" }).click();
     await expect(page).toHaveURL(new RegExp(`/${LOCALE}/admin`));
     await expect(
-      page.getByRole("heading", { name: "Mosque command center" }),
+      page.getByRole("heading", { name: "Welcome to your mosque" }),
     ).toBeVisible();
   });
 
@@ -137,12 +138,7 @@ test.describe("Onboarding", () => {
     const email = uniqueEmail("assigned-teacher");
     await registerUser({ email, role: "teacher", fullName: "Assigned Teacher" });
     const session = await loginUser(email);
-    const apiBase =
-      process.env.API_URL ??
-      process.env.API_BASE_URL ??
-      process.env.VITE_API_URL ??
-      "http://localhost:8089";
-    await request.post(`${apiBase}/api/v1/teachers/join`, {
+    await request.post(`${API_URL}/api/v1/teachers/join`, {
       headers: {
         Authorization: `Bearer ${session.accessToken}`,
         "Content-Type": "application/json",

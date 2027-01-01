@@ -8,6 +8,8 @@ import type {
 export interface AchievementResponse {
   id: Uuid;
   studentId: Uuid;
+  /** Sent for staff views. Absent until the server includes it, so never rely on it. */
+  studentName?: string | null;
   mosqueId: Uuid;
   type: AchievementType;
   title: string;

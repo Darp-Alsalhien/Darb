@@ -20,7 +20,9 @@ import {
   useCreateStudent,
   useUpdateStudent,
 } from "@/features/students/hooks/use-students.ts";
-import { useMosques } from "@/features/mosques/hooks/use-mosques.ts";
+import {
+  useAllMosques,
+} from "@/features/mosques/hooks/use-mosques.ts";
 import {
   studentCreateSchema,
   studentUpdateSchema,
@@ -33,6 +35,7 @@ import {
   applyFieldErrors,
   toMutationError,
 } from "@/lib/errors/map-api-error.ts";
+import { optionalNumber, translateError } from "@/lib/validation.ts";
 
 type StudentFormDialogProps = {
   open: boolean;
@@ -51,7 +54,7 @@ export function StudentFormDialog({
   const createMutation = useCreateStudent();
   const updateMutation = useUpdateStudent();
   const isPending = createMutation.isPending || updateMutation.isPending;
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
+  const { data: mosquesPage } = useAllMosques();
 
   const createForm = useForm<StudentCreateFormValues>({
     resolver: zodResolver(studentCreateSchema),
@@ -147,12 +150,15 @@ export function StudentFormDialog({
         {!isEdit ? (
           <>
             <Field data-invalid={!!createForm.formState.errors.userId}>
-              <FieldLabel>{t("students.userId")}</FieldLabel>
+              <FieldLabel htmlFor="student-user">{t("students.userId")}</FieldLabel>
               <Controller
                 name="userId"
                 control={createForm.control}
                 render={({ field }) => (
                   <UserSearchSelect
+                    id="student-user"
+                    label={t("students.userId")}
+                    invalid={!!createForm.formState.errors.userId}
                     value={field.value}
                     onValueChange={field.onChange}
                   />
@@ -160,18 +166,18 @@ export function StudentFormDialog({
               />
               {createForm.formState.errors.userId ? (
                 <p className="text-sm text-destructive">
-                  {createForm.formState.errors.userId.message}
+                  {translateError(createForm.formState.errors.userId.message)}
                 </p>
               ) : null}
             </Field>
             <Field data-invalid={!!createForm.formState.errors.mosqueId}>
-              <FieldLabel>{t("students.mosqueId")}</FieldLabel>
+              <FieldLabel htmlFor="student-mosque">{t("students.mosqueId")}</FieldLabel>
               <Controller
                 name="mosqueId"
                 control={createForm.control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger
+                    <SelectTrigger id="student-mosque"
                       aria-invalid={!!createForm.formState.errors.mosqueId}
                     >
                       <SelectValue placeholder={t("teachers.selectMosque")} />
@@ -188,7 +194,7 @@ export function StudentFormDialog({
               />
               {createForm.formState.errors.mosqueId ? (
                 <p className="text-sm text-destructive">
-                  {createForm.formState.errors.mosqueId.message}
+                  {translateError(createForm.formState.errors.mosqueId.message)}
                 </p>
               ) : null}
             </Field>
@@ -202,7 +208,7 @@ export function StudentFormDialog({
             aria-invalid={!!errors.nationalId}
           />
           {errors.nationalId ? (
-            <p className="text-sm text-destructive">{errors.nationalId.message}</p>
+            <p className="text-sm text-destructive">{translateError(errors.nationalId.message)}</p>
           ) : null}
         </Field>
         <Field data-invalid={!!errors.memorizedJuz}>
@@ -211,11 +217,11 @@ export function StudentFormDialog({
             id="memorizedJuz"
             type="number"
             min={0}
-            {...form.register("memorizedJuz", { valueAsNumber: true })}
+            {...form.register("memorizedJuz", optionalNumber)}
             aria-invalid={!!errors.memorizedJuz}
           />
           {errors.memorizedJuz ? (
-            <p className="text-sm text-destructive">{errors.memorizedJuz.message}</p>
+            <p className="text-sm text-destructive">{translateError(errors.memorizedJuz.message)}</p>
           ) : null}
         </Field>
         <Field data-invalid={!!errors.medicalNotes}>
@@ -226,7 +232,7 @@ export function StudentFormDialog({
             aria-invalid={!!errors.medicalNotes}
           />
           {errors.medicalNotes ? (
-            <p className="text-sm text-destructive">{errors.medicalNotes.message}</p>
+            <p className="text-sm text-destructive">{translateError(errors.medicalNotes.message)}</p>
           ) : null}
         </Field>
         {isEdit ? (
@@ -239,9 +245,14 @@ export function StudentFormDialog({
                 id="totalAbsences"
                 type="number"
                 min={0}
-                {...updateForm.register("totalAbsences", { valueAsNumber: true })}
+                {...updateForm.register("totalAbsences", optionalNumber)}
                 aria-invalid={!!updateForm.formState.errors.totalAbsences}
               />
+              {updateForm.formState.errors.totalAbsences ? (
+                <p className="text-sm text-destructive">
+                  {translateError(updateForm.formState.errors.totalAbsences.message)}
+                </p>
+              ) : null}
             </Field>
             <Field data-invalid={!!updateForm.formState.errors.totalLateArrivals}>
               <FieldLabel htmlFor="totalLateArrivals">
@@ -251,9 +262,14 @@ export function StudentFormDialog({
                 id="totalLateArrivals"
                 type="number"
                 min={0}
-                {...updateForm.register("totalLateArrivals", { valueAsNumber: true })}
+                {...updateForm.register("totalLateArrivals", optionalNumber)}
                 aria-invalid={!!updateForm.formState.errors.totalLateArrivals}
               />
+              {updateForm.formState.errors.totalLateArrivals ? (
+                <p className="text-sm text-destructive">
+                  {translateError(updateForm.formState.errors.totalLateArrivals.message)}
+                </p>
+              ) : null}
             </Field>
           </>
         ) : null}

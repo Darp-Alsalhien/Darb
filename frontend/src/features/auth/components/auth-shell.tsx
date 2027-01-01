@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { AppLogoLink } from "@/components/app-logo-link.tsx";
 import { LocaleSwitcher } from "@/components/locale-switcher.tsx";
+import { ValleyBanner, ValleyPanelArt } from "@/features/auth/components/valley-scene.tsx";
 import { cn } from "@/lib/utils.ts";
 
 type AuthShellProps = {
@@ -29,31 +30,31 @@ export function AuthShell({
         className,
       )}
     >
-      <aside
-        className="brand-panel-pattern relative hidden flex-col justify-between overflow-hidden bg-primary px-10 py-12 text-primary-foreground lg:flex"
-        aria-hidden={false}
-      >
-        <div className="flex items-start justify-between gap-4">
+
+      {/* The art sits between the header and the text, so they can never overlap it.
+          Its sky and ground bleed out behind both, which makes the panel one picture. */}
+      <aside className="relative hidden flex-col overflow-hidden bg-[#072b30] text-primary-foreground lg:sticky lg:top-0 lg:flex lg:h-svh">
+        <div className="relative z-10 flex items-start justify-between gap-4 px-10 pt-10">
           <AppLogoLink variant="onPrimary" size="lg" />
           <LocaleSwitcher variant="onPrimary" />
         </div>
 
-        <div className="flex max-w-md flex-col gap-4">
-          <p className="font-serif text-4xl leading-tight font-semibold tracking-tight">
-            {t("tagline")}
-          </p>
-          <div
-            className="h-1 w-16 rounded-full bg-accent"
-            aria-hidden
-          />
-          <p className="text-sm leading-relaxed text-primary-foreground/85">
-            {subtitle ?? t("tagline")}
+        <ValleyPanelArt className="relative mx-6 my-2 min-h-0 flex-1" />
+
+        <div className="relative z-10 flex flex-col gap-4 px-10 pt-6 pb-8">
+          <div className="flex max-w-md flex-col gap-3">
+            <p className="font-serif text-4xl leading-tight font-semibold tracking-tight">
+              {t("tagline")}
+            </p>
+            <div className="h-1 w-16 rounded-full bg-accent" aria-hidden />
+            <p className="text-sm leading-relaxed text-primary-foreground/85">
+              {subtitle ?? t("tagline")}
+            </p>
+          </div>
+          <p className="text-xs text-primary-foreground/70">
+            © {new Date().getFullYear()} {t("appName")}
           </p>
         </div>
-
-        <p className="text-xs text-primary-foreground/60">
-          © {new Date().getFullYear()} {t("appName")}
-        </p>
       </aside>
 
       <div className="flex flex-col">
@@ -61,6 +62,7 @@ export function AuthShell({
           <AppLogoLink size="md" />
           <LocaleSwitcher />
         </header>
+        <ValleyBanner className="relative h-28 shrink-0 sm:h-36 lg:hidden" />
 
         <main className="flex flex-1 flex-col items-center justify-center px-6 py-10 sm:px-10">
           <div className="auth-stagger flex w-full max-w-md flex-col gap-8">

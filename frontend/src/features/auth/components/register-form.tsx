@@ -34,6 +34,7 @@ import {
   translateAuthApiMessage,
 } from "@/features/auth/utils/form-errors.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
+import { translateError } from "@/lib/validation.ts";
 
 const REGISTER_ROLES = [
   "student",
@@ -125,7 +126,7 @@ export function RegisterForm() {
             />
             {errors.fullName ? (
               <FieldDescription className="text-destructive">
-                {errors.fullName.message}
+                {translateError(errors.fullName.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -142,7 +143,7 @@ export function RegisterForm() {
             />
             {errors.email ? (
               <FieldDescription className="text-destructive">
-                {errors.email.message}
+                {translateError(errors.email.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -164,7 +165,7 @@ export function RegisterForm() {
             />
             {errors.phone ? (
               <FieldDescription className="text-destructive">
-                {errors.phone.message}
+                {translateError(errors.phone.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -198,7 +199,7 @@ export function RegisterForm() {
             </div>
             {errors.password ? (
               <FieldDescription className="text-destructive">
-                {errors.password.message}
+                {translateError(errors.password.message)}
               </FieldDescription>
             ) : (
               <FieldDescription>{t("register.passwordHint")}</FieldDescription>
@@ -234,7 +235,7 @@ export function RegisterForm() {
             </div>
             {errors.confirmPassword ? (
               <FieldDescription className="text-destructive">
-                {errors.confirmPassword.message}
+                {translateError(errors.confirmPassword.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -261,7 +262,7 @@ export function RegisterForm() {
             />
             {errors.role ? (
               <FieldDescription className="text-destructive">
-                {errors.role.message}
+                {translateError(errors.role.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -296,7 +297,7 @@ export function RegisterForm() {
             />
             {errors.gender ? (
               <FieldDescription className="text-destructive">
-                {errors.gender.message}
+                {translateError(errors.gender.message)}
               </FieldDescription>
             ) : null}
           </Field>
@@ -316,13 +317,9 @@ export function RegisterForm() {
             />
             {errors.dateOfBirth ? (
               <FieldDescription className="text-destructive">
-                {errors.dateOfBirth.message}
+                {translateError(errors.dateOfBirth.message)}
               </FieldDescription>
-            ) : (
-              <FieldDescription>
-                {t("register.dateOfBirthPlaceholder")}
-              </FieldDescription>
-            )}
+            ) : null}
           </Field>
         </FieldGroup>
 

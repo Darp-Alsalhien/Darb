@@ -1,8 +1,4 @@
-const API_BASE_URL =
-  process.env.API_URL ??
-  process.env.API_BASE_URL ??
-  process.env.VITE_API_URL ??
-  "http://localhost:8089";
+import { API_URL } from "./env.ts";
 
 export const E2E_PASSWORD = "P@ssw0rd1!";
 export const TEST_PASSWORD = E2E_PASSWORD;
@@ -39,7 +35,7 @@ export function createTestEmail(prefix: string): string {
   return uniqueEmail(prefix);
 }
 
-async function request<T>(
+export async function request<T>(
   path: string,
   init: RequestInit & { token?: string } = {},
 ): Promise<ApiResponse<T>> {
@@ -51,7 +47,7 @@ async function request<T>(
     headers.set("Authorization", `Bearer ${init.token}`);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${API_URL}${path}`, {
     ...init,
     headers,
   });

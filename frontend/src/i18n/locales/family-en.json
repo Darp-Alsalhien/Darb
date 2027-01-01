@@ -1,0 +1,147 @@
+{
+  "dashboard": {
+    "title": "Your children this week",
+    "description": "Progress, attendance and encouragement at a glance."
+  },
+  "common": {
+    "childSwitcher": "Choose a child"
+  },
+  "attention": {
+    "title": "Needs attention",
+    "absence": "{{name}}: absence on {{date}} with no excuse yet.",
+    "excuseWaiting": "{{name}}: {{date}}. Excuse sent, waiting for the teacher.",
+    "submitExcuse": "Submit an excuse",
+    "overdue": "{{name}}: the goal “{{title}}” was due on {{date}}.",
+    "overdueUndated": "{{name}}: the goal “{{title}}” is past its due date.",
+    "viewGoals": "View goals",
+    "noneAttended": "{{name}}: no session attended yet this week.",
+    "viewWeek": "See the week",
+    "checkFailed": "{{name}}: could not check for items that need attention.",
+    "retry": "Try again"
+  },
+  "card": {
+    "details": "See details",
+    "encourage": "Encourage",
+    "encourageName": "Encourage {{name}}",
+    "detailsName": "See details: {{name}}",
+    "pathLabel": "{{name}}: {{done}} of {{total}} juz memorized",
+    "juz": "{{done}} of {{total}} juz",
+    "thisWeek": "This week",
+    "sessions": "Sessions attended",
+    "sessionsValue": "{{attended}} of {{scheduled}}",
+    "noSessions": "None yet",
+    "recitations": "Recitations",
+    "points": "Points",
+    "streak": "Current streak",
+    "streakValue_one": "{{count}} session",
+    "streakValue_other": "{{count}} sessions",
+    "nextGoal": "Next goal",
+    "noGoal": "No open goal right now.",
+    "due": "Due {{date}}",
+    "loadError": "This week could not be loaded for {{name}}."
+  },
+  "child": {
+    "back": "All children",
+    "weekTitle": "This week",
+    "progressTitle": "Points by week",
+    "attendanceTitle": "Attendance, last 4 weeks",
+    "goalsTitle": "Goals",
+    "noGoals": "No goals have been set yet.",
+    "recitationsTitle": "Latest recitations",
+    "noRecitations": "No recitations recorded yet.",
+    "surah": "Surah {{surah}}, ayat {{from}}–{{to}}",
+    "noGrade": "Waiting for the teacher",
+    "selfReported": "Logged by the student",
+    "teacherNote": "Teacher’s note",
+    "badgesTitle": "Badges",
+    "circleTitle": "Circle: {{name}}",
+    "rank": "Place {{rank}} of {{count}} this week",
+    "notRanked": "No points yet this week, so there is no rank to show.",
+    "noCircle": "No circle yet, so there is no ranking or challenge.",
+    "encouragementsTitle": "Encouragements",
+    "noEncouragements": "No encouragement sent yet. A short one can mean a lot.",
+    "showFewer": "Show fewer",
+    "badgesEarned": "{{earned}} of {{total}} earned",
+    "showAll": "Show all",
+    "sentBy": "From {{name}}",
+    "unlinkedTitle": "This page is not available",
+    "unlinkedDescription": "This student is not linked to your account. You can only see your own children.",
+    "backToDashboard": "Go to my children"
+  },
+  "goalStatus": {
+    "IN_PROGRESS": "In progress",
+    "COMPLETED": "Completed",
+    "OVERDUE": "Past due date",
+    "CANCELLED": "Cancelled"
+  },
+  "goalDone": "Completed {{date}}",
+  "grade": {
+    "EXCELLENT": "Excellent",
+    "VERY_GOOD": "Very good",
+    "GOOD": "Good",
+    "ACCEPTABLE": "Acceptable",
+    "POOR": "Needs practice"
+  },
+  "attendance": {
+    "weekOf": "Week of {{date}}",
+    "excuseWaiting": "Excuse sent, waiting for the teacher",
+    "empty": "No attendance recorded in this period.",
+    "emptyAll": "No attendance has been recorded yet.",
+    "reason": "Reason: {{reason}}",
+    "sentByYou": "Excuse submitted by family",
+    "excuseFor": "Submit an excuse: {{date}}",
+    "showMore": "Show earlier sessions"
+  },
+  "excuse": {
+    "title": "Submit an excuse",
+    "description": "{{name}}, {{date}}, {{circle}}",
+    "streakNote": "The streak is kept only once the teacher confirms the excuse.",
+    "reason": "Reason",
+    "send": "Send excuse",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "success": "The excuse was sent.",
+    "error": "The excuse could not be sent. Please try again."
+  },
+  "encourage": {
+    "title": "Encourage {{name}}",
+    "description": "Choose a card. One press sends it.",
+    "cards": {
+      "MASHALLAH": "Masha’Allah",
+      "PROUD": "I am proud of you",
+      "KEEP_GOING": "Keep going",
+      "WELL_DONE": "Well done",
+      "DUA": "I am making du’a for you"
+    },
+    "sentTitle": "Sent to {{name}}",
+    "sentDescription": "“{{message}}” is on its way.",
+    "done": "Done",
+    "limitTitle": "Today’s limit is reached",
+    "limitDescription": "You can send up to 5 encouragements per child each day. You can send more tomorrow.",
+    "errorTitle": "Not sent",
+    "errorDescription": "Something went wrong. Please try again."
+  },
+  "noChild": {
+    "title": "No child linked yet",
+    "description": "Ask your child’s teacher or mosque for the parent invite code. Then enter it here to see your child’s week.",
+    "action": "Enter invite code"
+  },
+  "children": {
+    "error": "Your children could not be loaded."
+  },
+  "roster": {
+    "memorization": "Memorization",
+    "goals": "Goals",
+    "record": "Student record"
+  },
+  "circles": {
+    "description": "The circles your children attend.",
+    "empty": "No circle yet",
+    "emptyDescription": "Circles appear here once a child is enrolled by the mosque.",
+    "error": "Circles could not be loaded.",
+    "students": "Attending",
+    "separator": ", ",
+    "days": "Days",
+    "time": "Time"
+  }
+}

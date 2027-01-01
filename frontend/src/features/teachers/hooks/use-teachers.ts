@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { PageParams } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 
 import { teachersApi } from "../api/teachers-api.ts";
 import type {
@@ -57,4 +58,9 @@ export function useDeleteTeacher() {
       void queryClient.invalidateQueries({ queryKey: teacherKeys.lists() });
     },
   });
+}
+
+/** Every teacher, read page after page. */
+export function useAllTeachers(enabled = true) {
+  return useAllPages(teacherKeys.lists(), (signal) => teachersApi.listAll({}, signal), enabled);
 }

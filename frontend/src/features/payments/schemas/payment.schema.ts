@@ -27,16 +27,16 @@ const paymentCycles = [
 
 const localDateSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "staff:validation.date");
 
 const decimalSchema = z
   .string()
-  .regex(/^\d+(\.\d+)?$/, "Amount must be a valid decimal");
+  .regex(/^\d+(\.\d+)?$/, "staff:validation.amount");
 
 export const paymentCreateSchema = z.object({
-  studentId: z.uuid(),
-  circleId: z.uuid(),
-  mosqueId: z.uuid(),
+  studentId: z.uuid("staff:validation.selection"),
+  circleId: z.uuid("staff:validation.selection"),
+  mosqueId: z.uuid("staff:validation.selection"),
   amount: decimalSchema,
   discount: decimalSchema.optional(),
   amountPaid: decimalSchema.optional(),
@@ -46,7 +46,7 @@ export const paymentCreateSchema = z.object({
   dueDate: localDateSchema,
   paidDate: localDateSchema.optional(),
   receiptUrl: z.string().optional(),
-  recordedBy: z.uuid().optional(),
+  recordedBy: z.uuid("staff:validation.selection").optional(),
   notes: z.string().optional(),
 });
 

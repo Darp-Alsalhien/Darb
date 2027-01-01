@@ -21,8 +21,12 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
-import { useCircles } from "@/features/circles/hooks/use-circles.ts";
-import { useMosques } from "@/features/mosques/hooks/use-mosques.ts";
+import {
+  useAllCircles,
+} from "@/features/circles/hooks/use-circles.ts";
+import {
+  useAllMosques,
+} from "@/features/mosques/hooks/use-mosques.ts";
 import {
   useCreatePayment,
   useMosquePayments,
@@ -36,12 +40,16 @@ import {
   type PaymentUpdateBody,
 } from "@/features/payments/schemas/payment.schema.ts";
 import type { PaymentResponse } from "@/features/payments/types/index.ts";
-import { useStudents } from "@/features/students/hooks/use-students.ts";
+import {
+  useAllStudents,
+} from "@/features/students/hooks/use-students.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import {
   applyFieldErrors,
   toMutationError,
 } from "@/lib/errors/map-api-error.ts";
+import { formatDate } from "@/lib/format/dates.ts";
+import { optionalText, translateError } from "@/lib/validation.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
@@ -77,7 +85,7 @@ const PAYMENT_CYCLES: PaymentCycle[] = [
 ];
 
 export function PaymentsPage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { user } = useAuth();
   const { mosqueId: workspaceMosqueId } = useWorkspace();
   const isSuperAdmin = user ? normalizeApiRole(user.role) === "SUPER_ADMIN" : false;
@@ -95,15 +103,12 @@ export function PaymentsPage() {
     ? undefined
     : activeMosqueId ?? workspaceMosqueId ?? undefined;
 
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
-  const { data: allPayments, isLoading: allLoading } = usePayments(params);
-  const { data: mosquePayments, isLoading: mosqueLoading } = useMosquePayments(
-    listMosqueId,
-    params,
-  );
+  const { data: mosquesPage } = useAllMosques();
+  const all = usePayments(params);
+  const byMosque = useMosquePayments(listMosqueId, params);
 
-  const data = listAll ? allPayments : mosquePayments;
-  const isLoading = listAll ? allLoading : mosqueLoading;
+  const list = listAll ? all : byMosque;
+  const { data, isLoading, isError } = list;
 
   const columns = useMemo(
     () => [
@@ -116,26 +121,26 @@ export function PaymentsPage() {
       {
         id: "amount",
         header: t("payments.amount"),
-        cell: (row: PaymentResponse) => row.amount,
+        cell: (row: PaymentResponse) => <bdi className="tabular-nums">{row.amount}</bdi>,
       },
       {
         id: "dueDate",
         header: t("payments.dueDate"),
-        cell: (row: PaymentResponse) => row.dueDate,
+        cell: (row: PaymentResponse) => (row.dueDate ? formatDate(row.dueDate, i18n.language) : "—"),
       },
       {
         id: "status",
         header: t("payments.status"),
         cell: (row: PaymentResponse) => (
-          <Badge variant={row.status === "PAID" ? "secondary" : "default"}>
-            {row.status}
+          <Badge variant={row.status === "PAID" ? "secondary" : row.status === "OVERDUE" ? "destructive" : "default"}>
+            {t(`enums.paymentStatus.${row.status}`, { ns: "staff" })}
           </Badge>
         ),
       },
       {
         id: "actions",
         header: "",
-        className: "w-24 text-right",
+        className: "w-24 text-end",
         cell: (row: PaymentResponse) => (
           <Button variant="ghost" size="sm" onClick={() => setEditing(row)}>
             {t("actions.edit")}
@@ -143,7 +148,7 @@ export function PaymentsPage() {
         ),
       },
     ],
-    [t],
+    [i18n.language, t],
   );
 
   return (
@@ -169,7 +174,7 @@ export function PaymentsPage() {
               setPage(0);
             }}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label={t("payments.mosque")}>
               <SelectValue placeholder={t("payments.mosquePlaceholder")} />
             </SelectTrigger>
             <SelectContent>
@@ -188,6 +193,8 @@ export function PaymentsPage() {
         columns={columns}
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void list.refetch()}
         emptyMessage={t("payments.empty")}
         onPageChange={setPage}
       />
@@ -222,9 +229,9 @@ function PaymentCreateDialog({
 }) {
   const { t } = useTranslation("app");
   const createPayment = useCreatePayment();
-  const { data: studentsPage } = useStudents({ page: 0, size: 100 });
-  const { data: circlesPage } = useCircles({ page: 0, size: 100 });
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
+  const { data: studentsPage } = useAllStudents();
+  const { data: circlesPage } = useAllCircles();
+  const { data: mosquesPage } = useAllMosques();
 
   const {
     register,
@@ -281,13 +288,13 @@ function PaymentCreateDialog({
     >
       <FieldGroup>
         <Field data-invalid={!!errors.mosqueId}>
-          <FieldLabel>{t("payments.mosque")}</FieldLabel>
+          <FieldLabel htmlFor="payment-mosque">{t("payments.mosque")}</FieldLabel>
           <Controller
             control={control}
             name="mosqueId"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-mosque" aria-invalid={!!errors.mosqueId}>
                   <SelectValue placeholder={t("payments.mosquePlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -300,15 +307,16 @@ function PaymentCreateDialog({
               </Select>
             )}
           />
+          <FieldError message={errors.mosqueId?.message} />
         </Field>
         <Field data-invalid={!!errors.studentId}>
-          <FieldLabel>{t("payments.student")}</FieldLabel>
+          <FieldLabel htmlFor="payment-student">{t("payments.student")}</FieldLabel>
           <Controller
             control={control}
             name="studentId"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-student" aria-invalid={!!errors.studentId}>
                   <SelectValue placeholder={t("payments.studentPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -321,15 +329,16 @@ function PaymentCreateDialog({
               </Select>
             )}
           />
+          <FieldError message={errors.studentId?.message} />
         </Field>
         <Field data-invalid={!!errors.circleId}>
-          <FieldLabel>{t("payments.circle")}</FieldLabel>
+          <FieldLabel htmlFor="payment-circle">{t("payments.circle")}</FieldLabel>
           <Controller
             control={control}
             name="circleId"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-circle" aria-invalid={!!errors.circleId}>
                   <SelectValue placeholder={t("payments.circlePlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -342,29 +351,32 @@ function PaymentCreateDialog({
               </Select>
             )}
           />
+          <FieldError message={errors.circleId?.message} />
         </Field>
         <Field data-invalid={!!errors.amount}>
-          <FieldLabel>{t("payments.amount")}</FieldLabel>
-          <Input {...register("amount")} />
+          <FieldLabel htmlFor="payment-amount">{t("payments.amount")}</FieldLabel>
+          <Input id="payment-amount" aria-invalid={!!errors.amount} {...register("amount")} />
+          <FieldError message={errors.amount?.message} />
         </Field>
         <Field data-invalid={!!errors.dueDate}>
-          <FieldLabel>{t("payments.dueDate")}</FieldLabel>
-          <Input type="date" {...register("dueDate")} />
+          <FieldLabel htmlFor="payment-dueDate">{t("payments.dueDate")}</FieldLabel>
+          <Input id="payment-dueDate" aria-invalid={!!errors.dueDate} type="date" {...register("dueDate")} />
+          <FieldError message={errors.dueDate?.message} />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.status")}</FieldLabel>
+          <FieldLabel htmlFor="payment-status">{t("payments.status")}</FieldLabel>
           <Controller
             control={control}
             name="status"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-status">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {PAYMENT_STATUSES.map((status) => (
                     <SelectItem key={status} value={status}>
-                      {status}
+                      {t(`enums.paymentStatus.${status}`, { ns: "staff" })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -373,19 +385,19 @@ function PaymentCreateDialog({
           />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.method")}</FieldLabel>
+          <FieldLabel htmlFor="payment-method">{t("payments.method")}</FieldLabel>
           <Controller
             control={control}
             name="method"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-method">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {PAYMENT_METHODS.map((method) => (
                     <SelectItem key={method} value={method}>
-                      {method}
+                      {t(`enums.paymentMethod.${method}`, { ns: "staff" })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -394,19 +406,19 @@ function PaymentCreateDialog({
           />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.cycle")}</FieldLabel>
+          <FieldLabel htmlFor="payment-cycle">{t("payments.cycle")}</FieldLabel>
           <Controller
             control={control}
             name="cycle"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-cycle">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {PAYMENT_CYCLES.map((cycle) => (
                     <SelectItem key={cycle} value={cycle}>
-                      {cycle}
+                      {t(`enums.paymentCycle.${cycle}`, { ns: "staff" })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -415,8 +427,8 @@ function PaymentCreateDialog({
           />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.notes")}</FieldLabel>
-          <Textarea rows={2} {...register("notes")} />
+          <FieldLabel htmlFor="payment-notes">{t("payments.notes")}</FieldLabel>
+          <Textarea id="payment-notes" rows={2} {...register("notes")} />
         </Field>
       </FieldGroup>
     </EntityFormDialog>
@@ -444,12 +456,12 @@ function PaymentEditDialog({
   } = useForm<PaymentUpdateBody>({
     resolver: zodResolver(paymentUpdateSchema),
     defaultValues: {
-      amountPaid: payment.amountPaid ?? "",
-      discount: payment.discount ?? "",
+      amountPaid: payment.amountPaid ?? undefined,
+      discount: payment.discount ?? undefined,
       status: payment.status,
       method: payment.method ?? "CASH",
       dueDate: payment.dueDate,
-      paidDate: payment.paidDate ?? "",
+      paidDate: payment.paidDate ?? undefined,
       notes: payment.notes ?? "",
     },
   });
@@ -477,27 +489,29 @@ function PaymentEditDialog({
     >
       <FieldGroup>
         <Field data-invalid={!!errors.amountPaid}>
-          <FieldLabel>{t("payments.amountPaid")}</FieldLabel>
-          <Input {...register("amountPaid")} />
+          <FieldLabel htmlFor="payment-edit-amountPaid">{t("payments.amountPaid")}</FieldLabel>
+          <Input id="payment-edit-amountPaid" aria-invalid={!!errors.amountPaid} {...register("amountPaid", optionalText)} />
+          <FieldError message={errors.amountPaid?.message} />
         </Field>
         <Field data-invalid={!!errors.discount}>
-          <FieldLabel>{t("payments.discount")}</FieldLabel>
-          <Input {...register("discount")} />
+          <FieldLabel htmlFor="payment-edit-discount">{t("payments.discount")}</FieldLabel>
+          <Input id="payment-edit-discount" aria-invalid={!!errors.discount} {...register("discount", optionalText)} />
+          <FieldError message={errors.discount?.message} />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.status")}</FieldLabel>
+          <FieldLabel htmlFor="payment-edit-status">{t("payments.status")}</FieldLabel>
           <Controller
             control={control}
             name="status"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-edit-status">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {PAYMENT_STATUSES.map((status) => (
                     <SelectItem key={status} value={status}>
-                      {status}
+                      {t(`enums.paymentStatus.${status}`, { ns: "staff" })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -506,19 +520,19 @@ function PaymentEditDialog({
           />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.method")}</FieldLabel>
+          <FieldLabel htmlFor="payment-edit-method">{t("payments.method")}</FieldLabel>
           <Controller
             control={control}
             name="method"
             render={({ field }) => (
               <Select value={field.value ?? ""} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="payment-edit-method">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {PAYMENT_METHODS.map((method) => (
                     <SelectItem key={method} value={method}>
-                      {method}
+                      {t(`enums.paymentMethod.${method}`, { ns: "staff" })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -527,18 +541,23 @@ function PaymentEditDialog({
           />
         </Field>
         <Field data-invalid={!!errors.dueDate}>
-          <FieldLabel>{t("payments.dueDate")}</FieldLabel>
-          <Input type="date" {...register("dueDate")} />
+          <FieldLabel htmlFor="payment-edit-dueDate">{t("payments.dueDate")}</FieldLabel>
+          <Input id="payment-edit-dueDate" aria-invalid={!!errors.dueDate} type="date" {...register("dueDate", optionalText)} />
+          <FieldError message={errors.dueDate?.message} />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.paidDate")}</FieldLabel>
-          <Input type="date" {...register("paidDate")} />
+          <FieldLabel htmlFor="payment-edit-paidDate">{t("payments.paidDate")}</FieldLabel>
+          <Input id="payment-edit-paidDate" type="date" {...register("paidDate", optionalText)} />
         </Field>
         <Field>
-          <FieldLabel>{t("payments.notes")}</FieldLabel>
-          <Textarea rows={2} {...register("notes")} />
+          <FieldLabel htmlFor="payment-edit-notes">{t("payments.notes")}</FieldLabel>
+          <Textarea id="payment-edit-notes" rows={2} {...register("notes")} />
         </Field>
       </FieldGroup>
     </EntityFormDialog>
   );
+}
+
+function FieldError({ message }: { message: string | undefined }) {
+  return message ? <p className="text-sm text-destructive">{translateError(message)}</p> : null;
 }

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { EnrollmentStatus } from "@/lib/types/api.ts";
 
-const uuidSchema = z.uuid();
+const uuidSchema = z.uuid("staff:validation.selection");
 
 const enrollmentStatuses = [
   "PENDING",
@@ -14,7 +14,7 @@ const enrollmentStatuses = [
 
 const localDateSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "staff:validation.date");
 
 export const enrollmentCreateSchema = z.object({
   studentId: uuidSchema,

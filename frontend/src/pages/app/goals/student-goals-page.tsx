@@ -1,3 +1,4 @@
+import { TargetIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -6,12 +7,15 @@ import { Navigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { DataTable } from "@/components/shared/data-table.tsx";
+import { EmptyState } from "@/components/shared/empty-state.tsx";
+import { SurahSelect } from "@/components/shared/surah-select.tsx";
 import { EntityFormDialog } from "@/components/shared/entity-form-dialog.tsx";
+import { ErrorState } from "@/components/shared/error-state.tsx";
 import { PageHeader } from "@/components/shared/page-header.tsx";
-import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field.tsx";
 import { Input } from "@/components/ui/input.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 import {
   Select,
   SelectContent,
@@ -20,26 +24,32 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
-import { useEnrollments } from "@/features/enrollments/hooks/use-enrollments.ts";
+import {
+  useAllStudentEnrollments,
+} from "@/features/enrollments/hooks/use-enrollments.ts";
 import {
   useCreateGoal,
   useGoalsByStudent,
   useUpdateGoal,
 } from "@/features/goals/hooks/use-goals.ts";
+import { GoalCards } from "@/features/goals/components/goal-cards.tsx";
 import {
   goalCreateSchema,
   toGoalCreateRequest,
   type GoalCreateFormValues,
 } from "@/features/goals/schemas/goal-create.schema.ts";
 import type { GoalResponse } from "@/features/goals/types/index.ts";
+import { FieldMessage } from "@/features/journey/index.ts";
 import { useWorkspace } from "@/features/workspace/context/workspace-provider.tsx";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import {
   applyFieldErrors,
   toMutationError,
 } from "@/lib/errors/map-api-error.ts";
+import { formatDate, todayLocalIso } from "@/lib/format/dates.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
+import { surahName } from "@/lib/quran/surahs.ts";
 import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
 import { canManageGoals } from "@/lib/navigation/role-permissions.ts";
 import type { GoalStatus } from "@/lib/types/api.ts";
@@ -65,8 +75,12 @@ function canAccessStudent(
   return ["SUPER_ADMIN", "MOSQUE_ADMIN", "TEACHER"].includes(role);
 }
 
+/** An empty number input must stay unset, not become NaN. */
+const optionalNumber = (value: unknown) =>
+  value === "" || value == null ? undefined : Number(value);
+
 export function StudentGoalsPage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation(["app", "journey"]);
   const { studentId } = useParams<{ studentId: string }>();
   const { user } = useAuth();
   const { profile } = useWorkspace();
@@ -76,24 +90,20 @@ export function StudentGoalsPage() {
   const role = user ? normalizeApiRole(user.role) : null;
   const canManage = canManageGoals(user?.role);
 
-  const { data, isLoading } = useGoalsByStudent(studentId, params);
-  const { data: enrollmentsPage } = useEnrollments({ page: 0, size: 500 });
+  const { data, isLoading, isError, refetch } = useGoalsByStudent(studentId, params);
+  const { data: enrollmentsPage } = useAllStudentEnrollments(studentId, canManage);
   const createGoal = useCreateGoal();
   const updateGoal = useUpdateGoal();
 
   const enrolledCircles = useMemo(
     () =>
       (enrollmentsPage?.content ?? [])
-        .filter(
-          (enrollment) =>
-            enrollment.studentId === studentId &&
-            enrollment.status === "ACTIVE",
-        )
+        .filter((enrollment) => enrollment.status === "ACTIVE")
         .map((enrollment) => ({
           circleId: enrollment.circleId,
           circleName: enrollment.circleName,
         })),
-    [enrollmentsPage?.content, studentId],
+    [enrollmentsPage?.content],
   );
 
   const {
@@ -112,7 +122,7 @@ export function StudentGoalsPage() {
       targetSurah: undefined,
       targetJuz: undefined,
       status: "IN_PROGRESS",
-      dueDate: "",
+      dueDate: undefined,
     },
   });
 
@@ -127,7 +137,7 @@ export function StudentGoalsPage() {
         body: {
           status,
           ...(status === "COMPLETED"
-            ? { completedDate: new Date().toISOString().slice(0, 10) }
+            ? { completedDate: todayLocalIso() }
             : {}),
         },
       });
@@ -151,28 +161,34 @@ export function StudentGoalsPage() {
       header: t("goals.targetSurah"),
       cell: (row: GoalResponse) => {
         const parts: string[] = [];
-        if (row.targetSurah) parts.push(`S${row.targetSurah}`);
-        if (row.targetJuz) parts.push(`J${row.targetJuz}`);
+        if (row.targetSurah)
+          parts.push(
+            t("journey:goals.surah", { surah: surahName(row.targetSurah, i18n.language) }),
+          );
+        if (row.targetJuz) parts.push(t("journey:goals.juz", { number: row.targetJuz }));
         return parts.length > 0 ? parts.join(" · ") : "—";
       },
     },
     {
       id: "dueDate",
       header: t("goals.dueDate"),
-      cell: (row: GoalResponse) => row.dueDate ?? "—",
+      cell: (row: GoalResponse) =>
+        row.dueDate ? formatDate(row.dueDate, i18n.language) : "—",
     },
     {
       id: "status",
       header: t("goals.status"),
-      cell: (row: GoalResponse) =>
-        canManage ? (
+      cell: (row: GoalResponse) => (
           <Select
             value={row.status ?? "IN_PROGRESS"}
             onValueChange={(value) =>
               void handleStatusChange(row.id, value as GoalStatus)
             }
           >
-            <SelectTrigger className="w-36">
+            <SelectTrigger
+              className="w-40"
+              aria-label={t("journey:goals.statusOf", { title: row.title })}
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -183,13 +199,19 @@ export function StudentGoalsPage() {
               ))}
             </SelectContent>
           </Select>
-        ) : (
-          <Badge variant="secondary">
-            {t(`goals.statuses.${row.status ?? "IN_PROGRESS"}`)}
-          </Badge>
-        ),
+      ),
     },
   ];
+
+  function openDialog() {
+    reset({
+      studentId,
+      circleId: enrolledCircles[0]?.circleId ?? "",
+      title: "",
+      status: "IN_PROGRESS",
+    });
+    setDialogOpen(true);
+  }
 
   async function onSubmit(values: GoalCreateFormValues) {
     try {
@@ -212,20 +234,40 @@ export function StudentGoalsPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={t("goals.title")}
-        description={t("goals.description")}
+        description={t(
+          role === "STUDENT" ? "journey:goals.ownDescription" : "goals.description",
+        )}
         actions={
           canManage ? (
-            <Button onClick={() => setDialogOpen(true)}>{t("goals.create")}</Button>
+            <Button onClick={openDialog}>{t("goals.create")}</Button>
           ) : null
         }
       />
 
-      <DataTable
-        columns={columns}
-        data={data}
-        isLoading={isLoading}
-        onPageChange={setPage}
-      />
+      {isError ? (
+        <ErrorState onRetry={() => void refetch()} />
+      ) : isLoading ? (
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-24 w-full" />
+          <Skeleton className="h-24 w-full" />
+        </div>
+      ) : (data?.content ?? []).length === 0 ? (
+        <EmptyState
+          icon={<TargetIcon />}
+          title={t("journey:goals.emptyTitle")}
+          description={t(
+            role === "STUDENT"
+              ? "journey:goals.emptyStudent"
+              : "journey:goals.emptyOther",
+          )}
+          actionLabel={canManage ? t("goals.create") : undefined}
+          onAction={canManage ? openDialog : undefined}
+        />
+      ) : canManage ? (
+        <DataTable columns={columns} data={data} onPageChange={setPage} />
+      ) : (
+        <GoalCards goals={data?.content ?? []} />
+      )}
 
       <EntityFormDialog
         open={dialogOpen}
@@ -239,16 +281,17 @@ export function StudentGoalsPage() {
           <FieldGroup>
             <Field data-invalid={!!errors.title}>
               <FieldLabel htmlFor="goal-title">{t("goals.goalTitle")}</FieldLabel>
-              <Input id="goal-title" {...register("title")} />
+              <Input id="goal-title" aria-invalid={!!errors.title} {...register("title")} />
+              <FieldMessage message={errors.title?.message} />
             </Field>
             <Field data-invalid={!!errors.circleId}>
-              <FieldLabel>{t("goals.circle")}</FieldLabel>
+              <FieldLabel htmlFor="goal-circle">{t("goals.circle")}</FieldLabel>
               <Controller
                 control={control}
                 name="circleId"
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger>
+                    <SelectTrigger id="goal-circle">
                       <SelectValue placeholder={t("onboarding.selectPlaceholder")} />
                     </SelectTrigger>
                     <SelectContent>
@@ -261,32 +304,45 @@ export function StudentGoalsPage() {
                   </Select>
                 )}
               />
+              <FieldMessage message={errors.circleId?.message} />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field>
+              <Field data-invalid={!!errors.targetSurah}>
                 <FieldLabel htmlFor="target-surah">{t("goals.targetSurah")}</FieldLabel>
-                <Input
-                  id="target-surah"
-                  type="number"
-                  min={1}
-                  max={114}
-                  {...register("targetSurah", { valueAsNumber: true })}
+                <Controller
+                  control={control}
+                  name="targetSurah"
+                  render={({ field }) => (
+                    <SurahSelect
+                      id="target-surah"
+                      value={field.value}
+                      onChange={field.onChange}
+                      emptyLabel={t("journey:goals.noSurah")}
+                    />
+                  )}
                 />
+                <FieldMessage message={errors.targetSurah?.message} />
               </Field>
-              <Field>
+              <Field data-invalid={!!errors.targetJuz}>
                 <FieldLabel htmlFor="target-juz">{t("goals.targetJuz")}</FieldLabel>
                 <Input
                   id="target-juz"
                   type="number"
                   min={1}
                   max={30}
-                  {...register("targetJuz", { valueAsNumber: true })}
+                  {...register("targetJuz", { setValueAs: optionalNumber })}
                 />
+                <FieldMessage message={errors.targetJuz?.message} />
               </Field>
             </div>
             <Field>
               <FieldLabel htmlFor="due-date">{t("goals.dueDate")}</FieldLabel>
-              <Input id="due-date" type="date" {...register("dueDate")} />
+              <Input
+                id="due-date"
+                type="date"
+                {...register("dueDate", { setValueAs: (v) => v || undefined })}
+              />
+              <FieldMessage message={errors.dueDate?.message} />
             </Field>
           </FieldGroup>
         </form>

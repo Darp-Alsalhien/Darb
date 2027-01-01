@@ -8,6 +8,7 @@ import type {
 export interface MemorizationProgressResponse {
   id: Uuid;
   studentId: Uuid;
+  studentName?: string;
   circleId: Uuid;
   teacherId: Uuid;
   surahNumber: number;
@@ -19,6 +20,9 @@ export interface MemorizationProgressResponse {
   audioUrl?: string;
   sessionDate: LocalDate;
   createdAt?: Instant;
+  /** Logged by the student; scores nothing until `verified`. */
+  selfReported?: boolean;
+  verified?: boolean;
 }
 
 export interface MemorizationProgressCreateRequest {

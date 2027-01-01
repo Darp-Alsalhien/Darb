@@ -1,0 +1,170 @@
+{
+  "ui": {
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "selectPlaceholder": "اختر…",
+    "searchPlaceholder": "ابحث…",
+    "noResults": "لا توجد نتائج",
+    "sidebar": "الشريط الجانبي",
+    "sidebarDescription": "يعرض الشريط الجانبي على الهاتف.",
+    "toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",
+    "loading": "جارٍ التحميل",
+    "breadcrumb": "مسار التنقل",
+    "more": "المزيد",
+    "errorTitle": "حدث خطأ ما",
+    "errorDescription": "تعذّر التحميل. يُرجى المحاولة مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "trendUp": "ارتفاع",
+    "trendDown": "انخفاض",
+    "trendFlat": "دون تغيير",
+    "actions": "إجراءات"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب.",
+    "maxLength": "الحد الأقصى للأحرف: {{max}}.",
+    "minLength": "الحد الأدنى للأحرف: {{min}}.",
+    "maxValue": "أدخل {{max}} أو أقل.",
+    "email": "أدخل بريداً إلكترونياً صحيحاً.",
+    "date": "أدخل تاريخاً صحيحاً.",
+    "time": "أدخل وقتاً صحيحاً.",
+    "selection": "اختر من القائمة.",
+    "amount": "أدخل مبلغاً صحيحاً، مثل 25 أو 25.50.",
+    "wholeNumber": "أدخل عدداً صحيحاً.",
+    "notNegative": "لا يمكن أن يكون العدد سالباً.",
+    "positive": "أدخل عدداً أكبر من صفر.",
+    "invalid": "هذه القيمة غير صالحة."
+  },
+  "teacher": {
+    "today": "حلقات اليوم",
+    "todayNone": "لا توجد حلقة مجدولة اليوم.",
+    "otherCircles": "حلقاتك الأخرى",
+    "takeAttendance": "تسجيل الحضور",
+    "attendanceTaken": "المسجَّل اليوم: {{done}} من {{total}}",
+    "students": "الطلاب: {{total}}",
+    "noCircles": "لم تُسند إليك حلقة نشطة بعد. مدير المسجد هو من يسند الحلقات.",
+    "grading": "بانتظار تقييمك",
+    "gradingDescription": "تسميعات سجّلها الطلاب بأنفسهم، ويُعتمد كل منها بتقييمك.",
+    "gradingNone": "لا يوجد ما ينتظر التقييم.",
+    "recitation": "السورة {{surah}}، الآيات {{from}}–{{to}}",
+    "gradeFor": "تقييم {{name}}",
+    "graded": "تم تقييم {{name}}.",
+    "more": "المعروض {{shown}} من {{total}}. قيّم هذه لتظهر التالية.",
+    "week": "هذا الأسبوع في حلقاتك",
+    "challenge": "تحدي الحلقة: {{current}} من {{target}} نقطة",
+    "challengeDone": "اكتمل التحدي",
+    "topNone": "لم تُسجَّل نقاط هذا الأسبوع بعد.",
+    "points": "النقاط: {{points}}",
+    "care": "قد يحتاج إلى كلمة طيبة",
+    "careDescription": "غيابان أو أكثر خلال آخر 14 يوماً.",
+    "careNone": "لم يغب أحد عن جلستين خلال آخر 14 يوماً.",
+    "absences": "مرات الغياب: {{total}}",
+    "shortcuts": "روابط سريعة"
+  },
+  "roster": {
+    "allPresent": "الجميع حاضر",
+    "undo": "تراجع",
+    "save": "حفظ الحضور",
+    "saved": "محفوظ",
+    "unsaved": "غير محفوظ",
+    "saving": "جارٍ الحفظ…",
+    "failed": "تعذّر الحفظ",
+    "notMarked": "لم يُسجَّل",
+    "summary": "المسجَّل {{marked}} من {{total}} · غير المحفوظ: {{unsaved}}",
+    "savedToast": "تم حفظ الحضور. عدد السجلات: {{total}}",
+    "failedToast": "تعذّر حفظ بعض الصفوف: {{total}}. حاول مرة أخرى.",
+    "excuse": "عذر أرسلته الأسرة بانتظار تأكيدك",
+    "confirmExcuse": "تأكيد العذر",
+    "excuseConfirmed": "تم تأكيد العذر.",
+    "document": "فتح المستند",
+    "statusFor": "حضور {{name}}"
+  },
+  "progress": {
+    "title": "التقدّم",
+    "juz": "الأجزاء المحفوظة",
+    "juzOf": "{{count}} من 30",
+    "points": "مجموع النقاط",
+    "level": "المستوى {{level}}",
+    "streak": "المواظبة الحالية",
+    "longest": "الأطول: {{total}}",
+    "week": "الحضور هذا الأسبوع",
+    "weekValue": "{{attended}} من {{scheduled}}",
+    "recitations": "التسميعات: {{total}}",
+    "setJuz": "تحديد الأجزاء المحفوظة",
+    "setJuzHint": "اختر عدد الأجزاء التي حفظها الطالب من 30 جزءاً.",
+    "saveJuz": "حفظ",
+    "juzSaved": "تم تحديث الأجزاء المحفوظة.",
+    "lowerTitle": "هل تريد إنقاص الأجزاء المحفوظة؟",
+    "lowerDescription": "سيتغير العدد من {{from}} إلى {{to}}، وستظهر محطات مضيئة أقل في مسار الطالب.",
+    "lowerConfirm": "نعم، أنقص العدد"
+  },
+  "days": {
+    "label": "الأيام"
+  },
+  "enums": {
+    "paymentStatus": {
+      "PENDING": "قيد الانتظار",
+      "PARTIAL": "مدفوع جزئياً",
+      "PAID": "مدفوع",
+      "OVERDUE": "متأخر",
+      "WAIVED": "مُعفى",
+      "REFUNDED": "مُسترد"
+    },
+    "paymentMethod": {
+      "CASH": "نقداً",
+      "BANK_TRANSFER": "تحويل بنكي",
+      "CARD": "بطاقة",
+      "ONLINE": "عبر الإنترنت",
+      "OTHER": "أخرى"
+    },
+    "paymentCycle": {
+      "MONTHLY": "شهري",
+      "QUARTERLY": "ربع سنوي",
+      "SEMESTER": "فصلي",
+      "ANNUAL": "سنوي",
+      "ONE_TIME": "مرة واحدة"
+    },
+    "messageStatus": {
+      "SENT": "مُرسلة",
+      "DELIVERED": "وصلت",
+      "READ": "مقروءة"
+    },
+    "notificationStatus": {
+      "PENDING": "قيد الانتظار",
+      "SENT": "مُرسل",
+      "DELIVERED": "وصل",
+      "FAILED": "فشل",
+      "READ": "مقروء"
+    },
+    "notificationChannel": {
+      "IN_APP": "داخل التطبيق",
+      "SMS": "رسالة نصية",
+      "EMAIL": "البريد الإلكتروني",
+      "PUSH": "إشعار فوري"
+    },
+    "reportType": {
+      "ATTENDANCE_SUMMARY": "ملخص الحضور",
+      "FINANCIAL": "مالي",
+      "STUDENT_PROGRESS": "تقدّم الطلاب",
+      "TEACHER_PERFORMANCE": "أداء المعلمين",
+      "ENROLLMENT": "التسجيل"
+    },
+    "stuckWork": {
+      "PENDING_JOIN": "طلب انضمام ينتظر"
+    }
+  },
+  "payments": {
+    "mosqueRequired": "اختر مسجداً لعرض مدفوعاته."
+  },
+  "onboarding": {
+    "parentTitle": "اربط حساب طفلك",
+    "parentDescription": "اطلب رمز دعوة ولي الأمر من معلّم طفلك أو من المسجد. اكتبه أو الصقه أدناه لتتابع حضور طفلك وتقدّمه."
+  },
+  "students": {
+    "parentDescription": "أبناؤك المرتبطون بحسابك وسجلاتهم."
+  },
+  "audit": {
+    "label": "سبب هذا التغيير",
+    "why": "أنت تُجري هذا التغيير بصفتك مشرف المنصة. يُحفظ سبب مختصر مع التغيير في سجلات المنصة.",
+    "title": "لماذا تُجري هذا التغيير؟"
+  }
+}

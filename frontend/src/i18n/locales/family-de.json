@@ -1,0 +1,147 @@
+{
+  "dashboard": {
+    "title": "Ihre Kinder in dieser Woche",
+    "description": "Fortschritt, Anwesenheit und Ermutigung auf einen Blick."
+  },
+  "common": {
+    "childSwitcher": "Kind auswählen"
+  },
+  "attention": {
+    "title": "Braucht Aufmerksamkeit",
+    "absence": "{{name}}: Abwesenheit am {{date}}, noch ohne Entschuldigung.",
+    "excuseWaiting": "{{name}}: {{date}}. Entschuldigung gesendet, wartet auf die Lehrkraft.",
+    "submitExcuse": "Entschuldigung einreichen",
+    "overdue": "{{name}}: Das Ziel „{{title}}“ war am {{date}} fällig.",
+    "overdueUndated": "{{name}}: Der Termin für das Ziel „{{title}}“ ist überschritten.",
+    "viewGoals": "Ziele ansehen",
+    "noneAttended": "{{name}}: In dieser Woche noch keine Stunde besucht.",
+    "viewWeek": "Woche ansehen",
+    "checkFailed": "{{name}}: Offene Punkte konnten nicht geprüft werden.",
+    "retry": "Erneut versuchen"
+  },
+  "card": {
+    "details": "Details ansehen",
+    "encourage": "Ermutigen",
+    "encourageName": "{{name}} ermutigen",
+    "detailsName": "Details ansehen: {{name}}",
+    "pathLabel": "{{name}}: {{done}} von {{total}} Juz auswendig gelernt",
+    "juz": "{{done}} von {{total}} Juz",
+    "thisWeek": "Diese Woche",
+    "sessions": "Besuchte Stunden",
+    "sessionsValue": "{{attended}} von {{scheduled}}",
+    "noSessions": "Noch keine",
+    "recitations": "Rezitationen",
+    "points": "Punkte",
+    "streak": "Aktuelle Serie",
+    "streakValue_one": "{{count}} Stunde",
+    "streakValue_other": "{{count}} Stunden",
+    "nextGoal": "Nächstes Ziel",
+    "noGoal": "Derzeit kein offenes Ziel.",
+    "due": "Fällig am {{date}}",
+    "loadError": "Die Woche von {{name}} konnte nicht geladen werden."
+  },
+  "child": {
+    "back": "Alle Kinder",
+    "weekTitle": "Diese Woche",
+    "progressTitle": "Punkte pro Woche",
+    "attendanceTitle": "Anwesenheit der letzten 4 Wochen",
+    "goalsTitle": "Ziele",
+    "noGoals": "Es wurden noch keine Ziele festgelegt.",
+    "recitationsTitle": "Letzte Rezitationen",
+    "noRecitations": "Noch keine Rezitationen erfasst.",
+    "surah": "Sure {{surah}}, Verse {{from}}–{{to}}",
+    "noGrade": "Wartet auf die Lehrkraft",
+    "selfReported": "Selbst eingetragen",
+    "teacherNote": "Anmerkung der Lehrkraft",
+    "badgesTitle": "Abzeichen",
+    "circleTitle": "Kreis: {{name}}",
+    "rank": "Platz {{rank}} von {{count}} in dieser Woche",
+    "notRanked": "In dieser Woche noch keine Punkte, daher gibt es noch keine Platzierung.",
+    "noCircle": "Noch kein Kreis, daher gibt es weder Rangliste noch Herausforderung.",
+    "encouragementsTitle": "Ermutigungen",
+    "noEncouragements": "Noch keine Ermutigung gesendet. Schon eine kurze kann viel bedeuten.",
+    "showFewer": "Weniger anzeigen",
+    "badgesEarned": "{{earned}} von {{total}} erreicht",
+    "showAll": "Alle anzeigen",
+    "sentBy": "Von {{name}}",
+    "unlinkedTitle": "Diese Seite ist nicht verfügbar",
+    "unlinkedDescription": "Dieses Profil ist nicht mit Ihrem Konto verknüpft. Sie sehen nur Ihre eigenen Kinder.",
+    "backToDashboard": "Zu meinen Kindern"
+  },
+  "goalStatus": {
+    "IN_PROGRESS": "In Arbeit",
+    "COMPLETED": "Erreicht",
+    "OVERDUE": "Termin überschritten",
+    "CANCELLED": "Abgebrochen"
+  },
+  "goalDone": "Erreicht am {{date}}",
+  "grade": {
+    "EXCELLENT": "Ausgezeichnet",
+    "VERY_GOOD": "Sehr gut",
+    "GOOD": "Gut",
+    "ACCEPTABLE": "Ausreichend",
+    "POOR": "Braucht Übung"
+  },
+  "attendance": {
+    "weekOf": "Woche ab {{date}}",
+    "excuseWaiting": "Entschuldigung gesendet, wartet auf die Lehrkraft",
+    "empty": "In diesem Zeitraum ist keine Anwesenheit erfasst.",
+    "emptyAll": "Es wurde noch keine Anwesenheit erfasst.",
+    "reason": "Grund: {{reason}}",
+    "sentByYou": "Entschuldigung von der Familie eingereicht",
+    "excuseFor": "Entschuldigung einreichen: {{date}}",
+    "showMore": "Frühere Stunden anzeigen"
+  },
+  "excuse": {
+    "title": "Entschuldigung einreichen",
+    "description": "{{name}}, {{date}}, {{circle}}",
+    "streakNote": "Die Serie bleibt nur erhalten, wenn die Lehrkraft die Entschuldigung bestätigt.",
+    "reason": "Grund",
+    "send": "Entschuldigung senden",
+    "sending": "Wird gesendet …",
+    "cancel": "Abbrechen",
+    "success": "Die Entschuldigung wurde gesendet.",
+    "error": "Die Entschuldigung konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+  },
+  "encourage": {
+    "title": "{{name}} ermutigen",
+    "description": "Wählen Sie eine Karte. Ein Druck sendet sie.",
+    "cards": {
+      "MASHALLAH": "Maschallah",
+      "PROUD": "Ich bin stolz auf dich",
+      "KEEP_GOING": "Weiter so",
+      "WELL_DONE": "Gut gemacht",
+      "DUA": "Ich mache Du’a für dich"
+    },
+    "sentTitle": "An {{name}} gesendet",
+    "sentDescription": "„{{message}}“ ist angekommen.",
+    "done": "Fertig",
+    "limitTitle": "Tageslimit erreicht",
+    "limitDescription": "Sie können pro Kind bis zu 5 Ermutigungen am Tag senden. Morgen geht es wieder.",
+    "errorTitle": "Nicht gesendet",
+    "errorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "noChild": {
+    "title": "Noch kein Kind verknüpft",
+    "description": "Bitten Sie die Lehrkraft oder die Moschee Ihres Kindes um den Eltern-Einladungscode. Geben Sie ihn dann hier ein, um die Woche Ihres Kindes zu sehen.",
+    "action": "Einladungscode eingeben"
+  },
+  "children": {
+    "error": "Ihre Kinder konnten nicht geladen werden."
+  },
+  "roster": {
+    "memorization": "Auswendiglernen",
+    "goals": "Ziele",
+    "record": "Schülerakte"
+  },
+  "circles": {
+    "description": "Die Kreise, die Ihre Kinder besuchen.",
+    "empty": "Noch kein Kreis",
+    "emptyDescription": "Kreise erscheinen hier, sobald die Moschee ein Kind angemeldet hat.",
+    "error": "Die Kreise konnten nicht geladen werden.",
+    "students": "Teilnehmend",
+    "separator": ", ",
+    "days": "Tage",
+    "time": "Uhrzeit"
+  }
+}

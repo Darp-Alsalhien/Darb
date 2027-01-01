@@ -21,7 +21,9 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/features/auth/hooks/use-auth.ts";
-import { useMosques } from "@/features/mosques/hooks/use-mosques.ts";
+import {
+  useAllMosques,
+} from "@/features/mosques/hooks/use-mosques.ts";
 import {
   useCreateReport,
   useMosqueReports,
@@ -36,9 +38,11 @@ import {
   applyFieldErrors,
   toMutationError,
 } from "@/lib/errors/map-api-error.ts";
+import { formatDateTime } from "@/lib/format/dates.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 import { normalizeApiRole } from "@/lib/navigation/app-nav.ts";
 import type { ReportType } from "@/lib/types/api.ts";
+import { translateError } from "@/lib/validation.ts";
 
 const REPORT_TYPES: ReportType[] = [
   "ATTENDANCE_SUMMARY",
@@ -48,12 +52,8 @@ const REPORT_TYPES: ReportType[] = [
   "ENROLLMENT",
 ];
 
-function formatInstant(value: string): string {
-  return new Date(value).toLocaleString();
-}
-
 export function ReportsPage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { user } = useAuth();
   const { mosqueId: workspaceMosqueId } = useWorkspace();
   const isSuperAdmin = user ? normalizeApiRole(user.role) === "SUPER_ADMIN" : false;
@@ -65,8 +65,8 @@ export function ReportsPage() {
     ? selectedMosqueId || workspaceMosqueId || undefined
     : workspaceMosqueId ?? undefined;
 
-  const { data: mosquesPage } = useMosques({ page: 0, size: 100 });
-  const { data, isLoading } = useMosqueReports(activeMosqueId, params);
+  const { data: mosquesPage } = useAllMosques();
+  const { data, isLoading, isError, refetch } = useMosqueReports(activeMosqueId, params);
 
   const columns = useMemo(
     () => [
@@ -81,7 +81,7 @@ export function ReportsPage() {
         id: "type",
         header: t("reports.type"),
         cell: (row: ReportResponse) => (
-          <Badge variant="outline">{row.type}</Badge>
+          <Badge variant="outline">{t(`enums.reportType.${row.type}`, { ns: "staff" })}</Badge>
         ),
       },
       {
@@ -89,14 +89,14 @@ export function ReportsPage() {
         header: t("reports.generatedAt"),
         cell: (row: ReportResponse) => (
           <span className="text-sm text-muted-foreground">
-            {formatInstant(row.generatedAt)}
+            {formatDateTime(row.generatedAt, i18n.language)}
           </span>
         ),
       },
       {
         id: "actions",
         header: "",
-        className: "w-32 text-right",
+        className: "w-32 text-end",
         cell: (row: ReportResponse) =>
           row.fileUrl ? (
             <Button variant="outline" size="sm" asChild>
@@ -110,7 +110,7 @@ export function ReportsPage() {
           ),
       },
     ],
-    [t],
+    [i18n.language, t],
   );
 
   return (
@@ -127,7 +127,7 @@ export function ReportsPage() {
       />
 
       {isSuperAdmin ? (
-        <Field className="max-w-sm">
+        <Field className="w-full max-w-sm">
           <FieldLabel>{t("reports.mosque")}</FieldLabel>
           <Select
             value={selectedMosqueId || activeMosqueId || ""}
@@ -136,7 +136,7 @@ export function ReportsPage() {
               setPage(0);
             }}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label={t("reports.mosque")}>
               <SelectValue placeholder={t("reports.mosquePlaceholder")} />
             </SelectTrigger>
             <SelectContent>
@@ -157,6 +157,8 @@ export function ReportsPage() {
           columns={columns}
           data={data}
           isLoading={isLoading}
+          isError={isError}
+          onRetry={() => void refetch()}
           emptyMessage={t("reports.empty")}
           onPageChange={setPage}
         />
@@ -233,19 +235,19 @@ function ReportCreateDialog({
     >
       <FieldGroup>
         <Field>
-          <FieldLabel>{t("reports.type")}</FieldLabel>
+          <FieldLabel htmlFor="report-type">{t("reports.type")}</FieldLabel>
           <Controller
             control={control}
             name="type"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger>
+                <SelectTrigger id="report-type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {REPORT_TYPES.map((type) => (
                     <SelectItem key={type} value={type}>
-                      {type}
+                      {t(`enums.reportType.${type}`, { ns: "staff" })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -254,15 +256,16 @@ function ReportCreateDialog({
           />
         </Field>
         <Field data-invalid={!!errors.title}>
-          <FieldLabel>{t("reports.reportTitle")}</FieldLabel>
-          <Input {...register("title")} />
+          <FieldLabel htmlFor="report-title">{t("reports.reportTitle")}</FieldLabel>
+          <Input id="report-title" aria-invalid={!!errors.title} {...register("title")} />
           {errors.title ? (
-            <p className="text-sm text-destructive">{errors.title.message}</p>
+            <p className="text-sm text-destructive">{translateError(errors.title.message)}</p>
           ) : null}
         </Field>
         <Field>
-          <FieldLabel>{t("reports.filters")}</FieldLabel>
+          <FieldLabel htmlFor="report-filters">{t("reports.filters")}</FieldLabel>
           <Textarea
+            id="report-filters"
             rows={3}
             placeholder={t("reports.filtersPlaceholder")}
             {...register("filters")}

@@ -1,0 +1,170 @@
+{
+  "ui": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "selectPlaceholder": "Auswählen…",
+    "searchPlaceholder": "Suchen…",
+    "noResults": "Keine Ergebnisse",
+    "sidebar": "Seitenleiste",
+    "sidebarDescription": "Zeigt die mobile Seitenleiste an.",
+    "toggleSidebar": "Seitenleiste ein- oder ausblenden",
+    "loading": "Wird geladen",
+    "breadcrumb": "Brotkrümelnavigation",
+    "more": "Mehr",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorDescription": "Das konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "trendUp": "Gestiegen",
+    "trendDown": "Gesunken",
+    "trendFlat": "Unverändert",
+    "actions": "Aktionen"
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "maxLength": "Höchstens {{max}} Zeichen.",
+    "minLength": "Mindestens {{min}} Zeichen.",
+    "maxValue": "Höchstens {{max}} eingeben.",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "date": "Geben Sie ein gültiges Datum ein.",
+    "time": "Geben Sie eine gültige Uhrzeit ein.",
+    "selection": "Wählen Sie eine Option aus der Liste.",
+    "amount": "Geben Sie einen gültigen Betrag ein, z. B. 25 oder 25.50.",
+    "wholeNumber": "Geben Sie eine ganze Zahl ein.",
+    "notNegative": "Die Zahl darf nicht negativ sein.",
+    "positive": "Geben Sie eine Zahl größer als null ein.",
+    "invalid": "Dieser Wert ist ungültig."
+  },
+  "teacher": {
+    "today": "Heutige Halaqat",
+    "todayNone": "Heute ist keine Halaqa geplant.",
+    "otherCircles": "Ihre anderen Halaqat",
+    "takeAttendance": "Anwesenheit erfassen",
+    "attendanceTaken": "Heute erfasst: {{done}} von {{total}}",
+    "students": "Schüler: {{total}}",
+    "noCircles": "Ihnen ist noch keine aktive Halaqa zugewiesen. Die Moschee-Verwaltung weist Halaqat zu.",
+    "grading": "Wartet auf Ihre Bewertung",
+    "gradingDescription": "Von Schülern selbst eingetragene Rezitationen. Ihre Bewertung bestätigt sie.",
+    "gradingNone": "Nichts wartet auf eine Bewertung.",
+    "recitation": "Sure {{surah}}, Verse {{from}}–{{to}}",
+    "gradeFor": "Bewertung für {{name}}",
+    "graded": "{{name}} wurde bewertet.",
+    "more": "{{shown}} von {{total}} werden angezeigt. Bewerten Sie diese, um die nächsten zu sehen.",
+    "week": "Diese Woche in Ihren Halaqat",
+    "challenge": "Halaqa-Challenge: {{current}} von {{target}} Punkten",
+    "challengeDone": "Challenge geschafft",
+    "topNone": "Diese Woche wurden noch keine Punkte erfasst.",
+    "points": "{{points}} Punkte",
+    "care": "Ein freundliches Wort könnte helfen",
+    "careDescription": "Zwei oder mehr Fehltage in den letzten 14 Tagen.",
+    "careNone": "Niemand hat in den letzten 14 Tagen zweimal gefehlt.",
+    "absences": "Fehltage: {{total}}",
+    "shortcuts": "Schnellzugriff"
+  },
+  "roster": {
+    "allPresent": "Alle anwesend",
+    "undo": "Rückgängig",
+    "save": "Anwesenheit speichern",
+    "saved": "Gespeichert",
+    "unsaved": "Nicht gespeichert",
+    "saving": "Wird gespeichert…",
+    "failed": "Speichern fehlgeschlagen",
+    "notMarked": "Nicht erfasst",
+    "summary": "{{marked}} von {{total}} erfasst · ungespeichert: {{unsaved}}",
+    "savedToast": "Anwesenheit gespeichert. Einträge: {{total}}",
+    "failedToast": "Nicht gespeicherte Zeilen: {{total}}. Bitte erneut versuchen.",
+    "excuse": "Von der Familie gesendete Entschuldigung wartet auf Sie",
+    "confirmExcuse": "Entschuldigung bestätigen",
+    "excuseConfirmed": "Entschuldigung bestätigt.",
+    "document": "Dokument öffnen",
+    "statusFor": "Anwesenheit von {{name}}"
+  },
+  "progress": {
+    "title": "Fortschritt",
+    "juz": "Auswendig gelernte Dschuz",
+    "juzOf": "{{count}} von 30",
+    "points": "Punkte gesamt",
+    "level": "Stufe {{level}}",
+    "streak": "Aktuelle Serie",
+    "longest": "Längste: {{total}}",
+    "week": "Anwesenheit diese Woche",
+    "weekValue": "{{attended}} von {{scheduled}}",
+    "recitations": "Rezitationen: {{total}}",
+    "setJuz": "Gelernte Dschuz festlegen",
+    "setJuzHint": "Wählen Sie, wie viele der 30 Dschuz auswendig gelernt sind.",
+    "saveJuz": "Speichern",
+    "juzSaved": "Gelernte Dschuz aktualisiert.",
+    "lowerTitle": "Anzahl der Dschuz verringern?",
+    "lowerDescription": "Der Wert ändert sich von {{from}} auf {{to}}. Auf dem Weg leuchten dann weniger Stationen.",
+    "lowerConfirm": "Ja, verringern"
+  },
+  "days": {
+    "label": "Tage"
+  },
+  "enums": {
+    "paymentStatus": {
+      "PENDING": "Offen",
+      "PARTIAL": "Teilweise bezahlt",
+      "PAID": "Bezahlt",
+      "OVERDUE": "Überfällig",
+      "WAIVED": "Erlassen",
+      "REFUNDED": "Erstattet"
+    },
+    "paymentMethod": {
+      "CASH": "Bar",
+      "BANK_TRANSFER": "Überweisung",
+      "CARD": "Karte",
+      "ONLINE": "Online",
+      "OTHER": "Sonstiges"
+    },
+    "paymentCycle": {
+      "MONTHLY": "Monatlich",
+      "QUARTERLY": "Vierteljährlich",
+      "SEMESTER": "Pro Semester",
+      "ANNUAL": "Jährlich",
+      "ONE_TIME": "Einmalig"
+    },
+    "messageStatus": {
+      "SENT": "Gesendet",
+      "DELIVERED": "Zugestellt",
+      "READ": "Gelesen"
+    },
+    "notificationStatus": {
+      "PENDING": "Ausstehend",
+      "SENT": "Gesendet",
+      "DELIVERED": "Zugestellt",
+      "FAILED": "Fehlgeschlagen",
+      "READ": "Gelesen"
+    },
+    "notificationChannel": {
+      "IN_APP": "In der App",
+      "SMS": "SMS",
+      "EMAIL": "E-Mail",
+      "PUSH": "Push"
+    },
+    "reportType": {
+      "ATTENDANCE_SUMMARY": "Anwesenheitsübersicht",
+      "FINANCIAL": "Finanzen",
+      "STUDENT_PROGRESS": "Lernfortschritt",
+      "TEACHER_PERFORMANCE": "Leistung der Lehrkräfte",
+      "ENROLLMENT": "Einschreibungen"
+    },
+    "stuckWork": {
+      "PENDING_JOIN": "Offene Beitrittsanfrage"
+    }
+  },
+  "payments": {
+    "mosqueRequired": "Wählen Sie eine Moschee, um deren Zahlungen zu sehen."
+  },
+  "onboarding": {
+    "parentTitle": "Kind verknüpfen",
+    "parentDescription": "Fragen Sie die Lehrkraft Ihres Kindes oder Ihre Moschee nach dem Eltern-Einladungscode. Geben Sie ihn unten ein, um Anwesenheit und Fortschritt Ihres Kindes zu sehen."
+  },
+  "students": {
+    "parentDescription": "Ihre verknüpften Kinder und deren Angaben."
+  },
+  "audit": {
+    "label": "Grund für diese Änderung",
+    "why": "Sie nehmen diese Änderung als Plattformverwaltung vor. Ein kurzer Grund wird zusammen mit der Änderung in den Unterlagen der Plattform gespeichert.",
+    "title": "Warum nehmen Sie diese Änderung vor?"
+  }
+}

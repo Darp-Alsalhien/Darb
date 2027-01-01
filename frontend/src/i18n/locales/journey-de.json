@@ -1,0 +1,304 @@
+{
+  "points": {
+    "count_one": "{{count}} Punkt",
+    "count_other": "{{count}} Punkte"
+  },
+  "dashboard": {
+    "greeting": "As-salamu alaikum, {{name}}",
+    "subtitle": "Jeder Schritt auf deinem Weg zählt."
+  },
+  "path": {
+    "juz": "{{done}} von {{total}} Dschuz",
+    "label": "Lernweg: {{done}} von {{total}} Dschuz auswendig gelernt",
+    "open": "Meinen Weg öffnen"
+  },
+  "myPath": {
+    "description": "Dein Auswendiglernen, deine Punkte und Abzeichen an einem Ort."
+  },
+  "next": {
+    "title": "Dein nächster Schritt",
+    "due": "Fällig am {{date}}",
+    "wasDue": "Geplant für den {{date}}. Du kannst es noch schaffen.",
+    "noDue": "Ohne Termin",
+    "viewGoals": "Ziele ansehen",
+    "logTitle": "Trage eine Rezitation ein",
+    "logText": "Zeig deiner Lehrkraft, was du heute geübt hast.",
+    "logAction": "Rezitation eintragen",
+    "noCircleTitle": "Tritt einem Lernkreis bei",
+    "noCircleText": "Du bist noch in keinem Kreis. Bitte deine Lehrkraft oder die Moscheeverwaltung, dich hinzuzufügen. Dann erscheinen hier deine Stunden, deine Rangliste und deine Ziele.",
+    "circlesAction": "Kreise ansehen",
+    "noMosqueText": "Tritt zuerst deiner Moschee bei. Danach kannst du in einen Lernkreis aufgenommen werden.",
+    "joinMosque": "Moschee beitreten"
+  },
+  "level": {
+    "title": "Stufe",
+    "value": "Stufe {{level}}",
+    "progress": "{{current}} von {{next}} Punkten bis Stufe {{level}}"
+  },
+  "week": {
+    "title": "Diese Woche",
+    "details": "Besuchte Stunden: {{attended}}/{{scheduled}} · Rezitationen: {{recitations}}"
+  },
+  "streak": {
+    "title": "Aktuelle Serie",
+    "value_one": "{{count}} Stunde",
+    "value_other": "{{count}} Stunden",
+    "longest_one": "Rekord: {{count}} Stunde in Folge",
+    "longest_other": "Rekord: {{count}} Stunden in Folge",
+    "none": "Eine Serie beginnt mit der ersten besuchten Stunde."
+  },
+  "ranking": {
+    "title": "Rangliste des Kreises",
+    "description": "Fleißpunkte dieser Woche",
+    "unranked": "Mit deinen ersten Punkten dieser Woche bist du in der Rangliste dabei.",
+    "you": "Du",
+    "rank": "Platz {{rank}}",
+    "circle": "Kreis",
+    "noCircle": "Die Rangliste erscheint, sobald du in einem Kreis bist."
+  },
+  "encouragement": {
+    "title": "Von deiner Familie",
+    "from": "Von {{name}}",
+    "empty": "Ermutigungen deiner Eltern erscheinen hier.",
+    "codes": {
+      "MASHALLAH": "Maschallah",
+      "PROUD": "Ich bin stolz auf dich",
+      "KEEP_GOING": "Weiter so",
+      "WELL_DONE": "Gut gemacht",
+      "DUA": "Ich mache Du’a für dich"
+    }
+  },
+  "badges": {
+    "title": "Abzeichen",
+    "all": "Alle Abzeichen",
+    "recent": "Deine Abzeichen",
+    "first": "Dein erstes Abzeichen bekommst du mit deiner ersten Rezitation.",
+    "empty": "Noch keine Abzeichen.",
+    "earned": "Erreicht",
+    "progress": "{{progress}} von {{target}}",
+    "names": {
+      "FIRST_RECITATION": "Lichtecho",
+      "RECITATIONS_25": "Echomuschel",
+      "RECITATIONS_100": "Kristallklang",
+      "STREAK_7": "Warme Glut",
+      "STREAK_30": "Ruhige Laterne",
+      "STREAK_100": "Kleine Sonne",
+      "EXCELLENT_10": "Heller Edelstein",
+      "EXCELLENT_50": "Sternjuwel",
+      "GOALS_5": "Kompass",
+      "GOALS_20": "Astrolabium",
+      "GOALS_ON_TIME_5": "Goldene Sanduhr",
+      "JUZ_1": "Lichtsamen",
+      "JUZ_5": "Spross",
+      "JUZ_10": "Kleines Tor",
+      "JUZ_15": "Brücke",
+      "JUZ_20": "Kuppel",
+      "JUZ_25": "Minarett",
+      "JUZ_30": "Stadt des Lichts",
+      "PERFECT_WEEK": "Perlenring",
+      "COMEBACK": "Aufsteigende Flamme",
+      "ACTIVE_WEEKS_8": "Geflochtener Knoten"
+    },
+    "descriptions": {
+      "FIRST_RECITATION": "Verdient durch die Eintragung der ersten Rezitation.",
+      "RECITATIONS_25": "Verdient bei 25 Rezitationen.",
+      "RECITATIONS_100": "Verdient bei 100 Rezitationen.",
+      "STREAK_7": "Verdient durch 7 Stunden in Folge.",
+      "STREAK_30": "Verdient durch 30 Stunden in Folge.",
+      "STREAK_100": "Verdient durch 100 Stunden in Folge.",
+      "EXCELLENT_10": "Verdient durch 10-mal „Ausgezeichnet“.",
+      "EXCELLENT_50": "Verdient durch 50-mal „Ausgezeichnet“.",
+      "GOALS_5": "Verdient durch 5 erreichte Ziele.",
+      "GOALS_20": "Verdient durch 20 erreichte Ziele.",
+      "GOALS_ON_TIME_5": "Verdient durch 5 Ziele, erreicht bis zum Termin.",
+      "JUZ_1": "Verdient durch das Auswendiglernen von 1 Dschuz.",
+      "JUZ_5": "Verdient durch das Auswendiglernen von 5 Dschuz.",
+      "JUZ_10": "Verdient durch das Auswendiglernen von 10 Dschuz.",
+      "JUZ_15": "Verdient durch das Auswendiglernen von 15 Dschuz.",
+      "JUZ_20": "Verdient durch das Auswendiglernen von 20 Dschuz.",
+      "JUZ_25": "Verdient durch das Auswendiglernen von 25 Dschuz.",
+      "JUZ_30": "Verdient durch das Auswendiglernen von 30 Dschuz.",
+      "PERFECT_WEEK": "Verdient durch Anwesenheit bei jeder Stunde einer Woche (mindestens 2).",
+      "COMEBACK": "Verdient durch 3 Stunden in Folge nach einer verpassten Stunde.",
+      "ACTIVE_WEEKS_8": "Verdient durch Punkte in 8 verschiedenen Wochen."
+    },
+    "cheers": {
+      "FIRST_RECITATION": "Eine Rezitation genügt für den Anfang.",
+      "RECITATIONS_25": "Übung macht deine Stimme sicher.",
+      "RECITATIONS_100": "Aus wenig wird nach und nach viel.",
+      "STREAK_7": "Dranbleiben ist eine Stärke.",
+      "STREAK_30": "Mit jeder Stunde wächst dein Licht.",
+      "STREAK_100": "Geduld trägt dich sehr weit.",
+      "EXCELLENT_10": "Sorgfalt hört man bei jedem Vers.",
+      "EXCELLENT_50": "Sorgfältige Arbeit glänzt.",
+      "GOALS_5": "Ein klares Ziel zeigt den Weg.",
+      "GOALS_20": "Ziel für Ziel findest du deine Richtung.",
+      "GOALS_ON_TIME_5": "Gut geplant fällt vieles leichter.",
+      "JUZ_1": "Jeder lange Weg beginnt mit einem ersten Teil.",
+      "JUZ_5": "Was du pflegst, wächst.",
+      "JUZ_10": "Auf deinem Weg öffnet sich ein neues Tor.",
+      "JUZ_15": "Zur Halbzeit lohnt sich der Blick nach vorn.",
+      "JUZ_20": "Schau, wie viel du schon mit dir trägst.",
+      "JUZ_25": "Das Ziel kommt in Sicht.",
+      "JUZ_30": "Der ganze Weg, Schritt für Schritt.",
+      "PERFECT_WEEK": "Eine ganze Woche, schön gemacht.",
+      "COMEBACK": "Neu anzufangen ist etwas, worauf man stolz sein kann.",
+      "ACTIVE_WEEKS_8": "Woche für Woche wird es zur Gewohnheit."
+    },
+    "families": {
+      "VOICE": "Stimme",
+      "FLAME": "Flamme",
+      "CRAFT": "Feinschliff",
+      "AIM": "Zielkurs",
+      "PATH": "Weg",
+      "HEART": "Herz",
+      "OTHER": "Weitere Schätze"
+    },
+    "next": "Als Nächstes",
+    "unknown": "Neuer Schatz",
+    "viewer": "{{name}} in 3D. Zieh mit dem Finger oder der Maus oder nutze die Pfeiltasten, um es zu drehen.",
+    "viewerStill": "Bild von {{name}}",
+    "youEarned": "Das hast du erreicht.",
+    "progressWords": "Bisher {{progress}} von {{target}}."
+  },
+  "celebrate": {
+    "juz": "Gut gemacht! Dein Weg zeigt jetzt {{done}} Dschuz.",
+    "level": "Du hast Stufe {{level}} erreicht!",
+    "badge": "Neues Abzeichen: {{name}}",
+    "more_one": "{{count}} weiterer neuer Schatz wartet auf dich.",
+    "more_other": "{{count}} weitere neue Schätze warten auf dich."
+  },
+  "mosque": {
+    "title": "Meine Moschee und Lehrkraft",
+    "teacher": "Lehrkraft",
+    "mosque": "Moschee",
+    "none": "Du bist noch keiner Moschee beigetreten."
+  },
+  "links": {
+    "title": "Schnellzugriff",
+    "goals": "Ziele",
+    "recitations": "Rezitationen",
+    "attendance": "Anwesenheit",
+    "achievements": "Erfolge"
+  },
+  "chart": {
+    "title": "Letzte 8 Wochen",
+    "description": "Punkte pro Woche",
+    "empty": "In den letzten 8 Wochen noch keine Punkte.",
+    "item_one": "Woche ab {{date}}: {{count}} Punkt",
+    "item_other": "Woche ab {{date}}: {{count}} Punkte"
+  },
+  "challenge": {
+    "title": "Wochenaufgabe des Kreises",
+    "description": "Der ganze Kreis sammelt gemeinsam Punkte.",
+    "progress": "{{current}} von {{target}} Punkten",
+    "done": "Gemeinsam geschafft. Maschallah!",
+    "keepGoing": "Jeder Punkt bringt den Kreis näher ans Ziel.",
+    "empty": "Die Aufgabe beginnt, sobald der Kreis Schüler hat."
+  },
+  "rules": {
+    "title": "So funktionieren die Punkte",
+    "attendance": "Anwesenheit: anwesend 10 Punkte, verspätet 6 Punkte, sonst 0.",
+    "recitation": "Eine benotete Rezitation: 10 Punkte plus 2 × Note (Ausgezeichnet 20, Sehr gut 18, Gut 16, Ausreichend 14, Schwach 12).",
+    "best": "Pro Kreis und Tag zählt nur deine beste Rezitation.",
+    "self": "Eine selbst eingetragene Rezitation bringt erst Punkte, wenn deine Lehrkraft sie benotet hat.",
+    "goal": "Ein erreichtes Ziel: 30 Punkte bis zum Termin, sonst 20.",
+    "level": "Um Stufe n abzuschließen, brauchst du 100 × n Punkte.",
+    "streak": "Deine Serie zählt aufeinanderfolgende Stunden, in denen du anwesend oder verspätet warst. Ferien und vom Personal bestätigte Entschuldigungen unterbrechen sie nicht. Fehlen oder eine selbst eingereichte Entschuldigung, bis das Personal sie bestätigt, setzt sie zurück.",
+    "week": "Eine Woche läuft von Montag bis Sonntag in der Zeitzone deiner Moschee. Bei gleichen Punkten gibt es denselben Platz.",
+    "challenge": "Das Ziel der Wochenaufgabe sind 40 Punkte je aktivem Schüler."
+  },
+  "goals": {
+    "surah": "Sure {{surah}}",
+    "noSurah": "Keine Sure",
+    "juz": "Dschuz {{number}}",
+    "due": "Fällig am {{date}}",
+    "completedOn": "Erreicht am {{date}}",
+    "open": "Offene Ziele",
+    "finished": "Abgeschlossen",
+    "emptyTitle": "Noch keine Ziele",
+    "emptyStudent": "Hier erscheinen die Ziele von deiner Lehrkraft.",
+    "emptyOther": "Für diesen Schüler wurden noch keine Ziele gesetzt.",
+    "statusOf": "Status von {{title}}",
+    "ownDescription": "Darauf arbeitest du hin."
+  },
+  "recitation": {
+    "log": "Rezitation eintragen",
+    "logTitle": "Trage deine Rezitation ein",
+    "logHint": "Deine Lehrkraft prüft sie und benotet sie. Mit der Note kommen die Punkte.",
+    "saved": "Gespeichert. Warten auf deine Lehrkraft.",
+    "waiting": "Wartet auf die Lehrkraft",
+    "selfLogged": "Vom Schüler eingetragen",
+    "surah": "Sure {{surah}}",
+    "ayahs": "Vers {{from}}–{{to}}",
+    "tajweed": "Tadschwid {{score}}/100",
+    "grade": "Benoten",
+    "gradeTitle": "Rezitation benoten",
+    "graded": "Note gespeichert.",
+    "emptyTitle": "Noch keine Rezitationen",
+    "emptyStudent": "Trag ein, was du geübt hast. Deine Lehrkraft prüft es.",
+    "emptyOther": "Für diesen Schüler wurden noch keine Rezitationen erfasst.",
+    "noCircle": "Sobald du in einem Lernkreis bist, kannst du Rezitationen eintragen.",
+    "waitingOther": "Wartet auf die Lehrkraft",
+    "ayahHeader": "Verse",
+    "surahHeader": "Sure",
+    "ownDescription": "Was du rezitiert hast und wie es lief."
+  },
+  "awards": {
+    "title": "Auszeichnungen deiner Lehrkräfte",
+    "listTitle": "Auszeichnungen",
+    "awarded": "Verliehen am {{date}}",
+    "emptyTitle": "Noch keine Auszeichnungen",
+    "emptyStudent": "Hier erscheinen Auszeichnungen deiner Lehrkräfte.",
+    "emptyOther": "Es wurden noch keine Auszeichnungen verliehen.",
+    "titleLabel": "Titel",
+    "descriptionLabel": "Beschreibung",
+    "ownDescription": "Deine Abzeichen und die Auszeichnungen deiner Lehrkräfte."
+  },
+  "validation": {
+    "title": "Bitte einen Titel mit höchstens 200 Zeichen eingeben.",
+    "circle": "Bitte einen Kreis wählen.",
+    "student": "Bitte einen Schüler wählen.",
+    "teacher": "Dieser Kreis hat keine Lehrkraft.",
+    "mosque": "Bitte eine Moschee wählen.",
+    "surah": "Bitte eine Surennummer von 1 bis 114 eingeben.",
+    "ayahAboveSurah": "Sure {{surah}} hat {{max}} Verse. Gib eine Zahl bis {{max}} ein.",
+    "juz": "Bitte eine Dschuz-Nummer von 1 bis 30 eingeben.",
+    "ayah": "Bitte eine Versnummer ab 1 eingeben.",
+    "score": "Bitte eine ganze Zahl von 0 bis 100 eingeben.",
+    "date": "Bitte ein Datum wählen.",
+    "grade": "Bitte eine Note wählen.",
+    "url": "Bitte eine gültige Webadresse eingeben.",
+    "tooLong": "Dieser Text ist zu lang."
+  },
+  "worlds": {
+    "legend": "Wähle deinen Weg",
+    "saveError": "Deine Wahl konnte nicht gespeichert werden. Versuch es noch einmal.",
+    "names": {
+      "VALLEY": "Tal der Laternen",
+      "STARS": "Sternenhimmel",
+      "GARDEN": "Wachsender Garten",
+      "SEA": "Meer des Lichts",
+      "SUMMIT": "Berg des Lichts"
+    },
+    "descriptions": {
+      "VALLEY": "Zünde mit jedem Dschuz eine Laterne an und sieh das Tal erwachen.",
+      "STARS": "Jeder Dschuz bringt einen Stern zum Leuchten, und dein Himmel füllt sich mit Mustern.",
+      "GARDEN": "Mit jedem Dschuz wird dein Garten grüner und voller.",
+      "SEA": "Segle von Licht zu Licht über leuchtendes Wasser.",
+      "SUMMIT": "Steige Tor für Tor, bis du über den Wolken stehst."
+    },
+    "milestone": {
+      "VALLEY_one": "Noch {{count}} Dschuz, bis über deinem Tal der Morgen dämmert",
+      "VALLEY_other": "Noch {{count}} Dschuz, bis über deinem Tal der Morgen dämmert",
+      "STARS_one": "Noch {{count}} Dschuz, bis dein Himmel ein neues Muster zeigt",
+      "STARS_other": "Noch {{count}} Dschuz, bis dein Himmel ein neues Muster zeigt",
+      "GARDEN_one": "Noch {{count}} Dschuz, bis dein Garten neu erblüht",
+      "GARDEN_other": "Noch {{count}} Dschuz, bis dein Garten neu erblüht",
+      "SEA_one": "Noch {{count}} Dschuz, bis sich auf deinem Meer eine neue Sicht öffnet",
+      "SEA_other": "Noch {{count}} Dschuz, bis sich auf deinem Meer eine neue Sicht öffnet",
+      "SUMMIT_one": "Noch {{count}} Dschuz, bis du eine neue Höhe erreichst",
+      "SUMMIT_other": "Noch {{count}} Dschuz, bis du eine neue Höhe erreichst"
+    }
+  }
+}

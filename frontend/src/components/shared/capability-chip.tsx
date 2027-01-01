@@ -76,13 +76,19 @@ export function CapabilityChip({ className }: CapabilityChipProps) {
 
   return (
     <Tooltip>
-      <TooltipTrigger>
+      <TooltipTrigger
+        aria-label={label}
+        className={cn(
+          "inline-flex min-w-0 items-center rounded-4xl outline-hidden focus-visible:ring-2 focus-visible:ring-ring max-md:min-h-11",
+          className,
+        )}
+      >
         <Badge
           variant="secondary"
-          className={cn("max-w-[min(100%,16rem)] truncate font-normal", className)}
+          className="max-w-[min(100%,16rem)] truncate font-normal"
           title={label}
         >
-          {label}
+          <span className="min-w-0 truncate">{label}</span>
         </Badge>
       </TooltipTrigger>
       <TooltipContent side="bottom" className="max-w-xs">

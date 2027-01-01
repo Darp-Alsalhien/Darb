@@ -37,12 +37,10 @@ import { useTeacher } from "@/features/teachers/hooks/use-teachers.ts";
 import { DEFAULT_LOCALE } from "@/i18n/index.ts";
 import { toMutationError } from "@/lib/errors/map-api-error.ts";
 import { formatShortId } from "@/lib/format/ids.ts";
+import { formatDateTime } from "@/lib/format/dates.ts";
 import { usePagination } from "@/lib/hooks/use-pagination.ts";
 import { cn } from "@/lib/utils.ts";
-
-function formatInstant(value: string): string {
-  return new Date(value).toLocaleString();
-}
+import { translateError } from "@/lib/validation.ts";
 
 export function CircleMessagesPage() {
   const { t } = useTranslation("app");
@@ -136,7 +134,7 @@ export function CircleMessagesPage() {
         actions={
           <Button variant="outline" size="sm" asChild>
             <Link to={`/${localePrefix}/messages`}>
-              <ArrowLeftIcon data-icon="inline-start" />
+              <ArrowLeftIcon data-icon="inline-start" className="rtl:-scale-x-100" />
               {t("messages.backToInbox")}
             </Link>
           </Button>
@@ -156,7 +154,7 @@ export function CircleMessagesPage() {
               {t("messages.emptyThread")}
             </p>
           ) : (
-            <ScrollArea className="h-[24rem] pr-4">
+            <ScrollArea className="h-[24rem] pe-4">
               <div className="flex flex-col gap-3">
                 {threadMessages.map((message) => (
                   <MessageBubble
@@ -210,7 +208,7 @@ export function CircleMessagesPage() {
                   value={receiverId}
                   onValueChange={(value) => setValue("receiverId", value)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label={t("messages.receiver")}>
                     <SelectValue placeholder={t("messages.receiverPlaceholder")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -223,16 +221,16 @@ export function CircleMessagesPage() {
                 </Select>
                 {errors.receiverId ? (
                   <p className="text-sm text-destructive">
-                    {errors.receiverId.message}
+                    {translateError(errors.receiverId.message)}
                   </p>
                 ) : null}
               </Field>
               <Field data-invalid={!!errors.content}>
                 <FieldLabel>{t("messages.content")}</FieldLabel>
-                <Textarea rows={3} {...register("content")} />
+                <Textarea aria-label={t("messages.content")} rows={3} {...register("content")} />
                 {errors.content ? (
                   <p className="text-sm text-destructive">
-                    {errors.content.message}
+                    {translateError(errors.content.message)}
                   </p>
                 ) : null}
               </Field>
@@ -258,6 +256,8 @@ function MessageBubble({
   message: MessageResponse;
   isOwn: boolean;
 }) {
+  const { t, i18n } = useTranslation("staff");
+
   return (
     <div className={cn("flex", isOwn ? "justify-end" : "justify-start")}>
       <div
@@ -269,9 +269,9 @@ function MessageBubble({
         )}
       >
         <div className="mb-1 flex items-center gap-2">
-          <Badge variant="outline">{message.status}</Badge>
+          <Badge variant="outline">{t(`enums.messageStatus.${message.status}`)}</Badge>
           <span className="text-xs text-muted-foreground">
-            {formatInstant(message.sentAt)}
+            {formatDateTime(message.sentAt, i18n.language)}
           </span>
         </div>
         <p className="whitespace-pre-wrap">{message.content}</p>

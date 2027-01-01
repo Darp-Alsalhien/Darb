@@ -19,16 +19,16 @@ import { usePagination } from "@/lib/hooks/use-pagination.ts";
 export function ParentStudentsTable() {
   const { t } = useTranslation("app");
   const { params, setPage } = usePagination();
-  const { data, isLoading } = useParentStudents(params);
+  const { data, isLoading, isError, refetch } = useParentStudents(params);
   const deleteMutation = useDeleteParentStudent();
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<ParentStudentResponse | null>(null);
   const [deleting, setDeleting] = useState<ParentStudentResponse | null>(null);
 
-  async function handleDelete() {
+  async function handleDelete(auditReason?: string) {
     if (!deleting) return;
     try {
-      await deleteMutation.mutateAsync(deleting.id);
+      await deleteMutation.mutateAsync({ id: deleting.id, auditReason });
       toast.success(t("parentStudents.deleteSuccess"));
       setDeleting(null);
     } catch (error) {
@@ -41,6 +41,8 @@ export function ParentStudentsTable() {
       <DataTable
         data={data}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
         onPageChange={setPage}
         columns={[
           {
@@ -118,7 +120,8 @@ export function ParentStudentsTable() {
         onOpenChange={(open) => {
           if (!open) setDeleting(null);
         }}
-        onConfirm={() => void handleDelete()}
+        audited
+        onConfirm={(reason) => void handleDelete(reason)}
         isPending={deleteMutation.isPending}
       />
     </>

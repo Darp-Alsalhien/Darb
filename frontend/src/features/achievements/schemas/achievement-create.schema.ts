@@ -1,6 +1,12 @@
 import { z } from "zod";
 
+import i18n from "@/i18n/index.ts";
+
 import type { AchievementCreateRequest } from "../types/index.ts";
+
+const msg = (key: string) => ({
+  error: () => i18n.t(`validation.${key}`, { ns: "journey" }),
+});
 
 const achievementTypes = [
   "MEMORIZATION",
@@ -11,16 +17,16 @@ const achievementTypes = [
 ] as const;
 
 const localDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD");
+  .string(msg("date"))
+  .regex(/^\d{4}-\d{2}-\d{2}$/, msg("date"));
 
 export const achievementCreateSchema = z.object({
-  studentId: z.uuid("Invalid student ID"),
-  mosqueId: z.uuid("Invalid mosque ID"),
+  studentId: z.uuid(msg("student")),
+  mosqueId: z.uuid(msg("mosque")),
   type: z.enum(achievementTypes),
-  title: z.string().trim().min(1).max(200),
-  description: z.string().max(2000).optional(),
-  badgeUrl: z.string().url().optional().or(z.literal("")),
+  title: z.string(msg("title")).trim().min(1, msg("title")).max(200, msg("title")),
+  description: z.string().max(2000, msg("tooLong")).optional(),
+  badgeUrl: z.string().url(msg("url")).optional().or(z.literal("")),
   awardedBy: z.uuid().optional(),
   awardedDate: localDate.optional(),
 });

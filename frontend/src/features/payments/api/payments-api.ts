@@ -1,4 +1,5 @@
 import {
+  fetchAllPages,
   fetchData,
   fetchPage,
   mutateData,
@@ -14,6 +15,15 @@ const BASE = "/api/v1/payments";
 
 export function getPayments(params?: PageParams) {
   return fetchPage<PaymentResponse>(BASE, params);
+}
+
+/** Every payment the caller may see, read page after page. */
+export function getAllPayments(signal?: AbortSignal) {
+  return fetchAllPages<PaymentResponse>(BASE, {}, { signal });
+}
+
+export function getAllMosquePayments(mosqueId: string, signal?: AbortSignal) {
+  return fetchAllPages<PaymentResponse>(`${BASE}/mosque/${mosqueId}`, {}, { signal });
 }
 
 export function getPayment(id: string) {

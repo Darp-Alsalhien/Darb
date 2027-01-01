@@ -1,6 +1,13 @@
 import { z } from "zod";
 
+import i18n from "@/i18n/index.ts";
+import { findSurah, surahName } from "@/lib/quran/surahs.ts";
+
 import type { MemorizationProgressCreateRequest } from "../types/index.ts";
+
+const msg = (key: string) => ({
+  error: () => i18n.t(`validation.${key}`, { ns: "journey" }),
+});
 
 const recitationGrades = [
   "EXCELLENT",
@@ -11,22 +18,46 @@ const recitationGrades = [
 ] as const;
 
 const localDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD");
+  .string(msg("date"))
+  .regex(/^\d{4}-\d{2}-\d{2}$/, msg("date"));
 
-export const memorizationCreateSchema = z.object({
-  studentId: z.uuid("Invalid student ID"),
-  circleId: z.uuid("Invalid circle ID"),
-  teacherId: z.uuid("Invalid teacher ID"),
-  surahNumber: z.number().int().min(1).max(114),
-  ayahFrom: z.number().int().min(1),
-  ayahTo: z.number().int().min(1),
+const recitationBaseSchema = z.object({
+  studentId: z.uuid(msg("student")),
+  circleId: z.uuid(msg("circle")),
+  teacherId: z.uuid(msg("teacher")),
+  surahNumber: z.number(msg("surah")).int(msg("surah")).min(1, msg("surah")).max(114, msg("surah")),
+  ayahFrom: z.number(msg("ayah")).int(msg("ayah")).min(1, msg("ayah")),
+  ayahTo: z.number(msg("ayah")).int(msg("ayah")).min(1, msg("ayah")),
   grade: z.enum(recitationGrades).optional(),
-  tajweedScore: z.number().int().min(0).max(100).optional(),
-  teacherNotes: z.string().max(2000).optional(),
-  audioUrl: z.string().url().optional().or(z.literal("")),
+  tajweedScore: z.number(msg("score")).int(msg("score")).min(0, msg("score")).max(100, msg("score")).optional(),
+  teacherNotes: z.string().max(2000, msg("tooLong")).optional(),
+  audioUrl: z.string().url(msg("url")).optional().or(z.literal("")),
   sessionDate: localDate,
 });
+
+/**
+ * The ayah count of a known surah is a hard limit for ayahTo. Only entry is
+ * checked here; a stored record that breaks it still displays.
+ */
+function checkAyahLimit(
+  values: { surahNumber?: unknown; ayahTo?: unknown },
+  ctx: z.RefinementCtx,
+) {
+  const surah = findSurah(values.surahNumber);
+  if (surah && typeof values.ayahTo === "number" && values.ayahTo > surah.ayahCount) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["ayahTo"],
+      message: i18n.t("validation.ayahAboveSurah", {
+        ns: "journey",
+        surah: surahName(surah.number, i18n.language),
+        max: surah.ayahCount,
+      }),
+    });
+  }
+}
+
+export const memorizationCreateSchema = recitationBaseSchema.superRefine(checkAyahLimit);
 
 export type MemorizationCreateFormValues = z.infer<
   typeof memorizationCreateSchema
@@ -60,3 +91,25 @@ export function toMemorizationCreateRequest(
 
   return body;
 }
+
+/** What the dialog validates; student and teacher are filled in on submit. */
+export const recitationStaffFormSchema = recitationBaseSchema
+  .omit({ studentId: true, teacherId: true })
+  .extend({ grade: z.enum(recitationGrades, msg("grade")) })
+  .superRefine(checkAyahLimit);
+
+/** A student's own log: the grade is the teacher's to give. */
+export const recitationSelfFormSchema = recitationBaseSchema
+  .pick({
+    circleId: true,
+    surahNumber: true,
+    ayahFrom: true,
+    ayahTo: true,
+    sessionDate: true,
+  })
+  .superRefine(checkAyahLimit);
+
+export type RecitationFormValues = Omit<
+  MemorizationCreateFormValues,
+  "studentId" | "teacherId"
+>;

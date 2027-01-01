@@ -1,9 +1,37 @@
 @import "tailwindcss";
 
+/* Stand-ins until the web fonts arrive. size-adjust makes their average Latin advance width match the
+   real face, so the swap does not reflow the text. Measured on the en and de copy in Chromium:
+   Source Sans 3 400 is 93.7% of Liberation Sans 400 (Arial has the same metrics); Cormorant 600 is 97.0%
+   of Liberation Serif 400 (Times New Roman has the same metrics). Cormorant 600 is the weight most used.
+   The range keeps the stand-ins to Latin characters, so Arabic falls through to Darb Naskh. */
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 93.7%;
+  unicode-range: U+0000-00FF, U+0100-017F, U+2000-206F, U+20A0-20CF;
+}
+
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  size-adjust: 97%;
+  unicode-range: U+0000-00FF, U+0100-017F, U+2000-206F, U+20A0-20CF;
+}
+
+/* Self-hosted Arabic face (OFL, see public/fonts). The unicode-range keeps Latin text on the Latin fonts. */
+@font-face {
+  font-family: "Darb Naskh";
+  src: url("/fonts/NotoNaskhArabic-wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 /* Refined sanctuary — warm parchment, deep teal, gold accent */
 @theme {
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant", ui-serif, Georgia, serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", "Darb Naskh", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant", "Cormorant Fallback", "Darb Naskh", ui-serif, Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -80,6 +108,7 @@
   *::before,
   *::after {
     box-sizing: border-box;
+    border-color: var(--border);
   }
 
   html {
@@ -109,6 +138,17 @@
     color: var(--foreground);
     letter-spacing: -0.02em;
   }
+}
+
+/* Arabic: Naskh first, and never track letters apart (it breaks the joined script). */
+:root:lang(ar) {
+  --font-sans: "Darb Naskh", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Darb Naskh", "Cormorant", ui-serif, Georgia, serif;
+}
+
+:lang(ar),
+:lang(ar) * {
+  letter-spacing: 0 !important;
 }
 
 @keyframes auth-fade-up {
@@ -169,4 +209,51 @@
       color-mix(in srgb, var(--primary-foreground) 12%, transparent) 0%,
       transparent 40%
     );
+}
+
+/* The toast library's own status colours fall just short of 4.5:1 on their tinted backgrounds. */
+[data-sonner-toaster][data-sonner-theme][data-sonner-theme] {
+  --error-text: var(--destructive);
+  --success-text: #05603a;
+}
+
+/* Login and register scenery: slow, quiet movement, still under reduced motion. */
+.auth-scene [data-state="lit"] > circle:first-child,
+.auth-scene [data-state="next"] > circle:first-child {
+  animation: auth-glow 7s ease-in-out infinite;
+}
+.auth-scene [data-state]:nth-of-type(3n) > circle:first-child {
+  animation-delay: -2.5s;
+}
+.auth-scene [data-state]:nth-of-type(3n + 1) > circle:first-child {
+  animation-delay: -5s;
+}
+.auth-firefly {
+  background: #e8ff9a;
+  box-shadow: 0 0 8px 2px rgb(232 255 154 / 55%);
+  animation: auth-wander 14s ease-in-out infinite;
+}
+@keyframes auth-glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes auth-wander {
+  25% {
+    transform: translate(14px, -18px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-6px, -30px);
+  }
+  75% {
+    transform: translate(-18px, -10px);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-scene [data-state] > circle:first-child,
+  .auth-firefly {
+    animation: none;
+  }
 }

@@ -2,11 +2,15 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
+  type QueryClient,
   type UseMutationOptions,
   type UseQueryOptions,
 } from "@tanstack/react-query";
 
+import { circlesApi } from "@/features/circles/api/circles-api.ts";
+import { circleKeys } from "@/features/circles/hooks/query-keys.ts";
 import type { PageParams, PageResponse } from "@/lib/types/api.ts";
+import { useAllPages } from "@/lib/hooks/use-all-pages.ts";
 
 import { attendanceApi } from "../api/attendance-api.ts";
 import type {
@@ -15,6 +19,22 @@ import type {
   AttendanceUpdateRequest,
 } from "../types/index.ts";
 import { attendanceKeys } from "./attendance-keys.ts";
+
+/**
+ * The roster does not send a session start time, but the database requires one. A session starts
+ * when its circle does, so a missing start time is taken from the circle.
+ */
+async function withScheduledStart(
+  queryClient: QueryClient,
+  body: AttendanceCreateRequest,
+): Promise<AttendanceCreateRequest> {
+  if (body.scheduledStart) return body;
+  const circle = await queryClient.fetchQuery({
+    queryKey: circleKeys.detail(body.circleId),
+    queryFn: () => circlesApi.getById(body.circleId),
+  });
+  return circle.startTime ? { ...body, scheduledStart: circle.startTime } : body;
+}
 
 export function useAttendanceList(
   params: PageParams = {},
@@ -90,7 +110,8 @@ export function useCreateAttendance(
 
   return useMutation({
     ...options,
-    mutationFn: attendanceApi.create,
+    mutationFn: async (body) =>
+      attendanceApi.create(await withScheduledStart(queryClient, body)),
     onSuccess: (...args) => {
       void queryClient.invalidateQueries({ queryKey: attendanceKeys.all });
       return userOnSuccess?.(...args);
@@ -141,4 +162,13 @@ export function useSubmitExcuse(
       return userOnSuccess?.(...args);
     },
   });
+}
+
+/** Every attendance record of one circle, read page after page. */
+export function useAllAttendanceByCircle(circleId: string | undefined) {
+  return useAllPages(
+    [...attendanceKeys.circles(), circleId ?? ""],
+    (signal) => attendanceApi.listByCircleAll(circleId!, signal),
+    !!circleId,
+  );
 }

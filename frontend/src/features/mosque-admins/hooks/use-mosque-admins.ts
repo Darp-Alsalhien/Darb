@@ -60,7 +60,8 @@ export function useDeleteMosqueAdmin() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: string) => mosqueAdminsApi.delete(id),
+    mutationFn: ({ id, auditReason }: { id: string; auditReason?: string }) =>
+      mosqueAdminsApi.delete(id, auditReason),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: mosqueAdminKeys.lists() });
     },
