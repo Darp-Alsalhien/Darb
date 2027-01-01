@@ -25,6 +25,9 @@ public class AchievementResponse {
     @Schema(description = "Student ID")
     private UUID studentId;
 
+    @Schema(description = "Student's full name")
+    private String studentName;
+
     @Schema(description = "Mosque ID")
     private UUID mosqueId;
 

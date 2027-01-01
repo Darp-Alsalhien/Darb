@@ -15,10 +15,16 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -221,6 +227,112 @@ class OverrideAuditIntegrationTest extends PostgresIntegrationTestBase {
                 .isActive(true)
                 .build();
         return userRepository.save(user);
+    }
+
+    @Test
+    void corsPreflight_allowsTheAuditHeaderAndStillRefusesUnknownOnes() throws Exception {
+        mockMvc.perform(preflight("authorization,x-audit-reason"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Headers", "authorization, x-audit-reason"));
+        mockMvc.perform(preflight("x-something-else"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void superAdmin_encodedArabicReason_isAcceptedOnPutAndDeleteAndStoredDecoded() throws Exception {
+        String linkId = linkFor("arabic");
+        String superToken = superAdminToken("arabic");
+
+        mockMvc.perform(put("/api/v1/parent-students/" + linkId)
+                        .header("Authorization", "Bearer " + superToken)
+                        .header("X-Audit-Reason", encoded("تصحيح صلة القرابة"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"relationship\": \"guardian\"}"))
+                .andExpect(status().isOk());
+        mockMvc.perform(delete("/api/v1/parent-students/" + linkId)
+                        .header("Authorization", "Bearer " + superToken)
+                        .header("X-Audit-Reason", encoded("حذف رابط مكرر\r\nسطر ثان")))
+                .andExpect(status().isOk());
+
+        assertThat(storedReasons(linkId))
+                .containsExactlyInAnyOrder("تصحيح صلة القرابة", "حذف رابط مكرر سطر ثان");
+    }
+
+    @Test
+    void superAdmin_shortOrMalformedEncodedReason_returns400() throws Exception {
+        String linkId = linkFor("bad-reason");
+        String superToken = superAdminToken("bad-reason");
+
+        // Long when encoded, seven characters once decoded.
+        expectRefusedDelete(superToken, linkId, encoded("سبعةحرف"),
+                "Audit reason required (min 8 characters) for super admin override");
+        for (String malformed : new String[] {
+                "UTF-8''%D8%AD%D8%B0%D9%8", "UTF-8''bad%ZZescape", "UTF-8''%FF%FE%FD%FC%FB%FA%F9%F8",
+                "UTF-8''two words here"}) {
+            expectRefusedDelete(superToken, linkId, malformed,
+                    "Audit reason header is not valid UTF-8 percent-encoding");
+        }
+        assertThat(storedReasons(linkId)).isEmpty();
+    }
+
+    @Test
+    void superAdmin_plainHeaderReason_isUsedUnchanged() throws Exception {
+        String linkId = linkFor("plain");
+
+        mockMvc.perform(delete("/api/v1/parent-students/" + linkId)
+                        .header("Authorization", "Bearer " + superAdminToken("plain"))
+                        .header("X-Audit-Reason", "Duplicate link 100% + %ZZ"))
+                .andExpect(status().isOk());
+
+        assertThat(storedReasons(linkId)).containsExactly("Duplicate link 100% + %ZZ");
+    }
+
+    private MockHttpServletRequestBuilder preflight(String requestHeaders) {
+        return options("/api/v1/parent-students/" + UUID.randomUUID())
+                .header("Origin", "http://localhost:3000")
+                .header("Access-Control-Request-Method", "DELETE")
+                .header("Access-Control-Request-Headers", requestHeaders);
+    }
+
+    private static String encoded(String reason) {
+        return "UTF-8''" + URLEncoder.encode(reason, StandardCharsets.UTF_8).replace("+", "%20");
+    }
+
+    private void expectRefusedDelete(String token, String linkId, String reason, String message) throws Exception {
+        mockMvc.perform(delete("/api/v1/parent-students/" + linkId)
+                        .header("Authorization", "Bearer " + token)
+                        .header("X-Audit-Reason", reason))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(message));
+    }
+
+    private java.util.List<String> storedReasons(String resourceId) {
+        return overrideAuditLogRepository.findAll().stream()
+                .filter(entry -> entry.getResourceId().toString().equals(resourceId))
+                .map(entry -> entry.getReason())
+                .toList();
+    }
+
+    private String superAdminToken(String suffix) throws Exception {
+        String email = "sa-" + suffix + "-header@test.darb";
+        createSuperAdmin(email);
+        return login(email);
+    }
+
+    /** A mosque with one parent-student link; returns the link id. */
+    private String linkFor(String suffix) throws Exception {
+        String adminEmail = "admin-" + suffix + "-header@test.darb";
+        registerMosqueAdmin(adminEmail);
+        String adminToken = login(adminEmail);
+        String mosqueId = onboardMosque(adminToken, "Mosque Header " + suffix);
+        String parentEmail = "parent-" + suffix + "-header@test.darb";
+        String studentEmail = "student-" + suffix + "-header@test.darb";
+        registerParent(parentEmail);
+        registerStudent(studentEmail);
+        String studentId = createStudent(adminToken,
+                userRepository.findByEmail(studentEmail).orElseThrow().getId().toString(), mosqueId);
+        return createParentStudentLink(adminToken,
+                userRepository.findByEmail(parentEmail).orElseThrow().getId().toString(), studentId);
     }
 
     private void registerMosqueAdmin(String email) throws Exception {

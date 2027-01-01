@@ -22,6 +22,8 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -157,10 +159,11 @@ class MosqueListFilterIntegrationTest extends PostgresIntegrationTestBase {
         // a literal '%' in the query must not act as a LIKE wildcard
         mockMvc.perform(get("/api/v1/mosques")
                         .header("Authorization", "Bearer " + superToken)
-                        .param("q", "%"))
+                        .param("q", "%")
+                        .param("size", "2000"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.totalElements").value(1))
-                .andExpect(jsonPath("$.data.content[0].name").value(percentName));
+                .andExpect(jsonPath("$.data.content[*].name", hasItem(percentName)))
+                .andExpect(jsonPath("$.data.content[*].name", not(hasItem(plainName))));
 
         // a token-scoped pattern containing '%' also only matches the literal '%' row
         mockMvc.perform(get("/api/v1/mosques")

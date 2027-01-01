@@ -9,10 +9,7 @@ import com.darb.security.MosqueAccessService;
 import com.darb.services.MemorizationProgressService;
 import com.darb.services.StudentService;
 import com.darb.entities.Student;
-import com.darb.entities.enums.EnrollmentStatus;
-import com.darb.exceptions.BadRequestException;
 import com.darb.exceptions.ResourceNotFoundException;
-import com.darb.repositories.EnrollmentRepository;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -39,7 +36,6 @@ public class MemorizationProgressController {
     private final MemorizationProgressService memorizationProgressService;
     private final MosqueAccessService mosqueAccessService;
     private final StudentService studentService;
-    private final EnrollmentRepository enrollmentRepository;
 
     @GetMapping("/{id}")
     @Operation(
@@ -105,7 +101,7 @@ public class MemorizationProgressController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Circle not found")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN', 'TEACHER')")
     public ResponseEntity<ApiResponse<PageResponse<MemorizationProgressResponse>>> findByCircle(
             Authentication authentication,
             @Parameter(description = "Circle UUID", required = true) @PathVariable UUID circleId,
@@ -146,7 +142,7 @@ public class MemorizationProgressController {
                 .body(ApiResponse.<MemorizationProgressResponse>builder()
                         .success(true)
                         .message("Memorization progress recorded successfully")
-                        .data(memorizationProgressService.create(request))
+                        .data(memorizationProgressService.create(request, false))
                         .build());
     }
 
@@ -184,16 +180,11 @@ public class MemorizationProgressController {
         Student student = studentService.findByUserId(userId);
         request.setStudentId(student.getId());
 
-        // Verify active enrollment before allowing self-report
-        enrollmentRepository.findByStudentIdAndCircleId(student.getId(), request.getCircleId())
-                .filter(e -> e.getStatus() == EnrollmentStatus.ACTIVE)
-                .orElseThrow(() -> new BadRequestException("No active enrollment found for this circle"));
-
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.<MemorizationProgressResponse>builder()
                         .success(true)
                         .message("Progress recorded")
-                        .data(memorizationProgressService.create(request))
+                        .data(memorizationProgressService.create(request, true))
                         .build());
     }
 }

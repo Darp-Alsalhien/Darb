@@ -124,6 +124,7 @@ public class AchievementService {
         return AchievementResponse.builder()
                 .id(achievement.getId())
                 .studentId(achievement.getStudent().getId())
+                .studentName(achievement.getStudent().getUser().getFullName())
                 .mosqueId(achievement.getMosque().getId())
                 .type(achievement.getType())
                 .title(achievement.getTitle())

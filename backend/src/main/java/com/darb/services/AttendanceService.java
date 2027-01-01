@@ -102,7 +102,9 @@ public class AttendanceService {
                 .circle(circle)
                 .sessionDate(request.getSessionDate())
                 .status(request.getStatus())
-                .scheduledStart(request.getScheduledStart())
+                .scheduledStart(request.getScheduledStart() != null
+                        ? request.getScheduledStart()
+                        : circle.getStartTime())
                 .actualCheckIn(request.getActualCheckIn())
                 .minutesLate(request.getMinutesLate())
                 .parentNotified(request.getParentNotified())
@@ -122,7 +124,12 @@ public class AttendanceService {
         mosqueAccessService.assertCanAccessStudent(callerId, attendance.getEnrollment().getStudent().getId());
 
         if (request.getStatus() != null) {
+            // The old excuse reason no longer applies once the session stops being excused.
+            if (attendance.getStatus() == AttendanceStatus.EXCUSED && request.getStatus() != AttendanceStatus.EXCUSED) {
+                attendance.setAbsenceReason(null);
+            }
             attendance.setStatus(request.getStatus());
+            attendance.setExcuseSelfSubmitted(false);
         }
         if (request.getActualCheckIn() != null) {
             attendance.setActualCheckIn(request.getActualCheckIn());
@@ -159,6 +166,20 @@ public class AttendanceService {
         UUID studentId = attendance.getEnrollment().getStudent().getId();
         mosqueAccessService.assertCanAccessStudent(callerId, studentId);
 
+        boolean absence = attendance.getStatus() == AttendanceStatus.ABSENT;
+        boolean unconfirmedExcuse = attendance.getStatus() == AttendanceStatus.EXCUSED
+                && attendance.isExcuseSelfSubmitted();
+        if (!absence && !unconfirmedExcuse) {
+            throw new BadRequestException("Only an absence can be excused");
+        }
+        if (unconfirmedExcuse) {
+            // A student's excuse is final until a parent changes it; a student cannot replace what a parent sent.
+            UserRole role = userRepository.findById(callerId).orElseThrow().getRole();
+            if (role != UserRole.PARENT) {
+                throw new BadRequestException("An excuse was already sent");
+            }
+        }
+
         if (request.getAbsenceReason() != null) {
             attendance.setAbsenceReason(parseAbsenceReason(request.getAbsenceReason()));
         }
@@ -166,6 +187,7 @@ public class AttendanceService {
             attendance.setExcuseDocumentUrl(request.getExcuseDocumentUrl());
         }
         attendance.setStatus(AttendanceStatus.EXCUSED);
+        attendance.setExcuseSelfSubmitted(true);
 
         return toResponse(attendanceRepository.save(attendance));
     }
@@ -210,6 +232,7 @@ public class AttendanceService {
                 .absenceReason(attendance.getAbsenceReason())
                 .excuseDocumentUrl(attendance.getExcuseDocumentUrl())
                 .recordedBy(attendance.getRecordedBy().getId())
+                .excuseSelfSubmitted(attendance.isExcuseSelfSubmitted())
                 .createdAt(attendance.getCreatedAt())
                 .build();
     }

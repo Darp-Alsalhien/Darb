@@ -25,6 +25,9 @@ public class MemorizationProgressResponse {
     @Schema(description = "Student ID")
     private UUID studentId;
 
+    @Schema(description = "Student's full name")
+    private String studentName;
+
     @Schema(description = "Circle ID")
     private UUID circleId;
 
@@ -57,4 +60,10 @@ public class MemorizationProgressResponse {
 
     @Schema(description = "Record creation timestamp")
     private Instant createdAt;
+
+    @Schema(description = "Logged by the student rather than by staff")
+    private boolean selfReported;
+
+    @Schema(description = "Graded by staff after it was recorded")
+    private boolean verified;
 }

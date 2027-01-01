@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -13,6 +14,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.time.Instant;
 import java.time.LocalDate;
 
 import com.darb.entities.enums.RecitationGrade;
@@ -48,7 +50,7 @@ public class MemorizationProgress extends BaseAuditableEntity {
     private Short ayahTo;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 15)
+    @Column(length = 15)
     private RecitationGrade grade;
 
     @Column(name = "tajweed_score")
@@ -62,4 +64,14 @@ public class MemorizationProgress extends BaseAuditableEntity {
 
     @Column(name = "session_date", nullable = false)
     private LocalDate sessionDate;
+
+    @Column(name = "self_reported", nullable = false)
+    private boolean selfReported;
+
+    @Column(name = "verified_at")
+    private Instant verifiedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "verified_by")
+    private User verifiedBy;
 }

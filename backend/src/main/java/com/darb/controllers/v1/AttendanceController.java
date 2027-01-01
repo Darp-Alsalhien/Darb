@@ -73,7 +73,7 @@ public class AttendanceController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Circle not found")
     })
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'MOSQUE_ADMIN', 'TEACHER')")
     public ResponseEntity<ApiResponse<PageResponse<AttendanceResponse>>> findByCircle(
             Authentication authentication,
             @Parameter(description = "Circle UUID", required = true) @PathVariable UUID circleId,
@@ -203,10 +203,13 @@ public class AttendanceController {
 
     @PostMapping("/{id}/excuse")
     @PreAuthorize("hasAnyRole('STUDENT', 'PARENT')")
-    @Operation(summary = "Submit absence excuse", description = "Submit an excuse for an existing attendance record.")
+    @Operation(
+            summary = "Submit absence excuse",
+            description = "Submit an excuse for an absence. Allowed on a record with status ABSENT by the student or a linked parent. On an excuse that is still unconfirmed by staff and was sent by the student, only a parent may change it; a student is refused with 400 ('An excuse was already sent') and the record is not changed. Any other status is refused with 400 and the record is not changed."
+    )
     @io.swagger.v3.oas.annotations.responses.ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Excuse submitted successfully"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request body"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid request body, or the record is not an absence (status is not ABSENT and the excuse is not an unconfirmed one)"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Access denied"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Attendance record not found")

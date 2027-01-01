@@ -26,7 +26,7 @@ public class CorsConfig {
                 .collect(Collectors.toList());
         configuration.setAllowedOrigins(allowedOrigins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Audit-Reason"));
         configuration.setAllowCredentials(true);
         configuration.setMaxAge(3600L);
 

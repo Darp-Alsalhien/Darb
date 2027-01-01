@@ -7,12 +7,14 @@ import com.darb.entities.Circle;
 import com.darb.entities.Goal;
 import com.darb.entities.Student;
 import com.darb.entities.User;
+import com.darb.entities.enums.GoalStatus;
 import com.darb.exceptions.BadRequestException;
 import com.darb.exceptions.ResourceNotFoundException;
 import com.darb.repositories.CircleRepository;
 import com.darb.repositories.GoalRepository;
 import com.darb.repositories.StudentRepository;
 import com.darb.repositories.UserRepository;
+import com.darb.scoring.JourneyScoring;
 import com.darb.security.MosqueAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,6 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Slf4j
@@ -79,6 +82,9 @@ public class GoalService {
                 .dueDate(request.getDueDate())
                 .setBy(setBy)
                 .build();
+        if (goal.getStatus() == GoalStatus.COMPLETED) {
+            goal.setCompletedDate(today(student));
+        }
 
         return toResponse(goalRepository.save(goal));
     }
@@ -97,6 +103,7 @@ public class GoalService {
         if (request.getTargetJuz() != null) {
             goal.setTargetJuz(request.getTargetJuz());
         }
+        boolean completing = request.getStatus() == GoalStatus.COMPLETED && goal.getStatus() != GoalStatus.COMPLETED;
         if (request.getStatus() != null) {
             goal.setStatus(request.getStatus());
         }
@@ -105,6 +112,9 @@ public class GoalService {
         }
         if (request.getCompletedDate() != null) {
             goal.setCompletedDate(request.getCompletedDate());
+        }
+        if (completing && goal.getCompletedDate() == null) {
+            goal.setCompletedDate(today(goal.getStudent()));
         }
 
         return toResponse(goalRepository.save(goal));
@@ -115,6 +125,10 @@ public class GoalService {
         Goal goal = findEntityOrThrow(id);
         mosqueAccessService.assertCanAccessStudent(callerId, goal.getStudent());
         goalRepository.deleteById(id);
+    }
+
+    private LocalDate today(Student student) {
+        return LocalDate.now(JourneyScoring.zone(student.getMosque().getTimezone()));
     }
 
     private Goal findEntityOrThrow(UUID id) {
