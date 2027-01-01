@@ -21,13 +21,16 @@ import '../features/circles/presentation/create/create_circle_cubit.dart';
 import '../features/circles/presentation/create/create_circle_page.dart';
 import '../features/circles/presentation/edit/edit_circle_page.dart';
 import '../features/enrollments/presentation/enrollment_form_page.dart';
+import '../features/family/presentation/child_page.dart';
 import '../features/goals/presentation/student_goals_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/join/presentation/join_page.dart';
+import '../features/journey/presentation/my_path_page.dart';
 import '../features/memorization/presentation/create/create_memorization_cubit.dart';
 import '../features/memorization/presentation/create/create_memorization_page.dart';
 import '../features/memorization/presentation/edit/edit_memorization_cubit.dart';
 import '../features/memorization/presentation/edit/edit_memorization_page.dart';
+import '../features/memorization/presentation/student/student_recitation_page.dart';
 import '../features/messages/presentation/circle_thread_page.dart';
 import '../features/notifications/presentation/send_notification_page.dart';
 import '../features/mosques/presentation/create_mosque_page.dart';
@@ -153,6 +156,13 @@ GoRouter createRouter(
             builder: (context, state) => const ForbiddenPage(),
           ),
           GoRoute(
+            path: '/family/:childId',
+            builder: (context, state) {
+              final id = state.pathParameters['childId']!;
+              return ChildPage(key: ValueKey(id), childId: id);
+            },
+          ),
+          GoRoute(
             path: '/join',
             builder: (context, state) => JoinPage(
               initialCode: state.uri.queryParameters['code'],
@@ -161,9 +171,19 @@ GoRouter createRouter(
           ),
           GoRoute(
             path: '/progress/new',
-            builder: (context, state) => CreateMemorizationPage(
-              cubit: getIt<CreateMemorizationCubit>(),
-            ),
+            builder: (context, state) {
+              final role = sessionCubit.state.mapOrNull(
+                authenticated: (s) => s.session.role,
+              );
+              if (normalizeRole(role ?? '') == 'STUDENT') {
+                return StudentRecitationPage(
+                  cubit: getIt<CreateMemorizationCubit>(),
+                );
+              }
+              return CreateMemorizationPage(
+                cubit: getIt<CreateMemorizationCubit>(),
+              );
+            },
           ),
           GoRoute(
             path: '/messages/circle/:circleId',
@@ -183,7 +203,10 @@ GoRouter createRouter(
           ),
           GoRoute(
             path: '/achievements/new',
-            builder: (context, state) => const AwardAchievementPage(),
+            builder: (context, state) => AwardAchievementPage(
+              initialStudentId: state.uri.queryParameters['studentId'],
+              initialMosqueId: state.uri.queryParameters['mosqueId'],
+            ),
           ),
           GoRoute(
             path: '/reports/new',
@@ -195,6 +218,7 @@ GoRouter createRouter(
           ),
           GoRoute(
             path: '/attendance/roster',
+            onExit: (context, state) => CircleRosterPage.confirmLeave(),
             builder: (context, state) => CircleRosterPage(
               initialCircleId: state.uri.queryParameters['circleId'],
             ),
@@ -313,6 +337,9 @@ GoRouter createRouter(
                 if (dest.id == AppDestination.admin) {
                   return const AdminDashboardPage();
                 }
+                if (dest.id == AppDestination.journey) {
+                  return const MyPathPage();
+                }
                 return ResourceListPage(destination: dest.id);
               },
               routes: [
@@ -384,7 +411,8 @@ GoRouter createRouter(
                     ],
                   )
                 else if (dest.id != AppDestination.profile &&
-                    dest.id != AppDestination.admin)
+                    dest.id != AppDestination.admin &&
+                    dest.id != AppDestination.journey)
                   GoRoute(
                     path: ':id',
                     builder: (context, state) => ResourceDetailPage(
@@ -419,8 +447,14 @@ String? _mutationRedirect(String location, String role) {
   if (location == '/onboarding') {
     return roleNeedsOnboarding(role) ? null : '/forbidden';
   }
+  if (location.startsWith('/family/')) {
+    return normalizeRole(role) == 'PARENT' ? null : '/forbidden';
+  }
   if (location == '/progress/new') {
-    return roleCanMutateStaff(role) ? null : '/forbidden';
+    // Staff record for a student; a student logs their own recitation.
+    return roleCanMutateStaff(role) || normalizeRole(role) == 'STUDENT'
+        ? null
+        : '/forbidden';
   }
   if (location == '/attendance/new' || location == '/attendance/roster') {
     return roleCanMutateStaff(role) ? null : '/forbidden';

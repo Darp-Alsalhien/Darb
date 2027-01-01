@@ -19,6 +19,7 @@ enum AppDestination {
   reports,
   profile,
   progress,
+  journey,
 }
 
 typedef RoleSet = Set<String>;
@@ -57,6 +58,13 @@ const kStaffMutateRoles = _staffRoles;
 const kCircleMutateRoles = _adminRoles;
 
 const kNavDestinations = <NavDestination>[
+  NavDestination(
+    id: AppDestination.journey,
+    path: '/journey',
+    roles: {'STUDENT'},
+    icon: Icons.route_outlined,
+    labelKey: 'navMyPath',
+  ),
   NavDestination(
     id: AppDestination.admin,
     path: '/admin',
@@ -298,16 +306,10 @@ NavDestination? destinationByPath(String path) {
 
 String defaultLandingPath(String role) {
   switch (normalizeRole(role)) {
-    case 'SUPER_ADMIN':
-      return '/mosques';
-    case 'MOSQUE_ADMIN':
-      return '/admin';
-    case 'TEACHER':
-      return '/circles';
     case 'STUDENT':
-    case 'PARENT':
       return '/dashboard';
     default:
+      // Staff start where the day's work is; parents at their children.
       return '/home';
   }
 }
@@ -315,7 +317,18 @@ String defaultLandingPath(String role) {
 /// Bottom-bar primary tabs (Home + up to 3 role destinations + More).
 List<NavDestination> primaryTabsForRole(String role) {
   final all = navForRole(role);
-  const preferredOrder = <AppDestination>[
+  // Students get their path and their recitations; the rest is under More.
+  final preferredOrder = <AppDestination>[
+    if (normalizeRole(role) == 'STUDENT') ...[
+      AppDestination.journey,
+      AppDestination.progress,
+    ],
+    // Parents reach each child from Home; the student list would repeat it.
+    if (normalizeRole(role) == 'PARENT') ...[
+      AppDestination.attendance,
+      AppDestination.progress,
+      AppDestination.messages,
+    ],
     AppDestination.circles,
     AppDestination.attendance,
     AppDestination.students,

@@ -9,6 +9,7 @@ import '../../../workspace/domain/entities/workspace_profile.dart';
 import '../../domain/entities/catalog_item.dart';
 import '../catalog_mapper.dart';
 import '../resource_list_paths.dart';
+import '../../../../core/network/all_pages.dart';
 
 abstract interface class ResourcesRemoteDatasource {
   Future<List<CatalogItem>> list({
@@ -447,27 +448,13 @@ final class ResourcesRemoteDatasourceImpl implements ResourcesRemoteDatasource {
         return '/api/v1/users/me';
       case AppDestination.home:
         return '/api/v1/me/profile';
+      case AppDestination.journey:
+        return '/api/v1/journey/student/$id';
     }
   }
 
-  Future<List<Map<String, dynamic>>> _getAllMaps(String path) async {
-    const size = 100;
-    final all = <Map<String, dynamic>>[];
-    var page = 0;
-    while (page < 50) {
-      final response = await _client.dio.get<Map<String, dynamic>>(
-        path,
-        queryParameters: {'page': page, 'size': size},
-      );
-      final items = parseMapList(response.data);
-      all.addAll(items);
-      if (pageIsLast(response.data, itemCount: items.length, size: size)) {
-        break;
-      }
-      page++;
-    }
-    return all;
-  }
+  Future<List<Map<String, dynamic>>> _getAllMaps(String path) =>
+      fetchAllPageMaps(_client.dio, path);
 
   Future<List<CatalogItem>> _getAllItems(String path) async {
     return (await _getAllMaps(path)).map(mapCatalogItem).toList(growable: false);

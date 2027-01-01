@@ -340,15 +340,15 @@ class _CreateAttendanceViewState extends State<_CreateAttendanceView> {
       }
       if (existingId != null && existingId.isNotEmpty) {
         if (!context.mounted) return;
-        final ok = await ensureAuditReason(context);
-        if (!ok || !context.mounted) return;
+        final audit = await askAuditReason(context);
+        if (audit == null || !context.mounted) return;
         await getIt<MutationClient>().put('/api/v1/attendance/$existingId', {
           'status': _status,
           if (_actualCheckIn.text.trim().isNotEmpty)
             'actualCheckIn': _actualCheckIn.text.trim(),
           if (lateText.isNotEmpty) 'minutesLate': int.tryParse(lateText),
           if (_absenceReason != null) 'absenceReason': _absenceReason,
-        });
+        }, audit.reason);
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

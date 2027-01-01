@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/quran/surahs.dart';
 import '../../../core/ui/darb_avatar.dart';
 import '../../../core/ui/darb_fields.dart';
 import '../../../core/ui/darb_list.dart';
@@ -13,7 +14,9 @@ import '../../../core/ui/darb_status.dart';
 import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/reading_edge_text.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../treasury/presentation/treasure_thumb.dart';
 import '../domain/entities/catalog_item.dart';
+import 'recitation_status.dart';
 
 /// One catalog row, tuned to [destination]. Uses only [CatalogItem] values.
 class CatalogListRow extends StatelessWidget {
@@ -146,10 +149,15 @@ CatalogRowSpec catalogRowSpec({
       );
     case AppDestination.progress:
       final surah = _field(item, 'surahNumber');
-      final grade = _field(item, 'grade');
+      final grade =
+          _field(item, 'grade') ?? waitingRecitationStatus(context, item);
       return CatalogRowSpec(
         leading: const DarbIconBadge(icon: Icons.menu_book_outlined),
-        title: surah == null ? title : l10n.surahTitle(surah),
+        title: surah == null
+            ? title
+            : l10n.surahTitle(
+                surahName(int.tryParse(surah) ?? surah, l10n.localeName),
+              ),
         subtitle: _lines([
           formatAyahRange(l10n, item),
           _field(item, 'studentName'),
@@ -222,7 +230,7 @@ CatalogRowSpec catalogRowSpec({
           localizeCatalogText(l10n, title);
       final student = _field(item, 'studentName');
       return CatalogRowSpec(
-        leading: const DarbIconBadge(icon: Icons.workspace_premium_outlined),
+        leading: TreasureThumb(code: awardCode(item), size: 56),
         title: achieved,
         subtitle: _uniqueLines([
           student == achieved ? null : student,
@@ -255,6 +263,7 @@ CatalogRowSpec catalogRowSpec({
     case AppDestination.admin:
     case AppDestination.profile:
     case AppDestination.home:
+    case AppDestination.journey:
       return CatalogRowSpec(
         title: title,
         subtitle: _quietSubtitle(context, l10n, item, hide: status),
@@ -387,6 +396,12 @@ String? _timeRange(BuildContext context, CatalogItem item) {
 String? _countryLabel(AppLocalizations l10n, CatalogItem item) {
   final raw = _field(item, 'country') ?? _field(item, 'addressCountry');
   return raw == null ? null : countryLabel(l10n, raw);
+}
+
+/// The treasure of an achievement; an unknown type gets the plain keepsake.
+String awardCode(CatalogItem item) {
+  final type = _field(item, 'type') ?? _field(item, 'achievementType');
+  return 'AWARD_${(type ?? '').toUpperCase()}';
 }
 
 String? _achievementType(AppLocalizations l10n, CatalogItem item) {

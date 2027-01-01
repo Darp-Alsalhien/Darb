@@ -3,11 +3,36 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+enum FakeStudent { active, fresh, noCircle }
+
 /// In-memory API for the visual smoke tests: realistic envelopes, no network.
 final class FakeApi implements HttpClientAdapter {
-  FakeApi({required this.role, this.empty = false, this.fail = false});
+  FakeApi({
+    required this.role,
+    this.empty = false,
+    this.fail = false,
+    this.student = FakeStudent.active,
+    this.juz = 12,
+    this.streak = 8,
+    this.world,
+    this.selfLogged = false,
+  });
+
+  /// Adds a recitation the student logged that nobody has graded.
+  final bool selfLogged;
 
   final String role;
+
+  /// Which student the journey endpoints describe.
+  final FakeStudent student;
+  final int juz;
+  final int streak;
+
+  /// `pathWorld` of the journey; left out when null.
+  String? world;
+
+  /// Every request as `METHOD path`, with its body.
+  final requests = <({String method, String path, Object? body})>[];
 
   /// Every collection is empty.
   final bool empty;
@@ -25,6 +50,10 @@ final class FakeApi implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     final path = options.path;
+    requests.add((method: options.method, path: path, body: options.data));
+    if (path == '/api/v1/journey/me/world') {
+      world = (options.data as Map)['world'] as String;
+    }
     if (fail && path != '/api/v1/me/profile') {
       return _json(500, {'success': false, 'message': 'Server unavailable'});
     }
@@ -51,6 +80,28 @@ final class FakeApi implements HttpClientAdapter {
       };
     }
     final parts = p.split('/');
+    if (parts.first == 'journey') {
+      return parts.contains('leaderboard') ? leaderboard : journey;
+    }
+    if (selfLogged && p == 'memorization/student/s1') {
+      return const [
+        {
+          'id': 'h9',
+          'studentId': 's1',
+          'circleId': 'c1',
+          'surahNumber': 36,
+          'ayahFrom': 1,
+          'ayahTo': 12,
+          'sessionDate': '2026-12-30',
+          'grade': null,
+          'selfReported': true,
+          'verified': false,
+        },
+      ];
+    }
+    if (parts.first == 'encouragements') {
+      return student == FakeStudent.active ? _encouragements : const <Object>[];
+    }
     final rows = switch (parts.first) {
       'students' => _students,
       'teachers' => _teachers,
@@ -101,6 +152,120 @@ final class FakeApi implements HttpClientAdapter {
         if (role == 'TEACHER') 'teacherId': 't1',
         if (role == 'PARENT') 'parentStudentIds': ['s1', 's2'],
       };
+
+  Map<String, Object?> get journey {
+    final fresh = student != FakeStudent.active;
+    final memorized = fresh ? 0 : juz;
+    return {
+      'studentId': 's1',
+      'fullName': 'Yusuf Rahman',
+      'memorizedJuz': memorized,
+      'totalJuz': 30,
+      'totalPoints': fresh ? 0 : 640,
+      'level': {
+        'number': fresh ? 1 : 4,
+        'pointsInLevel': fresh ? 0 : 40,
+        'pointsForNext': fresh ? 100 : 400,
+      },
+      'currentStreak': fresh ? 0 : streak,
+      'longestStreak': fresh ? 0 : streak + 3,
+      'week': {
+        'start': '2026-12-28',
+        'end': '2027-01-03',
+        'points': fresh ? 0 : 46,
+        'sessionsAttended': fresh ? 0 : 2,
+        'sessionsScheduled': fresh ? 0 : 3,
+        'recitations': fresh ? 0 : 2,
+      },
+      'history': [
+        for (final (i, points) in const [20, 36, 0, 58, 44, 72, 66, 46].indexed)
+          {
+            'weekStart': DateTime.utc(2026, 11, 9 + i * 7)
+                .toIso8601String()
+                .substring(0, 10),
+            'points': fresh ? 0 : points,
+          },
+      ],
+      'badges': [
+        for (final (code, target, progress) in _badges)
+          {
+            'code': code,
+            'earned': !fresh && progress >= target,
+            'progress': fresh ? 0 : progress,
+            'target': target,
+          },
+      ],
+      'nextGoal': fresh
+          ? null
+          : {
+              'id': 'g1',
+              'title': 'Finish Surah Ya-Sin',
+              'dueDate': '2027-01-15',
+            },
+      'circles': student == FakeStudent.noCircle
+          ? const <Object>[]
+          : [
+              {'id': 'c1', 'name': 'Al-Fajr circle'},
+            ],
+      'pathWorld': ?world,
+    };
+  }
+
+  static const _badges = [
+    ('FIRST_RECITATION', 1, 1),
+    ('RECITATIONS_25', 25, 25),
+    ('RECITATIONS_100', 100, 40),
+    ('STREAK_7', 7, 7),
+    ('STREAK_30', 30, 11),
+    ('STREAK_100', 100, 11),
+    ('EXCELLENT_10', 10, 10),
+    ('EXCELLENT_50', 50, 14),
+    ('GOALS_5', 5, 3),
+    ('GOALS_20', 20, 3),
+    ('GOALS_ON_TIME_5', 5, 2),
+    ('JUZ_1', 1, 1),
+    ('JUZ_5', 5, 5),
+    ('JUZ_10', 10, 10),
+    ('JUZ_15', 15, 12),
+    ('JUZ_20', 20, 12),
+    ('JUZ_25', 25, 12),
+    ('JUZ_30', 30, 12),
+    ('PERFECT_WEEK', 1, 1),
+    ('COMEBACK', 1, 0),
+    ('ACTIVE_WEEKS_8', 8, 5),
+  ];
+
+  Map<String, Object?> get leaderboard {
+    final ranked = student == FakeStudent.active;
+    return {
+      'circleId': 'c1',
+      'weekStart': '2026-12-28',
+      'weekEnd': '2027-01-03',
+      'participants': ranked ? 9 : 2,
+      'top': [
+        {'rank': 1, 'displayName': 'Aaliyah S.', 'points': 72, 'isMe': false},
+        {'rank': 2, 'displayName': 'Bilal O.', 'points': 58, 'isMe': false},
+        if (ranked)
+          {'rank': 3, 'displayName': 'فاطمة ا.', 'points': 50, 'isMe': false},
+      ],
+      'me': ranked ? {'rank': 4, 'points': 46} : null,
+      'challenge': {
+        'targetPoints': 360,
+        'currentPoints': ranked ? 280 : 130,
+        'completed': false,
+      },
+    };
+  }
+
+  static const _encouragements = [
+    {
+      'id': 'n1',
+      'studentId': 's1',
+      'code': 'PROUD',
+      'parentName': 'Omar Rahman',
+      'createdAt': '2026-12-29T18:00:00Z',
+    },
+  ];
 
   static const _me = {
     'id': 'u1',

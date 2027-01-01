@@ -13,6 +13,7 @@ import '../../../../core/ui/entity_picker_field.dart';
 import '../../../../core/ui/form_guards.dart';
 import '../../../../core/ui/lantern_form.dart';
 import '../../../../core/ui/lookup_scope.dart';
+import '../../../../core/ui/surah_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../lookups/domain/entities/lookup_option.dart';
 import '../../../lookups/domain/repositories/lookup_repository.dart';
@@ -60,7 +61,7 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
   List<LookupOption> _circles = const [];
   List<LookupOption> _enrollments = const [];
   List<LookupOption> _teachers = const [];
-  final _surahNumber = TextEditingController(text: '1');
+  int? _surahNumber = 1;
   final _ayahFrom = TextEditingController(text: '1');
   final _ayahTo = TextEditingController(text: '7');
   final _sessionDate = TextEditingController();
@@ -152,7 +153,6 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
 
   @override
   void dispose() {
-    _surahNumber.dispose();
     _ayahFrom.dispose();
     _ayahTo.dispose();
     _sessionDate.dispose();
@@ -301,10 +301,10 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
                 ),
                 const SizedBox(height: DarbSpace.lg),
                 DarbSectionHeader(title: l10n.sectionPassage),
-                LanternField(
-                  controller: _surahNumber,
+                SurahPickerField(
                   label: l10n.fieldSurahNumber,
-                  keyboardType: TextInputType.number,
+                  value: _surahNumber,
+                  onChanged: (surah) => setState(() => _surahNumber = surah),
                 ),
                 const SizedBox(height: DarbSpace.sm),
                 Row(
@@ -323,6 +323,8 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
                         controller: _ayahTo,
                         label: l10n.fieldAyahTo,
                         keyboardType: TextInputType.number,
+                        validator: (value) =>
+                            ayahAboveSurahError(l10n, _surahNumber, value),
                       ),
                     ),
                   ],
@@ -364,7 +366,7 @@ class _CreateMemorizationViewState extends State<_CreateMemorizationView> {
   void _submit(BuildContext context) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final surah = int.tryParse(_surahNumber.text.trim());
+    final surah = _surahNumber;
     final from = int.tryParse(_ayahFrom.text.trim());
     final to = int.tryParse(_ayahTo.text.trim());
     if (surah == null || from == null || to == null) {

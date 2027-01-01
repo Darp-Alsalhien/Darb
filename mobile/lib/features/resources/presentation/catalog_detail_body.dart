@@ -4,6 +4,7 @@ import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/l10n/catalog_detail_fields.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/quran/surahs.dart';
 import '../../../core/ui/darb_avatar.dart';
 import '../../../core/ui/darb_card.dart';
 import '../../../core/ui/darb_list.dart';
@@ -13,8 +14,11 @@ import '../../../core/ui/darb_status.dart';
 import '../../../core/ui/iso_options.dart';
 import '../../../core/ui/reading_edge_text.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../treasury/presentation/treasure_thumb.dart';
+import '../../treasury/presentation/treasure_viewer.dart';
 import '../domain/entities/catalog_item.dart';
 import 'catalog_list_row.dart';
+import 'recitation_status.dart';
 
 class CatalogDetailIdentity extends StatelessWidget {
   const CatalogDetailIdentity({
@@ -42,7 +46,23 @@ class CatalogDetailIdentity extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _identityLeading(destination, identity.title),
+            if (destination == AppDestination.achievements)
+              Semantics(
+                button: true,
+                image: true,
+                label: identity.title,
+                child: InkWell(
+                  onTap: () => showAwardViewer(
+                    context,
+                    code: awardCode(item),
+                    name: identity.title,
+                  ),
+                  borderRadius: BorderRadius.circular(DarbRadius.card),
+                  child: TreasureThumb(code: awardCode(item), size: 112),
+                ),
+              )
+            else
+              _identityLeading(destination, identity.title),
             const SizedBox(width: DarbSpace.md),
             Expanded(
               child: Column(
@@ -253,10 +273,14 @@ CatalogIdentity catalogIdentity(
     final range = formatAyahRange(l10n, item);
     final baseTitle = surah == null
         ? localizeCatalogText(l10n, item.title)
-        : l10n.surahTitle(surah);
+        : l10n.surahTitle(
+            surahName(int.tryParse(surah) ?? surah, l10n.localeName),
+          );
     final title = range == null ? baseTitle : '$baseTitle · $range';
     final student = _nonEmpty(item.fields['studentName']);
-    final grade = _nonEmpty(item.fields['grade']);
+    final grade =
+        _nonEmpty(item.fields['grade']) ??
+        waitingRecitationStatus(context, item);
     final pillRaw = status() ?? grade;
     final shownKeys = <String>{
       if (surah != null) 'surahNumber',
@@ -799,6 +823,7 @@ Widget _identityLeading(AppDestination destination, String title) {
     case AppDestination.admin:
     case AppDestination.profile:
     case AppDestination.home:
+    case AppDestination.journey:
       return const _IdentityBadge(icon: Icons.article_outlined);
   }
 }

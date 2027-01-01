@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_json.dart';
+import '../../../../core/network/all_pages.dart';
 
 final class MessagesRemoteDatasource {
   MessagesRemoteDatasource(this._client);
@@ -38,28 +39,8 @@ final class MessagesRemoteDatasource {
     return _getAllMaps('/api/v1/messages/mine');
   }
 
-  Future<List<Map<String, dynamic>>> _getAllMaps(String path) async {
-    try {
-      const size = 100;
-      final all = <Map<String, dynamic>>[];
-      var page = 0;
-      while (page < 50) {
-        final response = await _client.dio.get<Map<String, dynamic>>(
-          path,
-          queryParameters: {'page': page, 'size': size},
-        );
-        final items = parseMapList(response.data);
-        all.addAll(items);
-        if (pageIsLast(response.data, itemCount: items.length, size: size)) {
-          break;
-        }
-        page++;
-      }
-      return all;
-    } on DioException catch (e) {
-      throw mapDioFailure(e);
-    }
-  }
+  Future<List<Map<String, dynamic>>> _getAllMaps(String path) =>
+      fetchAllPageMaps(_client.dio, path);
 
   Future<void> markRead(String id) async {
     try {

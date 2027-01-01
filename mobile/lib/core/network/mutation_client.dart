@@ -2,8 +2,13 @@ import 'package:dio/dio.dart';
 
 import 'api_client.dart';
 import 'api_json.dart';
+import 'audit_reason.dart';
+import 'all_pages.dart';
 
 /// Thin authenticated mutation helper used by remaining feature slices.
+///
+/// `auditReason` belongs to the one request it is passed to; see
+/// [askAuditReason].
 final class MutationClient {
   MutationClient(this._client);
 
@@ -12,11 +17,12 @@ final class MutationClient {
   Future<Map<String, dynamic>?> post(
     String path, [
     Map<String, dynamic>? body,
+    String? auditReason,
   ]) async {
     try {
       final response = await _client.dio.post<Map<String, dynamic>>(
         path,
-        data: body,
+        data: _withReason(body, auditReason),
       );
       if (response.data == null) return null;
       final data = envelopeData(response.data);
@@ -31,11 +37,12 @@ final class MutationClient {
   Future<Map<String, dynamic>?> put(
     String path, [
     Map<String, dynamic>? body,
+    String? auditReason,
   ]) async {
     try {
       final response = await _client.dio.put<Map<String, dynamic>>(
         path,
-        data: body,
+        data: _withReason(body, auditReason),
       );
       if (response.data == null) return null;
       final data = envelopeData(response.data);
@@ -47,9 +54,16 @@ final class MutationClient {
     }
   }
 
-  Future<void> delete(String path) async {
+  Future<void> delete(String path, [String? auditReason]) async {
     try {
-      final response = await _client.dio.delete<Map<String, dynamic>>(path);
+      final response = await _client.dio.delete<Map<String, dynamic>>(
+        path,
+        options: auditReason == null
+            ? null
+            : Options(
+                headers: {'X-Audit-Reason': auditReasonHeader(auditReason)},
+              ),
+      );
       if (response.data != null) {
         ensureSuccess(response.data);
       }
@@ -57,6 +71,11 @@ final class MutationClient {
       throw mapDioFailure(e);
     }
   }
+
+  Map<String, dynamic>? _withReason(
+    Map<String, dynamic>? body,
+    String? reason,
+  ) => reason == null ? body : {...?body, 'auditReason': reason};
 
   Future<Map<String, dynamic>> getMap(String path) async {
     try {
@@ -86,29 +105,5 @@ final class MutationClient {
     String path, {
     Map<String, dynamic>? query,
     int size = 100,
-  }) async {
-    try {
-      final all = <Map<String, dynamic>>[];
-      var page = 0;
-      while (page < 50) {
-        final response = await _client.dio.get<Map<String, dynamic>>(
-          path,
-          queryParameters: {
-            ...?query,
-            'page': page,
-            'size': size,
-          },
-        );
-        final items = parseMapList(response.data);
-        all.addAll(items);
-        if (pageIsLast(response.data, itemCount: items.length, size: size)) {
-          break;
-        }
-        page++;
-      }
-      return all;
-    } on DioException catch (e) {
-      throw mapDioFailure(e);
-    }
-  }
+  }) => fetchAllPageMaps(_client.dio, path, query: query, size: size);
 }

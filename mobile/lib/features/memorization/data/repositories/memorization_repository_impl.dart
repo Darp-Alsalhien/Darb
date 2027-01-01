@@ -20,6 +20,17 @@ final class MemorizationRepositoryImpl implements MemorizationRepository {
   }
 
   @override
+  Future<void> createOwn({required MemorizationCreateInput input}) async {
+    try {
+      await _remote.createOwn(input);
+    } on Failure {
+      rethrow;
+    } catch (e) {
+      throw UnexpectedFailure(e.toString());
+    }
+  }
+
+  @override
   Future<void> update({
     required String id,
     required MemorizationUpdateInput input,

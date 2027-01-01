@@ -76,6 +76,25 @@ void main() {
     });
   });
 
+  group('circle attendance is staff only', () {
+    for (final (profile, role, expected) in const [
+      (profileStudent, 'STUDENT', '/api/v1/attendance/student/stu-1'),
+      (profileParent, 'PARENT', null),
+    ]) {
+      test('$role never gets the circle path', () {
+        expect(
+          resourceListPath(
+            destination: AppDestination.attendance,
+            profile: profile,
+            role: role,
+            selectedCircleId: 'cir-1',
+          ),
+          expected,
+        );
+      });
+    }
+  });
+
   group('resourceListPath students', () {
     test('parent uses my-children', () {
       expect(

@@ -53,13 +53,16 @@ class AppShell extends StatelessWidget {
     var selected = tabs.indexWhere(
       (tab) => location == tab.path || location.startsWith('${tab.path}/'),
     );
+    // A child's page belongs to the parent's home.
+    if (selected < 0 && location.startsWith('/family/')) selected = 0;
     if (selected < 0) {
       selected = location == '/more' ? tabs.length - 1 : 0;
       // Highlight More when browsing a non-primary destination.
       final primaryPaths = {for (final p in primary) p.path, '/home'};
-      if (!primaryPaths.any(
-        (path) => location == path || location.startsWith('$path/'),
-      )) {
+      if (!location.startsWith('/family/') &&
+          !primaryPaths.any(
+            (path) => location == path || location.startsWith('$path/'),
+          )) {
         selected = tabs.length - 1;
       }
     }
@@ -92,6 +95,7 @@ class AppShell extends StatelessWidget {
       'navReports' => l10n.navReports,
       'navProgress' => l10n.navProgress,
       'navProfile' => l10n.navProfile,
+      'navMyPath' => l10n.navMyPath,
       _ => key,
     };
   }
@@ -114,6 +118,7 @@ class AppShell extends StatelessWidget {
       Icons.description_outlined => Icons.description,
       Icons.menu_book_outlined => Icons.menu_book,
       Icons.person_outline => Icons.person,
+      Icons.route_outlined => Icons.route,
       _ => outlined,
     };
   }
@@ -180,9 +185,13 @@ class _DarbTabBar extends StatelessWidget {
                 painter.dispose();
               }
               final available = width - 6;
-              final labelFontSize = widest <= available || widest == 0
-                  ? baseSize
-                  : math.max(9.0, baseSize * available / widest);
+              // The bar has a fixed height; taller labels would overflow it.
+              final labelFontSize = math.min(
+                16.0,
+                widest <= available || widest == 0
+                    ? baseSize
+                    : math.max(9.0, baseSize * available / widest),
+              );
               final rtl = direction == TextDirection.rtl;
               final visualIndex = rtl
                   ? tabs.length - 1 - selectedIndex

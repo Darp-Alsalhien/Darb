@@ -111,8 +111,8 @@ class _EditAttendanceViewState extends State<_EditAttendanceView> {
                   onPressed: state.submitting
                       ? null
                       : () async {
-                          final ok = await ensureAuditReason(context);
-                          if (!ok || !context.mounted) return;
+                          final audit = await askAuditReason(context);
+                          if (audit == null || !context.mounted) return;
                           final lateText = _minutesLate.text.trim();
                           context.read<EditAttendanceCubit>().submit(
                             status: _status,
@@ -121,6 +121,7 @@ class _EditAttendanceViewState extends State<_EditAttendanceView> {
                                 ? null
                                 : int.tryParse(lateText),
                             absenceReason: _absenceReason,
+                            auditReason: audit.reason,
                           );
                         },
                 ),

@@ -10,6 +10,8 @@ import '../dto/memorization_dto.dart';
 abstract interface class MemorizationRemoteDatasource {
   Future<MemorizationSessionDto> create(MemorizationCreateInput input);
 
+  Future<MemorizationSessionDto> createOwn(MemorizationCreateInput input);
+
   Future<MemorizationSessionDto> update(
     String id,
     MemorizationUpdateInput input,
@@ -28,6 +30,25 @@ final class MemorizationRemoteDatasourceImpl
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
         '/api/v1/memorization',
         data: memorizationCreateBody(input),
+      );
+      return _parseEnvelope(response.data);
+    } on Failure {
+      rethrow;
+    } on DioException catch (e) {
+      throw mapDioFailure(e);
+    } catch (e) {
+      throw UnexpectedFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<MemorizationSessionDto> createOwn(
+    MemorizationCreateInput input,
+  ) async {
+    try {
+      final response = await _apiClient.dio.post<Map<String, dynamic>>(
+        '/api/v1/memorization/me',
+        data: memorizationSelfReportBody(input),
       );
       return _parseEnvelope(response.data);
     } on Failure {

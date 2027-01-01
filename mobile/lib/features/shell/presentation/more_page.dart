@@ -151,6 +151,7 @@ class MorePage extends StatelessWidget {
       'navReports' => l10n.navReports,
       'navProgress' => l10n.navProgress,
       'navProfile' => l10n.navProfile,
+      'navMyPath' => l10n.navMyPath,
       _ => key,
     };
   }
@@ -164,6 +165,7 @@ class AuthSessionView {
 }
 
 const _learning = {
+  AppDestination.journey,
   AppDestination.circles,
   AppDestination.attendance,
   AppDestination.progress,

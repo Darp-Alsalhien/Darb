@@ -23,6 +23,8 @@ StatusTone toneForStatus(String raw) {
     case 'LATE':
     case 'PENDING':
     case 'PARTIAL':
+    case 'AWAITING_GRADE':
+    case 'AWAITING_TEACHER':
     case 'PAUSED':
     case 'FAIR':
       return StatusTone.warning;

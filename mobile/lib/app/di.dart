@@ -3,7 +3,6 @@ import 'package:get_it/get_it.dart';
 
 import '../core/network/api_client.dart';
 import '../core/network/api_response.dart';
-import '../core/network/audit_reason.dart';
 import '../core/network/mutation_client.dart';
 import '../core/storage/token_store.dart';
 import '../features/attendance/data/datasources/attendance_remote_datasource.dart';
@@ -27,11 +26,16 @@ import '../features/circles/data/repositories/circle_repository_impl.dart';
 import '../features/circles/domain/repositories/circle_repository.dart';
 import '../features/circles/domain/use_cases/create_circle_use_case.dart';
 import '../features/circles/presentation/create/create_circle_cubit.dart';
+import '../features/family/data/family_repository.dart';
 import '../features/join/data/datasources/join_remote_datasource.dart';
 import '../features/join/data/repositories/join_repository_impl.dart';
 import '../features/join/domain/repositories/join_repository.dart';
 import '../features/join/domain/use_cases/join_mosque_use_case.dart';
 import '../features/join/presentation/join_cubit.dart';
+import '../features/journey/data/datasources/journey_remote_datasource.dart';
+import '../features/journey/data/journey_seen_store.dart';
+import '../features/journey/data/repositories/journey_repository_impl.dart';
+import '../features/journey/domain/repositories/journey_repository.dart';
 import '../features/lookups/data/datasources/lookup_remote_datasource.dart';
 import '../features/lookups/data/repositories/lookup_repository_impl.dart';
 import '../features/lookups/domain/repositories/lookup_repository.dart';
@@ -78,7 +82,6 @@ Future<void> configureDependencies() async {
   getIt
     ..registerLazySingleton<TokenStore>(SecureTokenStore.new)
     ..registerLazySingleton<SessionCache>(SecureSessionCache.new)
-    ..registerLazySingleton(AuditReasonHolder.new)
     ..registerLazySingleton<Dio>(
       () => Dio(
         BaseOptions(
@@ -94,7 +97,6 @@ Future<void> configureDependencies() async {
       () => ApiClient(
         tokenStore: getIt(),
         baseUrl: baseUrl,
-        auditReasonHolder: getIt(),
         refreshTokens: (refreshToken) async {
           final dio = getIt<Dio>(instanceName: 'refreshDio');
           try {
@@ -163,6 +165,14 @@ Future<void> configureDependencies() async {
     ..registerLazySingleton<OnboardingRepository>(
       () => OnboardingRepositoryImpl(getIt()),
     )
+    ..registerLazySingleton<JourneyRemoteDatasource>(
+      () => JourneyRemoteDatasourceImpl(getIt()),
+    )
+    ..registerLazySingleton<JourneyRepository>(
+      () => JourneyRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton(JourneySeenStore.new)
+    ..registerLazySingleton(() => FamilyRepository(getIt()))
     ..registerLazySingleton(() => MessagesRemoteDatasource(getIt()))
     ..registerLazySingleton(() => NotificationsRemoteDatasource(getIt()))
     ..registerLazySingleton<ResourcesRemoteDatasource>(

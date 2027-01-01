@@ -26,6 +26,7 @@ final class AttendanceUpdateInput extends Equatable {
     this.parentNotified,
     this.absenceReason,
     this.excuseDocumentUrl,
+    this.auditReason,
   });
 
   final String? status;
@@ -35,6 +36,9 @@ final class AttendanceUpdateInput extends Equatable {
   final String? absenceReason;
   final String? excuseDocumentUrl;
 
+  /// A super admin's reason for this one change.
+  final String? auditReason;
+
   @override
   List<Object?> get props => [
         status,
@@ -43,6 +47,7 @@ final class AttendanceUpdateInput extends Equatable {
         parentNotified,
         absenceReason,
         excuseDocumentUrl,
+        auditReason,
       ];
 }
 

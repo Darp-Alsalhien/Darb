@@ -106,10 +106,12 @@ class _PersonFormPageState extends State<PersonFormPage> {
       showRequiredSnack(context);
       return;
     }
+    var audit = const AuditAnswer();
     if (widget.kind == PersonFormKind.parentStudent ||
         widget.kind == PersonFormKind.mosqueAdmin) {
-      final ok = await ensureAuditReason(context);
-      if (!ok || !mounted) return;
+      final asked = await askAuditReason(context);
+      if (asked == null || !mounted) return;
+      audit = asked;
     }
     setState(() => _saving = true);
     try {
@@ -131,13 +133,13 @@ class _PersonFormPageState extends State<PersonFormPage> {
           await getIt<MutationClient>().post('/api/v1/parent-students', {
             'parentUserId': _userId,
             'studentId': _studentId,
-          });
+          }, audit.reason);
         case PersonFormKind.mosqueAdmin:
           await getIt<MutationClient>().post('/api/v1/mosque-admins', {
             'userId': _userId,
             'mosqueId': mosqueId,
             'permission': _permission,
-          });
+          }, audit.reason);
       }
       if (!mounted) return;
       if (context.canPop()) context.pop();

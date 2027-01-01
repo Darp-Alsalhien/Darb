@@ -203,7 +203,7 @@
   "mosqueSaved": "تم حفظ المسجد",
   "deleteConfirm": "هل تريد حذف هذا السجل؟",
   "auditReasonTitle": "سبب التدقيق",
-  "auditReasonHint": "اشرح تجاوز المشرف العام",
+  "auditReasonHint": "لماذا تجري هذا التغيير؟",
   "auditReasonSubmit": "متابعة",
   "auditReasonRequired": "أدخل سبب تدقيق لا يقل عن 8 أحرف.",
   "inviteCodeAdmin": "دعوة المشرف",
@@ -362,10 +362,10 @@
   "adminStatCircles": "الحلقات",
   "adminStatPendingEnrollments": "تسجيلات قيد الانتظار",
   "adminStatOverduePayments": "مدفوعات متأخرة",
-  "surahTitle": "سورة {number}",
+  "surahTitle": "سورة {surah}",
   "@surahTitle": {
     "placeholders": {
-      "number": {
+      "surah": {
         "type": "String"
       }
     }
@@ -591,5 +591,592 @@
         "type": "int"
       }
     }
-  }
+  },
+  "navMyPath": "مساري",
+  "journeyJuzCount": "{count} من {total} جزءًا",
+  "@journeyJuzCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNextStep": "خطوتك التالية",
+  "journeyNoCircleTitle": "لست في حلقة بعد",
+  "journeyNoCircleBody": "انضم إلى حلقة المسجد برمز الدعوة، فمنها يبدأ مسارك ونقاطك وترتيبك.",
+  "journeyNoCircleAction": "انضم إلى حلقة",
+  "journeyGoalNoDate": "أقرب أهدافك",
+  "journeyGoalDue": "أقرب أهدافك، وموعده {date}",
+  "@journeyGoalDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyLogTitle": "سجّل تلاوتك التالية",
+  "journeyLogBody": "سيراها معلمك ويقيّمها، وعندئذ تُحتسب لك النقاط.",
+  "journeyLogAction": "سجّل تلاوة",
+  "journeyStreakLabel": "حصص متتالية",
+  "journeyLevelLabel": "المستوى",
+  "journeyWeekPointsLabel": "نقاط هذا الأسبوع",
+  "journeyLevel": "المستوى {number}",
+  "@journeyLevel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyTotalPoints": "{points, plural, =0{لا نقاط بعد} =1{نقطة واحدة في المجموع} =2{نقطتان في المجموع} few{{points} نقاط في المجموع} many{{points} نقطةً في المجموع} other{{points} نقطة في المجموع}}",
+  "@journeyTotalPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyLevelProgress": "{done} من {target} نقطة نحو المستوى {next}",
+  "@journeyLevelProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyPoints": "{points, plural, =0{0 نقطة} =1{نقطة واحدة} =2{نقطتان} few{{points} نقاط} many{{points} نقطةً} other{{points} نقطة}}",
+  "@journeyPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRanking": "هذا الأسبوع في حلقتك",
+  "journeyRankingEmpty": "لا نقاط في هذه الحلقة هذا الأسبوع بعد. كن أول من يبدأ.",
+  "journeyRankingUnranked": "اجمع أولى نقاطك هذا الأسبوع لتنضم إلى الترتيب.",
+  "journeyYou": "{name} (أنت)",
+  "@journeyYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyYourPlace": "ترتيبك",
+  "journeyChallenge": "تحدي الحلقة لهذا الأسبوع",
+  "journeyChallengeProgress": "{current} من {target} نقطة معًا",
+  "@journeyChallengeProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyChallengeDone": "اكتمل التحدي. أحسنتم جميعًا!",
+  "journeyEncouragement": "رسالة لك",
+  "journeyEncouragementFrom": "من {name}",
+  "@journeyEncouragementFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "encouragementMashallah": "ما شاء الله",
+  "encouragementProud": "أنت مصدر فخر لي",
+  "encouragementKeepGoing": "إلى الأمام دائمًا",
+  "encouragementWellDone": "أحسنت",
+  "encouragementDua": "دعواتي معك",
+  "journeyFirstBadge": "وسامك الأول",
+  "journeyYourBadges": "أوسمتك",
+  "journeyBadgeEarned": "حصلت عليه",
+  "journeyChartTitle": "نقاط الأسابيع الثمانية الأخيرة",
+  "journeyWeekSemantics": "أسبوع {date}: {points, plural, =0{0 نقطة} =1{نقطة واحدة} =2{نقطتان} few{{points} نقاط} many{{points} نقطةً} other{{points} نقطة}}",
+  "@journeyWeekSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsHowTitle": "كيف تُحتسب النقاط",
+  "pointsRuleAttendance": "الحضور: 10 نقاط للحاضر، و6 للمتأخر، ولا شيء لغير ذلك.",
+  "pointsRuleRecitation": "التلاوة: 10 نقاط زائد 2 × درجة التقدير (ممتاز 5، جيد جدًا 4، جيد 3، مقبول 2، ضعيف 1).",
+  "pointsRuleBestPerDay": "تُحتسب أفضل تلاوة لك فقط في كل حلقة كل يوم.",
+  "pointsRuleSelfLogged": "التلاوة التي تسجلها بنفسك لا تمنحك نقاطًا حتى يقيّمها معلمك.",
+  "pointsRuleGoal": "الهدف المكتمل: 30 نقطة إن أُنجز في موعده، وإلا 20.",
+  "pointsRuleLevel": "يكتمل المستوى ن بجمع 100 × ن نقطة.",
+  "pointsRuleStreak": "سلسلتك هي الحصص المتتالية التي حضرتها ولو متأخرًا. لا تقطعها العطل ولا العذر الذي يعتمده المعلم أو الإدارة. يقطعها الغياب، وكذلك العذر الذي ترسله بنفسك إلى أن يُعتمد.",
+  "pointsRuleWeek": "يبدأ الأسبوع يوم الاثنين وينتهي يوم الأحد بتوقيت مسجدك. المتساوون في النقاط يتشاركون المرتبة، ومن لا نقاط له لا يظهر في الترتيب.",
+  "pointsRuleChallenge": "هدف تحدي الحلقة: عدد الطلاب النشطين × 40 نقطة.",
+  "celebrationTitle": "أحسنت!",
+  "celebrationJuz": "بلغ حفظك {count, plural, =1{جزءًا واحدًا} =2{جزأين} few{{count} أجزاء} many{{count} جزءًا} other{{count} جزء}}",
+  "@celebrationJuz": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrationLevel": "وصلت إلى المستوى {level}",
+  "@celebrationLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrationBadge": "وسام جديد: {name}",
+  "@celebrationBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrationContinue": "متابعة",
+  "ceremonySkip": "المس للمتابعة",
+  "waitingForTeacher": "بانتظار معلمك",
+  "waitingForGrade": "بانتظار التقييم",
+  "recitationTeacherGrades": "سجّل ما تلوته، ومعلمك يضيف التقدير.",
+  "recitationSaved": "تم الحفظ. بانتظار معلمك.",
+  "recitationNoTeacher": "لا يوجد معلم لهذه الحلقة بعد.",
+  "worldPickerTitle": "اختر مسارك",
+  "worldPickerHint": "العوالم الخمسة كلها متاحة لك، وتقدمك يبقى كما هو.",
+  "worldValley": "وادي الفوانيس",
+  "worldValleyAbout": "فوانيس ويراعات وفجر يطلع على مهل",
+  "worldStars": "سماء النجوم",
+  "worldStarsAbout": "نجوم تتصل في زخارف هندسية",
+  "worldGarden": "الحديقة النامية",
+  "worldGardenAbout": "ماء يجري وأشجار تنمو مع حفظك",
+  "worldSea": "بحر النور",
+  "worldSeaAbout": "أبحر من منارة إلى منارة",
+  "worldSummit": "جبل النور",
+  "worldSummitAbout": "اصعد فوق الغيوم إلى شروق الشمس",
+  "badgeFirstRecitation": "صدى النور",
+  "badgeFirstRecitationHow": "أول تلاوة يسجّلها المعلم أو يقيّمها",
+  "badgeRecitations25": "صدفة الصدى",
+  "badgeRecitations25How": "25 تلاوة يسجّلها المعلم أو يقيّمها",
+  "badgeRecitations100": "رنين البلور",
+  "badgeRecitations100How": "100 تلاوة يسجّلها المعلم أو يقيّمها",
+  "badgeStreak7": "الجمرة الدافئة",
+  "badgeStreak7How": "7 حصص متتالية",
+  "badgeStreak30": "الفانوس الثابت",
+  "badgeStreak30How": "30 حصة متتالية",
+  "badgeStreak100": "الشمس الصغيرة",
+  "badgeStreak100How": "100 حصة متتالية",
+  "badgeExcellent10": "الجوهرة اللامعة",
+  "badgeExcellent10How": "10 تلاوات بتقدير ممتاز",
+  "badgeExcellent50": "جوهرة النجمة",
+  "badgeExcellent50How": "50 تلاوة بتقدير ممتاز",
+  "badgeGoals5": "البوصلة",
+  "badgeGoals5How": "إكمال 5 أهداف",
+  "badgeGoals20": "الأسطرلاب",
+  "badgeGoals20How": "إكمال 20 هدفًا",
+  "badgeGoalsOnTime5": "الساعة الرملية الذهبية",
+  "badgeGoalsOnTime5How": "إكمال 5 أهداف في موعدها",
+  "badgeJuz1": "بذرة النور",
+  "badgeJuz1How": "حفظ جزء واحد",
+  "badgeJuz5": "البرعم",
+  "badgeJuz5How": "حفظ 5 أجزاء",
+  "badgeJuz10": "البوابة الصغيرة",
+  "badgeJuz10How": "حفظ 10 أجزاء",
+  "badgeJuz15": "الجسر",
+  "badgeJuz15How": "حفظ 15 جزءًا",
+  "badgeJuz20": "القبة",
+  "badgeJuz20How": "حفظ 20 جزءًا",
+  "badgeJuz25": "المئذنة",
+  "badgeJuz25How": "حفظ 25 جزءًا",
+  "badgeJuz30": "مدينة النور",
+  "badgeJuz30How": "حفظ الأجزاء الثلاثين",
+  "badgePerfectWeek": "طوق اللؤلؤ",
+  "badgePerfectWeekHow": "أسبوع كامل فيه حصتان على الأقل مع حضورها كلها",
+  "badgeComeback": "اللهب الصاعد",
+  "badgeComebackHow": "حضور 3 حصص متتالية بعد غياب",
+  "badgeActiveWeeks8": "العقدة المنسوجة",
+  "badgeActiveWeeks8How": "جمع نقاط في 8 أسابيع مختلفة",
+  "badgeUnknown": "وسام",
+  "treasuryTitle": "الخزانة",
+  "treasuryFamilyVoice": "الصوت",
+  "treasuryFamilyFlame": "الشعلة",
+  "treasuryFamilyCraft": "الإتقان",
+  "treasuryFamilyAim": "الهدف",
+  "treasuryFamilyPath": "المسار",
+  "treasuryFamilyHeart": "القلب",
+  "treasuryFamilyOther": "المزيد",
+  "treasureSemanticsEarned": "{name}، تم الحصول عليه",
+  "@treasureSemanticsEarned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureSemanticsLocked": "{name}، لم يُفتح بعد، {done} من {target}",
+  "@treasureSemanticsLocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNotYet": "لم يُضئ بعد",
+  "treasureNextRecitations": "{count, plural, =1{يضيء بعد تلاوة واحدة} =2{يضيء بعد تلاوتين} few{يضيء بعد {count} تلاوات} many{يضيء بعد {count} تلاوة} other{يضيء بعد {count} تلاوة}}",
+  "@treasureNextRecitations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextStreak": "{count, plural, =1{يضيء بعد حصة متتالية واحدة} =2{يضيء بعد حصتين متتاليتين} few{يضيء بعد {count} حصص متتالية} many{يضيء بعد {count} حصة متتالية} other{يضيء بعد {count} حصة متتالية}}",
+  "@treasureNextStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextExcellent": "{count, plural, =1{يضيء بعد تلاوة ممتازة واحدة} =2{يضيء بعد تلاوتين ممتازتين} few{يضيء بعد {count} تلاوات ممتازة} many{يضيء بعد {count} تلاوة ممتازة} other{يضيء بعد {count} تلاوة ممتازة}}",
+  "@treasureNextExcellent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextGoals": "{count, plural, =1{يضيء بعد إنجاز هدف واحد} =2{يضيء بعد إنجاز هدفين} few{يضيء بعد إنجاز {count} أهداف} many{يضيء بعد إنجاز {count} هدفًا} other{يضيء بعد إنجاز {count} هدف}}",
+  "@treasureNextGoals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextGoalsOnTime": "{count, plural, =1{يضيء بعد إنجاز هدف واحد في موعده} =2{يضيء بعد إنجاز هدفين في موعدهما} few{يضيء بعد إنجاز {count} أهداف في موعدها} many{يضيء بعد إنجاز {count} هدفًا في موعدها} other{يضيء بعد إنجاز {count} هدف في موعده}}",
+  "@treasureNextGoalsOnTime": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextJuz": "{count, plural, =1{يضيء بعد حفظ جزء واحد} =2{يضيء بعد حفظ جزأين} few{يضيء بعد حفظ {count} أجزاء} many{يضيء بعد حفظ {count} جزءًا} other{يضيء بعد حفظ {count} جزء}}",
+  "@treasureNextJuz": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextWeeks": "{count, plural, =1{يضيء بعد أسبوع واحد فيه نقاط} =2{يضيء بعد أسبوعين فيهما نقاط} few{يضيء بعد {count} أسابيع فيها نقاط} many{يضيء بعد {count} أسبوعًا فيها نقاط} other{يضيء بعد {count} أسبوع فيه نقاط}}",
+  "@treasureNextWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "treasureNextPerfectWeek": "يضيء بعد أسبوع تُحضر فيه كل الحصص",
+  "treasureNextComeback": "يضيء بعد 3 حصص متتالية تلي الغياب",
+  "treasureNextUnknown": "يضيء مع استمرار المسيرة",
+  "treasureTurnHint": "اسحب لتدويره",
+  "treasureUnlockTitle": "كنز جديد",
+  "treasureUnlockSkip": "اضغط للمتابعة",
+  "treasureAwarded": "منحه المعلم",
+  "familyWeekTitle": "هذا الأسبوع",
+  "familyChildrenFailed": "تعذّر تحميل بيانات أبنائك.",
+  "familyWeekFailed": "تعذّر تحميل أسبوع {name}.",
+  "familyAttendedLabel": "الحصص المحضورة",
+  "familyAttendedValue": "{attended} من {scheduled}",
+  "familyAttentionTitle": "يستحق انتباهك",
+  "familyAttentionAbsence": "غياب {name} يوم {date} بلا عذر بعد. ذكر السبب يساعد المعلم.",
+  "familyAttentionNoneAttended": "لم يحضر {name} أي حصة هذا الأسبوع بعد. قد ينفع تذكير لطيف.",
+  "familyAttentionViewWeek": "عرض الأسبوع",
+  "familyAttentionGoalSoon": "{name}: موعد الهدف «{title}» يوم {date}. قليل من التشجيع يصنع الكثير.",
+  "familyAttentionGoalPast": "{name}: كان موعد الهدف «{title}» يوم {date}. يمكنك السؤال بلطف عن سيره.",
+  "familyAttentionGoalOpen": "{name}: تجاوز الهدف «{title}» موعده. يمكنك السؤال بلطف عن سيره.",
+  "familyCheckFailed": "تعذّر التحقق من كل ما يخص {name}.",
+  "familyKindWordTitle": "أرسل كلمة طيبة",
+  "familyKindWordHint": "كلمات دافئة قليلة قد تعني الكثير.",
+  "familyEncourage": "شجّع {name}",
+  "familySheetTitle": "كلمة طيبة إلى {name}",
+  "familySend": "إرسال",
+  "familySentTitle": "أُرسلت إلى {name}",
+  "familySentBody": "«{message}» في طريقها.",
+  "familyDone": "تم",
+  "familyLimitTitle": "هذا يكفي لليوم",
+  "familyLimitBody": "يمكنك إرسال 5 كلمات طيبة لكل ابن في اليوم. يمكنك إرسال المزيد غدًا.",
+  "familySendFailed": "لم تُرسل. اختيارك محفوظ، فحاول مرة أخرى.",
+  "familyExcuseTitle": "أرسل سبب الغياب",
+  "familyExcuseFailed": "لم يُرسل السبب. حاول مرة أخرى.",
+  "familyNoChildTitle": "لم يُربط أي ابن بعد",
+  "familyNoChildBody": "اطلب رمز دعوة ولي الأمر من معلم ابنك أو من المسجد. ثم أدخله هنا لترى أسبوعه.",
+  "familyNoChildAction": "أدخل رمز الدعوة",
+  "familyUnavailableTitle": "هذه الصفحة غير متاحة",
+  "familyUnavailableBody": "يمكنك رؤية أبنائك فقط.",
+  "familyBackHome": "إلى أبنائي",
+  "familyBadgesTitle": "أوسمة {name}",
+  "familyBadgesCount": "حصل على {earned} من {total}",
+  "familyAwardsTitle": "جوائز من المعلم",
+  "familyNoGoals": "لم تُحدد أهداف بعد.",
+  "familyGoalDue": "الموعد {date}",
+  "familyGoalDone": "أُنجز {date}",
+  "familyRecitationsTitle": "آخر التلاوات",
+  "familyNoRecitations": "لا تلاوات مسجلة بعد.",
+  "familySurahAyat": "سورة {surah}، الآيات {from}–{to}",
+  "familyWaiting": "بانتظار المعلم",
+  "familyLoggedBy": "سجّلها {name}",
+  "familyTeacherNote": "ملاحظة المعلم: {note}",
+  "familyAttendanceTitle": "الحضور في آخر 4 أسابيع",
+  "familyNoAttendance": "لا حضور مسجل في هذه الفترة.",
+  "familyReason": "السبب: {reason}",
+  "familyExcusedByFamily": "أرسلت الأسرة السبب",
+  "familyExcuseWaiting": "{name}، {date}: أُرسل العذر وهو بانتظار تأكيد المعلم.",
+  "@familyExcuseWaiting": {"placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
+  "familyExcuseStreakNote": "لا تُحفظ السلسلة إلا بعد أن يؤكد المعلم العذر.",
+  "familySentListTitle": "الكلمات المرسلة",
+  "familyNoEncouragements": "لم تُرسل شيئًا بعد. كلمة قصيرة قد تعني الكثير.",
+  "familyNoCircle": "{name} ليس في حلقة بعد، لذا لا يوجد ترتيب.",
+  "familyRankPlace": "ترتيب {name}",
+  "familyRankNone": "لا نقاط لدى {name} هذا الأسبوع بعد، لذا لا ترتيب لعرضه.",
+  "familyRankEmpty": "لا نقاط في هذه الحلقة هذا الأسبوع بعد.",
+  "familyChallengeDone": "أكملت الحلقة تحدي هذا الأسبوع.",
+  "familyRankTitle": "هذا الأسبوع في الحلقة",
+  "@familyWeekFailed": {"placeholders": {"name": {"type": "String"}}},
+  "@familyAttendedValue": {"placeholders": {"attended": {"type": "int"}, "scheduled": {"type": "int"}}},
+  "@familyAttentionAbsence": {"placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
+  "@familyAttentionNoneAttended": {"placeholders": {"name": {"type": "String"}}},
+  "@familyAttentionGoalSoon": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}, "date": {"type": "String"}}},
+  "@familyAttentionGoalPast": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}, "date": {"type": "String"}}},
+  "@familyAttentionGoalOpen": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}}},
+  "@familyCheckFailed": {"placeholders": {"name": {"type": "String"}}},
+  "@familyEncourage": {"placeholders": {"name": {"type": "String"}}},
+  "@familySheetTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@familySentTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@familySentBody": {"placeholders": {"message": {"type": "String"}}},
+  "@familyBadgesTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@familyBadgesCount": {"placeholders": {"earned": {"type": "int"}, "total": {"type": "int"}}},
+  "@familyGoalDue": {"placeholders": {"date": {"type": "String"}}},
+  "@familyGoalDone": {"placeholders": {"date": {"type": "String"}}},
+  "@familySurahAyat": {"placeholders": {"surah": {"type": "String"}, "from": {"type": "int"}, "to": {"type": "int"}}},
+  "ayahAboveSurah": "سورة {surah} فيها {max} آية، فأدخل رقمًا حتى {max}.",
+  "@ayahAboveSurah": {"placeholders": {"surah": {"type": "String"}, "max": {"type": "int"}}},
+  "noSurah": "بدون سورة",
+  "@familyLoggedBy": {"placeholders": {"name": {"type": "String"}}},
+  "@familyTeacherNote": {"placeholders": {"note": {"type": "String"}}},
+  "@familyReason": {"placeholders": {"reason": {"type": "String"}}},
+  "@familyNoCircle": {"placeholders": {"name": {"type": "String"}}},
+  "@familyRankPlace": {"placeholders": {"name": {"type": "String"}}},
+  "@familyRankNone": {"placeholders": {"name": {"type": "String"}}},
+  "auditReasonWhy": "يُحفظ هذا السبب في سجلات المنصة.",
+  "auditReasonTooShort": "اكتب {min} أحرف على الأقل.",
+  "@auditReasonTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "auditReasonTooLong": "الحد الأقصى {max} حرف.",
+  "@auditReasonTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "staffToday": "اليوم",
+  "staffOtherCircles": "الحلقات الأخرى",
+  "staffNoneToday": "لا توجد حلقة اليوم.",
+  "staffNoCircles": "لم تُسند إليك حلقة بعد.",
+  "staffStudentCount": "{count, plural, zero{لا طلاب} one{طالب واحد} two{طالبان} few{{count} طلاب} many{{count} طالبًا} other{{count} طالب}}",
+  "@staffStudentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffAttendanceOpen": "لم يُسجَّل الحضور بعد",
+  "staffAttendanceSome": "المسجَّل: {done}",
+  "@staffAttendanceSome": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "staffAttendanceTaken": "المسجَّل: {done} من {total}",
+  "@staffAttendanceTaken": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "staffWaitingTitle": "في انتظارك",
+  "staffWaitingSubtitle": "تلاوات سجّلها الطلاب بأنفسهم. لمسة واحدة لتقييمها.",
+  "staffWaitingNone": "لا شيء ينتظر التقييم.",
+  "staffWaitingMore": "بعد هذه في الانتظار: {count}",
+  "@staffWaitingMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffGradeFor": "تقييم {name}",
+  "@staffGradeFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffGraded": "التقييم: {grade}",
+  "@staffGraded": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "staffGradeSaving": "جارٍ الحفظ: {grade}",
+  "@staffGradeSaving": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "staffGradeChange": "تغيير التقييم",
+  "staffGradeFailed": "لم يُحفظ التقييم. حاول مرة أخرى.",
+  "staffThisWeek": "هذا الأسبوع",
+  "staffChallengeDone": "حققت الحلقة هدفها الأسبوعي.",
+  "staffNoPoints": "لا نقاط بعد هذا الأسبوع.",
+  "staffCareTitle": "كلمة طيبة",
+  "staffCareSubtitle": "طلاب تغيبوا أكثر من مرة خلال آخر ١٤ يومًا. رسالة قصيرة قد تعينهم.",
+  "staffCareNone": "لم يتغيب أحد أكثر من مرة.",
+  "staffAbsences": "مرات الغياب: {count}",
+  "@staffAbsences": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffCirclesWeek": "أداء الحلقات هذا الأسبوع",
+  "staffNothingToDecide": "لا يوجد ما ينتظر قرارًا الآن.",
+  "staffJoinRequest": "يطلب الانضمام مشرفًا للمسجد",
+  "staffEnrollmentRequest": "يطلب الانضمام إلى {circle}",
+  "@staffEnrollmentRequest": {
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      }
+    }
+  },
+  "staffAllPresent": "الجميع حاضرون",
+  "staffUndo": "تراجع",
+  "staffRowSaved": "محفوظ",
+  "staffRowUnsaved": "لم يُحفظ بعد",
+  "staffRowUnmarked": "لم يُحدَّد",
+  "staffRowSaving": "جارٍ الحفظ",
+  "staffRowFailed": "لم يُحفظ. اضغط حفظ للمحاولة مجددًا.",
+  "staffSaveCount": "{count, plural, =0{لا تغييرات للحفظ} one{حفظ تغيير واحد} two{حفظ تغييرين} few{حفظ {count} تغييرات} many{حفظ {count} تغييرًا} other{حفظ {count} تغيير}}",
+  "@staffSaveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffSavedCount": "تم الحفظ: {count}",
+  "@staffSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffFailedCount": "لم يُحفظ: {count}. يمكن إعادة المحاولة للأسطر المعلَّمة.",
+  "@staffFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffLeaveTitle": "المغادرة دون حفظ؟",
+  "staffLeaveBody": "تغييرات لم تُحفظ: {count}",
+  "@staffLeaveBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffStay": "البقاء",
+  "staffDiscard": "تجاهل",
+  "staffNoSessionDay": "لا تنعقد هذه الحلقة عادةً في هذا اليوم. يمكنك تسجيل الحضور مع ذلك.",
+  "staffExcuseSent": "أرسلت الأسرة عذرًا",
+  "staffExcuseConfirm": "قبول العذر",
+  "staffExcuseConfirmed": "تم قبول العذر.",
+  "staffRosterMarked": "حُدِّد {marked} من {total}",
+  "@staffRosterMarked": {
+    "placeholders": {
+      "marked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "staffGiveAward": "منح وسام",
+  "staffNoAwards": "لا أوسمة بعد.",
+  "staffPathTitle": "المسار والحضور",
+  "staffSearch": "ابحث بالاسم",
+  "staffClearSearch": "مسح البحث",
+  "staffFilterAll": "الكل",
+  "staffNoMatch": "لا توجد نتائج مطابقة.",
+  "staffAttendancePartial": "سُجِّل {done} من {total}",
+  "@staffAttendancePartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "staffFinishAttendance": "إكمال الحضور",
+  "staffViewAttendance": "عرض أو تعديل"
 }

@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../treasury/presentation/treasure_thumb.dart';
+import '../../treasury/presentation/treasure_viewer.dart';
 import '../../../app/di.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/network/mutation_client.dart';
@@ -16,7 +18,15 @@ import '../../lookups/domain/entities/lookup_option.dart';
 import '../../lookups/domain/repositories/lookup_repository.dart';
 
 class AwardAchievementPage extends StatefulWidget {
-  const AwardAchievementPage({super.key});
+  const AwardAchievementPage({
+    this.initialStudentId,
+    this.initialMosqueId,
+    super.key,
+  });
+
+  /// Set when the page is opened from a student.
+  final String? initialStudentId;
+  final String? initialMosqueId;
 
   @override
   State<AwardAchievementPage> createState() => _AwardAchievementPageState();
@@ -59,6 +69,7 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
       final mosques = await loadMosqueOptions();
       if (!mounted) return;
       final mosqueId =
+          widget.initialMosqueId ??
           currentMosqueId(context) ??
           (mosques.isEmpty ? null : mosques.first.id);
       final students = await getIt<LookupRepository>().students(
@@ -68,7 +79,11 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
       setState(() {
         _students = students;
         _mosques = mosques;
-        _studentId = students.isEmpty ? null : students.first.id;
+        _studentId = students.any((s) => s.id == widget.initialStudentId)
+            ? widget.initialStudentId
+            : students.isEmpty
+            ? null
+            : students.first.id;
         _mosqueId = mosqueId;
         _loading = false;
       });
@@ -96,6 +111,12 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
         if (_description.text.trim().isNotEmpty)
           'description': _description.text.trim(),
       });
+      if (!mounted) return;
+      await showAwardViewer(
+        context,
+        code: 'AWARD_$_type',
+        name: _title.text.trim(),
+      );
       if (!mounted) return;
       if (context.canPop()) context.pop();
     } on Failure catch (e) {
@@ -170,6 +191,9 @@ class _AwardAchievementPageState extends State<AwardAchievementPage> {
                     setState(() => _type = option.id);
                   },
                 ),
+                const SizedBox(height: DarbSpace.sm),
+                // The treasure the student will receive.
+                Center(child: TreasureThumb(code: 'AWARD_$_type', size: 120)),
                 const SizedBox(height: DarbSpace.sm),
                 LanternField(controller: _title, label: l10n.fieldTitle),
                 const SizedBox(height: DarbSpace.lg),

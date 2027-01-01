@@ -70,5 +70,8 @@ Map<String, dynamic> attendanceUpdateBody(AttendanceUpdateInput input) {
       input.excuseDocumentUrl!.isNotEmpty) {
     body['excuseDocumentUrl'] = input.excuseDocumentUrl;
   }
+  if (input.auditReason != null) {
+    body['auditReason'] = input.auditReason;
+  }
   return body;
 }

@@ -1,5 +1,6 @@
 import '../../features/lookups/domain/entities/lookup_option.dart';
 import '../../l10n/app_localizations.dart';
+import '../quran/surahs.dart';
 
 String? _statusLabelOrNull(AppLocalizations l10n, String value) {
   return switch (value) {
@@ -69,6 +70,8 @@ String enumLabel(AppLocalizations l10n, String value) {
     'VERY_GOOD' => l10n.gradeVeryGood,
     'GOOD' => l10n.gradeGood,
     'ACCEPTABLE' => l10n.gradeAcceptable,
+    'AWAITING_TEACHER' => l10n.waitingForTeacher,
+    'AWAITING_GRADE' => l10n.waitingForGrade,
     'FAIR' => l10n.gradeFair,
     'POOR' => l10n.gradePoor,
     'CASH' => l10n.methodCash,
@@ -135,8 +138,9 @@ String localizeCatalogText(AppLocalizations l10n, String text) {
   if (surah != null) {
     final number = surah.group(1)!;
     final grade = surah.group(2);
-    if (grade == null || grade.isEmpty) return l10n.surahTitle(number);
-    return '${l10n.surahTitle(number)} · ${enumLabel(l10n, grade)}';
+    final name = surahName(int.tryParse(number) ?? number, l10n.localeName);
+    if (grade == null || grade.isEmpty) return l10n.surahTitle(name);
+    return '${l10n.surahTitle(name)} · ${enumLabel(l10n, grade)}';
   }
   return enumLabel(l10n, text);
 }

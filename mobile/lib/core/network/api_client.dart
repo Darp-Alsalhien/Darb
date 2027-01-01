@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 
 import '../storage/token_store.dart';
-import 'audit_reason.dart';
 
 typedef RefreshTokens = Future<({String accessToken, String refreshToken})?>
     Function(String refreshToken);
@@ -17,11 +16,9 @@ final class ApiClient {
     required RefreshTokens refreshTokens,
     String? baseUrl,
     Dio? dio,
-    AuditReasonHolder? auditReasonHolder,
     SessionExpired? onSessionExpired,
   })  : _tokenStore = tokenStore,
         _refreshTokens = refreshTokens,
-        _auditReasonHolder = auditReasonHolder,
         _onSessionExpired = onSessionExpired,
         _dio = dio ??
             Dio(
@@ -45,10 +42,6 @@ final class ApiClient {
           final token = await _tokenStore.readAccessToken();
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
-          }
-          final auditReason = _auditReasonHolder?.reason?.trim();
-          if (auditReason != null && auditReason.length >= 8) {
-            options.headers['X-Audit-Reason'] = auditReason;
           }
           handler.next(options);
         },
@@ -88,7 +81,6 @@ final class ApiClient {
   final Dio _dio;
   final TokenStore _tokenStore;
   final RefreshTokens _refreshTokens;
-  final AuditReasonHolder? _auditReasonHolder;
   final SessionExpired? _onSessionExpired;
   Future<({String accessToken, String refreshToken})?>? _refreshInFlight;
 

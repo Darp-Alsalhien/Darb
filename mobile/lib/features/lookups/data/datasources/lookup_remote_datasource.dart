@@ -4,6 +4,7 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_json.dart';
 import '../../../../core/network/mosque_scope.dart';
 import '../../domain/entities/lookup_option.dart';
+import '../../../../core/network/all_pages.dart';
 
 abstract interface class LookupRemoteDatasource {
   Future<List<LookupOption>> students({String? mosqueId});
@@ -79,6 +80,8 @@ final class LookupRemoteDatasourceImpl implements LookupRemoteDatasource {
             if (raw['teacherId'] != null) 'teacherId': '${raw['teacherId']}',
             if (raw['mosqueId'] != null) 'mosqueId': '${raw['mosqueId']}',
             if (raw['startTime'] != null) 'startTime': '${raw['startTime']}',
+            if (raw['daysOfWeek'] != null)
+              'daysOfWeek': '${raw['daysOfWeek']}',
             if (raw['status'] != null) 'status': '${raw['status']}',
           },
         ),
@@ -242,31 +245,8 @@ final class LookupRemoteDatasourceImpl implements LookupRemoteDatasource {
     return map;
   }
 
-  Future<List<Map<String, dynamic>>> _maps(String path) async {
-    try {
-      final all = <Map<String, dynamic>>[];
-      var page = 0;
-      while (page < 50) {
-        final response = await _client.dio.get<Map<String, dynamic>>(
-          path,
-          queryParameters: {'page': page, 'size': _pageSize},
-        );
-        final items = parseMapList(response.data);
-        all.addAll(items);
-        if (pageIsLast(
-          response.data,
-          itemCount: items.length,
-          size: _pageSize,
-        )) {
-          break;
-        }
-        page++;
-      }
-      return all;
-    } on DioException catch (e) {
-      throw mapDioFailure(e);
-    }
-  }
+  Future<List<Map<String, dynamic>>> _maps(String path) =>
+      fetchAllPageMaps(_client.dio, path, size: _pageSize);
 
   String _label(Map<String, dynamic> raw, List<String> keys) {
     for (final key in keys) {

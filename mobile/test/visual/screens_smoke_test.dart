@@ -26,7 +26,14 @@ import 'fake_api.dart';
 ///   DARB_THEMES=light,dark  default: light,dark
 ///   DARB_TEXT_SCALE=1.3     default: 1.0
 ///   DARB_FONTS=/abs/dir     body font stand-ins for PNG runs
-typedef Screen = ({String name, String role, String path, bool empty, bool fail});
+typedef Screen = ({
+  String name,
+  String role,
+  String path,
+  bool empty,
+  bool fail,
+  FakeStudent student,
+});
 
 Screen _s(
   String name,
@@ -34,8 +41,15 @@ Screen _s(
   String path, {
   bool empty = false,
   bool fail = false,
-}) =>
-    (name: name, role: role, path: path, empty: empty, fail: fail);
+  FakeStudent student = FakeStudent.active,
+}) => (
+  name: name,
+  role: role,
+  path: path,
+  empty: empty,
+  fail: fail,
+  student: student,
+);
 
 final _screens = <Screen>[
   _s('login', '', '/login'),
@@ -48,6 +62,11 @@ final _screens = <Screen>[
   _s('home_teacher', 'TEACHER', '/home'),
   _s('home_student', 'STUDENT', '/home'),
   _s('home_parent', 'PARENT', '/home'),
+  _s('home_new', 'STUDENT', '/home', student: FakeStudent.fresh),
+  _s('home_nocircle', 'STUDENT', '/home', student: FakeStudent.noCircle),
+  _s('journey', 'STUDENT', '/journey'),
+  _s('journey_new', 'STUDENT', '/journey', student: FakeStudent.fresh),
+  _s('recitation_student', 'STUDENT', '/progress/new'),
   _s('home_admin', 'MOSQUE_ADMIN', '/home'),
   _s('home_super', 'SUPER_ADMIN', '/home'),
   _s('more_admin', 'MOSQUE_ADMIN', '/more'),
@@ -65,6 +84,7 @@ final _screens = <Screen>[
   _s('list_messages', 'STUDENT', '/messages'),
   _s('list_notifications', 'MOSQUE_ADMIN', '/notifications'),
   _s('list_achievements', 'STUDENT', '/achievements'),
+  _s('detail_achievement', 'STUDENT', '/achievements/w1'),
   _s('list_mosques_super', 'SUPER_ADMIN', '/mosques'),
   _s('list_teachers_super', 'SUPER_ADMIN', '/teachers'),
   _s('list_empty', 'TEACHER', '/circles', empty: true),
@@ -114,6 +134,10 @@ const _sizes = {
   'max': Size(440, 956),
   'setall': Size(320, 1500),
   'protall': Size(402, 1500),
+  'phone': Size(390, 844),
+  'phonelong': Size(390, 2900),
+  'phonetall': Size(390, 6200),
+  'narrow': Size(320, 844),
 };
 
 List<String> _env(String key, String fallback) =>
@@ -224,6 +248,7 @@ Future<void> _render(
     role: isNew ? 'NEW' : role,
     empty: screen.empty,
     fail: screen.fail,
+    student: screen.student,
   );
 
   final boundary = GlobalKey();
@@ -257,6 +282,8 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+const _arabicFont = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
+
 Future<void> _loadFonts(String locale) async {
   Future<void> load(String family, List<String> paths) async {
     final files = paths.map(File.new).where((f) => f.existsSync()).toList();
@@ -286,12 +313,17 @@ Future<void> _loadFonts(String locale) async {
   final fonts = Platform.environment['DARB_FONTS'] ?? '';
   final body = _shots == null
       ? roboto
-      : locale == 'ar'
+      : locale == 'ar' && fonts.isNotEmpty
           ? [
               for (final w in ['Regular', 'SemiBold', 'Bold'])
                 '$fonts/PlexAr-$w.ttf',
             ]
-          : ['/System/Library/Fonts/SFNS.ttf'];
+          : locale == 'ar' && File(_arabicFont).existsSync()
+      // Linux has no system Arabic face in tests; this one has Latin too.
+      ? [_arabicFont]
+      : File('/System/Library/Fonts/SFNS.ttf').existsSync()
+          ? ['/System/Library/Fonts/SFNS.ttf']
+          : roboto;
   for (final family in const [
     'CupertinoSystemText',
     'CupertinoSystemDisplay',

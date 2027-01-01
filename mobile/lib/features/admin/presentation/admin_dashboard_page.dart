@@ -7,10 +7,9 @@ import '../../../app/nav/role_nav.dart';
 import '../../../app/theme/app_theme_tokens.dart';
 import '../../../core/error/failure.dart';
 import '../../../core/l10n/enum_labels.dart';
+import '../../../core/network/audit_reason.dart';
 import '../../../core/network/mutation_client.dart';
-import '../../../core/network/mosque_scope.dart';
 import '../../../core/ui/darb_card.dart';
-import '../../../core/ui/darb_feedback.dart';
 import '../../../core/ui/darb_list.dart';
 import '../../../core/ui/darb_metrics.dart';
 import '../../../core/ui/darb_status.dart';
@@ -21,274 +20,421 @@ import '../../../core/ui/lantern_form.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session/auth_session_cubit.dart';
 import '../../auth/presentation/session/auth_session_state.dart';
+import '../../family/domain/attention.dart';
+import '../../family/presentation/family_cubit.dart';
+import '../../family/presentation/family_widgets.dart';
+import '../../journey/presentation/journey_labels.dart';
+import '../../journey/presentation/widgets/journey_cards.dart';
 import '../../lookups/domain/entities/lookup_option.dart';
 import '../../lookups/domain/repositories/lookup_repository.dart';
+import '../../staff/data/staff_repository.dart';
+import '../../staff/presentation/admin_cubit.dart';
+import '../../staff/presentation/staff_widgets.dart';
 import '../../workspace/presentation/mosque_context_cubit.dart';
 
-class AdminDashboardPage extends StatefulWidget {
+class AdminDashboardPage extends StatelessWidget {
   const AdminDashboardPage({super.key});
 
   @override
-  State<AdminDashboardPage> createState() => _AdminDashboardPageState();
+  Widget build(BuildContext context) => LanternPage(
+    title: AppLocalizations.of(context).navAdmin,
+    child: const AdminOverview(),
+  );
 }
 
-class _AdminDashboardPageState extends State<AdminDashboardPage> {
-  List<Map<String, dynamic>> _items = const [];
-  Map<String, dynamic>? _inviteCodes;
-  int? _studentCount;
-  int? _circleCount;
-  int? _pendingEnrollments;
-  int? _overduePayments;
-  bool _loading = true;
-  String? _error;
+/// The mosque's numbers, what needs a decision and how the circles do. The
+/// home of a mosque admin and a super admin.
+class AdminOverview extends StatefulWidget {
+  const AdminOverview({this.header = const [], super.key});
+
+  final List<Widget> header;
+
+  @override
+  State<AdminOverview> createState() => _AdminOverviewState();
+}
+
+class _AdminOverviewState extends State<AdminOverview> {
   List<LookupOption> _mosques = const [];
+  bool _mosquesFailed = false;
+  AdminCubit? _cubit;
+
+  String get _role => normalizeRole(
+    context.read<AuthSessionCubit>().state.mapOrNull(
+          authenticated: (s) => s.session.role,
+        ) ??
+        '',
+  );
+
+  bool get _superAdmin => _role == 'SUPER_ADMIN';
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _start();
   }
 
-  Future<void> _load() async {
-    final role = normalizeRole(
-      context.read<AuthSessionCubit>().state.mapOrNull(
-            authenticated: (s) => s.session.role,
-          ) ??
-          '',
-    );
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      if (role == 'SUPER_ADMIN') {
+  @override
+  void dispose() {
+    _cubit?.close();
+    super.dispose();
+  }
+
+  Future<void> _start() async {
+    if (_superAdmin) {
+      try {
         final mosques = await getIt<LookupRepository>().mosques();
         if (!mounted) return;
-        setState(() => _mosques = mosques);
+        setState(() {
+          _mosques = mosques;
+          _mosquesFailed = false;
+        });
         if (mosques.isNotEmpty &&
             context.read<MosqueContextCubit>().state == null) {
           context.read<MosqueContextCubit>().select(mosques.first.id);
         }
-      }
-      await _loadStats();
-      if (role == 'MOSQUE_ADMIN') {
-        final requests = await getIt<MutationClient>().getListAll(
-          '/api/v1/mosque-admins/join-requests',
-        );
-        Map<String, dynamic>? codes;
-        try {
-          codes = await getIt<MutationClient>().getMap(
-            '/api/v1/mosques/invite-codes',
-          );
-        } on Failure {
-          codes = null;
-        }
+      } on Failure {
         if (!mounted) return;
-        setState(() {
-          _items = requests;
-          _inviteCodes = codes;
-          _loading = false;
-        });
-      } else {
-        final stuck = await getIt<MutationClient>().getListAll(
-          '/api/v1/admin/stuck-work',
-        );
-        if (!mounted) return;
-        setState(() {
-          _items = stuck;
-          _loading = false;
-        });
+        setState(() => _mosquesFailed = true);
       }
-    } on Failure catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = e.message;
-        _loading = false;
-      });
     }
+    if (!mounted) return;
+    _open();
   }
 
-  Future<void> _loadStats() async {
-    try {
-      final role = normalizeRole(
-        context.read<AuthSessionCubit>().state.mapOrNull(
-              authenticated: (s) => s.session.role,
-            ) ??
-            '',
-      );
-      final mosqueId = currentMosqueId(context);
-      if (role == 'SUPER_ADMIN' && (mosqueId == null || mosqueId.isEmpty)) {
-        return;
-      }
-      var students = await getIt<MutationClient>().getListAll(
-        '/api/v1/students',
-      );
-      var circles = await getIt<MutationClient>().getListAll('/api/v1/circles');
-      var enrollments = await getIt<MutationClient>().getListAll(
-        '/api/v1/enrollments',
-      );
-      var payments = mosqueId != null && mosqueId.isNotEmpty
-          ? await getIt<MutationClient>().getListAll(
-              '/api/v1/payments/mosque/$mosqueId',
-            )
-          : await getIt<MutationClient>().getListAll('/api/v1/payments');
-      if (mosqueId != null && mosqueId.isNotEmpty) {
-        students = students
-            .where(
-              (row) => recordMatchesSelectedMosque(
-                raw: row,
-                selectedMosqueId: mosqueId,
-              ),
-            )
-            .toList(growable: false);
-        circles = circles
-            .where(
-              (row) => recordMatchesSelectedMosque(
-                raw: row,
-                selectedMosqueId: mosqueId,
-              ),
-            )
-            .toList(growable: false);
-        final circleMosqueById = {
-          for (final circle in circles)
-            if ('${circle['id'] ?? ''}'.isNotEmpty)
-              '${circle['id']}': '${circle['mosqueId'] ?? mosqueId}',
-        };
-        enrollments = enrollments
-            .where(
-              (row) => recordMatchesSelectedMosque(
-                raw: row,
-                selectedMosqueId: mosqueId,
-                circleMosqueById: circleMosqueById,
-              ),
-            )
-            .toList(growable: false);
-      }
-      if (!mounted) return;
-      setState(() {
-        _studentCount = students.length;
-        _circleCount = circles.length;
-        _pendingEnrollments = enrollments
-            .where((row) => '${row['status'] ?? ''}'.toUpperCase() == 'PENDING')
-            .length;
-        _overduePayments = payments
-            .where((row) => '${row['status'] ?? ''}'.toUpperCase() == 'OVERDUE')
-            .length;
-      });
-    } on Failure {
-      // Stats are supplementary; join requests / stuck work still load.
-    }
+  /// A new cubit for the mosque now chosen.
+  void _open() {
+    _cubit?.close();
+    final cubit = AdminCubit(
+      StaffRepository(getIt<MutationClient>()),
+      superAdmin: _superAdmin,
+      mosqueId: currentMosqueId(context),
+    );
+    setState(() => _cubit = cubit);
+    cubit.load();
+  }
+
+  Future<void> _refresh() async {
+    if (_superAdmin && _mosques.isEmpty) return _start();
+    await _cubit?.load();
+  }
+
+  void _failed(Failure failure) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(failure.message)));
   }
 
   Future<void> _review(String id, {required bool approve}) async {
     try {
-      await getIt<MutationClient>().post(
-        '/api/v1/mosque-admins/join-requests/$id/${approve ? 'approve' : 'reject'}',
-      );
-      await _load();
+      await _cubit!.reviewJoin(id, approve: approve);
     } on Failure catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(e.message)));
+      _failed(e);
+    }
+  }
+
+  Future<void> _decide(String id, {required bool approve}) async {
+    final audit = await askAuditReason(context);
+    if (audit == null || !mounted) return;
+    try {
+      await _cubit!.decideEnrollment(
+        id,
+        approve: approve,
+        auditReason: audit.reason,
+      );
+    } on Failure catch (e) {
+      _failed(e);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final role = normalizeRole(
-      context.select<AuthSessionCubit, String>(
-        (c) => c.state.mapOrNull(authenticated: (s) => s.session.role) ?? '',
+    final cubit = _cubit;
+    final tokens = AppThemeTokens.of(context);
+    return RefreshIndicator(
+      color: tokens.lantern,
+      onRefresh: _refresh,
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          DarbSpace.pageGutter,
+          DarbSpace.md,
+          DarbSpace.pageGutter,
+          DarbSpace.xl,
+        ),
+        child: cubit == null
+            ? _column([
+                ...widget.header,
+                const Center(child: CircularProgressIndicator.adaptive()),
+              ])
+            : BlocBuilder<AdminCubit, AdminState>(
+                bloc: cubit,
+                builder: (context, state) => _column([
+                  ...widget.header,
+                  ..._sections(context, cubit, state),
+                ]),
+              ),
       ),
     );
-    return LanternPage(
-      title: l10n.navAdmin,
-      actions: [
-        IconButton(
-          tooltip: l10n.refresh,
-          onPressed: _load,
-          icon: const Icon(Icons.refresh),
-        ),
+  }
+
+  Widget _column(List<Widget> sections) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, section) in sections.indexed) ...[
+        if (i > 0) const SizedBox(height: DarbSpace.md),
+        section,
       ],
-      child: _loading
-          ? const Padding(
-              padding: EdgeInsets.all(DarbSpace.pageGutter),
-              child: DarbSkeletonList(rows: 6),
-            )
-          : _error != null
-          ? DarbMessagePane(
-              icon: Icons.error_outline,
-              title: l10n.loadFailed,
-              body: _error,
-              actionLabel: l10n.retry,
-              onAction: _load,
-            )
-          : ListView(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                DarbSpace.pageGutter,
-                DarbSpace.md,
-                DarbSpace.pageGutter,
-                DarbSpace.xl,
-              ),
-              children: [
-                if (role == 'SUPER_ADMIN' && _mosques.isNotEmpty) ...[
-                  MosqueScopePicker(
-                    options: _mosques,
-                    value:
-                        context.watch<MosqueContextCubit>().state ??
-                        _mosques.first.id,
-                    onChanged: (_) => _load(),
-                  ),
-                  const SizedBox(height: DarbSpace.lg),
-                ],
-                DarbSectionHeader(title: l10n.adminOverview),
-                _StatGrid(
-                  students: _studentCount,
-                  circles: _circleCount,
-                  pending: _pendingEnrollments,
-                  overdue: _overduePayments,
-                ),
-                const SizedBox(height: DarbSpace.lg),
-                DarbSectionHeader(
-                  title: role == 'MOSQUE_ADMIN'
-                      ? l10n.adminJoinRequests
-                      : l10n.adminNeedsAttention,
-                ),
-                if (_items.isEmpty)
-                  DarbMessagePane(
-                    icon: Icons.inbox_outlined,
-                    title: role == 'MOSQUE_ADMIN'
-                        ? l10n.adminEmptyJoinRequests
-                        : l10n.emptyList,
-                  )
-                else
-                  for (final item in _items) ...[
-                    _DecisionCard(
-                      item: item,
-                      mosqueAdmin: role == 'MOSQUE_ADMIN',
-                      onOpen: () {
-                        final mosqueId = item['mosqueId']?.toString();
-                        if (role == 'SUPER_ADMIN' &&
-                            mosqueId != null &&
-                            mosqueId.isNotEmpty) {
-                          context.push('/mosques/$mosqueId');
-                        }
-                      },
-                      onApprove: () => _review('${item['id']}', approve: true),
-                      onReject: () => _review('${item['id']}', approve: false),
-                    ),
-                    const SizedBox(height: DarbSpace.sm),
-                  ],
-                if (_inviteCodes != null) ...[
-                  const SizedBox(height: DarbSpace.md),
-                  InviteCodesCard(codes: _inviteCodes),
-                ],
-              ],
+    ],
+  );
+
+  List<Widget> _sections(
+    BuildContext context,
+    AdminCubit cubit,
+    AdminState state,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final muted = TextStyle(color: AppThemeTokens.of(context).muted);
+    final pending = [
+      for (final e in state.enrollments.data ?? const <StaffEnrollment>[])
+        if (e.status == 'PENDING') e,
+    ];
+    final numbersFailed =
+        state.students.failed ||
+        state.circles.failed ||
+        state.enrollments.failed ||
+        state.overdue.failed;
+    return [
+      if (_mosquesFailed) RetryNote(onRetry: _start),
+      if (_superAdmin && _mosques.isNotEmpty)
+        MosqueScopePicker(
+          options: _mosques,
+          value: context.watch<MosqueContextCubit>().state ?? _mosques.first.id,
+          onChanged: (_) => _open(),
+        ),
+      if (cubit.scoped) ...[
+        DarbSectionHeader(title: l10n.adminOverview),
+        _StatGrid(
+          students: state.students.data,
+          circles: state.circles.data?.length,
+          pending: state.enrollments.data == null ? null : pending.length,
+          overdue: state.overdue.data,
+        ),
+        if (numbersFailed)
+          RetryNote(
+            onRetry: () {
+              cubit.loadStudents();
+              cubit.loadOverdue();
+              cubit.loadCircles();
+            },
+          ),
+      ],
+      _decisions(context, cubit, state, pending),
+      if (cubit.scoped) ..._circles(context, cubit, state, muted),
+      if (state.inviteCodes != null) InviteCodesCard(codes: state.inviteCodes),
+      _shortcuts(context),
+    ];
+  }
+
+  Widget _decisions(
+    BuildContext context,
+    AdminCubit cubit,
+    AdminState state,
+    List<StaffEnrollment> pending,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final requests = state.requests;
+    final items = requests.data;
+    final nothing =
+        items != null &&
+        items.isEmpty &&
+        pending.isEmpty &&
+        (!cubit.scoped || state.enrollments.data != null);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DarbSectionHeader(title: l10n.adminNeedsAttention),
+        if (requests.failed) RetryNote(onRetry: cubit.loadRequests),
+        if (items == null && !requests.failed)
+          const Center(child: CircularProgressIndicator.adaptive()),
+        if (nothing) Text(l10n.staffNothingToDecide),
+        for (final item in items ?? const <Map<String, dynamic>>[]) ...[
+          _DecisionCard(
+            item: item,
+            detail: _superAdmin
+                ? item['mosqueName']?.toString()
+                : l10n.staffJoinRequest,
+            decide: !_superAdmin,
+            onOpen: () {
+              final mosqueId = item['mosqueId']?.toString();
+              if (mosqueId != null && mosqueId.isNotEmpty) {
+                context.push('/mosques/$mosqueId');
+              }
+            },
+            onApprove: () => _review('${item['id']}', approve: true),
+            onReject: () => _review('${item['id']}', approve: false),
+          ),
+          const SizedBox(height: DarbSpace.sm),
+        ],
+        for (final e in pending) ...[
+          _DecisionCard(
+            key: ValueKey('pending-${e.id}'),
+            item: {'userFullName': e.studentName, 'status': 'PENDING'},
+            detail: l10n.staffEnrollmentRequest(
+              isolateName(context, e.circleName),
             ),
+            decide: true,
+            onOpen: () {},
+            onApprove: () => _decide(e.id, approve: true),
+            onReject: () => _decide(e.id, approve: false),
+          ),
+          const SizedBox(height: DarbSpace.sm),
+        ],
+      ],
+    );
+  }
+
+  List<Widget> _circles(
+    BuildContext context,
+    AdminCubit cubit,
+    AdminState state,
+    TextStyle muted,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final now = staffClock();
+    final today = isoDay(now);
+    final enrollments = state.enrollments.data?.where((e) => e.active);
+
+    Future<void> take(StaffCircle circle) async {
+      await context.push('/attendance/roster?circleId=${circle.id}');
+      if (!cubit.isClosed) await cubit.load();
+    }
+
+    final active = state.circles.data?.where((c) => c.active);
+    return [
+      LoadablePanel<List<StaffCircle>>(
+        title: l10n.staffToday,
+        value: state.circles,
+        onRetry: cubit.loadCircles,
+        builder: (_) {
+          final due = active!.where((c) => c.meetsOn(now) ?? true).toList();
+          return [
+            if (due.isEmpty) Text(l10n.staffNoneToday, style: muted),
+            for (final circle in due)
+              TodayCircleRow(
+                circle: circle,
+                primary: false,
+                students: enrollments
+                    ?.where((e) => e.circleId == circle.id)
+                    .length,
+                recorded: Loadable(
+                  data: recordedOn(
+                    today,
+                    circle.id,
+                    enrollments,
+                    state.attendance[circle.id]?.data,
+                  ),
+                  failed: state.attendance[circle.id]?.failed ?? false,
+                ),
+                onTake: () => take(circle),
+                onRetry: () => cubit.loadAttendance(circle.id),
+              ),
+          ];
+        },
+      ),
+      if (active != null && active.isNotEmpty)
+        JourneyPanel(
+          title: l10n.staffCirclesWeek,
+          children: [
+            for (final circle in active)
+              _CircleProgress(
+                circle: circle,
+                week: state.weeks[circle.id] ?? const Loadable(),
+                onRetry: () => cubit.loadWeek(circle.id),
+              ),
+          ],
+        ),
+    ];
+  }
+
+  Widget _shortcuts(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    DarbTile tile(IconData icon, String title, VoidCallback onTap) => DarbTile(
+      leading: DarbIconBadge(icon: icon),
+      title: title,
+      chevron: true,
+      onTap: onTap,
+    );
+    final labels = {
+      AppDestination.students: l10n.navStudents,
+      AppDestination.teachers: l10n.navTeachers,
+      AppDestination.circles: l10n.navCircles,
+      AppDestination.enrollments: l10n.navEnrollments,
+      AppDestination.parentStudents: l10n.navParentStudents,
+      AppDestination.mosques: l10n.navMosques,
+      AppDestination.mosqueAdmins: l10n.navMosqueAdmins,
+      AppDestination.achievements: l10n.navAchievements,
+      AppDestination.payments: l10n.navPayments,
+      AppDestination.reports: l10n.navReports,
+      AppDestination.notifications: l10n.navNotifications,
+      AppDestination.progress: l10n.navProgress,
+    };
+    return DarbGroup(
+      title: l10n.homeShortcuts,
+      children: [
+        tile(
+          Icons.how_to_reg_outlined,
+          l10n.homeTakeAttendance,
+          () => context.push('/attendance/roster'),
+        ),
+        for (final item in navForRole(_role))
+          if (labels[item.id] case final label?)
+            tile(item.icon, label, () => context.go(item.path)),
+      ],
     );
   }
 }
 
+class _CircleProgress extends StatelessWidget {
+  const _CircleProgress({
+    required this.circle,
+    required this.week,
+    required this.onRetry,
+  });
+
+  final StaffCircle circle;
+  final Loadable<CircleWeek> week;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final data = week.data;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: DarbSpace.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(isolateName(context, circle.name), style: text.titleSmall),
+          if (week.failed) RetryNote(onRetry: onRetry),
+          if (data != null && data.target > 0) ...[
+            const SizedBox(height: DarbSpace.xxs),
+            JourneyBar(value: data.current / data.target),
+            const SizedBox(height: DarbSpace.xxs),
+            Text(
+              l10n.journeyChallengeProgress(data.current, data.target),
+              style: text.bodySmall,
+            ),
+          ] else if (data != null)
+            Text(l10n.staffNoPoints, style: text.bodySmall),
+        ],
+      ),
+    );
+  }
+}
+
+/// The four numbers, two by two; one column only with large text. Each opens
+/// the list behind it.
 class _StatGrid extends StatelessWidget {
   const _StatGrid({
     required this.students,
@@ -306,66 +452,46 @@ class _StatGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cells = [
-      _StatCell(label: l10n.adminStatStudents, value: students),
-      _StatCell(label: l10n.adminStatCircles, value: circles),
+      _StatCell(
+        label: l10n.adminStatStudents,
+        value: students,
+        path: '/students',
+      ),
+      _StatCell(label: l10n.adminStatCircles, value: circles, path: '/circles'),
       _StatCell(
         label: l10n.adminStatPendingEnrollments,
         value: pending,
+        path: '/enrollments',
         toneWhenPositive: StatusTone.warning,
       ),
       _StatCell(
         label: l10n.adminStatOverduePayments,
         value: overdue,
+        path: '/payments',
         toneWhenPositive: StatusTone.danger,
       ),
     ];
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
-        final rows = constraints.maxWidth < 360 || scale > 1.15;
-        if (rows) {
-          return Column(
-            children: [
-              for (var i = 0; i < cells.length; i++) ...[
-                if (i > 0) const SizedBox(height: DarbSpace.sm),
-                _StatRow(
-                  label: cells[i].label,
-                  value: cells[i].value,
-                  toneWhenPositive: cells[i].toneWhenPositive,
-                ),
+    final columns = MediaQuery.textScalerOf(context).scale(15) / 15 > 1.15
+        ? 1
+        : 2;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var start = 0; start < cells.length; start += columns) ...[
+          if (start > 0) const SizedBox(height: DarbSpace.sm),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = start; i < start + columns; i++) ...[
+                  if (i > start) const SizedBox(width: DarbSpace.sm),
+                  Expanded(child: cells[i]),
+                ],
               ],
-            ],
-          );
-        }
-        return Column(
-          children: [
-            _StatPair(left: cells[0], right: cells[1]),
-            const SizedBox(height: DarbSpace.sm),
-            _StatPair(left: cells[2], right: cells[3]),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _StatPair extends StatelessWidget {
-  const _StatPair({required this.left, required this.right});
-
-  final _StatCell left;
-  final _StatCell right;
-
-  @override
-  Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: left),
-          const SizedBox(width: DarbSpace.sm),
-          Expanded(child: right),
+            ),
+          ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -374,81 +500,54 @@ class _StatCell extends StatelessWidget {
   const _StatCell({
     required this.label,
     required this.value,
+    required this.path,
     this.toneWhenPositive,
   });
 
   final String label;
   final int? value;
+  final String path;
   final StatusTone? toneWhenPositive;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
+    final text = Theme.of(context).textTheme;
     final toned = toneWhenPositive != null && (value ?? 0) > 0;
     final colors = toned ? toneColors(tokens, toneWhenPositive!) : null;
-    return DarbCard(
-      tone: DarbCardTone.sunken,
-      padding: const EdgeInsets.all(DarbSpace.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            value == null ? '—' : '$value',
-            style: Theme.of(context).textTheme.displayLarge?.copyWith(
-              color: colors?.foreground ?? tokens.ink,
-              fontFeatures: const [FontFeature.liningFigures()],
-            ),
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: DarbCard(
+          onTap: () => context.go(path),
+          tone: DarbCardTone.sunken,
+          padding: const EdgeInsets.all(DarbSpace.sm),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      value == null ? '—' : '$value',
+                      style: text.headlineMedium?.copyWith(
+                        color: colors?.foreground ?? tokens.ink,
+                        fontFeatures: const [FontFeature.liningFigures()],
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, size: 20, color: tokens.muted),
+                ],
+              ),
+              Text(
+                label,
+                style: text.bodySmall?.copyWith(
+                  color: colors?.foreground ?? tokens.muted,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: DarbSpace.xs),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: toned ? colors!.foreground : tokens.muted),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatRow extends StatelessWidget {
-  const _StatRow({
-    required this.label,
-    required this.value,
-    this.toneWhenPositive,
-  });
-
-  final String label;
-  final int? value;
-  final StatusTone? toneWhenPositive;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppThemeTokens.of(context);
-    final toned = toneWhenPositive != null && (value ?? 0) > 0;
-    final colors = toned ? toneColors(tokens, toneWhenPositive!) : null;
-    return DarbCard(
-      tone: DarbCardTone.sunken,
-      padding: const EdgeInsets.all(DarbSpace.md),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: toned ? colors!.foreground : tokens.muted),
-            ),
-          ),
-          const SizedBox(width: DarbSpace.sm),
-          Text(
-            value == null ? '—' : '$value',
-            style: Theme.of(context).textTheme.displayLarge?.copyWith(
-              color: colors?.foreground ?? tokens.ink,
-              fontFeatures: const [FontFeature.liningFigures()],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -457,14 +556,21 @@ class _StatRow extends StatelessWidget {
 class _DecisionCard extends StatelessWidget {
   const _DecisionCard({
     required this.item,
-    required this.mosqueAdmin,
+    required this.decide,
     required this.onOpen,
     required this.onApprove,
     required this.onReject,
+    this.detail,
+    super.key,
   });
 
   final Map<String, dynamic> item;
-  final bool mosqueAdmin;
+
+  /// Approve and reject buttons; without them the card opens the record.
+  final bool decide;
+
+  /// What is being asked.
+  final String? detail;
   final VoidCallback onOpen;
   final VoidCallback onApprove;
   final VoidCallback onReject;
@@ -481,9 +587,9 @@ class _DecisionCard extends StatelessWidget {
     final statusLabel = _localizeStatus(l10n, statusRaw);
     final summary = '${item['summary'] ?? ''}'.trim();
     final showStatusPill =
-        statusLabel.isNotEmpty && (mosqueAdmin || summary.isEmpty);
+        statusLabel.isNotEmpty && (decide || summary.isEmpty);
     final card = DarbCard(
-      onTap: mosqueAdmin ? null : onOpen,
+      onTap: decide ? null : onOpen,
       padding: const EdgeInsets.all(DarbSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -504,6 +610,10 @@ class _DecisionCard extends StatelessWidget {
               ),
             ),
           ],
+          if (detail != null) ...[
+            const SizedBox(height: DarbSpace.xxs),
+            Text(detail!, style: Theme.of(context).textTheme.bodyMedium),
+          ],
           if (showStatusPill) ...[
             const SizedBox(height: DarbSpace.sm),
             Align(
@@ -514,7 +624,7 @@ class _DecisionCard extends StatelessWidget {
               ),
             ),
           ],
-          if (mosqueAdmin) ...[
+          if (decide) ...[
             const SizedBox(height: DarbSpace.md),
             LayoutBuilder(
               builder: (context, constraints) {
