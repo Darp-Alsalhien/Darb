@@ -1,70 +1,33 @@
-import type { ChangeEvent } from "react";
+import { GlobeIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import {
-  isLocale,
-  persistLocale,
+  LOCALE_NATIVE_NAMES,
   SUPPORTED_LOCALES,
-  type Locale,
+  currentLocale,
+  isLocale,
+  openLocale,
 } from "@/i18n/index.ts";
+import { legalPageFromPath } from "@/lib/legal-route.ts";
 import { cn } from "@/lib/utils.ts";
 
-const LOCALE_NATIVE_NAMES: Record<Locale, string> = {
-  en: "English",
-  ar: "العربية",
-  de: "Deutsch",
-};
-
-function buildLocalePath(
-  nextLocale: Locale,
-  pathname: string,
-  search: string,
-  hash: string,
-): string {
-  const rest = pathname.replace(/^\/[^/]+/, "") || "/";
-  return `/${nextLocale}${rest === "/" ? "" : rest}${search}${hash}`;
-}
-
-type LocaleSwitcherProps = {
-  className?: string;
-};
-
-export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
-  const { t, i18n } = useTranslation();
-  const { locale: localeParam } = useParams<{ locale: string }>();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const activeLocale: Locale = isLocale(i18n.language)
-    ? i18n.language
-    : isLocale(localeParam)
-      ? localeParam
-      : "en";
-
-  function onChange(event: ChangeEvent<HTMLSelectElement>) {
-    const next = event.target.value;
-    if (!isLocale(next) || next === activeLocale) {
-      return;
-    }
-    persistLocale(next);
-    navigate(
-      buildLocalePath(next, location.pathname, location.search, location.hash),
-      { replace: true },
-    );
-  }
-
+export function LocaleSwitcher({ className }: { className?: string }) {
+  const { t } = useTranslation();
+  const active = currentLocale();
   return (
     <label
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3 py-1.5 text-sm shadow-sm backdrop-blur-sm",
+        "inline-flex items-center gap-2 min-h-11 rounded-full border border-border bg-card px-3 text-sm focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-ring",
         className,
       )}
     >
-      <span className="sr-only">{t("nav.language")}</span>
+      <GlobeIcon className="size-4 shrink-0 text-primary" aria-hidden />
       <select
-        value={activeLocale}
-        onChange={onChange}
+        value={active}
+        onChange={(event) => {
+          const next = event.target.value;
+          if (isLocale(next) && next !== active) openLocale(next, legalPageFromPath(window.location.pathname) ?? undefined);
+        }}
         className="cursor-pointer appearance-none border-0 bg-transparent pe-1 font-medium text-foreground outline-none"
         aria-label={t("nav.language")}
       >

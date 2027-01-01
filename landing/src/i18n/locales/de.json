@@ -1,116 +1,351 @@
 {
   "meta": {
-    "title": "Darb — Koran-Lernkreise für jede Moschee",
-    "description": "Darb hilft Moscheen, Koran-Kreise klar zu führen: Stundenpläne, Anwesenheit, Memorierungsfortschritt und Familien-Updates — im Web, auf Android und iOS."
+    "title": "Darb — Plattform für Koran-Hifz und Moscheezirkel",
+    "description": "Darb hilft Moscheen, Koranzirkel zu führen: Lehrkräfte erfassen Anwesenheit und Rezitation, Lernende folgen einem Pfad aus 30 Dschuz, Eltern sehen die Woche jedes Kindes."
+  },
+  "example": "Beispiel",
+  "reset": "Neu beginnen",
+  "points": "{{points}} Pkt.",
+  "names": {
+    "sara": "Sara M.",
+    "maryam": "Maryam A.",
+    "yusuf": "Yusuf K.",
+    "hamza": "Hamza R.",
+    "omar": "Omar S.",
+    "aisha": "Aisha B."
+  },
+  "attendance": {
+    "present": "Anwesend",
+    "late": "Verspätet",
+    "excused": "Entschuldigt",
+    "absent": "Gefehlt"
   },
   "nav": {
-    "features": "Funktionen",
-    "how": "So funktioniert’s",
-    "audiences": "Für wen",
-    "apps": "Mobile Apps",
+    "students": "Lernende",
+    "parents": "Eltern",
+    "features": "Lehrkräfte & Leitung",
+    "apps": "Apps",
     "openApp": "Web-App öffnen",
     "language": "Sprache",
-    "menu": "Menü"
+    "menu": "Menü",
+    "primary": "Hauptnavigation",
+    "skip": "Zum Inhalt springen",
+    "treasures": "Schätze"
   },
   "hero": {
     "brand": "Darb",
-    "headline": "Koran-Kreise, die gemeinsam auf dem Weg bleiben.",
-    "subhead": "Darb ist die ruhige Heimat für Lernen in der Moschee: Halqat planen, Anwesenheit und Memorierung verfolgen, Familien nah halten — im Web und in den Apps für Android und iOS.",
+    "kicker": "Darb heißt „Weg“",
+    "headline": "Jeder gelernte Dschuz erleuchtet deinen Weg",
+    "subhead": "Darb ist eine Plattform für Koran-Hifz und Moscheezirkel. Lehrkräfte erfassen Anwesenheit und Rezitation, Lernende sehen ihre eigene Welt wachsen, und Eltern verfolgen die Woche ihres Kindes.",
     "primaryCta": "Im Web starten",
-    "secondaryCta": "Mobile Apps ansehen",
-    "trust": "Für Moscheen, Lehrkräfte, Schülerinnen und Schüler sowie Familien"
+    "secondaryCta": "So motiviert Darb",
+    "trust": "Für Moscheen, Lehrkräfte, Lernende und Familien · Deutsch, Arabisch und Englisch"
   },
-  "features": {
-    "eyebrow": "Warum Darb",
-    "title": "Alles, was ein Kreis braucht — ohne Lärm.",
-    "subtitle": "Ein Ort für den Rhythmus der Koranbildung: ruhig, klar und vertrauenswürdig.",
-    "items": {
-      "circles": {
-        "title": "Organisierte Halqat",
-        "body": "Pläne, Gruppen und Sitzungsstruktur — jeder Kreis weiß, wann und wo er sich trifft."
-      },
-      "progress": {
-        "title": "Memorierung, die man sieht",
-        "body": "Verfolge den Weg jeder Schülerin und jedes Schülers mit Fortschritt, den Lehrkräfte und Eltern sofort verstehen."
-      },
-      "attendance": {
-        "title": "Anwesenheit ohne Reibung",
-        "body": "Präsenz schnell erfassen, Lücken früh erkennen und den Rhythmus des Kreises ehrlich halten."
-      },
-      "families": {
-        "title": "Familien bleiben informiert",
-        "body": "Eltern sehen, was zählt — Fortschritt und Anwesenheit — ohne Updates in Chats zu jagen."
-      }
+  "path": {
+    "label": "Auswendig gelernte Dschuz",
+    "value": "{{count}} von {{total}}",
+    "alt": "{{world}}: ein Weg mit {{total}} Stationen. Erleuchtet: {{count}}.",
+    "hint": "Ein Beispielschüler. Wähle eine Welt, bewege den Regler oder sieh den Weg vom ersten bis zum dreißigsten Dschuz wachsen.",
+    "grow": "Wachsen sehen",
+    "stop": "Anhalten",
+    "next": "Ein Dschuz mehr"
+  },
+  "students": {
+    "eyebrow": "Für Lernende",
+    "title": "Kleine Schritte, die man sieht",
+    "subtitle": "Anwesenheit und Rezitation bringen Punkte, Beständigkeit baut eine Serie auf, und der Zirkel arbeitet auf ein gemeinsames Ziel hin. Probiere die Karten aus.",
+    "streak": {
+      "title": "Serie",
+      "body": "Anwesend oder verspätet: Die Serie läuft weiter. Eine von der Lehrkraft bestätigte Entschuldigung unterbricht sie nicht. Unentschuldigtes Fehlen setzt sie zurück.",
+      "unit": "Sitzungen in Folge",
+      "history": "Letzte Sitzungen, älteste zuerst",
+      "last": "Letzte Sitzung: {{mark}} · +{{points}} Pkt.",
+      "next": "Nächste Sitzung erfassen"
+    },
+    "ranking": {
+      "title": "Rangliste im Zirkel",
+      "body": "Nach den Fleißpunkten dieser Woche, nur im eigenen Zirkel: die ersten drei und dein eigener Platz.",
+      "you": "(du)",
+      "challenge": "Wochenziel des Zirkels: alle sammeln gemeinsam Punkte",
+      "record": "Ausgezeichnete Rezitation erfassen (+{{points}})",
+      "recorded": "Erfasst – zählt einmal am Tag",
+      "fair": "Selbst eingetragene Rezitationen zählen erst, wenn eine Lehrkraft sie bewertet."
     }
   },
+  "parents": {
+    "eyebrow": "Für Eltern",
+    "title": "Die Woche deines Kindes und ein gutes Wort zurück",
+    "subtitle": "Sieh Weg, Anwesenheit, Rezitationen und Ziele jedes Kindes, ohne bei der Lehrkraft nachzufragen oder Gruppenchats zu durchsuchen. Dann sende ein gutes Wort.",
+    "week": {
+      "title": "Die Woche von {{name}}",
+      "total": "Diese Woche",
+      "recitation": "Rezitation: {{grade}}",
+      "noRecitation": "Keine Rezitation",
+      "days": {
+        "monday": "Montag",
+        "wednesday": "Mittwoch",
+        "thursday": "Donnerstag"
+      },
+      "grades": {
+        "excellent": "Ausgezeichnet",
+        "veryGood": "Sehr gut"
+      }
+    },
+    "send": {
+      "title": "Ermutigung senden",
+      "body": "Tippe auf eine Karte, um sie zu senden. Höchstens fünf am Tag pro Kind.",
+      "cards": {
+        "mashallah": "Maschallah",
+        "proud": "Ich bin stolz auf dich",
+        "keepGoing": "Weiter so",
+        "wellDone": "Gut gemacht",
+        "dua": "Ich mache Du’a für dich"
+      },
+      "inbox": "Das sieht {{name}}",
+      "empty": "Noch keine Karte. Tippe oben auf eine.",
+      "from": "Von deinen Eltern",
+      "delivered": "Zugestellt · {{count}} von {{limit}} heute",
+      "limit": "Das Tageslimit ist erreicht."
+    },
+    "parent": "Eltern"
+  },
+  "features": {
+    "eyebrow": "Für Lehrkräfte und Moscheeleitung",
+    "title": "Der Alltag eines Zirkels an einem Ort",
+    "subtitle": "Was Lernende und Eltern sehen, stammt aus dem, was während der Sitzung erfasst wird.",
+    "teacher": {
+      "title": "Lehrkräfte",
+      "items": {
+        "one": "Anwesenheit für den ganzen Zirkel erfassen",
+        "two": "Jede Rezitation mit Note festhalten",
+        "three": "Lernziele setzen und verfolgen",
+        "four": "Eigene Einträge der Lernenden prüfen"
+      },
+      "two": "Jede Rezitation mit einem Tipp bewerten"
+    },
+    "admin": {
+      "title": "Moscheeleitung",
+      "items": {
+        "one": "Den Bereich der Moschee anlegen und Lehrkräfte einladen",
+        "two": "Zirkel und Zeiten einrichten",
+        "three": "Anwesenheit und Hifz über alle Zirkel sehen",
+        "four": "Jeder Rolle den passenden Zugriff geben"
+      }
+    },
+    "attendance": "Anwesenheit im Zirkel",
+    "grade": "Rezitation von {{name}} bewerten",
+    "graded": "{{name}}: {{grade}}. Punkte, Schätze und Rangliste folgen.",
+    "oneTap": "Ein Tipp auf eine Note speichert sie.",
+    "circles": "Eine Moschee, alle ihre Zirkel"
+  },
   "how": {
-    "eyebrow": "So funktioniert’s",
-    "title": "Drei Schritte von der Moschee zum Alltag.",
+    "eyebrow": "So geht’s",
+    "title": "In drei Schritten von der Moschee zum Wochenrhythmus",
     "steps": {
       "one": {
         "title": "Moschee einrichten",
-        "body": "Raum anlegen, Lehrkräfte einladen und Kreise in Minuten definieren."
+        "body": "Lege euren Bereich an, lade Lehrkräfte ein und definiere die Zirkel."
       },
       "two": {
-        "title": "Sitzungen klar führen",
-        "body": "Anwesenheit und Memorierung während des Lernens erfassen — ohne Tabellenchaos."
+        "title": "Sitzungen durchführen",
+        "body": "Lehrkräfte erfassen Anwesenheit und Rezitationen, während der Zirkel lernt."
       },
       "three": {
-        "title": "Alle ausrichten",
-        "body": "Schülerinnen und Schüler, Lehrkräfte und Eltern teilen eine Wahrheitsquelle — im Web und mobil."
-      }
-    }
-  },
-  "audiences": {
-    "eyebrow": "Für wen",
-    "title": "Eine Plattform, vier Wege.",
-    "subtitle": "Darb trifft jede Rolle dort, wo sie ist — ohne einen Workflow allen aufzuzwingen.",
-    "roles": {
-      "admin": {
-        "title": "Moschee-Admins",
-        "body": "Kreise und Lehrkräfte im Blick behalten — mit weniger Betriebsaufwand."
-      },
-      "teacher": {
-        "title": "Lehrkräfte",
-        "body": "Fokus auf die Lernenden: Sitzungen, Anwesenheit und Memorierung im ruhigen Tagesfluss."
-      },
-      "student": {
-        "title": "Schülerinnen & Schüler",
-        "body": "Den eigenen Weg klar sehen — was memoriert ist und was als Nächstes kommt."
-      },
-      "parent": {
-        "title": "Eltern",
-        "body": "Nah am Lernen des Kindes bleiben, ohne den Kreis zu stören."
+        "title": "Alle sind im Bild",
+        "body": "Lernende sehen ihren Weg und Eltern die Woche – aus denselben Einträgen."
       }
     }
   },
   "apps": {
-    "eyebrow": "Mobil",
-    "title": "Darb in der Tasche — Android & iOS.",
-    "subtitle": "Lehrkräfte und Familien können von überall nachsehen. Laden Sie die Android- und iOS-Apps hier herunter, bis die Store-Einträge veröffentlicht sind.",
-    "android": "Google Play",
-    "ios": "App Store",
-    "androidDownload": "Android herunterladen",
-    "iosDownload": "iOS herunterladen",
-    "comingSoon": "Demnächst",
-    "notify": "Tippen Sie auf eine Download-Schaltfläche — die App-Datei startet sofort. Store-Links ersetzen diese Dateien später.",
-    "installHint": "Android: APK öffnen und Installation aus diesem Browser erlauben. iPhone: geladenes Profil in den Einstellungen öffnen, um Darb zum Home-Bildschirm hinzuzufügen.",
-    "webHint": "Admin-Arbeit lieber am Desktop? Das volle Web-Erlebnis ist bereit."
+    "eyebrow": "Wo Darb läuft",
+    "title": "Im Web, auf Android und iPhone",
+    "subtitle": "Die Leitung arbeitet vielleicht lieber am großen Bildschirm; alle anderen schauen am Handy vorbei.",
+    "androidDownload": "Android-APK herunterladen",
+    "iosDownload": "Zum iPhone-Home-Bildschirm",
+    "androidStore": "Google Play öffnen",
+    "iosStore": "App Store öffnen",
+    "web": {
+      "title": "Web-App",
+      "body": "Der volle Funktionsumfang in jedem modernen Browser, ohne Installation."
+    },
+    "android": {
+      "title": "Android",
+      "body": "Direkter APK-Download. Datei öffnen und die Installation aus dem Browser erlauben."
+    },
+    "ios": {
+      "title": "iPhone",
+      "body": "Ein Konfigurationsprofil, keine App aus dem App Store: Es legt die Darb-Web-App auf deinen Home-Bildschirm. Datei öffnen und in den Einstellungen installieren."
+    },
+    "storeBody": "Die App gibt es im Store.",
+    "soonBody": "Noch nicht veröffentlicht. Die Web-App läuft im Browser deines Handys.",
+    "useWeb": "Web-App nutzen",
+    "screenAlt": "Die Startseite für Lernende in Darb: der Laternenweg bei 12 von 30 Dschuz.",
+    "screenNote": "Die Ansicht für Lernende auf Deutsch, Arabisch und Englisch, mit Testdaten."
   },
   "cta": {
-    "title": "Beginnen Sie den Weg mit Darb.",
-    "subtitle": "Öffnen Sie die Web-App, um Ihren Moschee-Raum zu erstellen — oder laden Sie Darb für Android und iOS herunter.",
-    "primary": "Web-App öffnen",
-    "secondary": "Mobile Apps ansehen"
+    "title": "Beginne den Weg mit Darb",
+    "subtitle": "Öffne die Web-App und richte den ersten Zirkel eurer Moschee ein.",
+    "primary": "Web-App öffnen"
   },
   "footer": {
-    "tagline": "Plattform für Koran-Lernkreise",
+    "tagline": "Plattform für Koran-Hifz und Moscheezirkel",
     "product": "Produkt",
     "webApp": "Web-Anwendung",
-    "android": "Android-App",
-    "ios": "iOS-App",
     "languages": "Sprachen",
     "rights": "Alle Rechte vorbehalten.",
-    "secureNote": "Externe Links öffnen sicher in einem neuen Tab."
+    "updated": "Zuletzt aktualisiert: 31. Dezember 2026",
+    "legal": "Rechtliches"
+  },
+  "worlds": {
+    "legend": "Fünf Welten zur Wahl",
+    "VALLEY": {
+      "name": "Tal der Laternen",
+      "text": "Zünde mit jedem Dschuz eine Laterne an und sieh das Tal erwachen."
+    },
+    "STARS": {
+      "name": "Sternenhimmel",
+      "text": "Jeder Dschuz bringt einen Stern zum Leuchten, und dein Himmel füllt sich mit Mustern."
+    },
+    "GARDEN": {
+      "name": "Wachsender Garten",
+      "text": "Mit jedem Dschuz wird dein Garten grüner und voller."
+    },
+    "SEA": {
+      "name": "Meer des Lichts",
+      "text": "Segle von Licht zu Licht über leuchtendes Wasser."
+    },
+    "SUMMIT": {
+      "name": "Berg des Lichts",
+      "text": "Steige Tor für Tor, bis du über den Wolken stehst."
+    }
+  },
+  "treasures": {
+    "eyebrow": "Schätze",
+    "title": "Fleiß zum Anfassen und Drehen",
+    "subtitle": "Die App hat 26 Schätze. 21 gehören zu Rezitation, Anwesenheit, Zielen und Hifz und füllen sich, je näher man ihnen kommt. 5 sind Auszeichnungen, die die Lehrkraft vergibt.",
+    "earned": "Verdient",
+    "locked": "Füllt sich",
+    "turn": "{{name}}. Zum Drehen ziehen oder die Pfeiltasten benutzen.",
+    "hint": "Zum Drehen ziehen oder die Pfeiltasten benutzen.",
+    "items": {
+      "JUZ_5": {
+        "name": "Spross",
+        "how": "Lerne 5 Dschuz auswendig."
+      },
+      "STREAK_7": {
+        "name": "Warme Glut",
+        "how": "Besuche 7 Stunden in Folge."
+      },
+      "PERFECT_WEEK": {
+        "name": "Perlenring",
+        "how": "Sei in einer Woche bei jeder Stunde anwesend (mindestens 2)."
+      },
+      "FIRST_RECITATION": {
+        "name": "Lichtecho",
+        "how": "Trage deine erste Rezitation ein."
+      },
+      "JUZ_1": {
+        "name": "Lichtsamen",
+        "how": "Lerne 1 Dschuz auswendig."
+      },
+      "COMEBACK": {
+        "name": "Aufsteigende Flamme",
+        "how": "Besuche nach einer verpassten Stunde 3 in Folge."
+      },
+      "RECITATIONS_25": {
+        "name": "Echomuschel",
+        "how": "Sammle 25 Rezitationen."
+      },
+      "EXCELLENT_10": {
+        "name": "Heller Edelstein",
+        "how": "Bekomme 10-mal „Ausgezeichnet“."
+      },
+      "GOALS_5": {
+        "name": "Kompass",
+        "how": "Erreiche 5 Ziele."
+      },
+      "STREAK_30": {
+        "name": "Ruhige Laterne",
+        "how": "Besuche 30 Stunden in Folge."
+      },
+      "JUZ_10": {
+        "name": "Kleines Tor",
+        "how": "Lerne 10 Dschuz auswendig."
+      },
+      "JUZ_30": {
+        "name": "Stadt des Lichts",
+        "how": "Lerne 30 Dschuz auswendig."
+      }
+    },
+    "count": "{{have}} von {{target}}"
+  },
+  "grades": {
+    "EXCELLENT": "Ausgezeichnet",
+    "VERY_GOOD": "Sehr gut",
+    "GOOD": "Gut",
+    "ACCEPTABLE": "Ausreichend",
+    "POOR": "Schwach"
+  },
+  "legal": {
+    "backHome": "Zurück zur Startseite",
+    "impressum": {
+      "title": "Impressum — Darb",
+      "description": "Angaben zum Anbieter und Kontakt der Website Darb.",
+      "h1": "Impressum",
+      "linkLabel": "Impressum",
+      "providerTitle": "Anbieter",
+      "contactTitle": "Kontakt",
+      "emailLabel": "E-Mail"
+    },
+    "privacy": {
+      "title": "Datenschutz — Darb",
+      "description": "Welche Daten die Website und die Web-App von Darb speichern, warum, und wer sie sehen kann.",
+      "h1": "Datenschutzerklärung",
+      "linkLabel": "Datenschutz",
+      "intro": "Diese Seite beschreibt die Website und die Web-App von Darb in ihrem heutigen Stand. Die mobilen Apps werden hier nicht beschrieben.",
+      "sections": [
+        {
+          "heading": "Verantwortlich",
+          "paragraphs": [
+            "Verantwortlich für die hier beschriebenen Daten ist der im Impressum genannte Anbieter.",
+            "Fragen zu Ihren Daten richten Sie bitte an die Kontakt-E-Mail-Adresse im Impressum."
+          ]
+        },
+        {
+          "heading": "Diese Website",
+          "paragraphs": [
+            "Diese Website setzt keine Cookies und enthält keine Analyse- oder Werbe-Skripte.",
+            "Sie speichert eine Einstellung in Ihrem Browser: Ihre gewählte Sprache unter dem Namen darb-landing-locale. Sie bleibt dort, bis Sie den Speicher Ihres Browsers löschen.",
+            "Schriften werden von demselben Server ausgeliefert. Die Seite lädt keine Schriften, Skripte oder Bilder von anderen Servern.",
+            "Links zur Web-App öffnen sich in einem neuen Tab. Für diese Seiten gelten deren eigene Regeln.",
+            "Der Webserver führt, wie übliche Webserver, ein Zugriffsprotokoll über die Anfragen, die er erhält."
+          ]
+        },
+        {
+          "heading": "Die Web-App",
+          "paragraphs": [
+            "Konten: vollständiger Name, E-Mail-Adresse, Telefonnummer, Geburtsdatum, Geschlecht und, falls hochgeladen, ein Profilbild. Passwörter werden nur als nicht umkehrbarer Hash gespeichert, nie als lesbarer Text.",
+            "Lernende: Nummer des Personalausweises, medizinische Hinweise, auswendig gelernte Juz sowie Zähler für Fehlzeiten und Verspätungen.",
+            "Rezitation und Anwesenheit: Rezitationseinträge (Sure, Verse, Bewertung, Tadschwid-Wert, Notizen der Lehrkraft und optional ein Aufnahme-Link), Anwesenheit (Status, Ankunftszeit, Minuten Verspätung, Grund für das Fehlen und optional ein Entschuldigungsdokument), Ziele, Auszeichnungen und Ermutigungen.",
+            "Zirkel und Moscheen: Einschreibungen, Verknüpfungen zwischen Eltern und Kind, Beitrittsanfragen, Nachrichten, Benachrichtigungen, Zahlungen (Beträge, Status, Zahlungsart, Fälligkeits- und Zahlungsdatum) und erzeugte Berichte.",
+            "Prüfprotokoll: Wenn eine Verwaltungsperson einen geschützten Datensatz mit einer Ausnahme ändert, speichert das System, wer es getan hat, welche Moschee und welcher Datensatz betroffen sind, die Aktion und die angegebene Begründung.",
+            "Zweck: Die Daten dienen dazu, die Zirkel zu führen: Rezitation und Anwesenheit erfassen, Fortschritt und Ziele für Lernende und Eltern sichtbar machen, Benachrichtigungen senden sowie Einschreibungen und Zahlungen verwalten.",
+            "Wer sie sehen kann: Lernende sehen ihren eigenen Datensatz. Eltern sehen die Kinder, die mit ihrem Konto verknüpft sind, innerhalb derselben Moschee. Lehrkräfte und Moscheeverwaltung sehen die Datensätze ihrer Moschee. Super-Admins sehen alle Datensätze.",
+            "Anmeldung: Der Server speichert Refresh-Tokens nur als Hash, nicht als lesbaren Wert."
+          ]
+        },
+        {
+          "heading": "Was die Web-App in Ihrem Browser speichert",
+          "paragraphs": [
+            "Anmelde-Tokens und Ihr Profil, damit Sie angemeldet bleiben. Beim Abmelden werden sie entfernt.",
+            "Ihre Sprachwahl (darb-locale).",
+            "Wenn Sie einen Einladungslink zum Beitritt zu einem Zirkel öffnen, wird die Einladung für den aktuellen Browser-Tab aufbewahrt, bis sie verwendet wird.",
+            "Welche Feiern Sie bereits gesehen haben, jeweils für jede Lernende und jeden Lernenden.",
+            "Ob das Seitenmenü geöffnet ist, in einem Cookie, das sieben Tage gilt.",
+            "Schriften werden von demselben Server ausgeliefert, nicht von einem Schriftanbieter."
+          ]
+        }
+      ]
+    }
   }
 }

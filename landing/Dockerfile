@@ -23,7 +23,7 @@ FROM nginx:1.27-alpine
 ARG VITE_WEB_APP_URL=https://app.darb.app
 COPY nginx.conf /tmp/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
-RUN sed "s|__WEB_APP_URL__|${VITE_WEB_APP_URL}|g" /tmp/default.conf > /etc/nginx/conf.d/default.conf \
+RUN sed "s|__WEB_APP_URL__|${VITE_WEB_APP_URL:-https://app.darb.app}|g" /tmp/default.conf > /etc/nginx/conf.d/default.conf \
     && rm /tmp/default.conf
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

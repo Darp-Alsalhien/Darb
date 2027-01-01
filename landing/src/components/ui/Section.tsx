@@ -9,7 +9,7 @@ type SectionProps = {
   subtitle?: string;
   children: ReactNode;
   className?: string;
-  tone?: "paper" | "muted" | "primary";
+  tone?: "paper" | "muted" | "night";
 };
 
 export function Section({
@@ -23,22 +23,22 @@ export function Section({
 }: SectionProps) {
   const tones = {
     paper: "bg-background text-foreground",
-    muted: "bg-secondary/70 text-foreground",
-    primary: "bg-primary text-primary-foreground",
+    muted: "bg-secondary/60 text-foreground",
+    night: "on-dark mesh-primary text-primary-foreground",
   } as const;
 
   return (
     <section
       id={id}
-      className={cn("relative px-4 py-20 sm:px-6 sm:py-24 lg:px-8", tones[tone], className)}
+      className={cn("relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8", tones[tone], className)}
     >
       <div className="mx-auto w-full max-w-6xl">
-        <header className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
+        <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
           {eyebrow ? (
             <p
               className={cn(
-                "mb-3 text-xs font-semibold tracking-[0.22em] uppercase",
-                tone === "primary" ? "text-accent" : "text-accent",
+                "mb-3 text-sm font-bold",
+                tone === "night" ? "text-[#ffd666]" : "text-accent-text",
               )}
             >
               {eyebrow}
@@ -47,7 +47,7 @@ export function Section({
           <h2
             className={cn(
               "font-serif text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem]",
-              tone === "primary" ? "text-primary-foreground" : "text-foreground",
+              tone === "night" ? "text-primary-foreground" : "text-foreground",
             )}
           >
             {title}
@@ -56,7 +56,7 @@ export function Section({
             <p
               className={cn(
                 "mt-4 text-base leading-relaxed sm:text-lg",
-                tone === "primary"
+                tone === "night"
                   ? "text-primary-foreground/85"
                   : "text-muted-foreground",
               )}

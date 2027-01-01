@@ -8,6 +8,8 @@ const variants = {
   secondary:
     "border border-border bg-card/80 text-foreground hover:border-accent/50 hover:bg-secondary",
   ghost: "text-muted-foreground hover:text-foreground hover:bg-secondary/70",
+  onDark:
+    "border border-primary-foreground/35 bg-primary-foreground/10 text-primary-foreground hover:border-accent hover:bg-primary-foreground/15",
   accent:
     "bg-accent text-accent-foreground shadow-[0_10px_28px_-14px_rgba(184,149,43,0.55)] hover:bg-accent/90",
 } as const;
@@ -30,7 +32,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-tight transition-[transform,background-color,box-shadow,border-color,color] duration-200",
+        "inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold tracking-tight transition-[transform,background-color,box-shadow,border-color,color] duration-200",
         "active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         className,
@@ -60,7 +62,7 @@ export function ButtonLink({
   children,
 }: ButtonLinkProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-tight transition-[transform,background-color,box-shadow,border-color,color] duration-200",
+    "inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold tracking-tight transition-[transform,background-color,box-shadow,border-color,color] duration-200",
     "active:translate-y-px no-underline",
     variants[variant],
     className,

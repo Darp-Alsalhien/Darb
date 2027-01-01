@@ -1,89 +1,37 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Reveal } from "@/components/motion/Reveal.tsx";
 import { Section } from "@/components/ui/Section.tsx";
+import { useScrollProgress } from "@/hooks/useScrollProgress.ts";
 
 const STEPS = ["one", "two", "three"] as const;
 
+/** One road through three lanterns, walked as the reader scrolls. */
 export function HowItWorks() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const pathLength = useTransform(scrollYProgress, [0.1, 0.75], [0, 1]);
+  const scroll = useScrollProgress();
 
   return (
-    <Section
-      id="how"
-      tone="paper"
-      eyebrow={t("how.eyebrow")}
-      title={t("how.title")}
-      className="overflow-hidden"
-    >
-      <div ref={ref} className="relative">
-        <svg
-          className="pointer-events-none absolute inset-x-0 top-10 hidden h-24 w-full md:block"
-          viewBox="0 0 1000 80"
-          preserveAspectRatio="none"
-          aria-hidden
-        >
-          <motion.path
-            d="M80 40 C250 40 280 40 360 40 C520 40 540 40 640 40 C780 40 820 40 920 40"
-            fill="none"
-            stroke="#b8952b"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            style={{ pathLength: reduce ? undefined : pathLength }}
-            animate={reduce ? { pathLength: 1 } : undefined}
-          />
-          {[80, 500, 920].map((x, i) => (
-            <motion.circle
-              key={x}
-              cx={x}
-              cy="40"
-              r="8"
-              fill="#0c4a4e"
-              stroke="#b8952b"
-              strokeWidth="2"
-              initial={reduce ? false : { scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 + i * 0.15, type: "spring" }}
-            />
-          ))}
-        </svg>
-
-        <ol className="relative grid gap-6 md:grid-cols-3 md:pt-16">
+    <Section id="how" tone="muted" eyebrow={t("how.eyebrow")} title={t("how.title")}>
+      <div ref={scroll} className="relative mx-auto max-w-md md:max-w-none">
+        <span aria-hidden className="road" />
+        <ol className="relative grid gap-10 md:grid-cols-3 md:gap-6">
           {STEPS.map((step, index) => (
-            <Reveal key={step} delay={index * 0.1}>
-              <li className="group relative overflow-hidden rounded-[1.5rem] border border-border bg-secondary/50 p-6 transition-colors hover:bg-secondary">
-                <motion.span
-                  className="font-serif text-5xl font-semibold text-accent/80"
-                  initial={reduce ? false : { rotateX: 70, opacity: 0 }}
-                  whileInView={{ rotateX: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: index * 0.08 }}
-                  style={{ transformPerspective: 600, display: "block" }}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </motion.span>
-                <h3 className="mt-4 font-serif text-2xl font-semibold text-foreground">
-                  {t(`how.steps.${step}.title`)}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {t(`how.steps.${step}.body`)}
-                </p>
-                <div
-                  className="pointer-events-none absolute -end-8 -top-8 size-28 rounded-full bg-accent/10 blur-2xl transition-opacity group-hover:opacity-100"
-                  aria-hidden
-                />
-              </li>
-            </Reveal>
+            <li
+              key={step}
+              className="relative ps-16 md:ps-0 md:pt-16 md:text-center"
+              style={{ "--i": index * 2.5 } as CSSProperties}
+            >
+              <span
+                aria-hidden
+                className="absolute start-0 top-0 flex size-11 items-center justify-center rounded-full border-2 border-accent bg-card font-bold text-foreground md:start-1/2 md:-translate-x-1/2 md:rtl:translate-x-1/2"
+              >
+                <span className="fill-step absolute -inset-2 rounded-full shadow-[0_0_22px_6px_rgba(255,214,102,0.75)]" />
+                {index + 1}
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-foreground">{t(`how.steps.${step}.title`)}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{t(`how.steps.${step}.body`)}</p>
+            </li>
           ))}
         </ol>
       </div>

@@ -2,11 +2,9 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const distDir = path.resolve("dist");
-const siteUrl = (process.env.VITE_SITE_URL ?? "https://darb.app").replace(/\/$/, "");
-const webAppUrl = (process.env.VITE_WEB_APP_URL ?? "https://app.darb.app").replace(
-  /\/$/,
-  "",
-);
+// `||`, not `??`: an empty variable means "use the default", as in src/config/site.ts.
+const siteUrl = (process.env.VITE_SITE_URL?.trim() || "https://darb.app").replace(/\/$/, "");
+const webAppUrl = (process.env.VITE_WEB_APP_URL?.trim() || "https://app.darb.app").replace(/\/$/, "");
 const fromSite = "https://darb.app";
 const fromApp = "https://app.darb.app";
 
