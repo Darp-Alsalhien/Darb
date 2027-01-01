@@ -1,5 +1,9 @@
 {
   "common": {
+    "preloadRecovery": {
+      "message": "Eine neuere Version von Darb ist verfügbar. Speichern Sie Ihre Eingaben und laden Sie die Seite neu.",
+      "reload": "Neu laden"
+    },
     "appName": "Darb",
     "goToHome": "Zur Startseite",
     "tagline": "Plattform für Koran-Lernkreise",

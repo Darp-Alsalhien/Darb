@@ -1,5 +1,9 @@
 {
   "common": {
+    "preloadRecovery": {
+      "message": "A newer version of Darb is available. Save your work, then reload to continue.",
+      "reload": "Reload"
+    },
     "appName": "Darb",
     "goToHome": "Go to home",
     "tagline": "Quran learning circles platform",
